@@ -1027,7 +1027,7 @@
             <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
             <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
             <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="exportTribeTreeJPG(state.atlasTribe || 'all')">دانلود عکس (JPG)</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openPdfExportModal(state.atlasTribe || 'all')">دانلود PDF / چاپ</button>
             <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
           </div>
         </div>
@@ -1039,7 +1039,7 @@
         <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)">−</button>
         <button type="button" class="btn btn-sm" onclick="resetAtlasZoom()">۸۵٪</button>
         <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-        <button type="button" class="btn btn-sm btn-dark" onclick="exportTribeTreeJPG(state.atlasTribe || 'all')">دانلود عکس (JPG)</button>
+        <button type="button" class="btn btn-sm btn-dark" onclick="openPdfExportModal(state.atlasTribe || 'all')">دانلود PDF / چاپ</button>
         <button type="button" class="btn btn-sm btn-primary" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
       </div>
 
@@ -1349,6 +1349,46 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a id="btnDirectDownload" class="btn btn-primary" style="flex:1;text-decoration:none;" download="baneche.jpg" href="#">دانلود مستقیم JPG</a>
         <button class="btn btn-dark" style="flex:1;" onclick="shareCurrentExport()" id="btnShareGallery">ذخیره در گالری / اشتراک</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pdfBackdrop" class="backdrop hidden" style="z-index:12500 !important;" onclick="closePdfModal()"></div>
+  <div id="pdfModal" class="modal-box hidden" style="z-index:12510 !important;max-width:480px;">
+    <div class="sheet-head">
+      <strong id="pdfModalTitle" style="font-size:16px;">خروجی PDF و چاپ پوستر شجره‌نامه</strong>
+      <button class="btn btn-sm" onclick="closePdfModal()">بستن</button>
+    </div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.7;">
+        خروجی کاملاً <b>برداری (Vector)</b> است؛ یعنی در هر سایزی (از A4 خانگی تا پوستر دیواری A0 در چاپخانه) بدون کوچک‌ترین افت کیفیت چاپ می‌شود.
+      </div>
+      <div class="field">
+        <label for="pdfPaperSize">سایز کاغذ برای چاپ / PDF</label>
+        <select id="pdfPaperSize" class="input">
+          <option value="A4 landscape">A4 افقی (خانگی / اداری)</option>
+          <option value="A3 landscape" selected>A3 افقی (پیشنهادی — خوانا و استاندارد)</option>
+          <option value="A2 landscape">A2 افقی (پوستر متوسط)</option>
+          <option value="A1 landscape">A1 افقی (پوستر بزرگ دیواری)</option>
+          <option value="A0 landscape">A0 افقی (پوستر دیواری خیلی بزرگ چاپخانه)</option>
+          <option value="A4 portrait">A4 عمودی</option>
+          <option value="A3 portrait">A3 عمودی</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pdfDepthSelect">عمق نسل‌ها در خروجی</label>
+        <select id="pdfDepthSelect" class="input">
+          <option value="12" selected>همه نسل‌های ثبت‌شده (کامل)</option>
+          <option value="5">تا ۵ نسل اول (خلوت‌تر)</option>
+          <option value="3">تا ۳ نسل اول (خلاصه)</option>
+        </select>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="runVectorPrintPDF()">ذخیره PDF / چاپ</button>
+        <button type="button" class="btn btn-dark" style="flex:1;" onclick="downloadVectorSVG()">دانلود فایل برداری SVG</button>
+      </div>
+      <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:9px 11px;border-radius:10px;line-height:1.6;">
+        راهنما: پس از زدن <b>«ذخیره PDF / چاپ»</b>، در پنجره چاپ گزینه <b>Save as PDF</b> را انتخاب کنید (و تیک Background graphics را بزنید تا رنگ طوایف چاپ شود).
       </div>
     </div>
   </div>
@@ -2086,6 +2126,225 @@
         }
       }
 
+      let currentPdfTarget = 'all';
+
+      window.openPdfExportModal = function (trId) {
+        currentPdfTarget = trId || 'all';
+        const titleEl = document.getElementById('pdfModalTitle');
+        if (titleEl) {
+          titleEl.textContent = currentPdfTarget === 'all'
+            ? 'دانلود PDF و چاپ — شجره کل طوایف'
+            : `دانلود PDF و چاپ — طایفه ${tribeName(currentPdfTarget)}`;
+        }
+        document.getElementById('pdfBackdrop')?.classList.remove('hidden');
+        document.getElementById('pdfModal')?.classList.remove('hidden');
+      };
+
+      window.closePdfModal = function () {
+        document.getElementById('pdfBackdrop')?.classList.add('hidden');
+        document.getElementById('pdfModal')?.classList.add('hidden');
+      };
+
+      function escSvg(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildVectorTreeSVG(trIdOrAll, maxDepth) {
+        const map = byId(), t = T();
+        const tribesList = trIdOrAll === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === trIdOrAll);
+        const titleText = trIdOrAll === 'all' ? 'شجره جامع کل طوایف بنه‌چه' : `درخت کامل طایفه ${tribeName(trIdOrAll)}`;
+
+        function buildSub(tr) {
+          const { connectedRoots } = computeTribeRoots(tr.id, map);
+          const vis = new Set();
+          function mkNode(id, depth) {
+            if (depth > maxDepth || vis.has(id)) return null;
+            vis.add(id);
+            const p = map.get(id);
+            if (!p) return null;
+            const sp = getSpouses(p, map).map(s => s.name);
+            const kids = getTribeChildren(p.id, tr.id).map(k => mkNode(k.id, depth + 1)).filter(Boolean);
+            return {
+              kind: 'person',
+              name: p.name,
+              sub: sp.length ? `${t.spouse}: ${sp.join('، ')}` : (p.origin || tribeName(p.tribe)),
+              gen: `نسل ${toFa(depth + 1)}` + (p.status === 'deceased' ? ' · درگذشته' : ''),
+              color: tribeColor(p.tribe),
+              children: kids
+            };
+          }
+          const rootNodes = connectedRoots.map(r => mkNode(r.id, 0)).filter(Boolean);
+          return {
+            kind: 'tribe',
+            name: tribeName(tr.id),
+            sub: `${tr.origin || ''} · ${toFa(state.people.filter(p => p.tribe === tr.id).length)} عضو`,
+            gen: 'طایفه',
+            color: tr.color,
+            children: rootNodes
+          };
+        }
+
+        const sections = tribesList.map(buildSub);
+        const NW = 180, NH = 78, HGAP = 14, VGAP = 42;
+
+        function measure(node) {
+          if (!node.children || !node.children.length) {
+            node._w = NW; node._h = NH; return node._w;
+          }
+          let sum = 0;
+          node.children.forEach((c, i) => { sum += measure(c) + (i > 0 ? HGAP : 0); });
+          node._w = Math.max(NW, sum);
+          node._h = Math.max(...node.children.map(c => c._h)) + NH + VGAP;
+          return node._w;
+        }
+        sections.forEach(measure);
+
+        const PAD_X = 70, HEADER_H = 175, SEC_GAP = 56, FOOTER_H = 66;
+        const W = Math.max(1200, ...sections.map(s => s._w + PAD_X * 2));
+        const H = HEADER_H + sections.reduce((acc, s, i) => acc + s._h + (i > 0 ? SEC_GAP : 0), 0) + FOOTER_H;
+
+        const parts = [];
+        parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="background:#F8F7F4;font-family:Vazirmatn,Tahoma,sans-serif;">`);
+        parts.push(`<rect x="16" y="16" width="${W - 32}" height="${H - 32}" rx="18" fill="#F8F7F4" stroke="#E5E0D8" stroke-width="3"/>`);
+        parts.push(`<image href="${BANECHE_LOGO_DATA_URL}" x="${W - 165}" y="30" width="118" height="118" preserveAspectRatio="xMidYMid meet"/>`);
+        parts.push(`<text x="${W - 190}" y="86" text-anchor="end" direction="rtl" font-size="36" font-weight="900" fill="#1E2022">${escSvg(titleText)}</text>`);
+        parts.push(`<text x="${W - 190}" y="124" text-anchor="end" direction="rtl" font-size="20" font-weight="700" fill="#5C554E">شجره‌نامه بنه‌چه · ${toFa(tribesList.length)} طایفه · farid-shahmoradi.github.io/benacha</text>`);
+        parts.push(`<line x1="56" y1="${HEADER_H - 22}" x2="${W - 56}" y2="${HEADER_H - 22}" stroke="#E5E0D8" stroke-width="2"/>`);
+
+        function drawSvgNode(node, leftX, topY) {
+          const cx = leftX + node._w / 2;
+          const nx = cx - NW / 2;
+          const ny = topY;
+
+          if (node.children && node.children.length) {
+            const childTopY = topY + NH + VGAP;
+            const midY = topY + NH + VGAP / 2;
+            const totalKidsW = node.children.reduce((s, c, i) => s + c._w + (i > 0 ? HGAP : 0), 0);
+            let curX = leftX + (node._w - totalKidsW) / 2;
+            const childCenters = [];
+            node.children.forEach(c => {
+              const ccx = curX + c._w / 2;
+              childCenters.push({ c, curX, ccx });
+              curX += c._w + HGAP;
+            });
+
+            parts.push(`<line x1="${cx}" y1="${ny + NH}" x2="${cx}" y2="${midY}" stroke="#BEB5A7" stroke-width="2"/>`);
+            if (childCenters.length > 1) {
+              parts.push(`<line x1="${childCenters[0].ccx}" y1="${midY}" x2="${childCenters[childCenters.length - 1].ccx}" y2="${midY}" stroke="#BEB5A7" stroke-width="2"/>`);
+            }
+            childCenters.forEach(item => {
+              parts.push(`<line x1="${item.ccx}" y1="${midY}" x2="${item.ccx}" y2="${childTopY}" stroke="#BEB5A7" stroke-width="2"/>`);
+              drawSvgNode(item.c, item.curX, childTopY);
+            });
+          }
+
+          const fill = node.kind === 'tribe' ? '#FDFBF7' : '#FFFFFF';
+          const stroke = node.kind === 'tribe' ? node.color : '#DDD6CA';
+          const sw = node.kind === 'tribe' ? 2.6 : 1.5;
+          parts.push(`<rect x="${nx}" y="${ny}" width="${NW}" height="${NH}" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+          if (node.kind === 'person') {
+            parts.push(`<rect x="${nx + 1}" y="${ny + 1}" width="${NW - 2}" height="5" rx="3" fill="${node.color}"/>`);
+          }
+          const nm = String(node.name || '');
+          const fs = nm.length > 22 ? 12 : (nm.length > 17 ? 13.5 : 15);
+          const sub = String(node.sub || '').slice(0, 32);
+          parts.push(`<text x="${cx}" y="${ny + 22}" text-anchor="middle" direction="rtl" font-size="11" font-weight="700" fill="#7A746C">${escSvg(node.gen)}</text>`);
+          parts.push(`<text x="${cx}" y="${ny + 45}" text-anchor="middle" direction="rtl" font-size="${fs}" font-weight="800" fill="${node.kind === 'tribe' ? node.color : '#1E2022'}">${escSvg(nm)}</text>`);
+          parts.push(`<text x="${cx}" y="${ny + 65}" text-anchor="middle" direction="rtl" font-size="11" font-weight="700" fill="${node.color}">${escSvg(sub)}</text>`);
+        }
+
+        let curY = HEADER_H;
+        sections.forEach((sec, idx) => {
+          if (idx > 0) {
+            parts.push(`<line x1="60" y1="${curY - SEC_GAP / 2}" x2="${W - 60}" y2="${curY - SEC_GAP / 2}" stroke="#E5E0D8" stroke-width="2" stroke-dasharray="8,6"/>`);
+          }
+          drawSvgNode(sec, (W - sec._w) / 2, curY);
+          curY += sec._h + SEC_GAP;
+        });
+
+        parts.push(`<text x="${W / 2}" y="${H - 30}" text-anchor="middle" direction="rtl" font-size="16" font-weight="700" fill="#8C857B">شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha</text>`);
+        parts.push(`</svg>`);
+        return { svg: parts.join(''), title: titleText, width: W, height: H };
+      }
+
+      window.runVectorPrintPDF = function () {
+        const paper = (document.getElementById('pdfPaperSize')?.value || 'A3 landscape').trim();
+        const maxDepth = Number(document.getElementById('pdfDepthSelect')?.value || 12);
+        const { svg, title } = buildVectorTreeSVG(currentPdfTarget, maxDepth);
+        closePdfModal();
+
+        const printHtml = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escSvg(title)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: ${paper}; margin: 6mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; padding: 12px; background: #F8F7F4; font-family: Vazirmatn, Tahoma, sans-serif; text-align: center; }
+    .print-bar { display:flex; justify-content:center; gap:10px; margin-bottom:12px; }
+    .print-bar button { padding:8px 18px; border-radius:10px; border:1px solid #ccc; font-family:inherit; font-weight:800; cursor:pointer; background:#7A1C28; color:#fff; }
+    .print-bar button.sec { background:#fff; color:#1E2022; }
+    svg { width: 100%; height: auto; max-width: 100%; display: block; margin: 0 auto; }
+    @media print {
+      body { padding: 0; background: #F8F7F4; }
+      .print-bar { display: none !important; }
+      svg { width: 100% !important; height: auto !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button onclick="window.print()">چاپ / ذخیره PDF (${escSvg(paper)})</button>
+    <button class="sec" onclick="window.close()">بستن</button>
+  </div>
+  ${svg}
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () { window.print(); }, 450);
+    });
+  <\/script>
+</body>
+</html>`;
+
+        // Use hidden iframe if popup is blocked, otherwise open clean print tab!
+        const win = window.open('', '_blank');
+        if (win) {
+          win.document.open();
+          win.document.write(printHtml);
+          win.document.close();
+        } else {
+          const ifr = document.createElement('iframe');
+          ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+          document.body.appendChild(ifr);
+          ifr.contentDocument.open();
+          ifr.contentDocument.write(printHtml);
+          ifr.contentDocument.close();
+          setTimeout(() => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) {} }, 500);
+        }
+      };
+
+      window.downloadVectorSVG = function () {
+        const maxDepth = Number(document.getElementById('pdfDepthSelect')?.value || 12);
+        const { svg } = buildVectorTreeSVG(currentPdfTarget, maxDepth);
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentPdfTarget === 'all' ? 'baneche-atlas-all.svg' : `baneche-tribe-${currentPdfTarget}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        closePdfModal();
+        showToast('فایل برداری SVG با کیفیت چاپخانه دانلود شد.');
+      };
+
       function renderTribesTab() {
         const map = byId(), t = T();
         const counts = {};
@@ -2192,7 +2451,7 @@
                 <button type="button" class="btn btn-sm" onclick="resetTribeTreeZoom()">۱۰۰٪</button>
                 <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">باز کردن همه</button>
               ` : ''}
-              <button type="button" class="btn btn-sm btn-primary" onclick="exportTribeTreeJPG('${trId}')">دانلود عکس (JPG)</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openPdfExportModal('${trId}')">دانلود PDF / چاپ</button>
               <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
             </div>
           </div>
