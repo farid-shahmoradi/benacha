@@ -925,12 +925,12 @@
     }
     .atlas-viewport.is-dragging { cursor:grabbing; user-select:none; }
     .atlas-viewport.is-fullscreen {
-      position:fixed; inset:0; z-index:9999; width:100vw; height:100vh;
+      position:fixed; inset:0; z-index:800; width:100vw; height:100vh;
       max-height:none; border-radius:0; border:none; padding:74px 24px 28px;
     }
     .atlas-fs-bar {
       display:none; position:fixed; top:14px; left:50%; transform:translateX(-50%);
-      z-index:10000; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+      z-index:810; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
       border:1.5px solid var(--border-strong); border-radius:999px;
       padding:6px 14px; box-shadow:0 8px 26px rgba(0,0,0,.14);
       gap:8px; align-items:center; direction:rtl;
@@ -958,6 +958,10 @@
       transform:scale(1.06);
       z-index:5;
     }
+  
+    #exportBackdrop, #personBackdrop { z-index: 12000 !important; }
+    #exportModal, #personSheet, #pickerModal { z-index: 12010 !important; }
+    #toast { z-index: 13000 !important; }
   </style>
 </head>
 <body>
@@ -1022,7 +1026,7 @@
             <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
             <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
             <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه (۴ نسل)</button>
+            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
             <button type="button" class="btn btn-sm btn-primary" onclick="exportTribeTreeJPG(state.atlasTribe || 'all')">دانلود عکس (JPG)</button>
             <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
           </div>
@@ -1903,15 +1907,15 @@
 
       async function exportHierarchyCanvasJPG(tribesList, titleText, filename) {
         try {
+          showToast('در حال آماده‌سازی تصویر باکیفیت...');
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
           const map = byId(), t = T();
 
-          // Build clean tree object for layout
-          function buildSub(tr) {
+          function buildSub(tr, maxDepth) {
             const { connectedRoots } = computeTribeRoots(tr.id, map);
             const vis = new Set();
             function mkNode(id, depth) {
-              if (depth > 12 || vis.has(id)) return null;
+              if (depth > maxDepth || vis.has(id)) return null;
               vis.add(id);
               const p = map.get(id);
               if (!p) return null;
@@ -1937,47 +1941,36 @@
             };
           }
 
-          let treeRoot;
-          if (tribesList.length === 1) {
-            treeRoot = buildSub(tribesList[0]);
-          } else {
-            treeRoot = {
-              kind: 'crown',
-              name: 'شجره جامع بنه‌چه',
-              sub: `${toFa(tribesList.length)} طایفه · ${toFa(state.people.length)} عضو`,
-              gen: 'بنه‌چه',
-              color: '#7A1C28',
-              children: tribesList.map(buildSub)
-            };
-          }
+          const isMulti = tribesList.length > 1;
+          const depthCap = isMulti ? 4 : 12;
+          const sections = tribesList.map(tr => buildSub(tr, depthCap));
 
-          // Compute bottom-up leaf widths
-          const NW = 190, NH = 86, HGAP = 18, VGAP = 52;
+          const NW = 186, NH = 84, HGAP = 16, VGAP = 46;
           function measure(node) {
             if (!node.children || !node.children.length) {
-              node._w = NW;
-              node._h = NH;
-              return node._w;
+              node._w = NW; node._h = NH; return node._w;
             }
             let sum = 0;
-            node.children.forEach((c, i) => {
-              sum += measure(c) + (i > 0 ? HGAP : 0);
-            });
+            node.children.forEach((c, i) => { sum += measure(c) + (i > 0 ? HGAP : 0); });
             node._w = Math.max(NW, sum);
             node._h = Math.max(...node.children.map(c => c._h)) + NH + VGAP;
             return node._w;
           }
-          measure(treeRoot);
+          sections.forEach(measure);
 
-          const PAD_X = 90, HEADER_H = 220, FOOTER_H = 80;
-          const logicalW = Math.max(1400, treeRoot._w + PAD_X * 2);
-          const logicalH = Math.max(900, HEADER_H + treeRoot._h + FOOTER_H);
+          const PAD_X = 80, HEADER_H = 210, SEC_GAP = 64, FOOTER_H = 80;
+          const logicalW = Math.max(1500, ...sections.map(s => s._w + PAD_X * 2));
+          const logicalH = HEADER_H + sections.reduce((acc, s, i) => acc + s._h + (i > 0 ? SEC_GAP : 0), 0) + FOOTER_H;
 
-          // Fit safely within mobile/desktop browser canvas limits (max 4200px wide, 3800px high)
-          const maxW = 4200, maxH = 3600;
-          const scale = Math.min(1, maxW / logicalW, maxH / logicalH);
-          const W = Math.round(logicalW * scale);
-          const H = Math.round(logicalH * scale);
+          // Keep within safe canvas pixel limits across iOS/Android/Desktop (max 4096px side, max 14M pixels)
+          const maxSide = 4096;
+          const maxPixels = 14000000;
+          let scale = Math.min(1, maxSide / logicalW, maxSide / logicalH);
+          if (logicalW * scale * logicalH * scale > maxPixels) {
+            scale = Math.sqrt(maxPixels / (logicalW * logicalH));
+          }
+          const W = Math.max(800, Math.round(logicalW * scale));
+          const H = Math.max(600, Math.round(logicalH * scale));
 
           const canvas = document.createElement('canvas');
           canvas.width = W; canvas.height = H;
@@ -1997,19 +1990,18 @@
           ctx.strokeStyle = '#E5E0D8'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, logicalW - 48, logicalH - 48);
 
           const logoImg = await loadBanecheLogoImage();
-          drawBanecheLogoCanvas(ctx, logicalW - 210, 44, 145, logoImg);
+          drawBanecheLogoCanvas(ctx, logicalW - 205, 40, 140, logoImg);
           ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-          ctx.fillStyle = '#1E2022'; ctx.font = '900 44px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(titleText, logicalW - 240, 118);
+          ctx.fillStyle = '#1E2022'; ctx.font = '900 42px Vazirmatn, Tahoma, sans-serif';
+          ctx.fillText(titleText, logicalW - 235, 112);
           ctx.fillStyle = '#5A5E63'; ctx.font = '700 24px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(`شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha`, logicalW - 240, 162);
+          ctx.fillText('شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha', logicalW - 235, 156);
 
           function drawNode(node, leftX, topY) {
             const cx = leftX + node._w / 2;
             const nx = cx - NW / 2;
             const ny = topY;
 
-            // Draw connectors to children first
             if (node.children && node.children.length) {
               const childTopY = topY + NH + VGAP;
               const midY = topY + NH + VGAP / 2;
@@ -2036,13 +2028,12 @@
               childCenters.forEach(item => drawNode(item.c, item.curX, childTopY));
             }
 
-            // Draw card
             ctx.save();
             roundRect(nx, ny, NW, NH, 12);
-            ctx.fillStyle = node.kind === 'crown' ? '#7A1C28' : '#FFFFFF';
+            ctx.fillStyle = node.kind === 'tribe' ? '#FDFBF7' : '#FFFFFF';
             ctx.fill();
-            ctx.strokeStyle = node.kind === 'person' ? '#DDD6CA' : node.color;
-            ctx.lineWidth = node.kind === 'person' ? 1.8 : 3;
+            ctx.strokeStyle = node.kind === 'tribe' ? node.color : '#DDD6CA';
+            ctx.lineWidth = node.kind === 'tribe' ? 3 : 1.8;
             ctx.stroke();
 
             if (node.kind === 'person') {
@@ -2052,38 +2043,46 @@
             }
 
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillStyle = node.kind === 'crown' ? '#F5DEC4' : '#7A746C';
-            ctx.font = '700 13px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillStyle = '#7A746C'; ctx.font = '700 13px Vazirmatn, Tahoma, sans-serif';
             ctx.fillText(node.gen, cx, ny + 20);
 
-            let fs = node.kind === 'person' ? 17 : 18;
+            let fs = node.kind === 'tribe' ? 18 : 16.5;
             ctx.font = `800 ${fs}px Vazirmatn, Tahoma, sans-serif`;
             while (fs > 11 && ctx.measureText(node.name).width > NW - 18) {
               fs -= 1; ctx.font = `800 ${fs}px Vazirmatn, Tahoma, sans-serif`;
             }
-            ctx.fillStyle = node.kind === 'crown' ? '#FFFFFF' : '#1E2022';
-            ctx.fillText(node.name, cx, ny + 45);
+            ctx.fillStyle = node.kind === 'tribe' ? node.color : '#1E2022';
+            ctx.fillText(node.name, cx, ny + 44);
 
-            let sfs = 12.5;
+            let sfs = 12;
             ctx.font = `700 ${sfs}px Vazirmatn, Tahoma, sans-serif`;
-            const subTxt = String(node.sub || '').slice(0, 34);
+            const subTxt = String(node.sub || '').slice(0, 32);
             while (sfs > 9.5 && ctx.measureText(subTxt).width > NW - 16) {
               sfs -= 1; ctx.font = `700 ${sfs}px Vazirmatn, Tahoma, sans-serif`;
             }
-            ctx.fillStyle = node.kind === 'crown' ? '#FDF2F4' : node.color;
-            ctx.fillText(subTxt, cx, ny + 69);
+            ctx.fillStyle = node.color;
+            ctx.fillText(subTxt, cx, ny + 67);
             ctx.restore();
           }
 
-          drawNode(treeRoot, (logicalW - treeRoot._w) / 2, HEADER_H);
+          let curY = HEADER_H;
+          sections.forEach((sec, idx) => {
+            if (idx > 0) {
+              ctx.strokeStyle = '#E5E0D8'; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.moveTo(70, curY - SEC_GAP / 2); ctx.lineTo(logicalW - 70, curY - SEC_GAP / 2); ctx.stroke();
+            }
+            drawNode(sec, (logicalW - sec._w) / 2, curY);
+            curY += sec._h + SEC_GAP;
+          });
 
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillStyle = '#8C857B'; ctx.font = '700 18px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText('شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha', logicalW / 2, logicalH - 38);
+          ctx.fillText('شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha', logicalW / 2, logicalH - 36);
 
           openExportPreview(canvas, filename, titleText);
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error(err);
+          showToast('خطا در تولید تصویر: ' + (err && err.message ? err.message : 'دوباره تلاش کنید.'));
         }
       }
 
@@ -2205,6 +2204,8 @@
             </div>
           </div>` : ''}
         </div>`;
+        const fvp = document.getElementById('ftreeViewport');
+        if (fvp) requestAnimationFrame(() => { fvp.scrollLeft = Math.round(Math.max(0, fvp.scrollWidth - fvp.clientWidth) / 2); fvp.scrollTop = 0; });
       }
 
       window.setTribeTreeMode = function (m) {
@@ -2286,6 +2287,16 @@
         if (lbl) lbl.textContent = '۸۵٪';
       };
 
+      window.centerAtlasView = function () {
+        const vp = document.getElementById('atlasViewport');
+        if (!vp) return;
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(0, vp.scrollWidth - vp.clientWidth);
+          vp.scrollLeft = Math.round(maxScroll / 2);
+          vp.scrollTop = 0;
+        });
+      };
+
       window.toggleAtlasFullscreen = function () {
         const vp = document.getElementById('atlasViewport');
         const bar = document.getElementById('atlasFsBar');
@@ -2293,6 +2304,7 @@
         const active = vp.classList.toggle('is-fullscreen');
         bar.classList.toggle('show', active);
         document.body.style.overflow = active ? 'hidden' : '';
+        centerAtlasView();
       };
 
       window.spotlightAtlasPerson = function (raw) {
@@ -2343,7 +2355,7 @@
         }
 
         const selectedTribes = state.atlasTribe === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === state.atlasTribe);
-        const collapseDepth = state.atlasCompact ? 3 : 99;
+        const collapseDepth = state.atlasCompact ? (state.atlasTribe === 'all' ? 1 : 2) : 99;
 
         function buildTribeSubtree(tr) {
           const { connectedRoots: roots } = computeTribeRoots(tr.id, map);
@@ -2414,6 +2426,7 @@
         if (sc) sc.style.transform = `scale(${state.atlasZoom || 0.85})`;
         const lbl = document.getElementById('atlasZoomLbl');
         if (lbl) lbl.textContent = toFa(Math.round((state.atlasZoom || 0.85) * 100)) + '٪';
+        centerAtlasView();
       }
 
       window.toggleTribeTree = function (trId) {
