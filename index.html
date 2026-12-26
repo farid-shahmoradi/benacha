@@ -975,7 +975,8 @@
           <div class="form-grid">
             <div class="field">
               <label for="fName" id="lblFName">نام و نام خانوادگی (بدون لقب)</label>
-              <input id="fName" class="input" type="text" required />
+              <input id="fName" class="input" type="text" required oninput="checkDuplicateNameLive()" />
+              <div id="dupWarnBox" class="hidden" style="margin-top:6px;padding:9px 11px;border:1px solid #E2B96F;border-radius:10px;background:#FFF9EB;font-size:12.5px;color:#6E4B0A;line-height:1.7;"></div>
             </div>
             <div class="field">
               <label for="fGender" id="lblFGender">جنسیت</label>
@@ -2845,11 +2846,82 @@
         else inp.value = '';
       };
 
+      function normFaName(s) {
+        return String(s || '')
+          .replace(/[ي]/g, 'ی')
+          .replace(/[ك]/g, 'ک')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/[ۀة]/g, 'ه')
+          .replace(/[‌ً-ٟ]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function findDuplicateMatches(rawName, excludeId) {
+        const q = normFaName(rawName);
+        if (!q || q.length < 2) return [];
+        const qCompact = q.replace(/\s+/g, '');
+        const map = byId();
+        const exact = [], partial = [];
+        state.people.forEach(p => {
+          if (excludeId && p.id === excludeId) return;
+          const pn = normFaName(p.name);
+          const pCompact = pn.replace(/\s+/g, '');
+          const father = p.fatherId && map.get(p.fatherId) ? map.get(p.fatherId).name : '';
+          if (pn === q || pCompact === qCompact) {
+            exact.push({ p, father, isExact: true });
+          } else if (q.length >= 3 && (pn.includes(q) || q.includes(pn))) {
+            partial.push({ p, father, isExact: false });
+          }
+        });
+        return exact.concat(partial).slice(0, 6);
+      }
+
+      window.switchToEditDuplicate = function (id) {
+        setFormMode('edit');
+        const sel = document.getElementById('fEditId');
+        if (sel) sel.value = id;
+        loadPersonIntoForm(id);
+        const box = document.getElementById('dupWarnBox');
+        if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+        showToast('عضو موجود برای ویرایش بارگذاری شد.');
+      };
+
+      window.checkDuplicateNameLive = function () {
+        const box = document.getElementById('dupWarnBox');
+        if (!box) return;
+        if (state.formMode !== 'add') {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+          return;
+        }
+        const val = (document.getElementById('fName')?.value || '').trim();
+        const matches = findDuplicateMatches(val, null);
+        if (!matches.length) {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+          return;
+        }
+        const rows = matches.map(m => {
+          const safeName = String(m.p.name || '').replace(/</g, '&lt;');
+          const safeFather = m.father ? ` · فرزند ${String(m.father).replace(/</g, '&lt;')}` : '';
+          const tag = m.isExact ? '<strong style="color:#7A1C28;">(هم‌نام دقیق)</strong> ' : '';
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:4px;border-top:1px dashed #E9D2A3;">
+            <span>${tag}<b>${safeName}</b> — ${tribeName(m.p.tribe)}${safeFather}</span>
+            <button type="button" class="btn btn-sm" style="padding:3px 9px;font-size:11.5px;white-space:nowrap;" onclick="switchToEditDuplicate('${m.p.id}')">ویرایش همین فرد</button>
+          </div>`;
+        }).join('');
+        box.innerHTML = `<div style="font-weight:800;color:#7A1C28;">⚠️ عضو مشابه در بنه‌چه وجود دارد (قبل از ثبت جدید چک کنید):</div>${rows}`;
+        box.classList.remove('hidden');
+      };
+
       function clearCustomRels() {
         ['Father', 'Mother', 'Spouse'].forEach(k => {
           const inp = document.getElementById('f' + k + 'New');
           if (inp) { inp.value = ''; inp.classList.add('hidden'); }
         });
+        const dupBox = document.getElementById('dupWarnBox');
+        if (dupBox) { dupBox.innerHTML = ''; dupBox.classList.add('hidden'); }
       }
 
       window.resetForm = function () {
@@ -3110,6 +3182,22 @@
         const isEdit = state.formMode === 'edit';
         const targetId = isEdit ? document.getElementById('fEditId').value : `${tribe}_${Date.now().toString().slice(-6)}`;
         if (isEdit && !map.get(targetId)) return;
+        if (!isEdit) {
+          const dupExact = findDuplicateMatches(name, null).filter(m => m.isExact);
+          if (dupExact.length) {
+            const sameFather = dupExact.find(m => fatherId && m.p.fatherId === fatherId);
+            if (sameFather) {
+              showToast(`«${sameFather.p.name}» با همین پدر قبلاً در بنه‌چه ثبت شده است؛ از گزینه «ویرایش همین فرد» استفاده کنید.`);
+              checkDuplicateNameLive();
+              return;
+            }
+            const summaryList = dupExact.map(m => `${m.p.name} (${tribeName(m.p.tribe)}${m.father ? ' · فرزند ' + m.father : ''})`).join('، ');
+            if (!confirm(`توجه: فرد هم‌نام قبلاً در بنه‌چه ثبت شده است:\n${summaryList}\n\nآیا مطمئن هستید این شخص فرد متفاوتی است و تکراری نیست؟`)) {
+              checkDuplicateNameLive();
+              return;
+            }
+          }
+        }
         if (fatherId === targetId || motherId === targetId || spouseId === targetId) {
           showToast('فرد نمی‌تواند والد یا همسر خودش باشد.');
           return;
