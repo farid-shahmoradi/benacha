@@ -172,12 +172,14 @@
       right: 0;
       left: 0;
       z-index: 60;
-      height: var(--nav-h);
+      height: auto;
+      min-height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-top: 4px;
+      padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     }
     .bnav-btn {
       border: none;
@@ -959,7 +961,7 @@
       z-index:5;
     }
   
-    #exportBackdrop, #personBackdrop { z-index: 12000 !important; }
+    #exportBackdrop, #sheetBackdrop, #pickerBackdrop { z-index: 12000 !important; }
     #exportModal, #personSheet, #pickerModal { z-index: 12010 !important; }
     #toast { z-index: 13000 !important; }
   
@@ -1075,7 +1077,7 @@
       box-shadow: 0 -6px 24px -12px rgba(22, 24, 27, 0.12);
     }
     .bnav-btn { position: relative; transition: color 0.18s var(--ease); }
-    .bnav-btn.active { color: var(--obsidian); font-weight: 800; }
+    .bnav-btn.active { color: var(--obsidian); font-weight: 800; background: rgba(122, 28, 40, 0.045); }
     .bnav-btn.active::before {
       content: '';
       position: absolute;
@@ -1299,16 +1301,26 @@
       direction: rtl;
       unicode-bidi: plaintext;
     }
-    #shamsaSvg { background: transparent !important; direction: rtl; }
+    #shamsaSvg { background: transparent !important; direction: rtl; touch-action: none; cursor: grab; }
+    #shamsaSvg.is-panning { cursor: grabbing; }
     .vector-stage {
       background-color: #FAF9F6;
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 10px;
+      overflow: hidden;
+      padding: 12px 8px;
+      direction: ltr;
     }
-    .vector-stage svg { min-width: 460px; width: 100%; height: auto; display: block; }
+    .vector-stage svg {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .vector-stage svg.kin-svg-arch { max-width: 600px; }
+    .vector-stage svg.kin-svg-spine { max-width: 440px; }
 
     .tree-card, .ftree-card {
       background: #FFFFFF;
@@ -1401,7 +1413,11 @@
        COMPREHENSIVE MOBILE & TABLET RESPONSIVE LOCK (<= 640px)
        ========================================================================== */
     @media (max-width: 640px) {
-      .app-main { padding: 12px 12px calc(var(--nav-h) + 28px); }
+      .app-main { padding: 12px 12px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 36px); }
+      .header-inner { gap: 6px; padding: 0 10px; }
+      .lang-seg { padding: 2px; gap: 2px; max-width: calc(100vw - 74px); overflow-x: auto; scrollbar-width: none; }
+      .lang-seg::-webkit-scrollbar { display: none; }
+      .lang-btn { padding: 4px 8px; min-height: 30px; font-size: 11.5px; white-space: nowrap; }
       .hero-minimal-panel { padding: 26px 14px 22px; gap: 16px; border-radius: 20px; }
       .hero-minimal-panel::before { inset: 6px; border-radius: 14px; }
       .hero-logo-img { width: 188px; height: 188px; padding: 27px; }
@@ -1426,7 +1442,9 @@
         gap: 6px;
         border-radius: 16px;
       }
-      .modal-box { width: calc(100vw - 24px) !important; max-height: 86vh; overflow-y: auto; border-radius: 18px; }
+      .vector-card { padding: 12px 10px; }
+      .vector-stage { padding: 8px 4px; }
+      .modal-box { width: calc(100vw - 24px) !important; max-height: 86dvh; overflow: hidden; border-radius: 18px; }
       .export-img { max-height: 44vh; }
     }
 
@@ -1458,6 +1476,7 @@
         <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
         <button class="lang-btn" data-lang="ckb" onclick="setLang('ckb')">سۆرانی</button>
         <button class="lang-btn" data-lang="hac" onclick="setLang('hac')">هۆرامی</button>
+        <button class="lang-btn" data-lang="jaf" onclick="setLang('jaf')" title="گویش جافی نجاری">جافی</button>
       </div>
     </div>
   </header>
@@ -1485,8 +1504,8 @@
       <div class="atlas-hero">
         <div class="atlas-top">
           <div>
-            <h2 class="h-title" style="margin:0;">شجره جامع کل طوایف بنه‌چه</h2>
-            <p class="h-sub" style="margin:4px 0 0;">نمای گسترده و یکپارچه همه طوایف و نسل‌ها — با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.</p>
+            <h2 id="atlasTitle" class="h-title" style="margin:0;">شجره جامع کل طوایف بنه‌چه</h2>
+            <p id="atlasSub" class="h-sub" style="margin:4px 0 0;">نمای گسترده و یکپارچه همه طوایف و نسل‌ها — با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.</p>
           </div>
           <div class="atlas-stats" id="atlasStats"></div>
         </div>
@@ -1499,20 +1518,20 @@
             <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
             <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
             <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
-            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
-            <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
+            <button type="button" class="btn btn-sm" id="btnAtlasAll" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
+            <button type="button" class="btn btn-sm" id="btnAtlasCompact" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
+            <button type="button" class="btn btn-sm btn-dark" id="btnAtlasFs" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
           </div>
         </div>
       </div>
 
       <div id="atlasFsBar" class="atlas-fs-bar">
-        <strong style="font-size:13px;color:var(--accent);">شجره کل بنه‌چه</strong>
+        <strong id="atlasFsTitle" style="font-size:13px;color:var(--accent);">شجره کل بنه‌چه</strong>
         <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)">+</button>
         <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)">−</button>
-        <button type="button" class="btn btn-sm" onclick="resetAtlasZoom()">۸۵٪</button>
-        <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-        <button type="button" class="btn btn-sm btn-primary" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
+        <button type="button" class="btn btn-sm" id="atlasFsZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
+        <button type="button" class="btn btn-sm" id="btnAtlasFsAll" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnAtlasFsExit" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
       </div>
 
       <div id="atlasViewport" class="atlas-viewport">
@@ -1864,6 +1883,21 @@
           homeTitle: 'بنه‌چه',
           homeSub: 'جست‌وجوی نام...',
           searchPh: 'جست‌وجوی نام...',
+          atlasTitle: 'شجره جامع کل طوایف بنه‌چه',
+          atlasSub: 'نمای گسترده و یکپارچه همه طوایف و نسل‌ها — با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.',
+          atlasSearchPh: 'پیدا کردن و زوم روی نام در شجره کل...',
+          atlasExpandAll: 'باز کردن همه',
+          atlasCompact: 'نمای خلاصه',
+          atlasFs: 'تمام‌صفحه ⛶',
+          atlasFsExit: 'خروج از تمام‌صفحه ✕',
+          atlasFsTitle: 'شجره کل بنه‌چه',
+          atlasCrownTitle: 'شجره جامع بنه‌چه',
+          atlasAllTribes: 'همه طوایف',
+          tribeUnit: 'طایفه',
+          memberUnit: 'عضو ثبت‌شده',
+          memberShort: 'عضو',
+          childUnit: 'فرزند',
+          genLabel: (n) => `نسل ${n}`,
           viewTree: 'درخت کامل طایفه',
           viewRepShamsa: (n) => `مشاهده شمسه ${n}`,
           pendingSection: 'اعضای در انتظار تکمیل پیوند والدین',
@@ -1873,10 +1907,12 @@
           repsLabel: 'نماینده نمونه هر طایفه',
           repsHint: 'این ۸ نفر فقط نمونه هر طایفه هستند؛ برای دیدن شمسه هر عضو دیگر دکمه «تغییر شخص» را بزنید.',
           saveShamseh: 'دانلود عکس شمسه (JPG)',
+          saveTree: 'دانلود عکس درختی (JPG)',
           saveKinCard: 'دانلود کارت نسبت (JPG)',
           saveLogo: 'دانلود لوگوی بنه‌چه (JPG)',
           modeWheel: 'شمسه دایره‌ای',
           modeSimple: 'نمای ساده پشت‌ها',
+          modeTree: 'درختی',
           d4: '۴ پشت', d5: '۵ پشت', d7: '۷ پشت',
           compactLbl: 'فشرده‌سازی شاخه‌های موجود',
           resetZoom: 'تنظیم صفحه',
@@ -1894,7 +1930,7 @@
           edges: { father: 'پدر', mother: 'مادر', child: 'فرزند', spouse: 'همسر ♥' },
           manageTitle: 'ثبت یا ویرایش عضو در بنه‌چه',
           manageSub: 'پیشنهاد افزودن یا ویرایش عضو ثبت کنید؛ پس از تأیید مدیر در شجره‌نامه اصلی برای همه نمایش داده می‌شود.',
-          formAdd: 'عضو جدید', formEdit: 'ویرایش عضو', editTarget: 'انتخاب عضو برای ویرایش',
+          formAdd: 'عضو جدید', formEdit: 'ویرایش عضو', formTribe: 'طایفه جدید', editTarget: 'انتخاب عضو برای ویرایش',
           fName: 'نام و نام خانوادگی (بدون لقب)', fGender: 'جنسیت', male: 'مرد', female: 'زن',
           fTribe: 'طایفه', fOrigin: 'خاستگاه (نجار، پاوه، دله‌مرز...)', fFather: 'پدر', fMother: 'مادر',
           fSpouse: 'همسر', fStatus: 'وضعیت حیات', alive: 'در قید حیات', deceased: 'درگذشته',
@@ -1941,145 +1977,80 @@
           }
         },
         ckb: {
-          brandSub: 'شەجەرەنامەی حەوت هۆزی هەورامان',
-          tabs: { tribes: 'هۆزەکان', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
-          homeTitle: 'بنەچە — شەجەرەنامەی حەوت هۆزی هەورامان، پاوە و نەجار',
-          homeSub: 'بەدوای ناوی کەسێکدا بگەڕێ یان یەکێک لە حەوت هۆزەکە هەڵبژێرە بۆ بینینی دار یان شەمسە.',
-          searchPh: 'گەڕان بەدوای ناودا لە نێو حەوت هۆز...',
+          brandSub: 'شەجەرەنامەی هەشت هۆزی هەورامان',
+          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          homeTitle: 'بنەچە — شەجەرەنامەی هەشت هۆزی هەورامان، پاوە و نەجار',
+          homeSub: 'بەدوای ناوی کەسێکدا بگەڕێ یان یەکێک لە هەشت هۆزەکە هەڵبژێرە بۆ بینینی دار یان شەمسە.',
+          searchPh: 'گەڕان بەدوای ناودا...',
+          atlasTitle: 'شەجەرەی گشتیی هەموو هۆزەکانی بنەچە',
+          atlasSub: 'پیشاندانی فراوان و یەکپارچەی هەموو هۆز و نەوەکان — پەڕەکە ڕابکێشە یان لەسەر هەر ناوێک کرتە بکە.',
+          atlasSearchPh: 'دۆزینەوە و زووم لەسەر ناو لە شەجەرەی گشتیدا...',
+          atlasExpandAll: 'کردنەوەی هەموو',
+          atlasCompact: 'دیمەنی پوخت',
+          atlasFs: 'تەواوپەڕە ⛶',
+          atlasFsExit: 'دەرچوون لە تەواوپەڕە ✕',
+          atlasFsTitle: 'شەجەرەی گشتیی بنەچە',
+          atlasCrownTitle: 'شەجەرەی گشتیی بنەچە',
+          atlasAllTribes: 'هەموو هۆزەکان',
+          tribeUnit: 'هۆز',
+          memberUnit: 'ئەندامی تۆمارکراو',
+          memberShort: 'ئەندام',
+          childUnit: 'منداڵ',
+          genLabel: (n) => `نەوەی ${n}`,
           viewTree: 'داری تەواوی هۆز',
-          viewRepShamsa: (n) => `بینینی شەمسەی ${n}`,
-          pendingSection: 'ئەندامانی چاوەڕوانی تەواوکردنی پەیوەندی',
+          viewRepShamsa: (n) => `شەمسەی ${n}`,
+          pendingSection: 'ئەندامانی چاوەڕوانی بەستنەوەی دایک و باوک',
           shamsaOf: (n) => `شەمسە و پشتەکانی ${n}`,
           shamsaSub: (c, tr) => `باپیرانی تۆمارکراو: ${c} کەس · هۆزی ${tr}`,
           changePerson: '🔍 گۆڕینی کەس (گەڕان لە هەموو ئەندامان)',
-          repsLabel: 'نموونەی هەر تایفەیەک',
-          repsHint: 'ئەم ٨ کەسە تەنها نموونەی هەر تایفەیەکن؛ بۆ بینینی شەمسەی هەر کەسێکی تر کرتە لە «گۆڕینی کەس» بکە.',
+          repsLabel: 'نوێنەری نموونەی هەر هۆزێک',
+          repsHint: 'ئەم ٨ کەسە تەنها نموونەی هەر هۆزێکن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» دابگرە.',
           saveShamseh: 'داگرتنی وێنەی شەمسە (JPG)',
+          saveTree: 'داگرتنی وێنەی درەختی (JPG)',
           saveKinCard: 'داگرتنی کارتی خزمایەتی (JPG)',
           saveLogo: 'داگرتنی لۆگۆی بنەچە (JPG)',
           modeWheel: 'شەمسەی بازنەیی',
-          modeSimple: 'پشتی سادە',
+          modeSimple: 'دیمەنی سادەی پشتەکان',
+          modeTree: 'درەختی',
           d4: '٤ پشت', d5: '٥ پشت', d7: '٧ پشت',
-          compactLbl: 'چڕکردنەوەی لقەکان',
-          resetZoom: 'ڕێکخستنەوە',
-          wheelHint: 'بۆ جووڵاندن ڕابکێشە · کرتە لە هەر ناوێک بکە',
+          compactLbl: 'کۆکردنەوەی لقە هەبووەکان',
+          resetZoom: 'ڕێکخستنی پەڕە',
+          wheelHint: 'بۆ جووڵاندن ڕابکێشە · لەسەر هەر ناوێک کرتە بکە',
           gen1: 'کەسی هەڵبژێردراو', genN: (n) => `پشتی ${n}`,
           countUnit: (c) => `${c} کەس`,
           personUnit: 'کەس',
-          kinTitle: 'خزمایەتی نێوان دوو کەس',
-          kinSub: 'دوو کەس هەڵبژێرە بۆ بینینی جۆری خزمایەتی و نەخشەی پەیوەندی.',
+          kinTitle: 'خزمایەتیدۆزەرەوەی خێزانی',
+          kinSub: 'دوو کەس هەڵبژێرە بۆ بینینی ناوی دروستی خزمایەتی و هێڵکاریی پەیوەندییان.',
           p1: 'کەسی یەکەم', p2: 'کەسی دووەم', choose: 'هەڵبژاردن', examples: 'نموونەکان:',
-          noPath: 'هیچ پەیوەندییەکی ڕاستەوخۆ تۆمار نەکراوە.',
-          meetPoint: 'باپیر / خاڵی هاوبەش', distance: 'مەودا', links: 'پەیوەندی',
+          noPath: 'هیچ ڕێگایەکی ڕاستەوخۆ لەنێوان ئەم دوو کەسەدا تۆمار نەکراوە.',
+          meetPoint: 'باپیر / خاڵی بەیەکگەیشتنی هاوبەش', distance: 'مەودا', links: 'پەیوەندی',
           forWord: (a, b) => `${a} بۆ ${b}:`,
-          vectorTitle: 'نەخشەی ڤێکتۆری پەیوەندی خزمایەتی',
+          vectorTitle: 'هێڵکاریی ڕێڕەوی خزمایەتی (ڤێکتەری خزمایەتی)',
           edges: { father: 'باوک', mother: 'دایک', child: 'منداڵ', spouse: 'هاوسەر ♥' },
-          manageTitle: 'تۆمارکردن یان دەستکاری ئەندام',
-          manageSub: 'ئەندامی نوێ زیاد بکە یان پەیوەندی دایک و باوک تەواو بکە.',
-          formAdd: 'ئەندامی نوێ', formEdit: 'دەستکاری', editTarget: 'هەڵبژاردنی ئەندام بۆ دەستکاری',
-          fName: 'ناو و نازناو (بێ لەقەب)', fGender: 'ڕەگەز', male: 'نێر', female: 'مێ',
+          manageTitle: 'تۆمارکردن یان دەستکاریکردنی ئەندام',
+          manageSub: 'گۆڕانکارییەکان لەسەر ئامێرەکەت پاشەکەوت دەبن و پێشنیار بۆ شەجەرەنامەی سەرەکی دەنێردرێت.',
+          formAdd: 'ئەندامی نوێ', formEdit: 'دەستکاری ئەندام', formTribe: 'هۆزی نوێ', editTarget: 'هەڵبژاردنی ئەندام بۆ دەستکاری',
+          fName: 'ناو و نازناو (بێ لەقەب)', fGender: 'ڕەگەز', male: 'پیاو', female: 'ژن',
           fTribe: 'هۆز', fOrigin: 'شوێن (نەجار، پاوە، دڵەمەرز...)', fFather: 'باوک', fMother: 'دایک',
-          fSpouse: 'هاوسەر', fStatus: 'دۆخ', alive: 'لە ژیاندایە', deceased: 'کۆچکردوو',
-          fHon: 'لەقەب (تەنها لە ناسنامە)', fNote: 'تێبینی', none: '— دیارینەکراو —',
-          saveBtn: 'پاشەکەوت لە بنەچە', clearBtn: 'پاککردنەوە',
-          exportSecTitle: 'دەرهێنانی وێنە و پاڵپشت',
+          fSpouse: 'هاوسەر', fStatus: 'دۆخی ژیان', alive: 'لە ژیاندایە', deceased: 'کۆچکردوو',
+          fHon: 'لەقەب / ناونیشان', fNote: 'تێبینی', none: '— نادیار / بێ هەڵبژاردن —',
+          saveBtn: 'پاشەکەوت لە بنەچە', clearBtn: 'پاککردنەوەی فۆرم',
+          exportSecTitle: 'داگرتنی وێنە و پاڵپشتی داتا',
           expJson: 'پاڵپشتی JSON', expGed: 'دەرهێنانی GEDCOM 5.5.1', impJson: 'گەڕاندنەوەی JSON',
-          resetDb: 'گەڕانەوە بۆ وەشانی سەرەکی',
+          resetDb: 'گەڕاندنەوە بۆ وەشانی سەرەکی',
           close: 'داخستن', father: 'باوک', mother: 'دایک', spouse: 'هاوسەر', siblings: 'خوشک و براکان',
-          children: 'منداڵەکان', honorific: 'لەقەب', origin: 'شوێن',
+          children: 'منداڵەکان', honorific: 'لەقەب / ناونیشان', origin: 'شوێن',
           status: 'دۆخ', pending: 'تۆمار نەکراوە',
-          viewShamsa: 'بینینی شەمسەی ئەم کەسە', findKin: 'دۆزینەوەی خزمایەتی',
-          exportReady: 'پێشبینین و داگرتنی وێنە',
-          exportBanner: 'پەنجە لەسەر وێنەکە ڕابگرە و Save to Photos لێبدە، یان دوگمەکانی خوارەوە بەکاربهێنە.',
-          btnDirectDl: 'داگرتنی فایلی JPG', btnShare: 'هاوبەشکردن / گالێری',
-          toastSaved: 'زانیارییەکان پاشەکەوت کران.',
-          toastReset: 'داتاکان گەڕێندرانەوە بۆ دۆخی سەرەکی.',
-          toastLongPress: 'بۆ پاشەکەوت، پەنجە لەسەر وێنەکە ڕابگرە.',
-          tribes: {
-            shahmoradi: 'شاهمورادی',
-            moazi: 'موعازی',
-            ghaderi: 'قادری نەجار',
-            moradi_najjar: 'مورادی نەجار',
-            moradi_paveh: 'مورادی پاوە (کابلی)',
-            mohammadmoradi: 'محەممەدمورادی',
-            ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
-          },
-          rel: {
-            same: 'یەک کەس', husband: 'مێرد', wife: 'هاوسەر', son: 'کوڕ', daughter: 'کچ',
-            father: 'باوک', mother: 'دایک', gf: 'باپیر', gm: 'داپیر', gc: 'نەوە',
-            ggf: 'باپیرە گەورە', ggm: 'داپیرە گەورە', ggc: 'نەتیجە',
-            anc: (n) => `باپیر (پشتی ${n})`, desc: (n) => `نەوەی پشتی ${n}`,
-            bro: 'برا', sis: 'خوشک', patUncle: 'مام', matUncle: 'خاڵ', patAunt: 'پوور', matAunt: 'پوور',
-            broChild: 'برازا', sisChild: 'خوشکەزا',
-            cPatM: (m) => m ? 'کوڕەمام' : 'کچەمام', cPatF: (m) => m ? 'کوڕەپوور' : 'کچەپوور',
-            cMatM: (m) => m ? 'کوڕەخاڵ' : 'کچەخاڵ', cMatF: (m) => m ? 'کوڕەپوور' : 'کچەپوور',
-            cChild: () => 'منداڵی ئامۆزا / خاڵۆزا',
-            parentCousin: 'ئامۆزا / خاڵۆزای باوک یان دایک',
-            sameGen: (lca) => `هاونەوەی ${lca}`,
-            kinLine: (lca, n) => `خزمی نەوەی ${lca} (پشتی ${n})`,
-            sonInLaw: 'زاوا', daughterInLaw: 'بووک', fatherInLaw: 'خەزوور', motherInLaw: 'خەسوو',
-            broInLaw: 'زاوا / شوبرا / ژنبرا', sisInLaw: 'براژن / دژم',
-            bajenagh: 'هاوئاوەڵزاوا', inLaw: (n) => `خزمی ژن و مێردایەتی (${n} پلە)`
-          }
-        },
-        hac: {
-          brandSub: 'شەجەرەنامەو حەوت هۆزاو هۆرامانی',
-          tabs: { tribes: 'هۆزێ', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
-          homeTitle: 'بنەچە — شەجەرەنامەو حەوت هۆزاو هۆرامانی، پاوەی و نەجاری',
-          homeSub: 'پەی نامێ کەسێ گێڵە یان یۆ جە حەوت هۆزەکا هۆرچنە پەی دییەو دارێ یان شەمسەی.',
-          searchPh: 'گێڵای پەی نامێ جە بەینو حەوت هۆزانە...',
-          viewTree: 'دارەو تەمامو هۆزی',
-          viewRepShamsa: (n) => `دییەو شەمسەو ${n}`,
-          pendingSection: 'ئەندامێ چەمەڕاو تەمامکەردەو پەیوەندی',
-          shamsaOf: (n) => `شەمسە و پشتەو ${n}`,
-          shamsaSub: (c, tr) => `باپیرێ تۆمارکریێ: ${c} کەسێ · هۆزو ${tr}`,
-          changePerson: '🔍 فاڕای کەسی (گێڵای جە گشت ئەندامان)',
-          repsLabel: 'نموونەو هەر تایفەیێو',
-          repsHint: 'ئی ٨ کەسێ تەنیا نموونەو هەر تایفەیێون؛ پەی دیەی شەمسەو هەر کەسێوتری «فاڕای کەسی» بنە.',
-          saveShamseh: 'ئاردەیوارەو وێنەو شەمسەی (JPG)',
-          saveKinCard: 'ئاردەیوارەو کارتو خزمایەتی (JPG)',
-          saveLogo: 'ئاردەیوارەو لۆگۆو بنەچەی (JPG)',
-          modeWheel: 'شەمسەو بازنەیی',
-          modeSimple: 'پشتەو سادە',
-          d4: '٤ پشتێ', d5: '٥ پشتێ', d7: '٧ پشتێ',
-          compactLbl: 'چڕکەردەیۆ لقەکا',
-          resetZoom: 'ڕێکوستەیۆ',
-          wheelHint: 'پەی جووڵنای کێشەش · کرتە کەرە سەرو هەر نامێ',
-          gen1: 'کەسو هۆرچنیای', genN: (n) => `پشتەو ${n}`,
-          countUnit: (c) => `${c} کەسێ`,
-          personUnit: 'کەس',
-          kinTitle: 'خزمایەتی بەینو دوێ کەسا',
-          kinSub: 'دوێ کەسێ هۆرچنە پەی زانای جۆرو خزمایەتی و نەخشەو پەیوەندی.',
-          p1: 'کەسو یەکەمی', p2: 'کەسو دووەمی', choose: 'هۆرچنیای', examples: 'نموونێ:',
-          noPath: 'هیچ پەیوەندییێ ڕاستۆخۆ تۆمار نەکریان.',
-          meetPoint: 'باپیر / یاگێ هامبەشە', distance: 'مەودا', links: 'پەیوەندی',
-          forWord: (a, b) => `${a} پەی ${b}:`,
-          vectorTitle: 'نەخشەو ڤێکتۆرو پەیوەندی خزمایەتی',
-          edges: { father: 'تاتە', mother: 'ئەدا', child: 'زاڕۆڵە', spouse: 'هامسەر ♥' },
-          manageTitle: 'تۆمارکەردەی یان دەستکاری ئەندامی',
-          manageSub: 'ئەندامو تازەی زیاد کەرە یان پەیوەندی تاتە و ئەدای تەمام کەرە.',
-          formAdd: 'ئەندامو تازەی', formEdit: 'دەستکاری', editTarget: 'هۆرچنیای ئەندامی پەی دەستکاری',
-          fName: 'نامێ و نازنام (بێ لەقەب)', fGender: 'ڕەگەز', male: 'نێر', female: 'مێ',
-          fTribe: 'هۆز', fOrigin: 'یاگێ (نەجار، پاوە، دڵەمەرز...)', fFather: 'تاتە', fMother: 'ئەدا',
-          fSpouse: 'هامسەر', fStatus: 'دۆخ', alive: 'زیننە', deceased: 'کۆچکەردە',
-          fHon: 'لەقەب (تەنیا جە ناسنامەنە)', fNote: 'تێبینی', none: '— دیارینەکریان —',
-          saveBtn: 'پاشەکەوت جە بنەچەنە', clearBtn: 'پاککەردەیۆ',
-          exportSecTitle: 'دەرهێنای وێنێ و پاڵپشتی',
-          expJson: 'پاڵپشتو JSON', expGed: 'دەرهێنای GEDCOM 5.5.1', impJson: 'گێڵنایۆ JSON',
-          resetDb: 'گێڵایۆ پەی وەشانو سەرەکی',
-          close: 'بەستەی', father: 'تاتە', mother: 'ئەدا', spouse: 'هامسەر', siblings: 'واڵێ و برێ',
-          children: 'زاڕۆڵێ', honorific: 'لەقەب', origin: 'یاگێ',
-          status: 'دۆخ', pending: 'تۆمار نەکریان',
-          viewShamsa: 'دییەو شەمسەو ئێ کەسی', findKin: 'ئێستەیۆ خزمایەتی',
-          exportReady: 'پێشبینین و ئاردەیوارەو وێنێ',
-          exportBanner: 'پەنجە سەرو وێنەکەی بگرە و Save to Photos بدە، یان دوگمەکاو واری بەکاربەرە.',
-          btnDirectDl: 'ئاردەیوارەو فایلو JPG', btnShare: 'هامبەشکەردەی / گالێری',
-          toastSaved: 'زانیارییەکێ پاشەکەوت کریێ.',
-          toastReset: 'داتاکێ گێڵیێوە پەی دۆخو سەرەکی.',
-          toastLongPress: 'پەی پاشەکەوتی، پەنجە سەرو وێنەکەی بگرە.',
+          viewShamsa: 'بینینی شەمسەی ئەم کەسە', findKin: 'دۆزینەوەی خزمایەتی لەگەڵ ئەم کەسە',
+          exportReady: 'پێشبینین و پاشەکەوتی وێنە',
+          exportBanner: 'پەنجە لەسەر وێنەکە ڕابگرە و Save to Photos دابگرە، یان دوگمەکانی خوارەوە بەکاربهێنە.',
+          btnDirectDl: 'داگرتنی ڕاستەوخۆی JPG', btnShare: 'پاشەکەوت لە گالەری / هاوبەشکردن',
+          toastSaved: 'زانیارییەکان بە سەرکەوتوویی پاشەکەوت کران.',
+          toastReset: 'داتاکان گەڕێندرانەوە بۆ وەشانی سەرەکی.',
+          toastLongPress: 'بۆ پاشەکەوت لە گالەری، پەنجە لەسەر وێنەکە ڕابگرە.',
           tribes: {
             shahmoradi: 'شاهمرادی',
-            moazi: 'معاذی',
+            moazi: 'معازی',
             ghaderi: 'قادری نەجار',
             moradi_najjar: 'مرادی نەجار',
             moradi_paveh: 'مرادی پاوە (کابلی)',
@@ -2087,21 +2058,219 @@
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
           rel: {
-            same: 'یەک کەس', husband: 'شوو', wife: 'هامسەر', son: 'کوڕ', daughter: 'کناچێ',
-            father: 'تاتە', mother: 'ئەدا', gf: 'باپیر', gm: 'داپیر', gc: 'نەوە',
-            ggf: 'باپیرە گەورە', ggm: 'داپیرە گەورە', ggc: 'نەتیجە',
-            anc: (n) => `باپیر (پشتەو ${n})`, desc: (n) => `نەوەو پشتەو ${n}`,
-            bro: 'برا', sis: 'واڵێ', patUncle: 'مامۆ', matUncle: 'خاڵۆ', patAunt: 'پوورێ', matAunt: 'پوورێ',
-            broChild: 'برازە', sisChild: 'واڵەزا',
-            cPatM: (m) => m ? 'کوڕەمامۆی' : 'کناچەمامۆی', cPatF: (m) => m ? 'کوڕەپوورێ' : 'کناچەپوورێ',
-            cMatM: (m) => m ? 'کوڕەخاڵۆی' : 'کناچەخاڵۆی', cMatF: (m) => m ? 'کوڕەپوورێ' : 'کناچەپوورێ',
-            cChild: () => 'زاڕۆڵەو ئامۆزا / خاڵۆزای',
-            parentCousin: 'ئامۆزا / خاڵۆزای تاتە یان ئەدای',
-            sameGen: (lca) => `هامنەوەو ${lca}`,
-            kinLine: (lca, n) => `خزمو نەوەو ${lca} (پشتەو ${n})`,
+            same: 'هەمان کەسە', husband: 'مێرد', wife: 'ژن', son: 'کوڕ', daughter: 'کچ',
+            father: 'باوک', mother: 'دایک', gf: 'باپیرە', gm: 'داپیرە', gc: 'نەوە',
+            ggf: 'باپیرەگەورە', ggm: 'داپیرەگەورە', ggc: 'نەوەی نەوە',
+            anc: (n) => `باپیر (پشتی ${n})`, desc: (n) => `نەوەی پشتی ${n}`,
+            bro: 'برا', sis: 'خوشک', patUncle: 'مام', matUncle: 'خاڵ', patAunt: 'پوور (خوشکی باوک)', matAunt: 'پوور (خوشکی دایک)',
+            broChild: 'برازا', sisChild: 'خوشکەزا',
+            cPatM: (m) => m ? 'ئامۆزا (کوڕ)' : 'ئامۆزا (کچ)', cPatF: (m) => m ? 'پوورزا (کوڕ)' : 'پوورزا (کچ)',
+            cMatM: (m) => m ? 'خاڵۆزا (کوڕ)' : 'خاڵۆزا (کچ)', cMatF: (m) => m ? 'پوورزا (کوڕ)' : 'پوورزا (کچ)',
+            cChild: (m) => m ? 'کوڕی ئامۆزا / خاڵۆزا' : 'کچی ئامۆزا / خاڵۆزا',
+            parentCousin: 'ئامۆزا / خاڵۆزای باوک یان دایک',
+            sameGen: (lca) => `هاونەوە لە نەوەی ${lca}`,
+            kinLine: (lca, n) => `هاوڕەچەڵەک لە نەوەی ${lca} (پشتی ${n})`,
+            sonInLaw: 'زاوا', daughterInLaw: 'بووک', fatherInLaw: 'خەزوور', motherInLaw: 'خەسوو',
+            broInLaw: 'زاوای ماڵ / برای هاوسەر', sisInLaw: 'بووکی ماڵ / خوشکی هاوسەر',
+            bajenagh: 'ئاوەڵزاوا', inLaw: (n) => `خزمی ژن و مێردایەتی (${n} پەیوەندی)`
+          }
+        },
+        hac: {
+          brandSub: 'شەجەرەنامەو هەشت هۆزاو هۆرامانی',
+          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          homeTitle: 'بنەچە — شەجەرەنامەو هەشت هۆزاو هۆرامانی، پاوەی و نەجاری',
+          homeSub: 'پەی نامێ کەسێ گێڵە یان یۆ جە هەشت هۆزەکا هۆرچنە پەی دییەو دارێ یان شەمسەی.',
+          searchPh: 'گێڵای پەی نامێ...',
+          atlasTitle: 'شەجەرەو گشتیی گرڏ هۆزەکاو بنەچەی',
+          atlasSub: 'وێنەو گشتیی گرڏ هۆز و نەوەکای — پەڕەکەی بکێشە یان سەرو هەر نامێوە کرتە بکەرە.',
+          atlasSearchPh: 'ئیستەیۆ و زووم سەرو نامێ جە شەجەرەو گشتینە...',
+          atlasExpandAll: 'کەردەیۆ گرڏی',
+          atlasCompact: 'وێنەو کۆڵەی',
+          atlasFs: 'تەمام‌پەڕە ⛶',
+          atlasFsExit: 'بەربییەی جە تەمام‌پەڕەی ✕',
+          atlasFsTitle: 'شەجەرەو گشتیی بنەچەی',
+          atlasCrownTitle: 'شەجەرەو گشتیی بنەچەی',
+          atlasAllTribes: 'گرڏ هۆزێ',
+          tribeUnit: 'هۆز',
+          memberUnit: 'ئەندامێ تۆمارکریێ',
+          memberShort: 'ئەندام',
+          childUnit: 'زاڕۆڵە',
+          genLabel: (n) => `نەوەو ${n}`,
+          viewTree: 'دارەو تەمامو هۆزی',
+          viewRepShamsa: (n) => `شەمسەو ${n}`,
+          pendingSection: 'ئەندامێ چەمەڕێ تەمامکەردەو پەیوەندیی ئەڏا و تاتەی',
+          shamsaOf: (n) => `شەمسە و پشتەکێ ${n}`,
+          shamsaSub: (c, tr) => `باپیرێ تۆمارکریێ: ${c} کەسێ · هۆزو ${tr}`,
+          changePerson: '🔍 فاڕای کەسی (گێڵای جە گرڏ ئەندامانە)',
+          repsLabel: 'نموونەو هەر هۆزێ',
+          repsHint: 'ئی ٨ کەسێ تەنیا نموونەو هەر هۆزێنێ؛ پەی دییەو شەمسەو هەر کەسێ تەری دوگمەو «فاڕای کەسی» بدە.',
+          saveShamseh: 'ئاوردەی وێنەو شەمسەی (JPG)',
+          saveTree: 'ئاوردەی وێنەو دارێ (JPG)',
+          saveKinCard: 'ئاوردەی کارتو خزمایەتی (JPG)',
+          saveLogo: 'ئاوردەی لۆگۆو بنەچەی (JPG)',
+          modeWheel: 'شەمسەو گردڵێ',
+          modeSimple: 'وێنەو سادەو پشتەکا',
+          modeTree: 'دارەیی',
+          d4: '٤ پشتێ', d5: '٥ پشتێ', d7: '٧ پشتێ',
+          compactLbl: 'کۆکەردەیۆ لقەکا',
+          resetZoom: 'ڕێکوزتەی پەڕەی',
+          wheelHint: 'پەی جۆڵنای بکێشە · سەرو هەر نامێوە بنە',
+          gen1: 'کەسو هۆرچنیای', genN: (n) => `پشتو ${n}`,
+          countUnit: (c) => `${c} کەسێ`,
+          personUnit: 'کەسێ',
+          kinTitle: 'خزمایەتی‌ئیستەیۆ خێزانی',
+          kinSub: 'دوێ کەسێ هۆرچنە پەی زانای نامێ خزمایەتی و نەخشەو ڕاو پەیوەندیشا.',
+          p1: 'کەسو یەکەمی', p2: 'کەسو دووەمی', choose: 'هۆرچنای', examples: 'نموونێ:',
+          noPath: 'ڕای ڕاستەوخۆ بەینو ئی دوە کەسانە تۆمار نەکریان.',
+          meetPoint: 'باپیر / یاگێ یۆگێرتەو هاوبەشی', distance: 'مەودا', links: 'پەیوەندی',
+          forWord: (a, b) => `${a} پەی ${b}:`,
+          vectorTitle: 'نەخشەو ڕاو خزمایەتی (ڤێکتەرو خزمایەتی)',
+          edges: { father: 'تاتە', mother: 'ئەڏا', child: 'زاڕۆڵە', spouse: 'هامسەر ♥' },
+          manageTitle: 'تۆمارکەردەی یان فاڕای ئەندامی',
+          manageSub: 'فاڕیێ سەرو موبایل یان کۆمپیوتەرەکەیت پارێزیا و پێشنیار پەی شەجەرەنامەو ئەسڵی مەکیانیا.',
+          formAdd: 'ئەندامو تازەی', formEdit: 'فاڕای ئەندامی', formTribe: 'هۆزو تازەی', editTarget: 'هۆرچنای ئەندامی پەی فاڕای',
+          fName: 'نامێ و نامێ بنەماڵەی (بێ لەقەب)', fGender: 'ڕەگەز', male: 'پیا', female: 'ژەنی',
+          fTribe: 'هۆز', fOrigin: 'یاگێ (نەجار، پاوە، دڵەمەرز...)', fFather: 'تاتە', fMother: 'ئەڏا',
+          fSpouse: 'هامسەر', fStatus: 'دۆخو ژیوای', alive: 'زیندەن', deceased: 'کۆچکەردە',
+          fHon: 'لەقەب / ناونیشان', fNote: 'تێبینی', none: '— نادیار / بێ هۆرچنای —',
+          saveBtn: 'تۆمار جە بنەچەنە', clearBtn: 'پاککەردەیۆ فۆرمی',
+          exportSecTitle: 'ئاوردەی وێنێ و پاڵپشتو داتای',
+          expJson: 'پاڵپشتو JSON', expGed: 'بەرهەمئاوردەی GEDCOM 5.5.1', impJson: 'گێڵنایۆ JSON',
+          resetDb: 'گێڵنایۆ پەی وەشانو سەرەکی',
+          close: 'بەستەی', father: 'تاتە', mother: 'ئەڏا', spouse: 'هامسەر', siblings: 'واڵێ و برێ',
+          children: 'زاڕۆڵێ', honorific: 'لەقەب', origin: 'یاگێ',
+          status: 'دۆخ', pending: 'تۆمار نەکریان',
+          viewShamsa: 'دییەو شەمسەو ئی کەسی', findKin: 'ئیستەیۆ خزمایەتی چەنی ئی کەسی',
+          exportReady: 'وێنەو پێشبینیای و پاشەکەوت',
+          exportBanner: 'ئەنگوس سەرو وێنەکەی بگرە و Save to Photos بدە، یان دوگمەکاو واری بەکار بارە.',
+          btnDirectDl: 'ئاوردەی ڕاستەوخۆو JPG', btnShare: 'پاشەکەوت جە گالەرینە / هاوبەش',
+          toastSaved: 'زانیاریێ بە سەرکەوتەیی تۆمار کریێ.',
+          toastReset: 'داتاکێ گێڵنریێوە پەی وەشانو سەرەکی.',
+          toastLongPress: 'پەی پاشەکەوتی جە گالەرینە، ئەنگوس سەرو وێنەکەی بگرە.',
+          tribes: {
+            shahmoradi: 'شاهمرادی',
+            moazi: 'معازی',
+            ghaderi: 'قادری نەجار',
+            moradi_najjar: 'مرادی نەجار',
+            moradi_paveh: 'مرادی پاوە (کابلی)',
+            mohammadmoradi: 'محەمەدمرادی',
+            ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
+          },
+          rel: {
+            same: 'هەر یۆ کەسەن', husband: 'شوو', wife: 'ژەنی', son: 'کوڕ', daughter: 'کناچێ',
+            father: 'تاتە', mother: 'ئەڏا', gf: 'باپیرە', gm: 'نەنە', gc: 'نەوە',
+            ggf: 'تاتەو باپیرەی', ggm: 'ئەڏاو باپیرەی', ggc: 'نەوەو نەوەی',
+            anc: (n) => `باپیر (پشتو ${n})`, desc: (n) => `نەوەو پشتو ${n}`,
+            bro: 'برا', sis: 'واڵێ', patUncle: 'مامۆ', matUncle: 'خاڵۆ', patAunt: 'میمێ (واڵێ تاتەی)', matAunt: 'میمێ (واڵێ ئەڏای)',
+            broChild: 'برازا', sisChild: 'واڵەزا',
+            cPatM: (m) => m ? 'ئامۆزا (کوڕ)' : 'ئامۆزا (کناچێ)', cPatF: (m) => m ? 'میمزا (کوڕ)' : 'میمزا (کناچێ)',
+            cMatM: (m) => m ? 'خاڵۆزا (کوڕ)' : 'خاڵۆزا (کناچێ)', cMatF: (m) => m ? 'میمزا (کوڕ)' : 'میمزا (کناچێ)',
+            cChild: (m) => m ? 'کوڕو ئامۆزا / خاڵۆزای' : 'کناچەو ئامۆزا / خاڵۆزای',
+            parentCousin: 'ئامۆزا / خاڵۆزاو تاتەی یان ئەڏای',
+            sameGen: (lca) => `هامنەوە جە نەوەو ${lca}`,
+            kinLine: (lca, n) => `هامڕەچەڵەک جە نەوەو ${lca} (پشتو ${n})`,
             sonInLaw: 'زاوا', daughterInLaw: 'وەیوە', fatherInLaw: 'هەسوورا', motherInLaw: 'هەسوو',
             broInLaw: 'زاوا / شوبرا / ژەنبرا', sisInLaw: 'براژەن / دژم',
             bajenagh: 'هاوئاوەڵزاوا', inLaw: (n) => `خزمو ژەن و شووکەردەی (${n} پلێ)`
+          }
+        },
+        jaf: {
+          brandSub: 'شەجەرەنامەی هەشت تایفەی نەجار و هەورامان',
+          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          homeTitle: 'بنەچە — شەجەرەنامەی هەشت تایفەی نەجار، پاوە و هەورامان',
+          homeSub: 'لەدوای ناوی کەسێک بگەڕە یان یەکێک لە هەشت تایفەکە هەڵبژێرە بۆ بینینی دار یان شەمسە.',
+          searchPh: 'گەڕیان لەدوای ناو...',
+          atlasTitle: 'شەجەرەی گشتی هەموو تایفەکانی بنەچە',
+          atlasSub: 'پیشاندانی گشتی و یەکپارچەی هەموو تایفە و نەوەکان — پەڕەکە ڕابکێشە یان لەسەر هەر ناوێک کلێک بکە.',
+          atlasSearchPh: 'دۆزینەوە و زووم لەسەر ناو لە شەجەرەی گشتی...',
+          atlasExpandAll: 'کردنەوەی هەموو',
+          atlasCompact: 'پیشاندانی کورت',
+          atlasFs: 'تەواوپەڕە ⛶',
+          atlasFsExit: 'دەرچوون لە تەواوپەڕە ✕',
+          atlasFsTitle: 'شەجەرەی گشتی بنەچە',
+          atlasCrownTitle: 'شەجەرەی گشتی بنەچە',
+          atlasAllTribes: 'هەموو تایفەکان',
+          tribeUnit: 'تایفە',
+          memberUnit: 'ئەندامی تۆمارکریاگ',
+          memberShort: 'ئەندام',
+          childUnit: 'مناڵ',
+          genLabel: (n) => `نەوەی ${n}`,
+          viewTree: 'داری تەواوی تایفە',
+          viewRepShamsa: (n) => `شەمسەی ${n}`,
+          pendingSection: 'ئەندامانی چاوەڕوانی تەواوکردنی پەیوەندی دایک و باوک',
+          shamsaOf: (n) => `شەمسە و پشتەکانی ${n}`,
+          shamsaSub: (c, tr) => `باپیرانی تۆمارکریاگ: ${c} کەس · تایفەی ${tr}`,
+          changePerson: '🔍 گۆڕینی کەس (گەڕیان لە هەموو ئەندامەکان)',
+          repsLabel: 'نوێنەری نموونەی هەر تایفە',
+          repsHint: 'ئەم ٨ کەسە تەنیا نموونەی هەر تایفەن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» لێ بدە.',
+          saveShamseh: 'داگرتنی وێنەی شەمسە (JPG)',
+          saveTree: 'داگرتنی وێنەی درەختی (JPG)',
+          saveKinCard: 'داگرتنی کارتی خزمایەتی (JPG)',
+          saveLogo: 'داگرتنی لۆگۆی بنەچە (JPG)',
+          modeWheel: 'شەمسەی بازنەیی',
+          modeSimple: 'پیشاندانی سادەی پشتەکان',
+          modeTree: 'درەختی',
+          d4: '٤ پشت', d5: '٥ پشت', d7: '٧ پشت',
+          compactLbl: 'کۆکردنەوەی لقە هەبووەکان',
+          resetZoom: 'ڕێکخستنی پەڕە',
+          wheelHint: 'بۆ جووڵاندن ڕابکێشە · لەسەر هەر ناوێک کلێک بکە',
+          gen1: 'کەسی هەڵبژێریاگ', genN: (n) => `پشتی ${n}`,
+          countUnit: (c) => `${c} کەس`,
+          personUnit: 'کەس',
+          kinTitle: 'خزمایەتیدۆزەرەوەی فامیلی',
+          kinSub: 'دوو کەس هەڵبژێرە تا ناوی دروستی خزمایەتی و نەخشەی پەیوەندییان ببینیت.',
+          p1: 'کەسی یەکەم', p2: 'کەسی دووەم', choose: 'هەڵبژاردن', examples: 'نموونەکان:',
+          noPath: 'ڕێگای ڕاستەوخۆ لەناوبەین ئەم دوو کەسەدا تۆمار نەکریاگە.',
+          meetPoint: 'باپیر / خاڵی یەکگرتنی هاوبەش', distance: 'مەودا', links: 'پەیوەندی',
+          forWord: (a, b) => `${a} بۆ ${b}:`,
+          vectorTitle: 'نەخشەی ڕێڕەوی خزمایەتی (ڤێکتەری خزمایەتی)',
+          edges: { father: 'باوک', mother: 'دایک', child: 'مناڵ', spouse: 'هاوسەر ♥' },
+          manageTitle: 'تۆمارکردن یان دەستکاری ئەندام لە بنەچە',
+          manageSub: 'پێشنیاری زیادکردن یان دەستکاری ئەندام بنووسە؛ دوای پەسەندکردن لە شەجەرەنامەی سەرەکی پیشان دەدرێ.',
+          formAdd: 'ئەندامی نوێ', formEdit: 'دەستکاری ئەندام', formTribe: 'تایفەی نوێ', editTarget: 'هەڵبژاردنی ئەندام بۆ دەستکاری',
+          fName: 'ناو و شۆرەت (بێ لەقەب)', fGender: 'ڕەگەز', male: 'پیاگ', female: 'ژن',
+          fTribe: 'تایفە', fOrigin: 'شوێن (نەجار، پاوە، دڵەمەرز...)', fFather: 'باوک', fMother: 'دایک',
+          fSpouse: 'هاوسەر', fStatus: 'دۆخی ژیان', alive: 'لە ژیاندایە', deceased: 'کۆچکردگ',
+          fHon: 'لەقەب / ناونیشان', fNote: 'تێبینی', none: '— نادیار / بێ هەڵبژاردن —',
+          saveBtn: 'پاشەکەوت لە بنەچە', clearBtn: 'پاککردنەوەی فۆرم',
+          exportSecTitle: 'داگرتنی وێنە و پاڵپشتی داتا',
+          expJson: 'پاڵپشتی JSON', expGed: 'دەرهێنانی GEDCOM 5.5.1', impJson: 'گەڕاندنەوەی JSON',
+          resetDb: 'گەڕاندنەوە بۆ وەشانی سەرەکی',
+          close: 'بەستن', father: 'باوک', mother: 'دایک', spouse: 'هاوسەر', siblings: 'خوەشک و براکان',
+          children: 'مناڵەکان', honorific: 'لەقەب / ناونیشان', origin: 'شوێن',
+          status: 'دۆخ', pending: 'تۆمار نەکریاگە',
+          viewShamsa: 'بینینی شەمسەی ئەم کەسە', findKin: 'دۆزینەوەی خزمایەتی لەگەڵ ئەم کەسە',
+          exportReady: 'پێشبینین و پاشەکەوتی وێنە',
+          exportBanner: 'پەنجە لەسەر وێنەکە ڕابگرە و Save to Photos لێ بدە، یان دوگمەکانی خوارەوە بەکار بێنە.',
+          btnDirectDl: 'داگرتنی ڕاستەوخۆی JPG', btnShare: 'پاشەکەوت لە گالەری / هاوبەشکردن',
+          toastSaved: 'زانیارییەکان بە سەرکەوتوویی پاشەکەوت کریان.',
+          toastReset: 'داتاکان گەڕێندرانەوە بۆ وەشانی سەرەکی.',
+          toastLongPress: 'بۆ پاشەکەوت لە گالەری، پەنجە لەسەر وێنەکە ڕابگرە.',
+          tribes: {
+            shahmoradi: 'شاهمرادی',
+            moazi: 'معازی',
+            ghaderi: 'قادری نەجار',
+            moradi_najjar: 'مرادی نەجار',
+            moradi_paveh: 'مرادی پاوە (کابلی)',
+            mohammadmoradi: 'محەمەدمرادی',
+            ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
+          },
+          rel: {
+            same: 'هەر یەک کەسە', husband: 'شوو', wife: 'ژن', son: 'کوڕ', daughter: 'کچ',
+            father: 'باوک', mother: 'دایک', gf: 'باپیر', gm: 'نەنک', gc: 'نەوە',
+            ggf: 'باپیرەگەورە', ggm: 'نەنکەگەورە', ggc: 'نەتیجە',
+            anc: (n) => `باپیر (پشتی ${n})`, desc: (n) => `نەوەی پشتی ${n}`,
+            bro: 'برا', sis: 'خوەشک', patUncle: 'مامە', matUncle: 'خاڵۆ', patAunt: 'میمک (خوەشکی باوک)', matAunt: 'میمک (خوەشکی دایک)',
+            broChild: 'برازا', sisChild: 'خوەشکەزا',
+            cPatM: (m) => m ? 'ئامۆزا (کوڕ)' : 'ئامۆزا (کچ)', cPatF: (m) => m ? 'میمکزا (کوڕ)' : 'میمکزا (کچ)',
+            cMatM: (m) => m ? 'خاڵۆزا (کوڕ)' : 'خاڵۆزا (کچ)', cMatF: (m) => m ? 'میمکزا (کوڕ)' : 'میمکزا (کچ)',
+            cChild: (m) => m ? 'کوڕی ئامۆزا / خاڵۆزا' : 'کچی ئامۆزا / خاڵۆزا',
+            parentCousin: 'ئامۆزا / خاڵۆزای باوک یان دایک',
+            sameGen: (lca) => `هاونەوە لە نەوەی ${lca}`,
+            kinLine: (lca, n) => `هاوڕەچەڵەک لە نەوەی ${lca} (پشتی ${n})`,
+            sonInLaw: 'زاوا', daughterInLaw: 'وەوی (بووک)', fatherInLaw: 'خەزوور', motherInLaw: 'خەسوو',
+            broInLaw: 'زاوای ماڵ / برای هاوسەر', sisInLaw: 'بووکی ماڵ / خوەشکی هاوسەر',
+            bajenagh: 'هاوزاوا', inLaw: (n) => `خزمی ژن و شوویی (${n} پەیوەندی)`
           }
         }
       };
@@ -2130,7 +2299,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v20';
+      const STORAGE_KEY = 'baneche_db_v21';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -2227,6 +2396,17 @@
         document.getElementById('btnSaveShamseh').textContent = t.saveShamseh;
         document.getElementById('btnModeWheel').textContent = t.modeWheel;
         document.getElementById('btnModeSimple').textContent = t.modeSimple;
+        if (document.getElementById('btnModeTree')) document.getElementById('btnModeTree').textContent = t.modeTree;
+
+        if (document.getElementById('atlasTitle')) document.getElementById('atlasTitle').textContent = t.atlasTitle;
+        if (document.getElementById('atlasSub')) document.getElementById('atlasSub').textContent = t.atlasSub;
+        if (document.getElementById('atlasSearchInput')) document.getElementById('atlasSearchInput').placeholder = t.atlasSearchPh;
+        if (document.getElementById('btnAtlasAll')) document.getElementById('btnAtlasAll').textContent = t.atlasExpandAll;
+        if (document.getElementById('btnAtlasCompact')) document.getElementById('btnAtlasCompact').textContent = t.atlasCompact;
+        if (document.getElementById('btnAtlasFs')) document.getElementById('btnAtlasFs').textContent = t.atlasFs;
+        if (document.getElementById('atlasFsTitle')) document.getElementById('atlasFsTitle').textContent = t.atlasFsTitle;
+        if (document.getElementById('btnAtlasFsAll')) document.getElementById('btnAtlasFsAll').textContent = t.atlasExpandAll;
+        if (document.getElementById('btnAtlasFsExit')) document.getElementById('btnAtlasFsExit').textContent = t.atlasFsExit;
         document.getElementById('btnD4').textContent = t.d4;
         document.getElementById('btnD5').textContent = t.d5;
         document.getElementById('btnD7').textContent = t.d7;
@@ -2246,6 +2426,7 @@
         document.getElementById('manageSub').textContent = t.manageSub;
         document.getElementById('btnFormAdd').textContent = t.formAdd;
         document.getElementById('btnFormEdit').textContent = t.formEdit;
+        if (document.getElementById('btnFormTribe')) document.getElementById('btnFormTribe').textContent = t.formTribe;
         document.getElementById('lblEditTarget').textContent = t.editTarget;
         document.getElementById('lblFName').textContent = t.fName;
         document.getElementById('lblFGender').textContent = t.fGender;
@@ -2279,6 +2460,7 @@
         document.getElementById('btnShareGallery').textContent = t.btnShare;
 
         if (state.tab === 'tribes') renderTribesTab();
+        else if (state.tab === 'atlas') renderAtlasTab();
         else if (state.tab === 'shamsa') renderShamsaSection();
         else if (state.tab === 'kinship') renderKinship();
         else if (state.tab === 'manage') populateFormSelects();
@@ -2576,554 +2758,7 @@
 
       let currentPdfTarget = 'all';
 
-      window.openPdfExportModal = function (trId) {
-        currentPdfTarget = trId || 'all';
-        const showModal = () => {
-          const titleEl = document.getElementById('pdfModalTitle');
-          if (titleEl) {
-            titleEl.textContent = currentPdfTarget === 'all'
-              ? 'خروجی PDF، عکس و چاپ — شجره کل طوایف'
-              : `خروجی PDF، عکس و چاپ — طایفه ${tribeName(currentPdfTarget)}`;
-          }
-          const layoutSel = document.getElementById('pdfLayoutMode');
-          if (layoutSel) {
-            layoutSel.value = currentPdfTarget === 'all' ? 'multipage' : 'poster';
-          }
-          document.getElementById('pdfBackdrop')?.classList.remove('hidden');
-          document.getElementById('pdfModal')?.classList.remove('hidden');
-        };
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().then(() => setTimeout(showModal, 80)).catch(() => showModal());
-        } else {
-          showModal();
-        }
-      };
-
-      window.closePdfModal = function () {
-        document.getElementById('pdfBackdrop')?.classList.add('hidden');
-        document.getElementById('pdfModal')?.classList.add('hidden');
-      };
-
-      function escSvg(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function buildVectorTreeSVG(trIdOrAll, maxDepth) {
-        const map = byId(), t = T();
-        const tribesList = trIdOrAll === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === trIdOrAll);
-        const titleText = trIdOrAll === 'all' ? 'شجره جامع کل طوایف بنه‌چه' : `درخت کامل طایفه ${tribeName(trIdOrAll)}`;
-        const totalInScope = trIdOrAll === 'all'
-          ? state.people.length
-          : state.people.filter(p => p.tribe === trIdOrAll).length;
-
-        function buildSub(tr) {
-          const { connectedRoots } = computeTribeRoots(tr.id, map);
-          const vis = new Set();
-          function mkNode(id, depth) {
-            if (depth > maxDepth || vis.has(id)) return null;
-            vis.add(id);
-            const p = map.get(id);
-            if (!p) return null;
-            const sp = getSpouses(p, map).map(s => s.name);
-            const kids = getTribeChildren(p.id, tr.id).map(k => mkNode(k.id, depth + 1)).filter(Boolean);
-            return {
-              kind: 'person',
-              name: p.name,
-              sub: sp.length ? `${t.spouse}: ${sp.join('، ')}` : (p.origin || tribeName(p.tribe)),
-              gen: `نسل ${toFa(depth + 1)}` + (p.status === 'deceased' ? ' · درگذشته' : ''),
-              color: tribeColor(p.tribe),
-              children: kids
-            };
-          }
-          const rootNodes = connectedRoots.map(r => mkNode(r.id, 0)).filter(Boolean);
-          return {
-            kind: 'tribe',
-            name: tribeName(tr.id),
-            sub: `${tr.origin || ''} · ${toFa(state.people.filter(p => p.tribe === tr.id).length)} عضو`,
-            gen: 'طایفه',
-            color: tr.color,
-            children: rootNodes
-          };
-        }
-
-        const sections = tribesList.map(buildSub);
-        const NW = 192, NH = 82, HGAP = 16, VGAP = 44;
-
-        function measure(node) {
-          if (!node.children || !node.children.length) {
-            node._w = NW; node._h = NH; return node._w;
-          }
-          let sum = 0;
-          node.children.forEach((c, i) => { sum += measure(c) + (i > 0 ? HGAP : 0); });
-          node._w = Math.max(NW, sum);
-          node._h = Math.max(...node.children.map(c => c._h)) + NH + VGAP;
-          return node._w;
-        }
-        sections.forEach(measure);
-
-        const PAD_X = 72, HEADER_H = 178, SEC_GAP = 58, FOOTER_H = 68;
-        const W = Math.max(1280, ...sections.map(s => s._w + PAD_X * 2));
-        const H = HEADER_H + sections.reduce((acc, s, i) => acc + s._h + (i > 0 ? SEC_GAP : 0), 0) + FOOTER_H;
-
-        const parts = [];
-        parts.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="background:#F8F7F4;font-family:Vazirmatn,Tahoma,Arial,sans-serif;">`);
-        parts.push(`<style>text{font-family:Vazirmatn,Tahoma,Arial,sans-serif;}</style>`);
-        parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#F8F7F4"/>`);
-        parts.push(`<rect x="16" y="16" width="${W - 32}" height="${H - 32}" rx="18" fill="#F8F7F4" stroke="#E5E0D8" stroke-width="3"/>`);
-        parts.push(`<image href="${BANECHE_LOGO_DATA_URL}" x="${W - 165}" y="30" width="118" height="118" preserveAspectRatio="xMidYMid meet"/>`);
-        parts.push(`<text x="${W - 190}" y="86" text-anchor="end" direction="rtl" font-size="36" font-weight="900" fill="#1E2022">${escSvg(titleText)}</text>`);
-        parts.push(`<text x="${W - 190}" y="124" text-anchor="end" direction="rtl" font-size="20" font-weight="700" fill="#5C554E">شجره‌نامه بنه‌چه · ${toFa(tribesList.length)} طایفه · ${toFa(totalInScope)} عضو ثبت‌شده · farid-shahmoradi.github.io/benacha</text>`);
-        parts.push(`<line x1="56" y1="${HEADER_H - 22}" x2="${W - 56}" y2="${HEADER_H - 22}" stroke="#E5E0D8" stroke-width="2"/>`);
-
-        function drawSvgNode(node, leftX, topY) {
-          const cx = leftX + node._w / 2;
-          const nx = cx - NW / 2;
-          const ny = topY;
-
-          if (node.children && node.children.length) {
-            const childTopY = topY + NH + VGAP;
-            const midY = topY + NH + VGAP / 2;
-            const totalKidsW = node.children.reduce((s, c, i) => s + c._w + (i > 0 ? HGAP : 0), 0);
-            let curX = leftX + (node._w - totalKidsW) / 2;
-            const childCenters = [];
-            node.children.forEach(c => {
-              const ccx = curX + c._w / 2;
-              childCenters.push({ c, curX, ccx });
-              curX += c._w + HGAP;
-            });
-
-            parts.push(`<line x1="${cx}" y1="${ny + NH}" x2="${cx}" y2="${midY}" stroke="#BEB5A7" stroke-width="2"/>`);
-            if (childCenters.length > 1) {
-              parts.push(`<line x1="${childCenters[0].ccx}" y1="${midY}" x2="${childCenters[childCenters.length - 1].ccx}" y2="${midY}" stroke="#BEB5A7" stroke-width="2"/>`);
-            }
-            childCenters.forEach(item => {
-              parts.push(`<line x1="${item.ccx}" y1="${midY}" x2="${item.ccx}" y2="${childTopY}" stroke="#BEB5A7" stroke-width="2"/>`);
-              drawSvgNode(item.c, item.curX, childTopY);
-            });
-          }
-
-          const fill = node.kind === 'tribe' ? '#FDFBF7' : '#FFFFFF';
-          const stroke = node.kind === 'tribe' ? node.color : '#DDD6CA';
-          const sw = node.kind === 'tribe' ? 2.8 : 1.6;
-          parts.push(`<rect x="${nx}" y="${ny}" width="${NW}" height="${NH}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
-          if (node.kind === 'person') {
-            parts.push(`<rect x="${nx + 1}" y="${ny + 1}" width="${NW - 2}" height="5" rx="3" fill="${node.color}"/>`);
-          }
-          const nm = String(node.name || '');
-          const fs = nm.length > 22 ? 12.5 : (nm.length > 17 ? 14 : 15.5);
-          let sub = String(node.sub || '');
-          if (sub.length > 30) sub = sub.slice(0, 29) + '…';
-          parts.push(`<text x="${cx}" y="${ny + 23}" text-anchor="middle" direction="rtl" font-size="11.5" font-weight="700" fill="#7A746C">${escSvg(node.gen)}</text>`);
-          parts.push(`<text x="${cx}" y="${ny + 48}" text-anchor="middle" direction="rtl" font-size="${fs}" font-weight="800" fill="${node.kind === 'tribe' ? node.color : '#1E2022'}">${escSvg(nm)}</text>`);
-          parts.push(`<text x="${cx}" y="${ny + 69}" text-anchor="middle" direction="rtl" font-size="11.5" font-weight="700" fill="${node.color}">${escSvg(sub)}</text>`);
-        }
-
-        let curY = HEADER_H;
-        sections.forEach((sec, idx) => {
-          if (idx > 0) {
-            parts.push(`<line x1="60" y1="${curY - SEC_GAP / 2}" x2="${W - 60}" y2="${curY - SEC_GAP / 2}" stroke="#E5E0D8" stroke-width="2" stroke-dasharray="8,6"/>`);
-          }
-          drawSvgNode(sec, (W - sec._w) / 2, curY);
-          curY += sec._h + SEC_GAP;
-        });
-
-        parts.push(`<text x="${W / 2}" y="${H - 26}" text-anchor="middle" direction="rtl" font-size="16" font-weight="700" fill="#8C857B">شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha</text>`);
-        parts.push(`</svg>`);
-        return { svg: parts.join(''), title: titleText, width: W, height: H };
-      }
-
-      // Pure-JS ISO 32000-1 (%PDF-1.4) Binary Writer from JPEG Canvas Pages (Zero external libs, zero popups, zero window.print)
-      function getPaperPoints(paperStr) {
-        const dimsMm = {
-          A4: [210, 297],
-          A3: [297, 420],
-          A2: [420, 594],
-          A1: [594, 841],
-          A0: [841, 1189]
-        };
-        const parts = String(paperStr || 'A3 landscape').trim().split(/\s+/);
-        const sizeKey = (parts[0] || 'A3').toUpperCase();
-        const isLand = (parts[1] || 'landscape').toLowerCase() !== 'portrait';
-        const mm = dimsMm[sizeKey] || dimsMm.A3;
-        const wMm = isLand ? mm[1] : mm[0];
-        const hMm = isLand ? mm[0] : mm[1];
-        const PT = 2.83464567;
-        return { wPt: +(wMm * PT).toFixed(2), hPt: +(hMm * PT).toFixed(2) };
-      }
-
-      function base64ToUint8(b64) {
-        const bin = atob(b64);
-        const arr = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        return arr;
-      }
-
-      function buildPdfFromJpegPages(pages) {
-        const enc = new TextEncoder();
-        const chunks = [];
-        let offset = 0;
-        const offsets = [0]; // obj 0 free
-
-        function pushStr(s) {
-          const b = enc.encode(s);
-          chunks.push(b);
-          offset += b.length;
-        }
-        function pushBytes(b) {
-          chunks.push(b);
-          offset += b.length;
-        }
-        function startObj(num) {
-          offsets[num] = offset;
-          pushStr(`${num} 0 obj\n`);
-        }
-
-        pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-
-        const n = pages.length;
-        const kidRefs = [];
-        for (let i = 0; i < n; i++) kidRefs.push(`${3 + i * 3} 0 R`);
-
-        startObj(1);
-        pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-        startObj(2);
-        pushStr(`<< /Type /Pages /Kids [${kidRefs.join(' ')}] /Count ${n} >>\nendobj\n`);
-
-        for (let i = 0; i < n; i++) {
-          const pg = pages[i];
-          const pObj = 3 + i * 3;
-          const imgObj = 4 + i * 3;
-          const cntObj = 5 + i * 3;
-          const pw = pg.wPt, ph = pg.hPt;
-
-          // Fit image inside page with 18pt margin preserving aspect ratio
-          const m = 18;
-          const availW = pw - m * 2, availH = ph - m * 2;
-          const ratio = Math.min(availW / pg.imgW, availH / pg.imgH);
-          const drawW = +(pg.imgW * ratio).toFixed(2);
-          const drawH = +(pg.imgH * ratio).toFixed(2);
-          const drawX = +((pw - drawW) / 2).toFixed(2);
-          const drawY = +((ph - drawH) / 2).toFixed(2);
-
-          startObj(pObj);
-          pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${cntObj} 0 R >>\nendobj\n`);
-
-          startObj(imgObj);
-          pushStr(`<< /Type /XObject /Subtype /Image /Width ${pg.imgW} /Height ${pg.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.jpegBytes.length} >>\nstream\n`);
-          pushBytes(pg.jpegBytes);
-          pushStr('\nendstream\nendobj\n');
-
-          const content = `q 0.965 0.949 0.918 rg 0 0 ${pw} ${ph} re f Q\nq ${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm /Im0 Do Q\n`;
-          const contentBytes = enc.encode(content);
-          startObj(cntObj);
-          pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
-          pushBytes(contentBytes);
-          pushStr('endstream\nendobj\n');
-        }
-
-        const totalObjs = 3 + n * 3;
-        const xrefOffset = offset;
-        pushStr(`xref\n0 ${totalObjs}\n`);
-        pushStr('0000000000 65535 f \n');
-        for (let i = 1; i < totalObjs; i++) {
-          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
-        }
-        pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
-
-        const totalLen = chunks.reduce((s, c) => s + c.length, 0);
-        const out = new Uint8Array(totalLen);
-        let pos = 0;
-        for (const c of chunks) { out.set(c, pos); pos += c.length; }
-        return new Blob([out], { type: 'application/pdf' });
-      }
-
-      // Pure Native Canvas 2D Renderer for a Tribe Tree (100% reliable on all browsers & mobile, zero SVG tainting)
-      async function renderTribeTreeCanvas(trId, maxDepth) {
-        if (document.fonts && document.fonts.ready) {
-          await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]);
-        }
-        const map = byId(), t = T();
-        const tr = TRIBE_MAP[trId] || TRIBES[0];
-        const { connectedRoots } = computeTribeRoots(tr.id, map);
-        const vis = new Set();
-
-        function mkNode(id, depth) {
-          if (depth > maxDepth || vis.has(id)) return null;
-          vis.add(id);
-          const p = map.get(id);
-          if (!p) return null;
-          const sp = getSpouses(p, map).map(s => s.name);
-          const kids = getTribeChildren(p.id, tr.id).map(k => mkNode(k.id, depth + 1)).filter(Boolean);
-          return {
-            kind: 'person',
-            name: p.name,
-            sub: sp.length ? `${t.spouse}: ${sp.join('، ')}` : (p.origin || tribeName(p.tribe)),
-            gen: `نسل ${toFa(depth + 1)}` + (p.status === 'deceased' ? ' · درگذشته' : ''),
-            color: tribeColor(p.tribe),
-            children: kids
-          };
-        }
-
-        const rootNode = {
-          kind: 'tribe',
-          name: `طایفه ${tribeName(tr.id)}`,
-          sub: `${tr.origin || ''} · ${toFa(state.people.filter(p => p.tribe === tr.id).length)} عضو`,
-          gen: 'شجره‌نامه بنه‌چه',
-          color: tr.color,
-          children: connectedRoots.map(r => mkNode(r.id, 0)).filter(Boolean)
-        };
-
-        const NW = 190, NH = 82, HGAP = 16, VGAP = 44;
-        function measure(node) {
-          if (!node.children || !node.children.length) {
-            node._w = NW; node._h = NH; return node._w;
-          }
-          let sum = 0;
-          node.children.forEach((c, i) => { sum += measure(c) + (i > 0 ? HGAP : 0); });
-          node._w = Math.max(NW, sum);
-          node._h = Math.max(...node.children.map(c => c._h)) + NH + VGAP;
-          return node._w;
-        }
-        measure(rootNode);
-
-        const PAD_X = 72, HEADER_H = 180, FOOTER_H = 66;
-        const logicW = Math.max(1320, rootNode._w + PAD_X * 2);
-        const logicH = Math.max(760, HEADER_H + rootNode._h + FOOTER_H);
-
-        // Safe high-DPI scale clamped strictly under browser canvas limits
-        const MAX_DIM = 4800;
-        const MAX_AREA = 14000000;
-        let sc = 1.65;
-        if (logicW * sc > MAX_DIM) sc = MAX_DIM / logicW;
-        if (logicH * sc > MAX_DIM) sc = Math.min(sc, MAX_DIM / logicH);
-        if (logicW * logicH * sc * sc > MAX_AREA) sc = Math.min(sc, Math.sqrt(MAX_AREA / (logicW * logicH)));
-
-        const cw = Math.max(900, Math.round(logicW * sc));
-        const ch = Math.max(550, Math.round(logicH * sc));
-        const canvas = document.createElement('canvas');
-        canvas.width = cw;
-        canvas.height = ch;
-        const ctx = canvas.getContext('2d');
-        ctx.scale(sc, sc);
-
-        // Archival parchment background + border
-        ctx.fillStyle = '#F6F2EA';
-        ctx.fillRect(0, 0, logicW, logicH);
-        ctx.strokeStyle = '#DDD5C7';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(18, 18, logicW - 36, logicH - 36);
-
-        // Logo & Header
-        try {
-          const logoImg = await loadBanecheLogoImage();
-          if (logoImg) drawBanecheLogoCanvas(ctx, logicW - 154, 34, 110, logoImg);
-        } catch (e) {}
-
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = '#1D1B18';
-        ctx.font = '900 36px Vazirmatn, Tahoma, Arial, sans-serif';
-        ctx.fillText(`درخت کامل طایفه ${tribeName(tr.id)}`, logicW - 180, 86);
-        ctx.fillStyle = '#5A534B';
-        ctx.font = '700 20px Vazirmatn, Tahoma, Arial, sans-serif';
-        ctx.fillText(`شجره‌نامه بنه‌چه · ${tr.origin || ''} · ${toFa(state.people.filter(p => p.tribe === tr.id).length)} عضو ثبت‌شده`, logicW - 180, 124);
-
-        ctx.strokeStyle = '#DDD5C7';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(56, HEADER_H - 22);
-        ctx.lineTo(logicW - 56, HEADER_H - 22);
-        ctx.stroke();
-
-        function roundRect(x, y, w, h, r) {
-          ctx.beginPath();
-          ctx.moveTo(x + r, y);
-          ctx.arcTo(x + w, y, x + w, y + h, r);
-          ctx.arcTo(x + w, y + h, x, y + h, r);
-          ctx.arcTo(x, y + h, x, y, r);
-          ctx.arcTo(x, y, x + w, y, r);
-          ctx.closePath();
-        }
-
-        function drawNode(node, leftX, topY) {
-          const cx = leftX + node._w / 2;
-          const nx = cx - NW / 2;
-          const ny = topY;
-
-          if (node.children && node.children.length) {
-            const childTopY = topY + NH + VGAP;
-            const midY = topY + NH + VGAP / 2;
-            const totalKidsW = node.children.reduce((s, c, i) => s + c._w + (i > 0 ? HGAP : 0), 0);
-            let curX = leftX + (node._w - totalKidsW) / 2;
-            const childCenters = [];
-            node.children.forEach(c => {
-              childCenters.push({ c, curX, ccx: curX + c._w / 2 });
-              curX += c._w + HGAP;
-            });
-
-            ctx.strokeStyle = '#B8AFA0';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(cx, ny + NH);
-            ctx.lineTo(cx, midY);
-            if (childCenters.length > 1) {
-              ctx.moveTo(childCenters[0].ccx, midY);
-              ctx.lineTo(childCenters[childCenters.length - 1].ccx, midY);
-            }
-            childCenters.forEach(it => {
-              ctx.moveTo(it.ccx, midY);
-              ctx.lineTo(it.ccx, childTopY);
-            });
-            ctx.stroke();
-
-            childCenters.forEach(it => drawNode(it.c, it.curX, childTopY));
-          }
-
-          // Card box
-          roundRect(nx, ny, NW, NH, 11);
-          ctx.fillStyle = node.kind === 'tribe' ? '#FFFDF9' : '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = node.kind === 'tribe' ? node.color : '#D8D0C3';
-          ctx.lineWidth = node.kind === 'tribe' ? 2.6 : 1.5;
-          ctx.stroke();
-
-          if (node.kind === 'person') {
-            roundRect(nx + 2, ny + 2, NW - 4, 5, 3);
-            ctx.fillStyle = node.color;
-            ctx.fill();
-          }
-
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#7A746C';
-          ctx.font = '700 11.5px Vazirmatn, Tahoma, Arial, sans-serif';
-          ctx.fillText(node.gen, cx, ny + 23, NW - 14);
-
-          const nm = String(node.name || '');
-          const fs = nm.length > 22 ? 12.5 : (nm.length > 17 ? 14 : 15.5);
-          ctx.fillStyle = node.kind === 'tribe' ? node.color : '#1D1B18';
-          ctx.font = `800 ${fs}px Vazirmatn, Tahoma, Arial, sans-serif`;
-          ctx.fillText(nm, cx, ny + 48, NW - 14);
-
-          let sub = String(node.sub || '');
-          if (sub.length > 30) sub = sub.slice(0, 29) + '…';
-          ctx.fillStyle = node.color;
-          ctx.font = '700 11.5px Vazirmatn, Tahoma, Arial, sans-serif';
-          ctx.fillText(sub, cx, ny + 69, NW - 14);
-        }
-
-        drawNode(rootNode, (logicW - rootNode._w) / 2, HEADER_H);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#8C857B';
-        ctx.font = '700 16px Vazirmatn, Tahoma, Arial, sans-serif';
-        ctx.fillText('شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha', logicW / 2, logicH - 26);
-
-        return canvas;
-      }
-
-      function triggerBlobDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 6000);
-      }
-
-      window.runVectorPrintPDF = async function () {
-        const btn = document.getElementById('btnRunRealPdf');
-        const oldTxt = btn ? btn.textContent : '';
-        try {
-          const paper = (document.getElementById('pdfPaperSize')?.value || 'A3 landscape').trim();
-          const maxDepth = Number(document.getElementById('pdfDepthSelect')?.value || 12);
-          const target = currentPdfTarget || 'all';
-          if (btn) { btn.disabled = true; btn.textContent = 'در حال ساخت فایل PDF...'; }
-          showToast('در حال ساخت فایل PDF باکیفیت...');
-
-          const { wPt, hPt } = getPaperPoints(paper);
-          const list = target === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === target);
-          const pages = [];
-
-          for (const tr of list) {
-            const canvas = await renderTribeTreeCanvas(tr.id, maxDepth);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.90);
-            const b64 = dataUrl.split(',')[1];
-            pages.push({
-              jpegBytes: base64ToUint8(b64),
-              imgW: canvas.width,
-              imgH: canvas.height,
-              wPt,
-              hPt
-            });
-          }
-
-          const pdfBlob = buildPdfFromJpegPages(pages);
-          const fname = target === 'all' ? 'baneche-all-tribes.pdf' : `baneche-tribe-${target}.pdf`;
-          triggerBlobDownload(pdfBlob, fname);
-          closePdfModal();
-          showToast(`فایل PDF (${toFa(pages.length)} صفحه) با موفقیت دانلود شد.`);
-        } catch (err) {
-          console.error(err);
-          showToast('خطا در ساخت PDF؛ لطفاً گزینه دانلود عکس JPG یا SVG را امتحان کنید.');
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = oldTxt || 'دانلود مستقیم فایل PDF'; }
-        }
-      };
-
-      window.downloadVectorPNG = async function () {
-        try {
-          const maxDepth = Number(document.getElementById('pdfDepthSelect')?.value || 12);
-          const target = currentPdfTarget || 'all';
-          closePdfModal();
-          showToast('در حال ساخت تصویر باکیفیت...');
-          const trId = target === 'all' ? (state.expandedTribe || TRIBES[0].id) : target;
-          const canvas = await renderTribeTreeCanvas(trId, maxDepth);
-          const fname = `baneche-tribe-${trId}.jpg`;
-          if (canvas.toBlob) {
-            canvas.toBlob(blob => {
-              if (blob) {
-                triggerBlobDownload(blob, fname);
-                showToast('تصویر شجره‌نامه با موفقیت دانلود شد.');
-              }
-            }, 'image/jpeg', 0.92);
-          } else {
-            const a = document.createElement('a');
-            a.href = canvas.toDataURL('image/jpeg', 0.92);
-            a.download = fname;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('تصویر شجره‌نامه با موفقیت دانلود شد.');
-          }
-        } catch (err) {
-          console.error(err);
-          showToast('خطا در دانلود تصویر.');
-        }
-      };
-
-      window.downloadVectorSVG = function () {
-        try {
-          const maxDepth = Number(document.getElementById('pdfDepthSelect')?.value || 12);
-          const target = currentPdfTarget || 'all';
-          const { svg } = buildVectorTreeSVG(target, maxDepth);
-          const fullSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + svg;
-          const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
-          triggerBlobDownload(blob, target === 'all' ? 'baneche-atlas-all.svg' : `baneche-tribe-${target}.svg`);
-          closePdfModal();
-          showToast('فایل برداری SVG با کیفیت چاپخانه دانلود شد.');
-        } catch (err) {
-          console.error(err);
-          showToast('خطا در دانلود SVG.');
-        }
-      };
+      function escSvg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
       function renderTribesTab() {
         const map = byId(), t = T();
@@ -3183,7 +2818,7 @@
           const kids = getTribeChildren(p.id, trId).filter(k => !visG.has(k.id));
           const col = tribeColor(p.tribe);
           const safeName = String(p.name || '').replace(/</g, '&lt;');
-          const status = p.status === 'deceased' ? ' · درگذشته' : '';
+          const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
           const spHtml = sp.length
             ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join('، ')}</div>`
             : '';
@@ -3195,7 +2830,7 @@
             : '';
           return `<li>
             <div class="ftree-card" style="--tc:${col};">
-              <div class="ftree-gen">نسل ${toFa(depth + 1)}${status}</div>
+              <div class="ftree-gen">${t.genLabel(toFa(depth + 1))}${status}</div>
               <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
               ${spHtml}
               <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
@@ -3264,7 +2899,7 @@
         const li = btn.closest('li');
         if (!li) return;
         const collapsed = li.classList.toggle('is-collapsed');
-        btn.textContent = (collapsed ? '+ ' : '− ') + toFa(count) + ' فرزند';
+        btn.textContent = (collapsed ? '+ ' : '− ') + toFa(count) + ' ' + T().childUnit;
       };
       window.setAllFtreeBranches = function (collapse) {
         document.querySelectorAll('#ftreeViewport li').forEach(li => {
@@ -3313,16 +2948,17 @@
         state.atlasZoom = Math.max(0.35, Math.min(1.4, (state.atlasZoom || 0.85) * factor));
         const sc = document.getElementById('atlasScale');
         if (sc) sc.style.transform = `scale(${state.atlasZoom})`;
-        const lbl = document.getElementById('atlasZoomLbl');
-        if (lbl) lbl.textContent = toFa(Math.round(state.atlasZoom * 100)) + '٪';
+        const zTxt = toFa(Math.round(state.atlasZoom * 100)) + '٪';
+        const lbl = document.getElementById('atlasZoomLbl'); if (lbl) lbl.textContent = zTxt;
+        const fsLbl = document.getElementById('atlasFsZoomLbl'); if (fsLbl) fsLbl.textContent = zTxt;
       };
 
       window.resetAtlasZoom = function () {
         state.atlasZoom = 0.85;
         const sc = document.getElementById('atlasScale');
         if (sc) sc.style.transform = 'scale(0.85)';
-        const lbl = document.getElementById('atlasZoomLbl');
-        if (lbl) lbl.textContent = '۸۵٪';
+        const lbl = document.getElementById('atlasZoomLbl'); if (lbl) lbl.textContent = '۸۵٪';
+        const fsLbl = document.getElementById('atlasFsZoomLbl'); if (fsLbl) fsLbl.textContent = '۸۵٪';
       };
 
       window.centerAtlasView = function () {
@@ -3375,8 +3011,8 @@
         const statsEl = document.getElementById('atlasStats');
         if (statsEl) {
           statsEl.innerHTML = `
-            <span class="pill"><span class="dot" style="background:var(--accent);"></span>${toFa(TRIBES.length)} طایفه</span>
-            <span class="pill"><span class="dot" style="background:#2E6F40;"></span>${toFa(state.people.length)} عضو ثبت‌شده</span>
+            <span class="pill"><span class="dot" style="background:var(--accent);"></span>${toFa(TRIBES.length)} ${t.tribeUnit}</span>
+            <span class="pill"><span class="dot" style="background:#2E6F40;"></span>${toFa(state.people.length)} ${t.memberUnit}</span>
           `;
         }
 
@@ -3384,7 +3020,7 @@
         if (chipsEl) {
           const allActive = state.atlasTribe === 'all';
           chipsEl.innerHTML =
-            `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">همه طوایف (${toFa(state.people.length)})</button>` +
+            `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">${t.atlasAllTribes} (${toFa(state.people.length)})</button>` +
             TRIBES.map(tr => `
               <button type="button" class="atlas-chip ${state.atlasTribe === tr.id ? 'active' : ''}" onclick="setAtlasTribe('${tr.id}')">
                 <span class="dot" style="background:${tr.color};"></span>${tribeName(tr.id)} (${toFa(counts[tr.id] || 0)})
@@ -3408,13 +3044,13 @@
             const kids = getTribeChildren(p.id, tr.id).filter(k => !vis.has(k.id));
             const col = tribeColor(p.tribe);
             const safeName = String(p.name || '').replace(/</g, '&lt;');
-            const status = p.status === 'deceased' ? ' · درگذشته' : '';
+            const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
             const spHtml = sp.length
               ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join('، ')}</div>`
               : '';
             const startCollapsed = kids.length > 0 && depth >= collapseDepth;
             const toggleBtn = kids.length
-              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : '− '}${toFa(kids.length)} فرزند</button>`
+              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : '− '}${toFa(kids.length)} ${t.childUnit}</button>`
               : '';
             const childrenHtml = kids.length
               ? `<ul>${kids.map(k => nodeHtml(k.id, depth + 1)).join('')}</ul>`
@@ -3435,7 +3071,7 @@
           return `<li>
             <div class="atlas-tribe-banner" style="--tc:${tr.color};">
               <div class="atlas-tribe-banner-title">${tribeName(tr.id)}</div>
-              <div class="atlas-tribe-banner-sub">${tr.origin || ''} · ${toFa(counts[tr.id] || 0)} عضو</div>
+              <div class="atlas-tribe-banner-sub">${tr.origin || ''} · ${toFa(counts[tr.id] || 0)} ${t.memberShort}</div>
             </div>
             ${rootsHtml ? `<ul>${rootsHtml}</ul>` : ''}
           </li>`;
@@ -3449,8 +3085,8 @@
                 <div class="atlas-crown">
                   <img src="${BANECHE_LOGO_DATA_URL}" alt="بنه‌چه" />
                   <div>
-                    <div style="font-size:18px;font-weight:900;">شجره جامع بنه‌چه</div>
-                    <div style="font-size:12px;opacity:.9;">${toFa(selectedTribes.length)} طایفه · ${toFa(state.people.length)} عضو ثبت‌شده</div>
+                    <div style="font-size:18px;font-weight:900;">${t.atlasCrownTitle}</div>
+                    <div style="font-size:12px;opacity:.9;">${toFa(selectedTribes.length)} ${t.tribeUnit} · ${toFa(state.people.length)} ${t.memberUnit}</div>
                   </div>
                 </div>
                 <ul>
@@ -3740,7 +3376,7 @@
         const btnTree = document.getElementById('btnModeTree');
         if (btnTree) btnTree.classList.toggle('active', isTree);
         const btnSave = document.getElementById('btnSaveShamseh');
-        if (btnSave) btnSave.textContent = isTree ? (state.lang === 'ku' ? 'داگرتنی وێنەی درەختی (JPG)' : 'دانلود عکس درختی (JPG)') : T().saveShamseh;
+        if (btnSave) btnSave.textContent = isTree ? T().saveTree : T().saveShamseh;
         document.querySelectorAll('.depth-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === state.depth));
         document.getElementById('wheelWrap').classList.toggle('hidden', !isWheel);
         document.getElementById('simpleWrap').classList.toggle('hidden', !isSimple);
@@ -3784,7 +3420,7 @@
         const cardHtml = (p, role, isEgo) => {
           if (!p) return '';
           const col = tribeColor(p.tribe);
-          const status = p.status === 'deceased' ? ' · درگذشته' : '';
+          const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
           const safeName = String(p.name || '').replace(/</g, '&lt;');
           return `<button type="button" class="tree-card ${isEgo ? 'is-ego' : ''}" style="--tc:${col};" onclick="setFocus('${p.id}')">
             <div class="tree-card-role">${role}</div>
@@ -3974,70 +3610,75 @@
         return r.inLaw(toFa(edges.length));
       }
 
+      function fitSvgName(str, maxChars) {
+        const s = String(str || '').trim();
+        return s.length > maxChars ? s.slice(0, maxChars - 1).trim() + '…' : s;
+      }
+
       function buildKinshipVectorSVG(path, lcaIdx, map) {
         const t = T();
         const isPureArch = lcaIdx > 0 && lcaIdx < path.length - 1 && path.every((st, i) => i === 0 || st.via !== 'spouse');
 
         const defs = `<defs>
-          <marker id="vArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="vArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
             <path d="M 1 1 L 9 5 L 1 9 z" fill="#8C857B" />
           </marker>
         </defs>`;
 
         if (isPureArch) {
-          // CASE A: Symmetrical Vertical-Arch SVG Diagram (Apex at top, Right col = Person A, Left col = Person B)
-          const leftChain = path.slice(0, lcaIdx).reverse(); // descending from LCA to A (Right col x=475)
-          const rightChain = path.slice(lcaIdx + 1);         // descending from LCA to B (Left col x=165)
+          // CASE A: Compact Symmetrical Vertical-Arch SVG (540px viewBox -> 100% unclipped on every mobile screen)
+          const leftChain = path.slice(0, lcaIdx).reverse(); // descending from LCA to A (Right col cx=402)
+          const rightChain = path.slice(lcaIdx + 1);         // descending from LCA to B (Left col cx=138)
           const maxRows = Math.max(leftChain.length, rightChain.length);
-          const apexY = 26, apexH = 66, rowGap = 96;
-          const totalH = apexY + apexH + 46 + maxRows * rowGap + 24;
+          const W = 540, apexY = 20, apexH = 66, rowGap = 94;
+          const startY = apexY + apexH;
+          const firstRowY = startY + 42;
+          const totalH = firstRowY + maxRows * rowGap - 16;
 
           const lcaP = map.get(path[lcaIdx].id);
-          let svg = `<svg viewBox="0 0 640 ${totalH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t.vectorTitle}">${defs}`;
+          let svg = `<svg class="kin-svg-arch" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
 
-          // Connector from Apex to Right Column (Person A's lineage) & Left Column (Person B's lineage)
-          const startY = apexY + apexH;
-          const firstRowY = startY + 46;
-          svg += `<path d="M 320 ${startY} L 320 ${startY + 20} L 475 ${startY + 20} L 475 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
-          svg += `<path d="M 320 ${startY} L 320 ${startY + 20} L 165 ${startY + 20} L 165 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
+          svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 402 ${startY + 18} L 402 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
+          svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 138 ${startY + 18} L 138 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
 
-          // Apex Node
           svg += `<g class="v-node" onclick="openSheet('${lcaP.id}')">
-            <rect class="v-box" x="170" y="${apexY}" width="300" height="${apexH}" rx="14" fill="#A62436" stroke="#8A1B2B" stroke-width="2" />
-            <text x="320" y="${apexY + 23}" text-anchor="middle" font-size="12" font-weight="700" fill="#FDE8EB">${t.meetPoint}</text>
-            <text x="320" y="${apexY + 48}" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">${lcaP.name}</text>
+            <rect class="v-box" x="110" y="${apexY}" width="320" height="${apexH}" rx="14" fill="#7A1C28" stroke="#5A131D" stroke-width="2" />
+            <text x="270" y="${apexY + 21}" text-anchor="middle" dy="0.35em" font-size="12" font-weight="700" fill="#FDE8EB">${escSvg(t.meetPoint)}</text>
+            <text x="270" y="${apexY + 46}" text-anchor="middle" dy="0.35em" font-size="17" font-weight="900" fill="#FFFFFF">${escSvg(fitSvgName(lcaP.name, 26))}</text>
           </g>`;
 
-          // Helper to draw a vertical lineage column
           function drawCol(chain, cx, endBadge) {
+            const boxW = 244, boxH = 62;
             chain.forEach((st, idx) => {
               const p = map.get(st.id);
               const y = firstRowY + idx * rowGap;
               const isEnd = idx === chain.length - 1;
               const col = tribeColor(p.tribe);
               if (idx > 0) {
-                svg += `<line x1="${cx}" y1="${y - 34}" x2="${cx}" y2="${y - 4}" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
-                svg += `<rect x="${cx - 32}" y="${y - 28}" width="64" height="20" rx="10" fill="#F2EFE9" stroke="#E5E0D8" />`;
-                svg += `<text x="${cx}" y="${y - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#5A5E63">${t.edges.child}</text>`;
+                svg += `<line x1="${cx}" y1="${y - 32}" x2="${cx}" y2="${y - 4}" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
+                svg += `<rect x="${cx - 32}" y="${y - 27}" width="64" height="20" rx="10" fill="#F2EFE9" stroke="#E5E0D8" />`;
+                svg += `<text x="${cx}" y="${y - 17}" text-anchor="middle" dy="0.35em" font-size="11" font-weight="700" fill="#5A5E63">${escSvg(t.edges.child)}</text>`;
               }
+              const dispName = fitSvgName(p.name, 21);
+              const nameFs = dispName.length > 17 ? 14 : 15.5;
               svg += `<g class="v-node" onclick="openSheet('${p.id}')">
-                <rect class="v-box" x="${cx - 125}" y="${y}" width="250" height="62" rx="12" fill="${isEnd ? '#FDF2F4' : '#FFFFFF'}" stroke="${isEnd ? '#A62436' : '#CEC7BC'}" stroke-width="${isEnd ? '2.6' : '1.6'}" />
-                <circle cx="${cx + 106}" cy="${y + 31}" r="5.5" fill="${col}" />
-                <text x="${cx}" y="${y + (isEnd ? 26 : 30)}" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1E2022">${p.name}</text>
-                <text x="${cx}" y="${y + (isEnd ? 47 : 49)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isEnd ? '#A62436' : '#5A5E63'}">${isEnd ? endBadge : tribeName(p.tribe)}</text>
+                <rect class="v-box" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${isEnd ? '#FDF2F4' : '#FFFFFF'}" stroke="${isEnd ? '#7A1C28' : '#CEC7BC'}" stroke-width="${isEnd ? '2.4' : '1.5'}" />
+                <circle cx="${cx + boxW / 2 - 14}" cy="${y + boxH / 2}" r="5" fill="${col}" />
+                <text x="${cx - 4}" y="${y + 23}" text-anchor="middle" dy="0.35em" font-size="${nameFs}" font-weight="800" fill="#16181B">${escSvg(dispName)}</text>
+                <text x="${cx - 4}" y="${y + 45}" text-anchor="middle" dy="0.35em" font-size="11.5" font-weight="700" fill="${isEnd ? '#7A1C28' : '#5A5E63'}">${escSvg(isEnd ? endBadge : tribeName(p.tribe))}</text>
               </g>`;
             });
           }
 
-          drawCol(leftChain, 475, t.p1);
-          drawCol(rightChain, 165, t.p2);
+          drawCol(leftChain, 402, t.p1);
+          drawCol(rightChain, 138, t.p2);
           svg += '</svg>';
           return svg;
         } else {
-          // CASE B: Centered Vertical Spine (Direct Lineal or Marriage Bridge)
-          const rowGap = 104, startY = 22;
+          // CASE B: Compact Centered Vertical Spine (420px viewBox -> huge, razor-sharp, 100% unclipped on mobile)
+          const W = 420, cx = 210, boxW = 372, boxH = 62, rowGap = 100, startY = 18;
           const totalH = startY + path.length * rowGap - 18;
-          let svg = `<svg viewBox="0 0 640 ${totalH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t.vectorTitle}">${defs}`;
+          let svg = `<svg class="kin-svg-spine" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
 
           path.forEach((st, idx) => {
             const p = map.get(st.id);
@@ -4048,16 +3689,17 @@
             if (idx > 0) {
               const eLbl = st.via === 'up-father' ? t.edges.father : st.via === 'up-mother' ? t.edges.mother : st.via === 'down-child' ? t.edges.child : t.edges.spouse;
               const isSp = st.via === 'spouse';
-              svg += `<line x1="320" y1="${y - 42}" x2="320" y2="${y - 4}" stroke="${isSp ? '#A62436' : '#8C857B'}" stroke-width="2.2" ${isSp ? 'stroke-dasharray="5,4"' : 'marker-end="url(#vArrow)"'} />`;
-              svg += `<rect x="276" y="${y - 34}" width="88" height="22" rx="11" fill="${isSp ? '#FDF2F4' : '#F2EFE9'}" stroke="${isSp ? '#F2C9D0' : '#E5E0D8'}" />`;
-              svg += `<text x="320" y="${y - 19}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isSp ? '#A62436' : '#5A5E63'}">${eLbl}</text>`;
+              svg += `<line x1="${cx}" y1="${y - 38}" x2="${cx}" y2="${y - 4}" stroke="${isSp ? '#7A1C28' : '#8C857B'}" stroke-width="2.2" ${isSp ? 'stroke-dasharray="5,4"' : 'marker-end="url(#vArrow)"'} />`;
+              svg += `<rect x="${cx - 46}" y="${y - 31}" width="92" height="22" rx="11" fill="${isSp ? '#FDF2F4' : '#F2EFE9'}" stroke="${isSp ? '#F2C9D0' : '#E5E0D8'}" />`;
+              svg += `<text x="${cx}" y="${y - 20}" text-anchor="middle" dy="0.35em" font-size="11.5" font-weight="700" fill="${isSp ? '#7A1C28' : '#5A5E63'}">${escSvg(eLbl)}</text>`;
             }
 
+            const dispName = fitSvgName(p.name, 28);
             svg += `<g class="v-node" onclick="openSheet('${p.id}')">
-              <rect class="v-box" x="150" y="${y}" width="340" height="62" rx="12" fill="${(isFirst || isLast) ? '#FDF2F4' : '#FFFFFF'}" stroke="${(isFirst || isLast) ? '#A62436' : '#CEC7BC'}" stroke-width="${(isFirst || isLast) ? '2.6' : '1.6'}" />
-              <circle cx="470" cy="${y + 31}" r="5.5" fill="${col}" />
-              <text x="320" y="${y + 27}" text-anchor="middle" font-size="16" font-weight="800" fill="#1E2022">${p.name}</text>
-              <text x="320" y="${y + 48}" text-anchor="middle" font-size="12" font-weight="700" fill="${(isFirst || isLast) ? '#A62436' : '#5A5E63'}">${isFirst ? t.p1 : isLast ? t.p2 : tribeName(p.tribe)}</text>
+              <rect class="v-box" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${(isFirst || isLast) ? '#FDF2F4' : '#FFFFFF'}" stroke="${(isFirst || isLast) ? '#7A1C28' : '#CEC7BC'}" stroke-width="${(isFirst || isLast) ? '2.4' : '1.5'}" />
+              <circle cx="${cx + boxW / 2 - 18}" cy="${y + boxH / 2}" r="5.5" fill="${col}" />
+              <text x="${cx - 4}" y="${y + 23}" text-anchor="middle" dy="0.35em" font-size="16" font-weight="800" fill="#16181B">${escSvg(dispName)}</text>
+              <text x="${cx - 4}" y="${y + 45}" text-anchor="middle" dy="0.35em" font-size="12" font-weight="700" fill="${(isFirst || isLast) ? '#7A1C28' : '#5A5E63'}">${escSvg(isFirst ? t.p1 : isLast ? t.p2 : tribeName(p.tribe))}</text>
             </g>`;
           });
           svg += '</svg>';
@@ -4489,7 +4131,7 @@
         try {
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
           const map = byId(), t = T();
-          const a = map.get(state.kinA), b = map.get(state.kinB);
+          const a = map.get(state.kinA) || state.people[0], b = map.get(state.kinB) || state.people[1];
           const pAB = findBestPath(a.id, b.id);
           if (!pAB) return;
           const pBA = findBestPath(b.id, a.id);
@@ -4520,7 +4162,7 @@
           ctx.fillStyle = '#5A5E63'; ctx.font = '700 30px Vazirmatn, Tahoma, sans-serif';
           ctx.fillText(t.forWord(a.name, b.name), W / 2, 375);
           ctx.fillStyle = '#A62436'; ctx.font = '900 50px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(computeKinTitle(a, b, pAB, map), W / 2, 460);
+          ctx.fillText(computeKinTitle(a, b, pAB, map), W / 2, 460, W - 240);
 
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(100, 570, W - 200, 220);
@@ -4530,7 +4172,7 @@
           ctx.fillStyle = '#5A5E63'; ctx.font = '700 30px Vazirmatn, Tahoma, sans-serif';
           ctx.fillText(t.forWord(b.name, a.name), W / 2, 635);
           ctx.fillStyle = '#1E2022'; ctx.font = '900 50px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(computeKinTitle(b, a, pBA, map), W / 2, 720);
+          ctx.fillText(computeKinTitle(b, a, pBA, map), W / 2, 720, W - 240);
 
           // Path Summary
           const chainText = pAB.map(st => map.get(st.id)?.name).filter(Boolean).join('  ←  ');
@@ -5249,6 +4891,7 @@
         if (tab === 'shamsa') renderShamsaSection();
         if (tab === 'kinship') renderKinship();
         if (tab === 'manage') populateFormSelects();
+        window.scrollTo(0, 0);
       };
 
       window.setFocus = function (id) { state.focusId = id; renderShamsaSection(); };
@@ -5259,8 +4902,10 @@
       window.swapKinPair = function () { const tmp = state.kinA; state.kinA = state.kinB; state.kinB = tmp; renderKinship(); };
 
       window.zoomWheel = function (f) {
+        const baseW = (state.baseVb && state.baseVb.w) || 800;
         const cx = state.vb.x + state.vb.w / 2, cy = state.vb.y + state.vb.h / 2;
-        const nw = state.vb.w / f, nh = state.vb.h / f;
+        const nw = Math.max(baseW * 0.35, Math.min(baseW * 2.4, state.vb.w / f));
+        const nh = nw * (state.vb.h / (state.vb.w || 1));
         state.vb = { x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh };
         applyViewBox();
       };
@@ -5268,29 +4913,45 @@
 
       function setupWheelPan() {
         const svg = document.getElementById('shamsaSvg');
-        let dragging = false, sx = 0, sy = 0, svx = 0, svy = 0;
+        let pointerDown = false, moved = false, sx = 0, sy = 0, svx = 0, svy = 0, activePid = null;
         svg.addEventListener('pointerdown', e => {
-          if (e.target.closest('.fan-slice')) return;
-          dragging = true; sx = e.clientX; sy = e.clientY; svx = state.vb.x; svy = state.vb.y;
-          svg.setPointerCapture(e.pointerId);
+          pointerDown = true; moved = false;
+          sx = e.clientX; sy = e.clientY;
+          svx = state.vb.x; svy = state.vb.y;
+          activePid = e.pointerId;
         });
         svg.addEventListener('pointermove', e => {
-          if (!dragging) return;
+          if (!pointerDown || e.pointerId !== activePid) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!moved && Math.hypot(dx, dy) > 6) {
+            moved = true;
+            svg.classList.add('is-panning');
+            try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          if (!moved) return;
           const rect = svg.getBoundingClientRect();
-          state.vb.x = svx - (e.clientX - sx) * (state.vb.w / (rect.width || 1));
-          state.vb.y = svy - (e.clientY - sy) * (state.vb.h / (rect.height || 1));
+          state.vb.x = svx - dx * (state.vb.w / (rect.width || 1));
+          state.vb.y = svy - dy * (state.vb.h / (rect.height || 1));
           applyViewBox();
         });
-        svg.addEventListener('pointerup', () => { dragging = false; });
-        svg.addEventListener('pointercancel', () => { dragging = false; });
+        const endPan = () => {
+          if (moved) {
+            svg.dataset.justPanned = '1';
+            setTimeout(() => { delete svg.dataset.justPanned; }, 80);
+          }
+          pointerDown = false; moved = false; activePid = null;
+          svg.classList.remove('is-panning');
+        };
+        svg.addEventListener('pointerup', endPan);
+        svg.addEventListener('pointercancel', endPan);
+        svg.addEventListener('click', e => {
+          if (svg.dataset.justPanned) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         setupWheelPan();
         document.getElementById('pickerInput').addEventListener('input', e => renderPickerList(e.target.value));
-        document.addEventListener('click', e => {
-          if (!e.target.closest('.search-wrap')) document.getElementById('globalSearchDD').classList.add('hidden');
-        });
         applyLanguage();
         syncFromCloud(false);
       });
@@ -5300,6 +4961,7 @@
           if (!document.getElementById('exportModal')?.classList.contains('hidden')) closeExportModal();
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
+          else if (document.getElementById('atlasViewport')?.classList.contains('is-fullscreen')) toggleAtlasFullscreen();
         }
       });
       document.addEventListener('click', function (ev) {
