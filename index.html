@@ -1993,7 +1993,7 @@
       function renderTreeDiagram(ego, map) {
         const wrap = document.getElementById('treeWrap');
         if (!wrap || !ego) return;
-        const maxAncGen = Math.min(state.depth || 5, 5);
+        const maxAncGen = state.depth || 5;
         const cardHtml = (p, role, isEgo) => {
           if (!p) return '';
           const col = tribeColor(p.tribe);
