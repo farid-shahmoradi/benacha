@@ -964,8 +964,41 @@
           <div class="seg">
             <button class="seg-btn active" id="btnFormAdd" onclick="setFormMode('add')">عضو جدید</button>
             <button class="seg-btn" id="btnFormEdit" onclick="setFormMode('edit')">ویرایش عضو</button>
+            <button class="seg-btn" id="btnFormTribe" onclick="setFormMode('tribe')">طایفه جدید</button>
           </div>
         </div>
+
+        <form id="tribeForm" class="hidden" onsubmit="saveTribeForm(event)" style="margin-bottom:8px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="tNewName">نام طایفه جدید</label>
+              <input id="tNewName" class="input" type="text" placeholder="مثلاً: ولدبیگی، ابراهیمی..." required />
+            </div>
+            <div class="field">
+              <label for="tNewOrigin">خاستگاه (روستا یا شهر)</label>
+              <input id="tNewOrigin" class="input" type="text" placeholder="مثلاً: نجار، پاوه، دله‌مرز..." />
+            </div>
+            <div class="field">
+              <label for="tNewColor">رنگ اختصاصی طایفه</label>
+              <select id="tNewColor" class="input">
+                <option value="#2E6F40">سبز زمردی</option>
+                <option value="#1D4E89">آبی لاجوردی</option>
+                <option value="#6D2E46">زرشکی تیره</option>
+                <option value="#0F766E">فیروزه‌ای تیره</option>
+                <option value="#9A3412">آجری گرم</option>
+                <option value="#4C1D95">بنفش اصیل</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tNewEditor">نام ثبت‌کننده (اختیاری)</label>
+              <input id="tNewEditor" class="input" type="text" placeholder="مثلاً: فرید شاهمرادی" />
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <button type="submit" class="btn btn-primary">ثبت پیشنهاد طایفه جدید</button>
+            <button type="button" class="btn" onclick="document.getElementById('tribeForm').reset()">پاک کردن</button>
+          </div>
+        </form>
 
         <form id="personForm" onsubmit="savePersonForm(event)">
           <div id="editSelectWrap" class="field hidden" style="margin-bottom:12px;">
@@ -1458,7 +1491,7 @@
       };
 
       const T = () => I18N[state.lang] || I18N.fa;
-      const tribeName = (tid) => T().tribes[tid] || tid;
+      const tribeName = (tid) => (TRIBE_MAP[tid] && TRIBE_MAP[tid].name) || T().tribes[tid] || tid;
       const tribeColor = (tid) => (TRIBE_MAP[tid] && TRIBE_MAP[tid].color) || '#1E2022';
       const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       const toFa = (v) => String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
@@ -2810,10 +2843,66 @@
         document.getElementById('fEditId').innerHTML = optsAll;
       }
 
+      function mergeCloudTribes(list) {
+        if (!Array.isArray(list)) return;
+        list.forEach(tr => {
+          if (!tr || !tr.id) return;
+          if (TRIBE_MAP[tr.id]) {
+            if (tr.name) TRIBE_MAP[tr.id].name = tr.name;
+            if (tr.origin) TRIBE_MAP[tr.id].origin = tr.origin;
+            if (tr.color) TRIBE_MAP[tr.id].color = tr.color;
+          } else {
+            const obj = { id: tr.id, name: tr.name || tr.id, origin: tr.origin || '', color: tr.color || '#2E6F40', repId: tr.repId || '' };
+            TRIBES.push(obj);
+            TRIBE_MAP[obj.id] = obj;
+          }
+        });
+      }
+
+      window.saveTribeForm = async function (e) {
+        e.preventDefault();
+        const name = (document.getElementById('tNewName')?.value || '').trim();
+        const origin = (document.getElementById('tNewOrigin')?.value || '').trim();
+        const color = (document.getElementById('tNewColor')?.value || '#2E6F40').trim();
+        const editorName = (document.getElementById('tNewEditor')?.value || '').trim();
+        if (!name) return;
+        if ([name, origin, editorName].some(hasPhoneClient)) {
+          showToast('درج شماره تلفن در هیچ فیلدی مجاز نیست.');
+          return;
+        }
+        if (TRIBES.some(tr => normFaName(tribeName(tr.id)) === normFaName(name))) {
+          showToast(`طایفه «${name}» قبلاً در بنه‌چه وجود دارد.`);
+          return;
+        }
+        const url = getCloudApiUrl();
+        if (url) {
+          try {
+            const res = await sendCloudMutation({ action: 'add_tribe', tribe: { name, origin, color }, editorName });
+            document.getElementById('tribeForm').reset();
+            showToast((res && res.message) ? res.message : 'پیشنهاد طایفه جدید برای تأیید مدیر ثبت شد.');
+          } catch (err) {
+            showToast(err.message || 'خطا در ثبت پیشنهاد طایفه.');
+          }
+          return;
+        }
+        const tid = 'tribe_' + Date.now().toString().slice(-6);
+        mergeCloudTribes([{ id: tid, name, origin, color, repId: '' }]);
+        populateFormSelects();
+        renderTribesTab();
+        document.getElementById('tribeForm').reset();
+        showToast('طایفه جدید به‌صورت محلی اضافه شد.');
+      };
+
       window.setFormMode = function (mode) {
         state.formMode = mode;
         document.getElementById('btnFormAdd').classList.toggle('active', mode === 'add');
         document.getElementById('btnFormEdit').classList.toggle('active', mode === 'edit');
+        const btnTr = document.getElementById('btnFormTribe');
+        if (btnTr) btnTr.classList.toggle('active', mode === 'tribe');
+        const pForm = document.getElementById('personForm');
+        const tForm = document.getElementById('tribeForm');
+        if (pForm) pForm.classList.toggle('hidden', mode === 'tribe');
+        if (tForm) tForm.classList.toggle('hidden', mode !== 'tribe');
         document.getElementById('editSelectWrap').classList.toggle('hidden', mode !== 'edit');
         const delBtn = document.getElementById('btnDeletePerson');
         if (delBtn) delBtn.classList.toggle('hidden', mode !== 'edit');
@@ -2984,7 +3073,7 @@
           wrap.innerHTML = '<div style="font-size:13px;color:var(--muted);">هنوز تغییری در تاریخچه ثبت نشده است.</div>';
           return;
         }
-        const actionLabel = { add: 'افزودن', update: 'ویرایش', delete: 'حذف', rollback: 'برگشت' };
+        const actionLabel = { add: 'افزودن', update: 'ویرایش', delete: 'حذف', rollback: 'برگشت', add_tribe: 'طایفه جدید' };
         wrap.innerHTML = list.slice(0, 30).map(item => {
           const badge = actionLabel[item.action] || item.action;
           const who = item.editorName ? ` · ثبت‌کننده: ${item.editorName}` : '';
@@ -3037,6 +3126,7 @@
             throw new Error((data && data.error) || 'پاسخ کلود نامعتبر است.');
           }
           state.people = data.members;
+          if (Array.isArray(data.tribes)) mergeCloudTribes(data.tribes);
           persistPeople();
           if (Array.isArray(data.history)) {
             try { localStorage.setItem(CLOUD_HISTORY_KEY, JSON.stringify(data.history)); } catch (e) {}
