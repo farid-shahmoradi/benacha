@@ -959,7 +959,7 @@
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <div>
             <h2 id="manageTitle" class="h-title">ثبت یا ویرایش عضو در بنه‌چه</h2>
-            <p id="manageSub" class="h-sub" style="margin:0;">عضو جدید اضافه کنید یا پیوند والدین/همسر یک عضو موجود را تکمیل نمایید.</p>
+            <p id="manageSub" class="h-sub" style="margin:0;">پیشنهاد افزودن یا ویرایش عضو ثبت کنید؛ پس از تأیید مدیر در شجره‌نامه اصلی برای همه نمایش داده می‌شود.</p>
           </div>
           <div class="seg">
             <button class="seg-btn active" id="btnFormAdd" onclick="setFormMode('add')">عضو جدید</button>
@@ -1189,7 +1189,7 @@
           vectorTitle: 'نمودار برداری مسیر خویشاوندی (وکتور نسبت‌یاب)',
           edges: { father: 'پدر', mother: 'مادر', child: 'فرزند', spouse: 'همسر ♥' },
           manageTitle: 'ثبت یا ویرایش عضو در بنه‌چه',
-          manageSub: 'عضو جدید اضافه کنید یا پیوند والدین/همسر یک عضو موجود را تکمیل نمایید.',
+          manageSub: 'پیشنهاد افزودن یا ویرایش عضو ثبت کنید؛ پس از تأیید مدیر در شجره‌نامه اصلی برای همه نمایش داده می‌شود.',
           formAdd: 'عضو جدید', formEdit: 'ویرایش عضو', editTarget: 'انتخاب عضو برای ویرایش',
           fName: 'نام و نام خانوادگی (بدون لقب)', fGender: 'جنسیت', male: 'مرد', female: 'زن',
           fTribe: 'طایفه', fOrigin: 'خاستگاه (نجار، پاوه، دله‌مرز...)', fFather: 'پدر', fMother: 'مادر',
@@ -2833,7 +2833,7 @@
         document.getElementById('personForm').reset();
       };
 
-      const DEFAULT_CLOUD_API_URL = '';
+      const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxwCfvgNZsZgB3Ho9alHXypAYnhjvP-0221LOlI_9d3y0UI0cUqeyzcHYRWOla-diat/exec';
       const CLOUD_URL_KEY = 'baneche_cloud_api_url';
       const CLOUD_HISTORY_KEY = 'baneche_cloud_history';
       const BANNED_HONORIFICS_CLIENT = ['مرحوم','مرحومه','شهید','شیخ','درویش','حاج','حاجیه','حاجی','خاتون','خاتو','دکتر','مهندس','استاد','ماموستا','کاک','سید','خالو','جناب','حضرت','آقای','خانم'];
@@ -2950,7 +2950,7 @@
           renderTribesTab();
           renderShamsaSection();
           renderKinship();
-          setCloudStatus(`همگام با کلود (${toFa(data.members.length)} عضو)`, true);
+          setCloudStatus(`همگام با کلود (${toFa(data.members.length)} عضو${data.pendingCount ? ' · ' + toFa(data.pendingCount) + ' در انتظار تأیید' : ''})`, true);
           const meta = document.getElementById('cloudSyncMeta');
           if (meta && data.updatedAt) meta.textContent = `آخرین همگام‌سازی: ${toFa(data.updatedAt)} · تغییرات برای همه دستگاه‌ها ماندگار است.`;
           if (showMessage) showToast(`همگام‌سازی انجام شد (${toFa(data.members.length)} عضو).`);
@@ -3079,9 +3079,9 @@
         const url = getCloudApiUrl();
         if (url) {
           try {
-            await sendCloudMutation({ action: isEdit ? 'update' : 'add', person: personObj, editorName });
+            const res = await sendCloudMutation({ action: isEdit ? 'update' : 'add', person: personObj, editorName });
             resetForm();
-            showToast(isEdit ? 'ویرایش در پایگاه داده مشترک ذخیره شد.' : 'عضو جدید در پایگاه داده مشترک ثبت شد.');
+            showToast((res && res.message) ? res.message : (isEdit ? 'پیشنهاد ویرایش برای تأیید مدیر ثبت شد.' : 'پیشنهاد عضو جدید برای تأیید مدیر ثبت شد.'));
           } catch (err) {
             showToast(err.message || 'خطا در ثبت روی کلود.');
           }
