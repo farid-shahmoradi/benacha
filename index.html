@@ -177,7 +177,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       padding-top: 4px;
       padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     }
@@ -1040,9 +1040,10 @@
     }
     .dtab-btn {
       border-radius: 999px;
-      padding: 7px 15px;
+      padding: 7px 12px;
       min-height: 36px;
-      font-size: 13.5px;
+      font-size: 13px;
+      white-space: nowrap;
       color: var(--ink-2);
       transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
@@ -1481,6 +1482,326 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+
+    /* ==========================================================================
+       NAJJAR VILLAGE EDITORIAL TAB (FARID DESIGN MASTER — HERITAGE MINIMALISM)
+       ========================================================================== */
+    @media (max-width: 859px) {
+      .bnav-btn { font-size: 10.5px; padding: 6px 1px; gap: 2px; }
+      .bnav-btn svg { width: 20px; height: 20px; }
+    }
+    .najjar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .najjar-hero {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px 22px;
+      box-shadow: 0 12px 30px -22px rgba(22, 24, 27, 0.22);
+      overflow: hidden;
+    }
+    .najjar-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(122, 28, 40, 0.15) 0%, #7A1C28 50%, rgba(180, 138, 78, 0.45) 100%);
+    }
+    .najjar-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7A1C28;
+      background: rgba(122, 28, 40, 0.065);
+      border: 1px solid rgba(122, 28, 40, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .najjar-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7A1C28;
+      flex-shrink: 0;
+    }
+    .najjar-title {
+      font-size: clamp(22px, 3vw, 29px);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .najjar-sub {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin: 0 0 18px;
+      line-height: 1.75;
+    }
+    .najjar-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .najjar-stat {
+      background: var(--surface-soft);
+      border: 1px solid rgba(31, 41, 55, 0.07);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+    .najjar-stat-lbl {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .najjar-stat-val {
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .najjar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .najjar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px -20px rgba(22, 24, 27, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .najjar-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .najjar-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .najjar-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(122, 28, 40, 0.07);
+      border: 1px solid rgba(122, 28, 40, 0.14);
+      color: #7A1C28;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .najjar-icon-badge svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .najjar-card-title {
+      font-size: 17px;
+      font-weight: 850;
+      color: var(--ink);
+      margin: 0;
+    }
+    .najjar-formula {
+      background: #FAF7F2;
+      border: 1px solid rgba(180, 138, 78, 0.32);
+      border-right: 3.5px solid #7A1C28;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+    .najjar-prose {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.95;
+      margin: 0;
+      text-align: justify;
+    }
+    .najjar-prose strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .najjar-callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      margin-top: auto;
+    }
+    .najjar-callout strong {
+      color: #7A1C28;
+      font-weight: 800;
+    }
+    .najjar-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .najjar-meta-chip {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .najjar-subsec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 4px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .najjar-subsec-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .najjar-tribes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .najjar-tribe-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      text-align: right;
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .najjar-tribe-tile:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      border-color: rgba(122, 28, 40, 0.35);
+      box-shadow: 0 8px 18px -12px rgba(22, 24, 27, 0.25);
+    }
+    .najjar-tribe-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .najjar-tribe-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .najjar-tribe-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .najjar-tribe-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      flex-shrink: 0;
+    }
+    .najjar-surnames-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .najjar-surname-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .najjar-surname-pill:hover {
+      background: rgba(122, 28, 40, 0.07);
+      border-color: rgba(122, 28, 40, 0.32);
+      color: #7A1C28;
+    }
+    .najjar-surname-cnt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-2);
+      background: #FFFFFF;
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .najjar-source-note {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      margin: 2px 0 0;
+    }
+    @media (max-width: 900px) {
+      .najjar-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .najjar-grid { grid-template-columns: 1fr; }
+      .najjar-tribes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .najjar-hero { padding: 20px 16px 18px; border-radius: 18px; }
+      .najjar-card { padding: 18px 16px; border-radius: 18px; }
+      .najjar-tribes-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1496,6 +1817,7 @@
         <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
         <button class="dtab-btn" data-tab="shamsa" onclick="switchTab('shamsa')" id="dtab-shamsa">شمسه</button>
         <button class="dtab-btn" data-tab="kinship" onclick="switchTab('kinship')" id="dtab-kinship">نسبت‌یاب</button>
+        <button class="dtab-btn" data-tab="najjar" onclick="switchTab('najjar')" id="dtab-najjar">روستای نجار</button>
         <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت و پشتیبان</button>
       </nav>
 
@@ -1659,6 +1981,90 @@
     </section>
 
     <!-- TAB 4: ADD / EDIT PERSON & BACKUPS -->
+        <!-- TAB 5: NAJJAR VILLAGE HERITAGE & SURNAMES -->
+    <section id="tab-najjar" class="hidden">
+      <div class="najjar-wrap">
+        <article class="najjar-hero">
+          <div class="najjar-eyebrow">
+            <span class="najjar-eyebrow-dot"></span>
+            <span id="najjarEyebrow">میراث جهانی یونسکو · منظر فرهنگی اورامانات</span>
+          </div>
+          <h2 class="najjar-title" id="najjarTitle">روستای نجار (نه‌جار)</h2>
+          <p class="najjar-sub" id="najjarSub">دهستان هولی، بخش مرکزی شهرستان پاوه، استان کرمانشاه — خاستگاه کهن طوایف و خاندان‌های بنه‌چه</p>
+          <div class="najjar-stats">
+            <div class="najjar-stat">
+              <div class="najjar-stat-lbl" id="najjarStatPopLbl">جمعیت (سرشماری ۱۳۹۵)</div>
+              <div class="najjar-stat-val" id="najjarStatPopVal">۲۹۰ نفر · ۶۵ خانوار</div>
+            </div>
+            <div class="najjar-stat">
+              <div class="najjar-stat-lbl" id="najjarStatDistLbl">فاصله تا شهر پاوه</div>
+              <div class="najjar-stat-val" id="najjarStatDistVal">۶٫۹ کم مستقیم (حدود ۱۲ کم جاده‌ای)</div>
+            </div>
+            <div class="najjar-stat">
+              <div class="najjar-stat-lbl" id="najjarStatLangLbl">زبان و گویش</div>
+              <div class="najjar-stat-val" id="najjarStatLangVal">جافی نجاری و هورامی</div>
+            </div>
+            <div class="najjar-stat">
+              <div class="najjar-stat-lbl" id="najjarStatCropLbl">محصولات شاخص</div>
+              <div class="najjar-stat-val" id="najjarStatCropVal">گردو، انار و توت</div>
+            </div>
+          </div>
+        </article>
+
+        <div class="najjar-grid">
+          <article class="najjar-card">
+            <div class="najjar-card-head">
+              <div class="najjar-card-title-wrap">
+                <span class="najjar-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+                <h3 class="najjar-card-title" id="najjarEtymTitle">ریشه نام «نجار» (نه‌جار)</h3>
+              </div>
+            </div>
+            <div class="najjar-formula" id="najjarEtymFormula">نه‌ی (نی) + جار (زار / محل رویش) ← نه‌ی‌جار ← نه‌جار (نیزار)</div>
+            <p class="najjar-prose" id="najjarEtymBody"></p>
+            <div class="najjar-callout" id="najjarEtymNote"></div>
+          </article>
+
+          <article class="najjar-card">
+            <div class="najjar-card-head">
+              <div class="najjar-card-title-wrap">
+                <span class="najjar-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 22s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="11" r="2.5"/></svg>
+                </span>
+                <h3 class="najjar-card-title" id="najjarAboutTitle">آشنایی کوتاه با روستای نجار</h3>
+              </div>
+            </div>
+            <p class="najjar-prose" id="najjarAboutP1"></p>
+            <p class="najjar-prose" id="najjarAboutP2"></p>
+            <div class="najjar-meta-row" id="najjarMetaRow"></div>
+          </article>
+        </div>
+
+        <article class="najjar-card">
+          <div class="najjar-card-head">
+            <div class="najjar-card-title-wrap">
+              <span class="najjar-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3 class="najjar-card-title" id="najjarFamTitle">فامیلی‌ها و خاندان‌های روستای نجار</h3>
+            </div>
+            <span class="najjar-meta-chip" id="najjarFamCountBadge"></span>
+          </div>
+          <p class="najjar-prose" id="najjarFamIntro"></p>
+
+          <div class="najjar-subsec-title" id="najjarCoreTribesLbl">طوایف اصلی ثبت‌شده در بنه‌چه</div>
+          <div class="najjar-tribes-grid" id="najjarTribesGrid"></div>
+
+          <div class="najjar-subsec-title" id="najjarOtherSurnamesLbl">دیگر نام‌های خانوادگی و خاندان‌های پیوندی</div>
+          <div class="najjar-surnames-wrap" id="najjarSurnamesWrap"></div>
+
+          <p class="najjar-source-note" id="najjarSourceNote"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 6: MANAGE / LIVE CLOUD SYNC / BACKUP -->
     <section id="tab-manage" class="hidden">
       <div class="panel">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
@@ -1829,6 +2235,10 @@
       <svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M4 19a4 4 0 0 1 6 0M14 19a4 4 0 0 1 6 0M10 12h4"/></svg>
       <span id="btab-kinship">نسبت‌یاب</span>
     </button>
+    <button class="bnav-btn" data-tab="najjar" onclick="switchTab('najjar')">
+      <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20L10.5 9l4 6 2.5-3.5L20 20"/><circle cx="16.5" cy="6.5" r="2"/></svg>
+      <span id="btab-najjar">نجار</span>
+    </button>
     <button class="bnav-btn" data-tab="manage" onclick="switchTab('manage')">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
       <span id="btab-manage">ثبت و پشتیبان</span>
@@ -1906,7 +2316,36 @@
       const I18N = {
         fa: {
           brandSub: 'بنه‌چه',
-          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', manage: 'ثبت و پشتیبان' },
+          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'روستای نجار', manage: 'ثبت و پشتیبان' },
+          tabsShort: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', manage: 'ثبت' },
+          najjar: {
+            eyebrow: 'میراث جهانی یونسکو · منظر فرهنگی اورامانات',
+            title: 'روستای نجار (نه‌جار)',
+            sub: 'دهستان هولی، بخش مرکزی شهرستان پاوه، استان کرمانشاه — خاستگاه کهن طوایف و خاندان‌های بنه‌چه',
+            statPopLbl: 'جمعیت (سرشماری ۱۳۹۵)',
+            statPopVal: '۲۹۰ نفر · ۶۵ خانوار',
+            statDistLbl: 'فاصله تا شهر پاوه',
+            statDistVal: '۶٫۹ کم مستقیم (حدود ۱۲ کم جاده‌ای)',
+            statLangLbl: 'زبان و گویش',
+            statLangVal: 'جافی نجاری و هورامی',
+            statCropLbl: 'محصولات شاخص',
+            statCropVal: 'گردو، انار و توت',
+            etymTitle: 'ریشه نام «نجار» (نه‌جار)',
+            etymFormula: 'نه‌ی (نی) + جار (زار / محل رویش)  ←  نه‌ی‌جار  ←  نه‌جار (نیزار)',
+            etymBody: 'به نقل اهالی و منابع محلی اورامانات، نام این روستا در اصل <strong>«نه‌ی‌جار» (نه‌جار)</strong> به معنای <strong>«نیزار» یا «محل رویش نی‌های فراوان»</strong> است. در زبان کردی، پسوند «جار» هم‌ارز پسوند مکانی «زار» در فارسی است (همچون گه‌نم‌جار و سه‌وزه‌جار) و وجود چشمه‌ها و آب فراوان در دره نجار، بستر رویش نیزار در این آبادی بوده است.',
+            etymNote: '<strong>نکته ادبی:</strong> هم‌شکلی «نه‌جار» در نگارش فارسی با واژه عربی «نجّار» (چوب‌تراش) گاه باعث برداشت اشتباه می‌شود؛ حال آنکه شاعران بزرگ اورامان از جمله <strong>ماموستا مولوی تاوگوزی</strong> در شعر نامدار خود خطاب به ملا عبدالرحیم نجاری («ته‌خته‌ی مۆبه‌ت تاش، نه‌جار دڵته‌نگ») از همین جناس لطیف میان نام روستا و درودگری بهره برده‌اند.',
+            aboutTitle: 'آشنایی کوتاه با روستای نجار',
+            aboutP1: 'روستای کوهستانی و باغ‌محور نجار در دامنه کوهستان شاهو و بخش اورامانات لهون قرار دارد و به‌واسطه بافت اصیل، باغ‌های پلکانی سرسبز و آیین‌های کهن، در محدوده <strong>منظر فرهنگی اورامانات (ثبت جهانی یونسکو)</strong> جای گرفته است. معیشت اصلی اهالی بر باغداری (به‌ویژه گردو، انار و توت)، دامداری و صنایع دستی استوار است و نزدیکی به سراب هولی، سد داریان و وجود اقامتگاه بوم‌گردی پیران، آن را به یکی از روستاهای شاخص پاوه بدل کرده است.',
+            aboutP2: 'در سده سیزدهم هجری، نجار آبادی کوچکی با حدود ۱۰ تا ۱۲ خانوار باغدار بود. با استقرار <strong>شمس‌العارفین شیخ محمدعزیز نجاری (۱۲۳۲–۱۳۲۲ هـ.ق)</strong> در سرچشمه روستا و بنیان‌گذاری <strong>تکیه قادریه طالبانی نجار</strong> — و تداوم آن در نسل‌های بعدی (شیخ محمد، شیخ عبدالقادر نجاری ملقب به بی‌عنوان، باباشیخ و حاج ماموستا شیخ محمد قادری نجاری) در کنار <strong>دارالعلوم اسلامی نجار (مدرسه علوم دینی شمس‌العارفین)</strong> — این روستا به یکی از کانون‌های برجسته معنوی، علمی و مهمان‌نوازی اورامانات تبدیل شد.',
+            metaChips: ['مختصات: ۳۵٫۱۰° شمالی، ۴۶٫۳۳° شرقی', 'همسایگان: ملاندره، کمادره، دریور، نوریاب و داریان', 'بوم‌گردی پیران و تکیه شمس‌العارفین'],
+            famTitle: 'فامیلی‌ها و خاندان‌های روستای نجار',
+            famBadge: '{n} عضو ثبت‌شده در بنه‌چه',
+            famIntro: 'خاندان‌های نجار در طول نسل‌ها با پیوندهای خویشاوندی و وصلت‌های درونی به هم گره خورده‌اند. روی هر طایفه بزنید تا شجره آن را در «شجره کل» ببینید، یا روی هر نام خانوادگی کلیک کنید تا اعضای آن را جست‌وجو کنید.',
+            coreTribesLbl: 'طوایف اصلی ثبت‌شده در بنه‌چه (۸ شاخه)',
+            otherSurnamesLbl: 'دیگر نام‌های خانوادگی و خاندان‌های پیوندی در شجره',
+            memberUnit: 'نفر',
+            sourceNote: 'منابع: مرکز آمار ایران (سرشماری ۱۳۹۵)، دائرةالمعارف هورامان (ابراهیم شمس)، خبرگزاری کردپرس و پایگاه زنده شجره‌نامه بنه‌چه.'
+          },
           homeTitle: 'بنه‌چه',
           homeSub: 'جست‌وجوی نام...',
           searchPh: 'جست‌وجوی نام...',
@@ -1980,6 +2419,8 @@
           toastSaved: 'اطلاعات با موفقیت در بنه‌چه ذخیره شد.',
           toastReset: 'داده‌ها به نسخه استاندارد بازنشانی شد.',
           toastLongPress: 'برای ذخیره در گالری، انگشت را روی تصویر نگه دارید.',
+          toastDownloaded: 'تصویر JPG با موفقیت دانلود شد.',
+          toastExportErr: 'خطا در آماده‌سازی تصویر؛ لطفاً دوباره تلاش کنید.',
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معاذی',
@@ -2039,7 +2480,36 @@
         },
         ckb: {
           brandSub: 'شەجەرەنامەی هەشت هۆزی هەورامان',
-          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'گوندی نەجار', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          najjar: {
+            eyebrow: 'میراتی جیهانیی یوونسکۆ · دیمەنی کولتووریی هەورامان',
+            title: 'گوندی نەجار (نجار)',
+            sub: 'دەهستانی هۆلی، بەشی ناوەندیی شاری پاوە، پارێزگای کرماشان — زێدی دێرینی هۆز و بنەماڵەکانی بنەچە',
+            statPopLbl: 'دانیشتووان (سەرژمێری ١٣٩٥)',
+            statPopVal: '٢٩٠ کەس · ٦٥ خێزان',
+            statDistLbl: 'مەودا تا شاری پاوە',
+            statDistVal: '٦٫٩ کم ڕاستەوخۆ (نزیک ١٢ کم ڕێگا)',
+            statLangLbl: 'زمان و زاراوە',
+            statLangVal: 'جافیی نەجاری و هەورامی',
+            statCropLbl: 'بەرهەمە سەرەکییەکان',
+            statCropVal: 'گوێز، هەنار و توو',
+            etymTitle: 'ڕەچەڵەکی ناوی «نەجار»',
+            etymFormula: 'نەی (قامیش/نەی) + جار (زار / شوێنی ڕوان)  ←  نەیجار  ←  نەجار (نەیزاڕ)',
+            etymBody: 'بە گوتەی خەڵکی ناوچەکە و سەرچاوە خۆماڵییەکانی هەورامان، ناوی ئەم گوندە لە بنەڕەتدا <strong>«نەیجار» (نەجار)</strong> بووە بە واتای <strong>«نەیزاڕ» یان شوێنی ڕوانی نەی و قامیشی زۆر</strong>. لە زمانی کوردیدا پاشگری «جار» هاوتای «زار»ە (وەک گەنمجار و سەوزەجار) و کانیاو و ئاوی زۆری دۆڵی نەجار بووەتە هۆی ئەم ناونانە.',
+            etymNote: '<strong>تێبینیی ئەدەبی:</strong> هاوشێوەیی «نەجار» لەگەڵ وشەی «نەججار» (دارتاش) هەندێک جار دەبێتە هۆی هەڵە تێگەیشتن؛ بەڵام شاعیرانی گەورەی هەورامان وەک <strong>مامۆستا مەولەوی تاوگۆزی</strong> لە هۆنراوە بەناوبانگەکەیدا بۆ مەلا عەبدولڕەحیم نەجاری («تەختەی مۆبەت تاش، نەجار دڵتەنگ») جوانترین جیناسی لە نێوان ناوی گوندەکە و دارتاشیدا دروست کردووە.',
+            aboutTitle: 'ناساندنی کورتی گوندی نەجار',
+            aboutP1: 'گوندی شاخاوی و باخداری نەجار لە داوێنی چیای شاهۆ و لە هەورامانی لهۆن هەڵکەوتووە و بەهۆی پێکهاتە ڕەسەنەکەی، باخە پەلکانییە سەوزەکان و نەریتە دێرینەکانی، لە چوارچێوەی <strong>دیمەنی کولتووریی هەورامان (میراتی جیهانیی یوونسکۆ)</strong> تۆمار کراوە. بژێویی سەرەکیی خەڵک لەسەر باخداری (گوێز، هەنار و توو)، ئاژەڵداری و کاری دەستییە و نزیکیی لە سەراوی هۆلی، بەنداوی داریان و بوونی میوانخانەی بۆمگەردیی پیران تایبەتمەندییەکی دیاری پێ بەخشیوە.',
+            aboutP2: 'لە سەدەی سێزدەی کۆچیدا نەجار ئاوایییەکی بچووک بوو بە نزیکەی ١٠ بۆ ١٢ خێزانی باخدار. دوای نیشتەجێبوونی <strong>شەمسولعارفین شێخ محەممەدعەزیز نەجاری (١٢٣٢–١٣٢٢ ک.م)</strong> لە سەرچاوەی گوند و دامەزراندنی <strong>تەکیەی قادریی تاڵەبانیی نەجار</strong> — و بەردەوامیی لە نەوەکانی دواتردا (شێخ محەممەد، شێخ عەبدولقادر نەجاری ناسراو بە بێ‌ناونیشان، باباشێخ و حاجی مامۆستا شێخ محەممەد قادری نەجاری) لە پاڵ <strong>دارولعلوومی ئیسلامیی نەجار (قوتابخانەی شەمسولعارفین)</strong> — نەجار بووە یەکێک لە ناوەندە دیارە عیرفانی، زانستی و میواندۆستەکانی هەورامان.',
+            metaChips: ['پۆتان: ٣٥٫١٠° باکوور، ٤٦٫٣٣° ڕۆژهەڵات', 'دراوسێکان: مەلاندەرە، کەمادەرە، درێوەر، نۆریاو و داریان', 'بۆمگەردیی پیران و تەکیەی شەمسولعارفین'],
+            famTitle: 'نازناو و بنەماڵەکانی گوندی نەجار',
+            famBadge: '{n} ئەندامی تۆمارکراو لە بنەچە',
+            famIntro: 'بنەماڵەکانی نەجار بە درێژایی نەوەکان بە خزمایەتی و هاوسەرگیری پێکەوە بەستراونەتەوە. کرتە لەسەر هەر هۆزێک بکە بۆ بینینی شەجەرەکەی، یان لەسەر هەر نازناوێک بۆ گەڕان بەدوای ئەندامەکانیدا.',
+            coreTribesLbl: 'هۆزە سەرەکییە تۆمارکراوەکان لە بنەچە (٨ لق)',
+            otherSurnamesLbl: 'نازناو و بنەماڵە پەیوەندیدارەکانی تر لە شەجەرەدا',
+            memberUnit: 'کەس',
+            sourceNote: 'سەرچاوەکان: ناوەندی ئاماری ئێران (سەرژمێری ١٣٩٥)، دائیرەتولمەعاریفی هەورامان (ئیبراهیم شەمس)، ئاژانسی کوردپرێس و بنکەدراوەی زیندووی بنەچە.'
+          },
           homeTitle: 'بنەچە — شەجەرەنامەی هەشت هۆزی هەورامان، پاوە و نەجار',
           homeSub: 'بەدوای ناوی کەسێکدا بگەڕێ یان یەکێک لە هەشت هۆزەکە هەڵبژێرە بۆ بینینی دار یان شەمسە.',
           searchPh: 'گەڕان بەدوای ناودا...',
@@ -2113,6 +2583,8 @@
           toastSaved: 'زانیارییەکان بە سەرکەوتوویی پاشەکەوت کران.',
           toastReset: 'داتاکان گەڕێندرانەوە بۆ وەشانی سەرەکی.',
           toastLongPress: 'بۆ پاشەکەوت لە گالەری، پەنجە لەسەر وێنەکە ڕابگرە.',
+          toastDownloaded: 'وێنەی JPG بە سەرکەوتوویی داگیرا.',
+          toastExportErr: 'هەڵە لە دروستکردنی وێنەدا؛ تکایە دووبارە هەوڵ بدەوە.',
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
@@ -2172,7 +2644,36 @@
         },
         hac: {
           brandSub: 'شەجەرەنامەو هەشت هۆزاو هۆرامانی',
-          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'دەگاو نەجاری', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزێ', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          najjar: {
+            eyebrow: 'میراثوو جیهانیی یوونسکۆی · دیمەنوو فەرهەنگیی هەورامانی',
+            title: 'دەگاو نەجاری (نجار)',
+            sub: 'دەهستانوو هۆلی، بەشوو ناوەندیی شاروو پاوەی، پارێزگاو کرماشانی — زێدوو کۆنوو هۆزەکاو بنەچەی',
+            statPopLbl: 'حەشیمەت (سەرژمێری ١٣٩٥)',
+            statPopVal: '٢٩٠ نەفەرێ · ٦٥ خانەوارێ',
+            statDistLbl: 'مەودا تا پاوەی',
+            statDistVal: '٦٫٩ کم ڕاستەوخۆ (نزیکوو ١٢ کم ڕا)',
+            statLangLbl: 'زوان و شێوەزار',
+            statLangVal: 'جافیی نەجاری و هۆرامی',
+            statCropLbl: 'بەرهەمێ دیارێ',
+            statCropVal: 'وەزی، هەنارێ و تووێ',
+            etymTitle: 'ڕیشەو نامێ «نەجاری»',
+            etymFormula: 'نەی (قامیش/نەی) + جار (زار / یاگێ ڕوای)  ←  نەیجار  ←  نەجار (نەیزاڕ)',
+            etymBody: 'بە وتەو خەڵکوو دەگێ و سەرچاوە خۆماڵییەکاو هەورامانی، نامێ ئێ دەگێ جە بنەڕەتنە <strong>«نەیجار» (نەجار)</strong> بیێنە بە مانەو <strong>«نەیزاڕ» یا یاگێ ڕوای نەی فرەی</strong>. جە زوانوو کوردی و هۆرامینە پاشگروو «جار» هاوتاو «زار»یەن (چوون گەنمجار و سەوزەجار) و هانێ و ئاوی فرێ دۆڵوو نەجاری هۆکاروو ئێ نامنیایە بیێنێ.',
+            etymNote: '<strong>تێبینیی ئەدەبی:</strong> هاوشێوەیی «نەجار»ی چەنی «نەججار»ی (دارتاش) جار جار بۆ بە هۆکاروو هەڵە فامای؛ بەڵام شاعیرە گەورەکێ هەورامانی چوون <strong>مامۆسا مەولەوی تاوگۆزی</strong> جە شێعرە بەنامبانگەکەشەنە پەی مەلا عەبدولڕەحیم نەجاری («تەختەی مۆبەت تاش، نەجار دڵتەنگ») جوانتەرین جیناسش میانوو نامێ دەگێ و دارتاشینە ئاوردەن.',
+            aboutTitle: 'ئەشناسی کورتوو دەگاو نەجاری',
+            aboutP1: 'دەگاو کۆهستانی و باخداروو نەجاری جە دامانوو کۆو شاهۆی و هەورامانوو لهۆنینە هەنە و بەهۆو پێکهاتە ڕەسەنەکەیش، باخە پەلکانییە سەوزەکاش و نەریتە کۆنەکاش، جە چوارچێوەو <strong>دیمەنوو فەرهەنگیی هەورامانی (میراثوو جیهانیی یوونسکۆی)</strong> تۆمار کریانە. ژیوای سەرەکیی خەڵکەکەیش سەروو باخداری (وەزی، هەنارێ و تووێ)، ئاژەڵداری و دەستکارینە و نزیکی جە سەراوو هۆلی، بەنداو داریانی و بومگەردیی پیرانی تایبەتمەندییەکی دیارش پێ بەخشان.',
+            aboutP2: 'جە سەدەو سێزدەی کۆچینە نەجار دەگێوە وردێ بێ بە نزیکوو ١٠ تا ١٢ خانەوارێ باخدارێ. دماو نیشتەجێبیەی <strong>شەمسولعارفین شێخ محەممەدعەزیز نەجاری (١٢٣٢–١٣٢٢ ک.م)</strong> جە سەرچەمەو دەگێنە و دامەزرنای <strong>تەکیەو قادریی تاڵەبانیی نەجاری</strong> — و بەردەوامیی جە نەوەکاو دماینە (شێخ محەممەد، شێخ عەبدولقادر نەجاری ناسیا بە بێ‌ناونیشان، باباشێخ و حاجی مامۆسا شێخ محەممەد قادری نەجاری) چەنی <strong>دارولعلووموو ئیسلامیی نەجاری (حوجرەو شەمسولعارفینی)</strong> — ئێ دەگێ بی بە یۆ جە ناوەندە دیارە عیرفانی، زانستی و میواندۆستەکاو هەورامانی.',
+            metaChips: ['پۆتان: ٣٥٫١٠° سەرین، ٤٦٫٣٣° وەرکەوت', 'هامساکێ: مەلاندەرە، کەمادەرە، درێوەر، نۆریاو و داریان', 'بومگەردیی پیرانی و تەکیەو شەمسولعارفینی'],
+            famTitle: 'فامیلی و بنەماڵەکێ دەگاو نەجاری',
+            famBadge: '{n} نەفەرێ تۆمارکریای جە بنەچەنە',
+            famIntro: 'بنەماڵەکێ نەجاری بە درێژایی نەوەکا بە خزمایەتی و هامسەرگیری پێوەرە بەسیاینێ. سەروو هەر هۆزێوە بدە تا شەجەرەکەیش جە «شەجەرەو گشتی»نە بوینی، یا سەروو هەر فامیلیێوە بدە پەی گێڵای ئەندامەکاش.',
+            coreTribesLbl: 'هۆزە سەرەکییە تۆمارکریاکێ جە بنەچەنە (٨ لقێ)',
+            otherSurnamesLbl: 'فامیلی و بنەماڵە پەیوەندیدارەکێ تەرێ جە شەجەرەنە',
+            memberUnit: 'نەفەر',
+            sourceNote: 'سەرچاوەکێ: ناوەندوو ئاماروو ئێرانی (سەرژمێری ١٣٩٥)، دائیرەتولمەعاریفوو هەورامانی (ئیبراهیم شەمس)، کوردپرێس و بنکەدراوەو زیندووی بنەچەی.'
+          },
           homeTitle: 'بنەچە — شەجەرەنامەو هەشت هۆزاو هۆرامانی، پاوەی و نەجاری',
           homeSub: 'پەی نامێ کەسێ گێڵە یان یۆ جە هەشت هۆزەکا هۆرچنە پەی دییەو دارێ یان شەمسەی.',
           searchPh: 'گێڵای پەی نامێ...',
@@ -2246,6 +2747,8 @@
           toastSaved: 'زانیاریێ بە سەرکەوتەیی تۆمار کریێ.',
           toastReset: 'داتاکێ گێڵنریێوە پەی وەشانو سەرەکی.',
           toastLongPress: 'پەی پاشەکەوتی جە گالەرینە، ئەنگوس سەرو وێنەکەی بگرە.',
+          toastDownloaded: 'وێنەو JPG بە سەرکەوتوویی داگیریا.',
+          toastExportErr: 'هەڵە جە دروستکەردەی وێنەینە؛ تکایە دووبارە هەوڵ بدە.',
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
@@ -2305,7 +2808,36 @@
         },
         jaf: {
           brandSub: 'شەجەرەنامەی هەشت تایفەی نەجار و هەورامان',
-          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
+          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'ئاوایی نەجار', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'تایفەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          najjar: {
+            eyebrow: 'میراتی جیهانیی یوونسکۆ · مەنزەری فەرهەنگیی هەورامانات',
+            title: 'ئاوایی نەجار (نجار)',
+            sub: 'دەهستانی هۆلی، بەخشی مەرکەزیی پاوە، ئوستانی کرماشان — شوێن و زێدی دێرینی تایفە و بنەماڵەکانی بنەچە',
+            statPopLbl: 'جەمعییەت (سەرژمێری ١٣٩٥)',
+            statPopVal: '٢٩٠ نەفەر · ٦٥ خانەوار',
+            statDistLbl: 'مەودا تا پاوە',
+            statDistVal: '٦٫٩ کم ڕاستەوخۆ (نزیک ١٢ کم جادە)',
+            statLangLbl: 'زاراوە و گۆیشت',
+            statLangVal: 'جافیی نەجاری و هەورامی',
+            statCropLbl: 'مەحسوولی سەرەکی',
+            statCropVal: 'گوێز، هەنار و توو',
+            etymTitle: 'ڕیشەی ناوی «نەجار»',
+            etymFormula: 'نەی (قامیش/نەی) + جار (زار / شوێنی ڕوان)  ←  نەیجار  ←  نەجار (نەیزاڕ)',
+            etymBody: 'بە قسەی خەڵکی ئاوایی و سەرچاوە مەحەللییەکانی هەورامانات، ناوی نەجار لە بنەڕەتدا <strong>«نەیجار» (نەجار)</strong> بووە بە مانای <strong>«نەیزاڕ» یان شوێنی نەی و قامیشی زۆر</strong>. لە کوردیدا پاشگری «جار» هەمان «زار»ی فارسییە (وەک گەنمجار و سەوزەجار) و کانی و ئاوی زۆری دۆڵی نەجار وای کردووە نەیزاڕی لێ بڕوێت.',
+            etymNote: '<strong>نووکتەی ئەدەبی:</strong> چوونکە «نەجار» لە نووسینی فارسیدا وەک «نجّار» (دارتاش) دەنووسرێت، هەندێ کەس بە هەڵە تێی دەگەن؛ کەچی شاعیرە گەورەکانی هەورامان وەک <strong>مامۆستا مەولەوی تاوگۆزی</strong> لە شێعرە مەشهوورەکەیدا بۆ مەلا عەبدولڕەحیم نەجاری («تەختەی مۆبەت تاش، نەجار دڵتەنگ») بە جوانی ئەم جیناسەی نێوان ناوی ئاوایی و دارتاشیی بەکار هێناوە.',
+            aboutTitle: 'ناسینی کورتی ئاوایی نەجار',
+            aboutP1: 'ئاوایی کوێستانی و باخداری نەجار لە دامێنی شاهۆ و لە هەورامانی لهۆندایە و بەهۆی بافتە ئەسڵییەکەی، باخە پەلکانییە سەوزەکان و ڕەسم و ئایینە کۆنەکانی، لە ناو <strong>مەنزەری فەرهەنگیی هەورامانات (تۆماری جیهانیی یوونسکۆ)</strong> جێی گرتووە. کار و بژێویی خەڵکەکەی زیاتر باخداری (گوێز، هەنار و توو)، ئاژەڵداری و کاری دەستییە و نزیکیی لە سەراوی هۆلی، سەدی داریان و بۆمگەردیی پیران تایبەتمەندییەکی خۆشی پێ داوە.',
+            aboutP2: 'لە سەدەی سێزدەی قەمەریدا نەجار ئاوایییەکی بچووک بوو بە نزیک ١٠ بۆ ١٢ خانەواری باخدار. دوای هاتن و نیشتەجێبوونی <strong>شەمسولعارفین شێخ محەممەدعەزیز نەجاری (١٢٣٢–١٣٢٢ ک.م)</strong> لە سەرچاوەی نەجار و دروستکردنی <strong>تەکیەی قادریی تاڵەبانیی نەجار</strong> — و بەردەوامیی لە نەوەکانی دواتردا (شێخ محەممەد، شێخ عەبدولقادر نەجاری ناسراو بە بێ‌عینوان، باباشێخ و حاجی مامۆستا شێخ محەممەد قادری نەجاری) لە پاڵ <strong>دارولعلوومی ئیسلامیی نەجار (مەدرەسەی شەمسولعارفین)</strong> — نەجار بووە یەکێک لە مەرکەزە دیارە مەعنەوی، عیلمی و میواندۆستەکانی هەورامانات.',
+            metaChips: ['مۆختەسات: ٣٥٫١٠° شیمالی، ٤٦٫٣٣° شەرقی', 'دراوسێکان: مەلاندەرە، کەمادەرە، درێوەر، نۆریاو و داریان', 'بۆمگەردیی پیران و تەکیەی شەمسولعارفین'],
+            famTitle: 'فامیلی و بنەماڵەکانی ئاوایی نەجار',
+            famBadge: '{n} نەفەری تۆمارکراو لە بنەچە',
+            famIntro: 'بنەماڵەکانی نەجار بە درێژایی نەوەکان بە خزمایەتی و ژن و ژنخوازی پێکەوە گرێ دراون. لەسەر هەر تایفەیەک بدە تا شەجەرەکەی لە «شەجەرەی گشتی» ببینی، یان لەسەر هەر فامیلییەک بدە بۆ گەڕانی ئەندامەکانی.',
+            coreTribesLbl: 'تایفە ئەسڵییە تۆمارکراوەکان لە بنەچە (٨ شاخە)',
+            otherSurnamesLbl: 'فامیلی و بنەماڵە پەیوەندیدارەکانی تر لە شەجەرەدا',
+            memberUnit: 'نەفەر',
+            sourceNote: 'سەرچاوەکان: مەرکەزی ئاماری ئێران (سەرژمێری ١٣٩٥)، دائیرەتولمەعاریفی هەورامان (ئیبراهیم شەمس)، کوردپرێس و دەیتابەیسی زیندووی بنەچە.'
+          },
           homeTitle: 'بنەچە — شەجەرەنامەی هەشت تایفەی نەجار، پاوە و هەورامان',
           homeSub: 'لەدوای ناوی کەسێک بگەڕە یان یەکێک لە هەشت تایفەکە هەڵبژێرە بۆ بینینی درەخت یان شەمسە.',
           searchPh: 'گەڕیان لەدوای ناو...',
@@ -2379,6 +2911,8 @@
           toastSaved: 'زانیارییەکان بە سەرکەوتوویی پاشەکەوت کریان.',
           toastReset: 'داتاکان گەڕێندرانەوە بۆ وەشانی سەرەکی.',
           toastLongPress: 'بۆ پاشەکەوت لە گالەری، پەنجە لەسەر وێنەکە ڕابگرە.',
+          toastDownloaded: 'عەکسی JPG بە سەرکەوتوویی دانلۆد کرا.',
+          toastExportErr: 'هەڵە لە دروستکردنی عەکسەکەدا؛ تکایە دیسان تێکۆشە.',
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
@@ -2462,7 +2996,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v24';
+      const STORAGE_KEY = 'baneche_db_v25';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -2544,9 +3078,9 @@
         const t = T();
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
         if (document.getElementById('brandSub')) document.getElementById('brandSub').textContent = t.brandSub;
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'manage'].forEach(k => {
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'manage'].forEach(k => {
           document.getElementById(`dtab-${k}`).textContent = t.tabs[k];
-          document.getElementById(`btab-${k}`).textContent = t.tabs[k];
+          document.getElementById(`btab-${k}`).textContent = (t.tabsShort && t.tabsShort[k]) || t.tabs[k];
         });
 
         if (document.getElementById('homeTitle')) document.getElementById('homeTitle').textContent = t.homeTitle;
@@ -3951,23 +4485,44 @@
         ctx.restore();
       }
 
+      function triggerDirectDownload(blob, dataUrl, filename) {
+        try {
+          const url = (typeof URL !== 'undefined' && URL.createObjectURL) ? URL.createObjectURL(blob) : dataUrl;
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) a.parentNode.removeChild(a);
+            if (url !== dataUrl && URL.revokeObjectURL) URL.revokeObjectURL(url);
+          }, 4000);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isTouchMobileDevice() {
+        return typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+      }
+
       function openExportPreviewDataUrl(dataUrl, filename, title) {
         const blob = dataUrlToBlob(dataUrl);
         state.lastExport = { dataUrl, blob, filename, title };
-        document.getElementById('exportModalTitle').textContent = title;
-        document.getElementById('exportPreviewImg').src = dataUrl;
-        const dlLink = document.getElementById('btnDirectDownload');
-        dlLink.href = dataUrl;
-        dlLink.download = filename;
-        document.getElementById('exportBackdrop').classList.remove('hidden');
-        document.getElementById('exportModal').classList.remove('hidden');
-        try {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = filename;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (e) {}
+        const downloaded = triggerDirectDownload(blob, dataUrl, filename);
+        if (isTouchMobileDevice() || !downloaded) {
+          document.getElementById('exportModalTitle').textContent = title;
+          document.getElementById('exportPreviewImg').src = dataUrl;
+          const dlLink = document.getElementById('btnDirectDownload');
+          dlLink.href = dataUrl;
+          dlLink.download = filename;
+          document.getElementById('exportBackdrop').classList.remove('hidden');
+          document.getElementById('exportModal').classList.remove('hidden');
+        } else {
+          showToast(T().toastDownloaded || 'تصویر JPG با موفقیت دانلود شد.');
+        }
       }
 
       function openExportPreview(canvas, filename, title) {
@@ -3976,32 +4531,29 @@
           const blob = dataUrlToBlob(dataUrl);
           state.lastExport = { dataUrl, blob, filename, title };
 
-          document.getElementById('exportModalTitle').textContent = title;
-          document.getElementById('exportPreviewImg').src = dataUrl;
-          const dlLink = document.getElementById('btnDirectDownload');
-          dlLink.href = dataUrl;
-          dlLink.download = filename;
-
-          document.getElementById('exportBackdrop').classList.remove('hidden');
-          document.getElementById('exportModal').classList.remove('hidden');
-
-          // Immediate 1-click download trigger
-          try {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = filename;
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 4000);
-          } catch (e) {}
+          // Immediate 1-click direct download on desktop & supported browsers
+          const downloaded = triggerDirectDownload(blob, dataUrl, filename);
+          if (isTouchMobileDevice() || !downloaded) {
+            document.getElementById('exportModalTitle').textContent = title;
+            document.getElementById('exportPreviewImg').src = dataUrl;
+            const dlLink = document.getElementById('btnDirectDownload');
+            dlLink.href = dataUrl;
+            dlLink.download = filename;
+            document.getElementById('exportBackdrop').classList.remove('hidden');
+            document.getElementById('exportModal').classList.remove('hidden');
+          } else {
+            showToast(T().toastDownloaded || 'تصویر JPG با موفقیت دانلود شد.');
+          }
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error('Export image error:', err);
+          showToast(T().toastExportErr || 'خطا در آماده‌سازی تصویر.');
         }
       }
 
       window.exportTreeJPG = async function () {
         try {
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
-          const map = byId();
+          const map = byId(), t = T();
           const ego = map.get(state.focusId) || state.people[0];
           if (!ego) return;
 
@@ -4155,7 +4707,7 @@
                 ctx.fillText(nm, x + CW / 2, y + 72);
 
                 // Tribe + status
-                const sub = tribeName(it.p.tribe) + (it.p.status === 'deceased' ? ' · درگذشته' : '');
+                const sub = tribeName(it.p.tribe) + (it.p.status === 'deceased' ? ` · ${t.deceased}` : '');
                 ctx.fillStyle = col;
                 ctx.font = '700 19px Vazirmatn, Tahoma, sans-serif';
                 ctx.fillText(sub, x + CW / 2, y + 108);
@@ -4191,7 +4743,7 @@
 
           openExportPreview(canvas, `baneche-tree-${ego.id}.jpg`, `نمودار درختی ${ego.name}`);
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error(err); showToast(T().toastExportErr || 'خطا در آماده‌سازی تصویر.');
         }
       };
 
@@ -4298,7 +4850,7 @@
 
           openExportPreview(canvas, `baneche-shamseh-${root.id}.jpg`, T().shamsaOf(root.name));
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error(err); showToast(T().toastExportErr || 'خطا در آماده‌سازی تصویر.');
         }
       };
 
@@ -4359,7 +4911,7 @@
 
           openExportPreview(canvas, `baneche-kinship-${a.id}-${b.id}.jpg`, t.kinTitle);
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error(err); showToast(T().toastExportErr || 'خطا در آماده‌سازی تصویر.');
         }
       };
 
@@ -4367,7 +4919,7 @@
         try {
           openExportPreviewDataUrl(BANECHE_LOGO_DATA_URL, 'baneche-logo.jpg', T().saveLogo);
         } catch (err) {
-          showToast(T().toastLongPress);
+          console.error(err); showToast(T().toastExportErr || 'خطا در آماده‌سازی تصویر.');
         }
       };
 
@@ -4707,6 +5259,7 @@
           populateFormSelects();
           renderTribesTab();
           if (state.tab === 'atlas') renderAtlasTab();
+        renderNajjarTab();
           renderShamsaSection();
           renderKinship();
           setCloudStatus(T().cloudSynced(toFa(data.members.length), data.pendingCount ? toFa(data.pendingCount) : ''), true);
@@ -5063,14 +5616,119 @@
         else if (tg === 'kinB') { state.kinB = id; renderKinship(); }
       };
 
+      function extractNajjarSurnames() {
+        const coreWords = new Set(['قادری', 'مرادی', 'معاذی', 'شاهمرادی', 'رستمی', 'احمدی', 'محمدمرادی', 'کابلی']);
+        const skipWords = new Set(['نجار', 'پاوه', 'پدر', 'مادر', 'همسر', 'دختر', 'پسر', 'آقا', 'حاج', 'شیخ', 'درویش', 'خاتون', 'بیگ', 'خان', 'میرزا']);
+        const counts = {};
+        (state.people || []).forEach(p => {
+          if (p.isPlaceholder || !p.name) return;
+          const clean = String(p.name).replace(/\([^)]*\)/g, '').trim();
+          const parts = clean.split(/\s+/).filter(Boolean);
+          if (parts.length < 2) return;
+          let fam = parts[parts.length - 1];
+          if (fam === 'نجار' && parts.length >= 3) fam = parts[parts.length - 2];
+          if (fam === 'نوریاب' && parts.length >= 3) fam = parts[parts.length - 2];
+          if (!fam || fam.length < 3 || coreWords.has(fam) || skipWords.has(fam)) return;
+          counts[fam] = (counts[fam] || 0) + 1;
+        });
+        return Object.entries(counts)
+          .filter(([, c]) => c >= 2)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fa'));
+      }
+
+      function renderNajjarTab() {
+        const t = T();
+        const nj = t.najjar;
+        if (!nj || !document.getElementById('tab-najjar')) return;
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+
+        setTxt('najjarEyebrow', nj.eyebrow);
+        setTxt('najjarTitle', nj.title);
+        setTxt('najjarSub', nj.sub);
+        setTxt('najjarStatPopLbl', nj.statPopLbl);
+        setTxt('najjarStatPopVal', nj.statPopVal);
+        setTxt('najjarStatDistLbl', nj.statDistLbl);
+        setTxt('najjarStatDistVal', nj.statDistVal);
+        setTxt('najjarStatLangLbl', nj.statLangLbl);
+        setTxt('najjarStatLangVal', nj.statLangVal);
+        setTxt('najjarStatCropLbl', nj.statCropLbl);
+        setTxt('najjarStatCropVal', nj.statCropVal);
+
+        setTxt('najjarEtymTitle', nj.etymTitle);
+        setTxt('najjarEtymFormula', nj.etymFormula);
+        setHtml('najjarEtymBody', nj.etymBody);
+        setHtml('najjarEtymNote', nj.etymNote);
+
+        setTxt('najjarAboutTitle', nj.aboutTitle);
+        setHtml('najjarAboutP1', nj.aboutP1);
+        setHtml('najjarAboutP2', nj.aboutP2);
+        const metaRow = document.getElementById('najjarMetaRow');
+        if (metaRow) {
+          metaRow.innerHTML = nj.metaChips.map(c => `<span class="najjar-meta-chip">${escSvg(c)}</span>`).join('');
+        }
+
+        const activePeople = (state.people || []).filter(p => !p.isPlaceholder);
+        setTxt('najjarFamTitle', nj.famTitle);
+        setTxt('najjarFamCountBadge', nj.famBadge.replace('{n}', toFa(activePeople.length)));
+        setTxt('najjarFamIntro', nj.famIntro);
+        setTxt('najjarCoreTribesLbl', nj.coreTribesLbl);
+        setTxt('najjarOtherSurnamesLbl', nj.otherSurnamesLbl);
+        setTxt('najjarSourceNote', nj.sourceNote);
+
+        const tribesGrid = document.getElementById('najjarTribesGrid');
+        if (tribesGrid) {
+          tribesGrid.innerHTML = TRIBES.map(tr => {
+            const cnt = activePeople.filter(p => p.tribe === tr.id).length;
+            const trName = tribeName(tr.id);
+            return `<button type="button" class="najjar-tribe-tile" onclick="openTribeFromNajjar('${tr.id}')">
+              <span class="najjar-tribe-main">
+                <span class="najjar-tribe-dot" style="background:${tr.color};"></span>
+                <span class="najjar-tribe-name">${escSvg(trName)}</span>
+              </span>
+              <span class="najjar-tribe-count">${toFa(cnt)} ${escSvg(nj.memberUnit)}</span>
+            </button>`;
+          }).join('');
+        }
+
+        const surnamesWrap = document.getElementById('najjarSurnamesWrap');
+        if (surnamesWrap) {
+          const surnames = extractNajjarSurnames();
+          surnamesWrap.innerHTML = surnames.map(([fam, cnt]) => {
+            const safeFam = escSvg(fam);
+            const jsFam = fam.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `<button type="button" class="najjar-surname-pill" onclick="searchSurnameFromNajjar('${jsFam}')">
+              <span>${safeFam}</span>
+              <span class="najjar-surname-cnt">${toFa(cnt)}</span>
+            </button>`;
+          }).join('');
+        }
+      }
+
+      window.openTribeFromNajjar = function (tid) {
+        state.atlasTribe = tid;
+        switchTab('atlas');
+      };
+
+      window.searchSurnameFromNajjar = function (surname) {
+        switchTab('tribes');
+        const inp = document.getElementById('globalSearch');
+        if (inp) {
+          inp.value = surname;
+          onGlobalSearch(surname);
+          inp.focus();
+        }
+      };
+
       window.switchTab = function (tab) {
         state.tab = tab;
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
         document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         if (tab === 'tribes') renderTribesTab();
         if (tab === 'atlas') renderAtlasTab();
         if (tab === 'shamsa') renderShamsaSection();
         if (tab === 'kinship') renderKinship();
+        if (tab === 'najjar') renderNajjarTab();
         if (tab === 'manage') populateFormSelects();
         window.scrollTo(0, 0);
       };
