@@ -962,6 +962,409 @@
     #exportBackdrop, #personBackdrop { z-index: 12000 !important; }
     #exportModal, #personSheet, #pickerModal { z-index: 12010 !important; }
     #toast { z-index: 13000 !important; }
+  
+    /* === BANECHE HERITAGE MINIMALISM DESIGN SYSTEM v14 === */
+    :root {
+      --bg: #F6F2EA;
+      --surface: #FFFDF9;
+      --surface-soft: #EFEAE0;
+      --surface-elev: #FFFFFF;
+      --border: rgba(44, 37, 30, 0.10);
+      --border-strong: rgba(44, 37, 30, 0.19);
+      --ink: #1D1B18;
+      --ink-2: #5A534B;
+      --muted: #7C746B;
+      --accent: #7A1C28;
+      --accent-hover: #641520;
+      --accent-soft: #FAF0F1;
+      --accent-border: rgba(122, 28, 40, 0.22);
+      --bronze: #9C7A4C;
+      --bronze-soft: rgba(156, 122, 76, 0.14);
+      --shadow-xs: 0 1px 2px rgba(29, 25, 20, 0.04);
+      --shadow-sm: 0 2px 6px rgba(29, 25, 20, 0.045), 0 8px 22px -10px rgba(42, 31, 22, 0.09);
+      --shadow-md: 0 4px 12px rgba(29, 25, 20, 0.06), 0 16px 36px -14px rgba(42, 31, 22, 0.14);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bespoke Hawrami Archival Heritage Background Texture (Ultra-light inline SVG, <700 bytes) */
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 88% 0%, rgba(122, 28, 40, 0.055), transparent 65%),
+        radial-gradient(ellipse 65% 42% at 10% 8%, rgba(156, 122, 76, 0.075), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%237A1C28' stroke-opacity='0.038' stroke-width='0.8'%3E%3Cpath d='M24 4 L44 24 L24 44 L4 24 Z'/%3E%3Cpath d='M24 14 L34 24 L24 34 L14 24 Z' stroke='%239C7A4C' stroke-opacity='0.06'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='1.1' fill='%239C7A4C' fill-opacity='0.09'/%3E%3Ccircle cx='0' cy='0' r='1' fill='%237A1C28' fill-opacity='0.05'/%3E%3Ccircle cx='48' cy='0' r='1' fill='%237A1C28' fill-opacity='0.05'/%3E%3Ccircle cx='0' cy='48' r='1' fill='%237A1C28' fill-opacity='0.05'/%3E%3Ccircle cx='48' cy='48' r='1' fill='%237A1C28' fill-opacity='0.05'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+
+    /* Frosted Archival Glass Top Header */
+    .top-header {
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 24px -16px rgba(29, 25, 20, 0.14);
+    }
+    .header-inner { padding: 8px 18px; }
+    .brand-btn { transition: opacity 0.2s var(--ease); }
+    .brand-btn:hover { opacity: 0.88; }
+    .brand-logo-svg {
+      border-radius: 50%;
+      box-shadow: 0 0 0 1.5px rgba(156, 122, 76, 0.35), 0 4px 12px -4px rgba(122, 28, 40, 0.22);
+      background: #FFFDF9;
+    }
+    .brand-title { letter-spacing: -0.02em; color: var(--ink); }
+    .brand-sub { color: var(--muted); font-weight: 600; }
+
+    /* Refined Desktop Pill Navigation */
+    .desktop-tabs {
+      background: rgba(239, 234, 224, 0.7);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .dtab-btn {
+      border-radius: 999px;
+      padding: 7px 15px;
+      min-height: 36px;
+      font-size: 13.5px;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .dtab-btn:hover { background: rgba(255, 253, 249, 0.75); color: var(--ink); }
+    .dtab-btn.active {
+      background: #FFFFFF;
+      color: var(--accent);
+      border-color: rgba(122, 28, 40, 0.16);
+      box-shadow: 0 2px 8px -2px rgba(122, 28, 40, 0.14), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Sleek Language Switcher */
+    .lang-seg {
+      background: rgba(239, 234, 224, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn { border-radius: 999px; padding: 5px 11px; min-height: 32px; font-size: 12.5px; }
+    .lang-btn.active {
+      background: linear-gradient(180deg, #861F2D 0%, #6D1723 100%);
+      color: #FFFDF9;
+      box-shadow: 0 2px 6px -1px rgba(122, 28, 40, 0.35);
+    }
+
+    /* Frosted Mobile Bottom Navigation */
+    .bottom-nav {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px -12px rgba(29, 25, 20, 0.12);
+    }
+    .bnav-btn { position: relative; transition: color 0.18s var(--ease); }
+    .bnav-btn.active { color: var(--accent); }
+    .bnav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 24px;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+
+    /* Museum-Grade Editorial Panels & Hero */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-minimal-panel {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.97) 0%, rgba(250, 246, 239, 0.96) 100%);
+      border: 1px solid rgba(156, 122, 76, 0.24);
+      box-shadow: 0 2px 8px rgba(29, 25, 20, 0.04), 0 18px 40px -22px rgba(122, 28, 40, 0.16);
+    }
+    .hero-minimal-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(156, 122, 76, 0.09), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(122, 28, 40, 0.06), transparent 42%);
+    }
+    .hero-minimal-panel::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 24px;
+      left: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(156, 122, 76, 0.45), rgba(122, 28, 40, 0.55), rgba(156, 122, 76, 0.45), transparent);
+      pointer-events: none;
+    }
+    .hero-logo-wrap { position: relative; z-index: 1; }
+    .hero-logo-img {
+      border-radius: 50%;
+      padding: 4px;
+      background: #FFFDF9;
+      border: 1.5px solid rgba(156, 122, 76, 0.42);
+      box-shadow: 0 0 0 6px rgba(156, 122, 76, 0.08), 0 12px 28px -10px rgba(122, 28, 40, 0.28);
+      transition: transform 0.35s var(--ease);
+    }
+    .hero-logo-img:hover { transform: scale(1.03); }
+    .hero-search-wrap { position: relative; z-index: 2; }
+    .hero-search-wrap .input {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(44, 37, 30, 0.14);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 15px;
+      box-shadow: 0 4px 16px -6px rgba(29, 25, 20, 0.10);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .hero-search-wrap .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(122, 28, 40, 0.11), 0 8px 22px -8px rgba(122, 28, 40, 0.16);
+      outline: none;
+    }
+
+    /* Tactile Refined Buttons & Inputs */
+    .btn {
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    .btn:hover {
+      background: #FAF7F2;
+      border-color: rgba(44, 37, 30, 0.28);
+      box-shadow: 0 4px 12px -4px rgba(29, 25, 20, 0.12);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, #861F2D 0%, #6E1723 100%);
+      border-color: #641520;
+      color: #FFFDF9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px -4px rgba(122, 28, 40, 0.42);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #942332 0%, #761926 100%);
+      border-color: #5C131D;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px -6px rgba(122, 28, 40, 0.48);
+    }
+    .btn-dark {
+      background: linear-gradient(180deg, #2C2925 0%, #1C1A17 100%);
+      border-color: #161412;
+      color: #FFFDF9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px -4px rgba(28, 26, 23, 0.34);
+    }
+    .btn-dark:hover {
+      background: linear-gradient(180deg, #38342F 0%, #23201D 100%);
+      border-color: #1C1A17;
+    }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-soft:hover {
+      background: #F7E3E6;
+      border-color: rgba(122, 28, 40, 0.34);
+    }
+    .input {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 28, 40, 0.12);
+    }
+
+    /* Refined Tribe Cards (Minimal Architectural Elegance) */
+    .tribes-grid { gap: 14px; }
+    .tribe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right-width: 4px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .tribe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(44, 37, 30, 0.16);
+    }
+    .tribe-card-name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .tribe-card-origin { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 11px;
+    }
+
+    /* Shamseh, Tree & Atlas Heirloom Gallery Stages */
+    .rep-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-xs);
+      transition: all 0.18s var(--ease);
+    }
+    .rep-chip:hover {
+      border-color: rgba(122, 28, 40, 0.35);
+      background: #FFFDF9;
+      transform: translateY(-1px);
+    }
+    .rep-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(122, 28, 40, 0.10);
+    }
+    .toolbar {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .seg {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .seg-btn { border-radius: 9px; transition: all 0.18s var(--ease); }
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--accent);
+      box-shadow: 0 2px 6px -2px rgba(29, 25, 20, 0.14);
+    }
+
+    .wheel-stage, .tree-stage {
+      background-color: #FFFDF9;
+      background-image: radial-gradient(rgba(156, 122, 76, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 1px solid rgba(156, 122, 76, 0.22);
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 5px rgba(246, 242, 234, 0.65), var(--shadow-sm);
+    }
+    .tree-card, .ftree-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px -3px rgba(29, 25, 20, 0.08);
+      transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .tree-card:hover, .ftree-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -10px rgba(29, 25, 20, 0.18);
+      border-color: rgba(122, 28, 40, 0.35);
+    }
+
+    /* Grand Pan-Tribe Atlas Architectural Stage */
+    .atlas-hero {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF6EE 100%);
+      border: 1px solid rgba(156, 122, 76, 0.24);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .atlas-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: all 0.18s var(--ease);
+    }
+    .atlas-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .atlas-chip.active {
+      background: linear-gradient(180deg, #861F2D 0%, #6D1723 100%);
+      color: #FFFDF9;
+      border-color: #641520;
+      box-shadow: 0 4px 12px -4px rgba(122, 28, 40, 0.42);
+    }
+    .atlas-viewport, .ftree-viewport {
+      background-color: #FCF9F2;
+      background-image: radial-gradient(rgba(156, 122, 76, 0.20) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid rgba(156, 122, 76, 0.24);
+      border-radius: 20px;
+      box-shadow: inset 0 2px 10px rgba(42, 31, 22, 0.04), var(--shadow-sm);
+    }
+    .atlas-fs-bar {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(156, 122, 76, 0.28);
+      box-shadow: 0 12px 32px -10px rgba(29, 25, 20, 0.22);
+    }
+    .atlas-crown {
+      background: linear-gradient(135deg, #7A1C28 0%, #5B121C 100%);
+      border: 1.5px solid rgba(228, 194, 161, 0.42);
+      box-shadow: 0 12px 28px -10px rgba(91, 18, 28, 0.48);
+    }
+
+    /* Kinship, Search Dropdown, Modals & Sheets */
+    .search-dd {
+      background: #FFFDF9;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .search-row:hover { background: var(--accent-soft); }
+    .kin-hero, .picker-card, .vector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .backdrop {
+      background: rgba(24, 20, 17, 0.44);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .modal-box, .sheet {
+      background: #FFFDF9;
+      border: 1px solid rgba(156, 122, 76, 0.24);
+      box-shadow: 0 24px 60px -16px rgba(20, 16, 12, 0.34);
+    }
+    .sheet-head {
+      background: rgba(250, 246, 239, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .toast {
+      background: rgba(28, 25, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(228, 194, 161, 0.24);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Subtle Custom Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 116, 107, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(122, 28, 40, 0.42); }
+    /* === END BANECHE DESIGN SYSTEM v14 === */
+
   </style>
 </head>
 <body>
@@ -1706,7 +2109,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v13';
+      const STORAGE_KEY = 'baneche_db_v14';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
