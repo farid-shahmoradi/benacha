@@ -1954,6 +1954,8 @@
         document.getElementById('btnModeSimple').classList.toggle('active', isSimple);
         const btnTree = document.getElementById('btnModeTree');
         if (btnTree) btnTree.classList.toggle('active', isTree);
+        const btnSave = document.getElementById('btnSaveShamseh');
+        if (btnSave) btnSave.textContent = isTree ? (state.lang === 'ku' ? 'داگرتنی وێنەی درەختی (JPG)' : 'دانلود عکس درختی (JPG)') : T().saveShamseh;
         document.querySelectorAll('.depth-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === state.depth));
         document.getElementById('wheelWrap').classList.toggle('hidden', !isWheel);
         document.getElementById('simpleWrap').classList.toggle('hidden', !isSimple);
@@ -2394,7 +2396,205 @@
         }
       }
 
+      window.exportTreeJPG = async function () {
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          const map = byId();
+          const ego = map.get(state.focusId) || state.people[0];
+          if (!ego) return;
+
+          const maxAncGen = state.depth || 5;
+          const layers = [];
+          let frontier = [{ p: ego, role: '' }];
+          for (let g = 1; g <= maxAncGen; g++) {
+            const next = [], seen = new Set();
+            frontier.forEach(item => {
+              if (item.p.fatherId && map.get(item.p.fatherId) && !seen.has(item.p.fatherId)) {
+                seen.add(item.p.fatherId);
+                next.push({ p: map.get(item.p.fatherId), role: g === 1 ? 'پدر' : (g === 2 ? 'پدربزرگ' : `نسل ${toFa(g)} بالا`) });
+              }
+              if (item.p.motherId && map.get(item.p.motherId) && !seen.has(item.p.motherId)) {
+                seen.add(item.p.motherId);
+                next.push({ p: map.get(item.p.motherId), role: g === 1 ? 'مادر' : (g === 2 ? 'مادربزرگ' : `نسل ${toFa(g)} بالا`) });
+              }
+            });
+            if (!next.length) break;
+            layers.unshift({
+              label: g === 1 ? 'والدین' : (g === 2 ? 'پدربزرگ و مادربزرگ' : `اجداد نسل ${toFa(g)}`),
+              items: next.map(it => ({ p: it.p, role: it.role, isEgo: false }))
+            });
+            frontier = next;
+          }
+
+          const spouses = getSpouses(ego, map);
+          const egoRow = [{ p: ego, role: 'فرد منتخب', isEgo: true }]
+            .concat(spouses.map(sp => ({ p: sp, role: 'همسر', isEgo: false })));
+          layers.push({ label: spouses.length ? 'فرد منتخب و همسر' : 'فرد منتخب', items: egoRow, isPair: true });
+
+          const kids = getChildren(ego.id);
+          if (kids.length) {
+            layers.push({
+              label: `فرزندان (${toFa(kids.length)})`,
+              items: kids.map(k => ({ p: k, role: k.gender === 'F' ? 'دختر' : 'پسر', isEgo: false }))
+            });
+          }
+          const grandKids = [], seenGk = new Set();
+          kids.forEach(k => getChildren(k.id).forEach(gk => {
+            if (!seenGk.has(gk.id)) { seenGk.add(gk.id); grandKids.push(gk); }
+          }));
+          if (grandKids.length) {
+            layers.push({
+              label: `نوادگان (${toFa(grandKids.length)})`,
+              items: grandKids.map(gk => ({ p: gk, role: 'نوه', isEgo: false }))
+            });
+          }
+
+          const MAX_PER_ROW = 6;
+          const CW = 280, CH = 132, GX = 24, GY = 22;
+          const LBL_H = 44, CONN_H = 46, PAD_X = 110;
+          const maxCols = Math.max(3, ...layers.map(l => Math.min(l.items.length, MAX_PER_ROW)));
+          const W = Math.max(1800, maxCols * CW + (maxCols - 1) * GX + PAD_X * 2);
+
+          const HEADER_H = 330, FOOTER_H = 110;
+          let bodyH = 0;
+          layers.forEach((l, idx) => {
+            const subRows = Math.ceil(l.items.length / MAX_PER_ROW);
+            bodyH += LBL_H + subRows * CH + (subRows - 1) * GY + (idx < layers.length - 1 ? CONN_H : 0);
+          });
+          const H = Math.max(1200, HEADER_H + bodyH + FOOTER_H);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          function roundRect(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+          }
+
+          // Background & outer frame
+          ctx.fillStyle = '#F8F7F4'; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = '#E5E0D8'; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W - 84, H - 84);
+
+          // Header + Logo
+          const logoImg = await loadBanecheLogoImage();
+          drawBanecheLogoCanvas(ctx, W - 320, 68, 220, logoImg);
+          ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#1E2022'; ctx.font = '900 58px Vazirmatn, Tahoma, sans-serif';
+          ctx.fillText(`نمودار درختی ${ego.name}`, W - 360, 165);
+          ctx.fillStyle = '#5A5E63'; ctx.font = '700 32px Vazirmatn, Tahoma, sans-serif';
+          ctx.fillText(`${tribeName(ego.tribe)} · تا ${toFa(maxAncGen)} پشت · ${T().brandSub}`, W - 360, 224);
+
+          // Divider
+          ctx.strokeStyle = '#E5E0D8'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(90, 295); ctx.lineTo(W - 90, 295); ctx.stroke();
+
+          // Draw layers
+          let y = HEADER_H;
+          layers.forEach((layer, idx) => {
+            // Layer pill label
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = '800 26px Vazirmatn, Tahoma, sans-serif';
+            const lw = Math.max(180, ctx.measureText(layer.label).width + 52);
+            roundRect(W / 2 - lw / 2, y, lw, 38, 19);
+            ctx.fillStyle = '#EFECE5'; ctx.fill();
+            ctx.fillStyle = '#5C554E';
+            ctx.fillText(layer.label, W / 2, y + 20);
+            y += LBL_H;
+
+            const subRows = Math.ceil(layer.items.length / MAX_PER_ROW);
+            for (let r = 0; r < subRows; r++) {
+              const rowItems = layer.items.slice(r * MAX_PER_ROW, (r + 1) * MAX_PER_ROW);
+              const totalW = rowItems.length * CW + (rowItems.length - 1) * GX;
+              let x = (W - totalW) / 2;
+              rowItems.forEach((it, ci) => {
+                const col = tribeColor(it.p.tribe);
+                // Card shadow + box
+                ctx.save();
+                roundRect(x, y, CW, CH, 18);
+                ctx.fillStyle = it.isEgo ? '#FDF2F4' : '#FFFFFF';
+                ctx.fill();
+                ctx.strokeStyle = it.isEgo ? '#7A1C28' : '#E5E0D8';
+                ctx.lineWidth = it.isEgo ? 4 : 2.5;
+                ctx.stroke();
+
+                // Top tribe color bar
+                ctx.save();
+                roundRect(x, y, CW, CH, 18);
+                ctx.clip();
+                ctx.fillStyle = col;
+                ctx.fillRect(x, y, CW, 10);
+                ctx.restore();
+
+                // Role
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillStyle = it.isEgo ? '#7A1C28' : '#7A746C';
+                ctx.font = '700 20px Vazirmatn, Tahoma, sans-serif';
+                ctx.fillText(it.role, x + CW / 2, y + 34);
+
+                // Name (fit width cleanly)
+                const nm = String(it.p.name || '');
+                let fs = 27;
+                ctx.font = `900 ${fs}px Vazirmatn, Tahoma, sans-serif`;
+                while (fs > 17 && ctx.measureText(nm).width > CW - 28) {
+                  fs -= 2;
+                  ctx.font = `900 ${fs}px Vazirmatn, Tahoma, sans-serif`;
+                }
+                ctx.fillStyle = '#1E2022';
+                ctx.fillText(nm, x + CW / 2, y + 72);
+
+                // Tribe + status
+                const sub = tribeName(it.p.tribe) + (it.p.status === 'deceased' ? ' · درگذشته' : '');
+                ctx.fillStyle = col;
+                ctx.font = '700 19px Vazirmatn, Tahoma, sans-serif';
+                ctx.fillText(sub, x + CW / 2, y + 108);
+                ctx.restore();
+
+                // Horizontal connector for spouse pair
+                if (layer.isPair && ci < rowItems.length - 1) {
+                  ctx.strokeStyle = '#7A1C28'; ctx.lineWidth = 4;
+                  ctx.beginPath();
+                  ctx.moveTo(x + CW, y + CH / 2);
+                  ctx.lineTo(x + CW + GX, y + CH / 2);
+                  ctx.stroke();
+                }
+                x += CW + GX;
+              });
+              y += CH + (r < subRows - 1 ? GY : 0);
+            }
+
+            if (idx < layers.length - 1) {
+              ctx.strokeStyle = '#CEC7BC'; ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(W / 2, y + 4);
+              ctx.lineTo(W / 2, y + CONN_H - 4);
+              ctx.stroke();
+              y += CONN_H;
+            }
+          });
+
+          // Footer
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#8C857B'; ctx.font = '700 24px Vazirmatn, Tahoma, sans-serif';
+          ctx.fillText('شجره‌نامه بنه‌چه · farid-shahmoradi.github.io/benacha', W / 2, H - 62);
+
+          openExportPreview(canvas, `baneche-tree-${ego.id}.jpg`, `نمودار درختی ${ego.name}`);
+        } catch (err) {
+          showToast(T().toastLongPress);
+        }
+      };
+
       window.exportShamsehJPG = async function () {
+        if (state.viewMode === 'tree') return window.exportTreeJPG();
         try {
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
           const W = 2400, H = 2750;
