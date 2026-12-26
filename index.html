@@ -1459,6 +1459,28 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(22, 24, 27, 0.42); }
     /* === END BANECHE DESIGN SYSTEM v18 === */
 
+
+    /* === v23 Pre-Launch Golden Master Craft & Accessibility Polish === */
+    html { scroll-behavior: smooth; text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
+    button, a, select, input { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
+    .btn:active:not(:disabled), .seg-btn:active, .lang-btn:active { transform: scale(0.985); }
+    .panel, .tribe-card, .vector-card { scroll-margin-top: 84px; }
+    @media (max-width: 640px) {
+      .btn, .seg-btn { min-height: 40px; }
+      .btn-sm { min-height: 36px; }
+      .lang-seg { max-width: calc(100vw - 68px); gap: 2px; padding: 2px; }
+      .lang-btn { padding: 4px 7.5px; min-height: 30px; font-size: 11px; }
+      .kin-hero { padding: 16px 14px; }
+      .picker-card { padding: 12px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -1654,15 +1676,15 @@
         <form id="tribeForm" class="hidden" onsubmit="saveTribeForm(event)" style="margin-bottom:8px;">
           <div class="form-grid">
             <div class="field">
-              <label for="tNewName">نام طایفه جدید</label>
+              <label for="tNewName" id="lblTNewName">نام طایفه جدید</label>
               <input id="tNewName" class="input" type="text" placeholder="مثلاً: ولدبیگی، ابراهیمی..." required />
             </div>
             <div class="field">
-              <label for="tNewOrigin">خاستگاه (روستا یا شهر)</label>
+              <label for="tNewOrigin" id="lblTNewOrigin">خاستگاه (روستا یا شهر)</label>
               <input id="tNewOrigin" class="input" type="text" placeholder="مثلاً: نجار، پاوه، دله‌مرز..." />
             </div>
             <div class="field">
-              <label for="tNewColor">رنگ اختصاصی طایفه</label>
+              <label for="tNewColor" id="lblTNewColor">رنگ اختصاصی طایفه</label>
               <select id="tNewColor" class="input">
                 <option value="#2E6F40">سبز زمردی</option>
                 <option value="#1D4E89">آبی لاجوردی</option>
@@ -1673,13 +1695,13 @@
               </select>
             </div>
             <div class="field">
-              <label for="tNewEditor">نام ثبت‌کننده (اختیاری)</label>
+              <label for="tNewEditor" id="lblTNewEditor">نام ثبت‌کننده (اختیاری)</label>
               <input id="tNewEditor" class="input" type="text" placeholder="مثلاً: فرید شاهمرادی" />
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-            <button type="submit" class="btn btn-primary">ثبت پیشنهاد طایفه جدید</button>
-            <button type="button" class="btn" onclick="document.getElementById('tribeForm').reset()">پاک کردن</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitTribe">ثبت پیشنهاد طایفه جدید</button>
+            <button type="button" class="btn" id="btnResetTribe" onclick="document.getElementById('tribeForm').reset()">پاک کردن</button>
           </div>
         </form>
 
@@ -1756,16 +1778,16 @@
       <div class="panel" id="cloudHistoryPanel">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
           <div>
-            <h3 class="h-title" style="font-size:17px;margin:0;">تاریخچه تغییرات و برگشت</h3>
+            <h3 class="h-title" id="histTitle" style="font-size:17px;margin:0;">تاریخچه تغییرات و برگشت</h3>
             <p id="cloudSyncMeta" class="h-sub" style="margin:3px 0 0;font-size:13px;">تغییرات معتبر روی گوگل شیت ذخیره و برای همه دستگاه‌ها همگام می‌شود.</p>
           </div>
           <button type="button" class="btn btn-sm" onclick="syncFromCloud(true)" id="btnSyncNow">به‌روزرسانی از کلود</button>
         </div>
         <details style="margin-bottom:12px;">
-          <summary style="cursor:pointer;font-size:13px;color:var(--muted);">تنظیم آدرس وب‌اپ Google Apps Script</summary>
+          <summary id="cloudSettingsSummary" style="cursor:pointer;font-size:13px;color:var(--muted);">تنظیم آدرس وب‌اپ Google Apps Script</summary>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
             <input id="cloudApiUrlInput" class="input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
-            <button type="button" class="btn btn-sm btn-primary" onclick="saveCloudApiUrl()">اتصال و همگام‌سازی</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnConnectSync" onclick="saveCloudApiUrl()">اتصال و همگام‌سازی</button>
           </div>
         </details>
         <div id="historyListWrap" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;">
@@ -1967,6 +1989,36 @@
             mohammadmoradi: 'محمدمرادی',
             ahmadi: 'احمدی', rostami: 'رستمی'
           },
+          childOf: (n) => `فرزند ${n}`,
+          childOfBoth: (f, m) => `فرزند ${f} و ${m}`,
+          spouseOf: (s) => `همسر ${s}`,
+          notInListOpt: '➕ در لیست نیست — تایپ نام جدید...',
+          noSearchMatch: 'هیچ عضوی با این مشخصات پیدا نشد.',
+          btnDeletePerson: 'حذف عضو',
+          fEditorNameLbl: 'نام ثبت‌کننده (اختیاری)',
+          tNewNameLbl: 'نام طایفه جدید', tNewOriginLbl: 'خاستگاه (روستا یا شهر)',
+          tNewColorLbl: 'رنگ اختصاصی طایفه', tNewEditorLbl: 'نام ثبت‌کننده (اختیاری)',
+          btnSubmitTribe: 'ثبت پیشنهاد طایفه جدید', btnResetTribe: 'پاک کردن',
+          histTitle: 'تاریخچه تغییرات و برگشت',
+          histSub: 'تغییرات معتبر روی گوگل شیت ذخیره و برای همه دستگاه‌ها همگام می‌شود.',
+          btnSyncNow: 'به‌روزرسانی از کلود',
+          cloudSettingsSummary: 'تنظیم آدرس وب‌اپ Google Apps Script',
+          btnConnectSync: 'اتصال و همگام‌سازی',
+          histEmpty: 'هنوز تغییری در تاریخچه ثبت نشده است.',
+          histEditorPrefix: 'ثبت‌کننده',
+          btnRollback: 'برگرداندن',
+          actAdd: 'افزودن', actUpdate: 'ویرایش', actDelete: 'حذف', actRollback: 'برگشت', actAddTribe: 'طایفه جدید',
+          cloudOffline: 'آفلاین (داده محلی)',
+          cloudSyncing: 'در حال همگام‌سازی...',
+          cloudSaving: 'در حال ذخیره روی کلود...',
+          cloudOfflineCache: 'آفلاین — نسخه کش‌شده فعال است',
+          cloudErrSave: 'خطا در ذخیره کلود',
+          cloudSynced: (n, p) => `همگام با کلود (${n} عضو${p ? ' · ' + p + ' در انتظار تأیید' : ''})`,
+          cloudUpdatedMeta: (ts) => `آخرین همگام‌سازی: ${ts} · تغییرات برای همه دستگاه‌ها ماندگار است.`,
+          expPreparing: 'در حال آماده‌سازی تصویر باکیفیت...',
+          expError: 'خطا در تولید تصویر',
+          tribeTreeTitle: (name) => `درخت کامل طایفه ${name}`,
+          treeChartTitle: (name) => `نمودار درختی ${name}`,
           rel: {
             same: 'یک شخص واحد', husband: 'شوهر', wife: 'همسر', son: 'پسر', daughter: 'دختر',
             father: 'پدر', mother: 'مادر', gf: 'پدربزرگ', gm: 'مادربزرگ', gc: 'نوه',
@@ -2070,6 +2122,36 @@
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
+          childOf: (n) => `منداڵی ${n}`,
+          childOfBoth: (f, m) => `منداڵی ${f} و ${m}`,
+          spouseOf: (s) => `هاوسەری ${s}`,
+          notInListOpt: '➕ لە لیستەکەدا نییە — ناوی نوێ بنووسە...',
+          noSearchMatch: 'هیچ ئەندامێک بەم تایبەتمەندییە نەدۆزرایەوە.',
+          btnDeletePerson: 'سڕینەوەی ئەندام',
+          fEditorNameLbl: 'ناوی تۆمارکەر (ئارەزوومەندانە)',
+          tNewNameLbl: 'ناوی هۆزی نوێ', tNewOriginLbl: 'شوێن (گوند یان شار)',
+          tNewColorLbl: 'ڕەنگی تایبەتی هۆز', tNewEditorLbl: 'ناوی تۆمارکەر (ئارەزوومەندانە)',
+          btnSubmitTribe: 'ناردنی پێشنیاری هۆزی نوێ', btnResetTribe: 'سڕینەوە',
+          histTitle: 'مێژووی گۆڕانکارییەکان و گەڕاندنەوە',
+          histSub: 'گۆڕانکارییە پەسەندکراوەکان لە گووگڵ شیت پاشەکەوت دەکرێن و بۆ هەموو ئامێرەکان هاوکات دەبن.',
+          btnSyncNow: 'نوێکردنەوە لە کلاود',
+          cloudSettingsSummary: 'ڕێکخستنی ناونیشانی وێبئەپی Google Apps Script',
+          btnConnectSync: 'بەستنەوە و هاوکاتکردن',
+          histEmpty: 'هێشتا هیچ گۆڕانکارییەک لە مێژوودا تۆمار نەکراوە.',
+          histEditorPrefix: 'تۆمارکەر',
+          btnRollback: 'گەڕاندنەوە',
+          actAdd: 'زیادکردن', actUpdate: 'دەستکاری', actDelete: 'سڕینەوە', actRollback: 'گەڕاندنەوە', actAddTribe: 'هۆزی نوێ',
+          cloudOffline: 'ئۆفلاین (داتای ناوخۆیی)',
+          cloudSyncing: 'لە حاڵی هاوکاتکردندا...',
+          cloudSaving: 'لە حاڵی پاشەکەوتکردن لە کلاود...',
+          cloudOfflineCache: 'ئۆفلاین — وەشانی کاشکراو چالاکە',
+          cloudErrSave: 'هەڵە لە پاشەکەوتکردنی کلاود',
+          cloudSynced: (n, p) => `هاوکات لەگەڵ کلاود (${n} ئەندام${p ? ' · ' + p + ' چاوەڕوانی پەسەند' : ''})`,
+          cloudUpdatedMeta: (ts) => `دوایین هاوکاتکردن: ${ts} · گۆڕانکارییەکان بۆ هەموو ئامێرەکان دەمێننەوە.`,
+          expPreparing: 'لە حاڵی ئامادەکردنی وێنەی کوالیتی بەرز...',
+          expError: 'هەڵە لە دروستکردنی وێنە',
+          tribeTreeTitle: (name) => `درەختی تەواوی هۆزی ${name}`,
+          treeChartTitle: (name) => `نەخشەی درەختی ${name}`,
           rel: {
             same: 'هەمان کەسە', husband: 'مێرد', wife: 'ژن', son: 'کوڕ', daughter: 'کچ',
             father: 'باوک', mother: 'دایک', gf: 'باپیرە', gm: 'داپیرە', gc: 'نەوە',
@@ -2173,6 +2255,36 @@
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
+          childOf: (n) => `زاڕۆڵەو ${n}`,
+          childOfBoth: (f, m) => `زاڕۆڵەو ${f} و ${m}`,
+          spouseOf: (s) => `هامسەرو ${s}`,
+          notInListOpt: '➕ چە لیستەنە نیا — نامێ تازێ بنویسە...',
+          noSearchMatch: 'هیچ ئەندامێوە بە ئێ نیشانانە نەئێزیاوە.',
+          btnDeletePerson: 'سڕیەیۆ ئەندامی',
+          fEditorNameLbl: 'نامێ تۆمارکەری (ئارەزوومەندانە)',
+          tNewNameLbl: 'نامێ هۆزە تازەی', tNewOriginLbl: 'یاگێ (دەگا یان شار)',
+          tNewColorLbl: 'ڕەنگو تایبەتو هۆزی', tNewEditorLbl: 'نامێ تۆمارکەری (ئارەزوومەندانە)',
+          btnSubmitTribe: 'تۆمارو پێشنیارو هۆزە تازەی', btnResetTribe: 'پاککەردەیۆ',
+          histTitle: 'تاریچەو فاڕیایەکان و گێڵنایۆ',
+          histSub: 'فاڕیایە پەسەندکریایەکێ چە گووگڵ شیتەنە هۆرگیریان و پەی گردو ئامێرەکان هاموەختێ بانێ.',
+          btnSyncNow: 'تازەکەردەیۆ جە کلاودی',
+          cloudSettingsSummary: 'ڕێکوستەی ناونیشانو وێبئەپو Google Apps Script',
+          btnConnectSync: 'بەستەیۆ و هاموەختکەردەی',
+          histEmpty: 'هەڵای هیچ فاڕیایێوە چە تاریچەنە تۆمار نەکریا.',
+          histEditorPrefix: 'تۆمارکەر',
+          btnRollback: 'گێڵنایۆ',
+          actAdd: 'زیادکەردەی', actUpdate: 'دەسکاری', actDelete: 'سڕیەیۆ', actRollback: 'گێڵنایۆ', actAddTribe: 'هۆزو تازە',
+          cloudOffline: 'ئۆفلاین (داتای ناوخۆیی)',
+          cloudSyncing: 'خەریکو هاموەختکەردەی...',
+          cloudSaving: 'خەریکو هۆرگێرتەی چە کلاودەنە...',
+          cloudOfflineCache: 'ئۆفلاین — وەشانی هۆرگیریا چالاکەن',
+          cloudErrSave: 'هەڵە چە هۆرگێرتەی کلاودی',
+          cloudSynced: (n, p) => `هاموەخت چەنی کلاودی (${n} ئەندام${p ? ' · ' + p + ' چاوەڕوانو پەسەندی' : ''})`,
+          cloudUpdatedMeta: (ts) => `دمایین هاموەختکەردەی: ${ts} · فاڕیایەکێ پەی گردو ئامێرەکان مەنانێوە.`,
+          expPreparing: 'خەریکو ئامادەکەردەی وێنەی کوالیتی بەرز...',
+          expError: 'هەڵە چە وەشکەردەی وێنەی',
+          tribeTreeTitle: (name) => `دارو تەمامو هۆزو ${name}`,
+          treeChartTitle: (name) => `نەخشەو درەختو ${name}`,
           rel: {
             same: 'هەر یۆ کەسەن', husband: 'شوو', wife: 'ژەنی', son: 'کوڕ', daughter: 'کناچێ',
             father: 'تاتە', mother: 'ئەڏا', gf: 'باپیرە', gm: 'نەنە', gc: 'نەوە',
@@ -2195,7 +2307,7 @@
           brandSub: 'شەجەرەنامەی هەشت تایفەی نەجار و هەورامان',
           tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', manage: 'تۆمار و پاڵپشت' },
           homeTitle: 'بنەچە — شەجەرەنامەی هەشت تایفەی نەجار، پاوە و هەورامان',
-          homeSub: 'لەدوای ناوی کەسێک بگەڕە یان یەکێک لە هەشت تایفەکە هەڵبژێرە بۆ بینینی دار یان شەمسە.',
+          homeSub: 'لەدوای ناوی کەسێک بگەڕە یان یەکێک لە هەشت تایفەکە هەڵبژێرە بۆ بینینی درەخت یان شەمسە.',
           searchPh: 'گەڕیان لەدوای ناو...',
           atlasTitle: 'شەجەرەی گشتی هەموو تایفەکانی بنەچە',
           atlasSub: 'پیشاندانی گشتی و یەکپارچەی هەموو تایفە و نەوەکان — پەڕەکە ڕابکێشە یان لەسەر هەر ناوێک کلێک بکە.',
@@ -2216,7 +2328,7 @@
           treeParents: 'دایک و باوک', treeGp: 'باپیر و نەنک', treeAncGen: (n) => `باپیرانی نەوەی ${n}`, treeGenUp: (n) => `نەوەی ${n} سەرەوە`,
           treeSelectedSpouse: 'کەسی هەڵبژێریاگ و هاوسەر', treeGrandkids: 'نەوەکان',
           noAncNotice: 'باپیری تۆمارکریاگی نییە؛ بۆ بەستنەوە دوگمەی دەستکاری بەکار بێنە.', editAddParents: 'دەستکاری و زیادکردنی دایک و باوک',
-          viewTree: 'داری تەواوی تایفە',
+          viewTree: 'درەختی تەواوی تایفە',
           viewRepShamsa: (n) => `شەمسەی ${n}`,
           pendingSection: 'ئەندامانی چاوەڕوانی تەواوکردنی پەیوەندی دایک و باوک',
           shamsaOf: (n) => `شەمسە و پشتەکانی ${n}`,
@@ -2241,7 +2353,7 @@
           kinTitle: 'خزمایەتیدۆزەرەوەی فامیلی',
           kinSub: 'دوو کەس هەڵبژێرە تا ناوی دروستی خزمایەتی و نەخشەی پەیوەندییان ببینیت.',
           p1: 'کەسی یەکەم', p2: 'کەسی دووەم', choose: 'هەڵبژاردن', examples: 'نموونەکان:',
-          noPath: 'ڕێگای ڕاستەوخۆ لەناوبەین ئەم دوو کەسەدا تۆمار نەکریاگە.',
+          noPath: 'ڕێگای ڕاستەوخۆ لە نێوان ئەم دوو کەسەدا تۆمار نەکریاگە.',
           meetPoint: 'باپیر / خاڵی یەکگرتنی هاوبەش', distance: 'مەودا', links: 'پەیوەندی',
           forWord: (a, b) => `${a} بۆ ${b}:`,
           vectorTitle: 'نەخشەی ڕێڕەوی خزمایەتی (ڤێکتەری خزمایەتی)',
@@ -2276,6 +2388,36 @@
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
+          childOf: (n) => `مناڵی ${n}`,
+          childOfBoth: (f, m) => `مناڵی ${f} و ${m}`,
+          spouseOf: (s) => `هاوسەری ${s}`,
+          notInListOpt: '➕ لە لیستەکەدا نییە — ناوی نوێ بنووسە...',
+          noSearchMatch: 'هیچ ئەندامێک بەم ناو و نیشانە نەدۆزرایەوە.',
+          btnDeletePerson: 'سڕینەوەی ئەندام',
+          fEditorNameLbl: 'ناوی تۆمارکەر (ئارەزوومەندانە)',
+          tNewNameLbl: 'ناوی تایفەی نوێ', tNewOriginLbl: 'شوێن (ئاوایی یان شار)',
+          tNewColorLbl: 'ڕەنگی تایبەتی تایفە', tNewEditorLbl: 'ناوی تۆمارکەر (ئارەزوومەندانە)',
+          btnSubmitTribe: 'تۆمارکردنی پێشنیاری تایفەی نوێ', btnResetTribe: 'پاککردنەوە',
+          histTitle: 'مێژووی گۆڕانکارییەکان و گەڕاندنەوە',
+          histSub: 'گۆڕانکارییە پەسەندکریاگەکان لە گووگڵ شیت پاشەکەوت دەکرێن و بۆ هەموو ئامێرەکان هاوکات دەبن.',
+          btnSyncNow: 'نوێکردنەوە لە کلاود',
+          cloudSettingsSummary: 'ڕێکخستنی ناونیشانی وێبئەپی Google Apps Script',
+          btnConnectSync: 'بەستنەوە و هاوکاتکردن',
+          histEmpty: 'هێشتا هیچ گۆڕانکارییەک لە مێژوودا تۆمار نەکریاگە.',
+          histEditorPrefix: 'تۆمارکەر',
+          btnRollback: 'گەڕاندنەوە',
+          actAdd: 'زیادکردن', actUpdate: 'دەستکاری', actDelete: 'سڕینەوە', actRollback: 'گەڕاندنەوە', actAddTribe: 'تایفەی نوێ',
+          cloudOffline: 'ئۆفلاین (داتای ناوخۆیی)',
+          cloudSyncing: 'لە حاڵی هاوکاتکردندا...',
+          cloudSaving: 'لە حاڵی پاشەکەوتکردن لە کلاود...',
+          cloudOfflineCache: 'ئۆفلاین — وەشانی پاشەکەوتکریاگ چالاکە',
+          cloudErrSave: 'هەڵە لە پاشەکەوتکردنی کلاود',
+          cloudSynced: (n, p) => `هاوکات لەگەڵ کلاود (${n} ئەندام${p ? ' · ' + p + ' چاوەڕوانی پەسەند' : ''})`,
+          cloudUpdatedMeta: (ts) => `دوایین هاوکاتکردن: ${ts} · گۆڕانکارییەکان بۆ هەموو ئامێرەکان دەمێننەوە.`,
+          expPreparing: 'لە حاڵی ئامادەکردنی وێنەی کوالیتی بەرز...',
+          expError: 'هەڵە لە دروستکردنی وێنە',
+          tribeTreeTitle: (name) => `درەختی تەواوی تایفەی ${name}`,
+          treeChartTitle: (name) => `نەخشەی درەختی ${name}`,
           rel: {
             same: 'هەر یەک کەسە', husband: 'شوو', wife: 'ژن', son: 'کوڕ', daughter: 'کچ',
             father: 'باوک', mother: 'دایک', gf: 'باپیر', gm: 'نەنک', gc: 'نەوە',
@@ -2320,7 +2462,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v22';
+      const STORAGE_KEY = 'baneche_db_v23';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -2465,6 +2607,19 @@
         document.getElementById('lblFNote').textContent = t.fNote;
         document.getElementById('btnSaveForm').textContent = t.saveBtn;
         document.getElementById('btnClearForm').textContent = t.clearBtn;
+        if (document.getElementById('btnDeletePerson')) document.getElementById('btnDeletePerson').textContent = t.btnDeletePerson;
+        if (document.getElementById('lblFEditorName')) document.getElementById('lblFEditorName').textContent = t.fEditorNameLbl;
+        if (document.getElementById('lblTNewName')) document.getElementById('lblTNewName').textContent = t.tNewNameLbl;
+        if (document.getElementById('lblTNewOrigin')) document.getElementById('lblTNewOrigin').textContent = t.tNewOriginLbl;
+        if (document.getElementById('lblTNewColor')) document.getElementById('lblTNewColor').textContent = t.tNewColorLbl;
+        if (document.getElementById('lblTNewEditor')) document.getElementById('lblTNewEditor').textContent = t.tNewEditorLbl;
+        if (document.getElementById('btnSubmitTribe')) document.getElementById('btnSubmitTribe').textContent = t.btnSubmitTribe;
+        if (document.getElementById('btnResetTribe')) document.getElementById('btnResetTribe').textContent = t.btnResetTribe;
+        if (document.getElementById('histTitle')) document.getElementById('histTitle').textContent = t.histTitle;
+        if (document.getElementById('btnSyncNow')) document.getElementById('btnSyncNow').textContent = t.btnSyncNow;
+        if (document.getElementById('cloudSettingsSummary')) document.getElementById('cloudSettingsSummary').textContent = t.cloudSettingsSummary;
+        if (document.getElementById('btnConnectSync')) document.getElementById('btnConnectSync').textContent = t.btnConnectSync;
+        renderHistoryList(loadCachedHistory());
 
         document.getElementById('exportSecTitle').textContent = t.exportSecTitle;
         document.getElementById('btnExpLogo').textContent = t.saveLogo;
@@ -2591,14 +2746,14 @@
 
       window.exportTribeTreeJPG = async function (trId) {
         const list = trId === 'all' ? TRIBES : TRIBES.filter(t => t.id === trId);
-        const title = trId === 'all' ? 'شجره جامع کل طوایف بنه‌چه' : `درخت کامل طایفه ${tribeName(trId)}`;
+        const title = trId === 'all' ? T().atlasTitle : T().tribeTreeTitle(tribeName(trId));
         const fname = trId === 'all' ? 'baneche-atlas-all.jpg' : `baneche-tribe-${trId}.jpg`;
         return exportHierarchyCanvasJPG(list, title, fname);
       };
 
       async function exportHierarchyCanvasJPG(tribesList, titleText, filename) {
         try {
-          showToast('در حال آماده‌سازی تصویر باکیفیت...');
+          showToast(T().expPreparing);
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
           const map = byId(), t = T();
 
@@ -2773,11 +2928,10 @@
           openExportPreview(canvas, filename, titleText);
         } catch (err) {
           console.error(err);
-          showToast('خطا در تولید تصویر: ' + (err && err.message ? err.message : 'دوباره تلاش کنید.'));
+          showToast(T().expError + (err && err.message ? ': ' + err.message : ''));
         }
       }
 
-      let currentPdfTarget = 'all';
 
       function escSvg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -3331,7 +3485,7 @@
           <circle cx="0" cy="0" r="${ringRadii[1]}" fill="#FFFFFF" stroke="${egoCol}" stroke-width="4" />
           <text x="0" y="-16" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="21" font-weight="900" fill="#16181B">${eFirst}</text>
           ${eLast ? `<text x="0" y="11" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="16" font-weight="700" fill="#4B4F55">${eLast}</text>` : ''}
-          <text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? 'طایفه ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>
+          <text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? T().tribeUnit + ' ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>
         </g>`;
 
         svg.innerHTML = out;
@@ -3355,7 +3509,7 @@
               relHtml += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().children}:</span>` +
                 kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
             }
-            notice.innerHTML = `<div style="font-size:14px;font-weight:700;color:var(--ink);">نیای ثبت‌شده‌ای ندارد؛ برای اتصال از دکمه ویرایش استفاده کنید.</div>
+            notice.innerHTML = `<div style="font-size:14px;font-weight:700;color:var(--ink);">${T().noAncNotice}</div>
               ${relHtml}
               <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">${T().editAddParents}</button></div>`;
             notice.classList.remove('hidden');
@@ -3520,8 +3674,8 @@
         }
         if (Object.keys(slots).length <= 1) {
           html += `<div style="margin-top:12px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:center;">
-            <div style="font-size:14px;font-weight:700;color:var(--ink);">نیای ثبت‌شده‌ای ندارد؛ برای اتصال از دکمه ویرایش استفاده کنید.</div>
-            <div style="margin-top:10px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${ego.id}')">ویرایش و افزودن والدین</button></div>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);">${T().noAncNotice}</div>
+            <div style="margin-top:10px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${ego.id}')">${T().editAddParents}</button></div>
           </div>`;
         }
         document.getElementById('simpleWrap').innerHTML = html;
@@ -3859,31 +4013,31 @@
             frontier.forEach(item => {
               if (item.p.fatherId && map.get(item.p.fatherId) && !seen.has(item.p.fatherId)) {
                 seen.add(item.p.fatherId);
-                next.push({ p: map.get(item.p.fatherId), role: g === 1 ? 'پدر' : (g === 2 ? 'پدربزرگ' : `نسل ${toFa(g)} بالا`) });
+                next.push({ p: map.get(item.p.fatherId), role: g === 1 ? t.father : (g === 2 ? t.rel.gf : t.treeGenUp(toFa(g))) });
               }
               if (item.p.motherId && map.get(item.p.motherId) && !seen.has(item.p.motherId)) {
                 seen.add(item.p.motherId);
-                next.push({ p: map.get(item.p.motherId), role: g === 1 ? 'مادر' : (g === 2 ? 'مادربزرگ' : `نسل ${toFa(g)} بالا`) });
+                next.push({ p: map.get(item.p.motherId), role: g === 1 ? t.mother : (g === 2 ? t.rel.gm : t.treeGenUp(toFa(g))) });
               }
             });
             if (!next.length) break;
             layers.unshift({
-              label: g === 1 ? 'والدین' : (g === 2 ? 'پدربزرگ و مادربزرگ' : `اجداد نسل ${toFa(g)}`),
+              label: g === 1 ? t.treeParents : (g === 2 ? t.treeGp : t.treeAncGen(toFa(g))),
               items: next.map(it => ({ p: it.p, role: it.role, isEgo: false }))
             });
             frontier = next;
           }
 
           const spouses = getSpouses(ego, map);
-          const egoRow = [{ p: ego, role: 'فرد منتخب', isEgo: true }]
-            .concat(spouses.map(sp => ({ p: sp, role: 'همسر', isEgo: false })));
-          layers.push({ label: spouses.length ? 'فرد منتخب و همسر' : 'فرد منتخب', items: egoRow, isPair: true });
+          const egoRow = [{ p: ego, role: t.gen1, isEgo: true }]
+            .concat(spouses.map(sp => ({ p: sp, role: t.spouse, isEgo: false })));
+          layers.push({ label: spouses.length ? t.treeSelectedSpouse : t.gen1, items: egoRow, isPair: true });
 
           const kids = getChildren(ego.id);
           if (kids.length) {
             layers.push({
-              label: `فرزندان (${toFa(kids.length)})`,
-              items: kids.map(k => ({ p: k, role: k.gender === 'F' ? 'دختر' : 'پسر', isEgo: false }))
+              label: `${t.children} (${toFa(kids.length)})`,
+              items: kids.map(k => ({ p: k, role: k.gender === 'F' ? t.rel.daughter : t.rel.son, isEgo: false }))
             });
           }
           const grandKids = [], seenGk = new Set();
@@ -3892,8 +4046,8 @@
           }));
           if (grandKids.length) {
             layers.push({
-              label: `نوادگان (${toFa(grandKids.length)})`,
-              items: grandKids.map(gk => ({ p: gk, role: 'نوه', isEgo: false }))
+              label: `${t.treeGrandkids} (${toFa(grandKids.length)})`,
+              items: grandKids.map(gk => ({ p: gk, role: t.rel.gc, isEgo: false }))
             });
           }
 
@@ -4247,11 +4401,11 @@
         const optsPeople = sorted.map(p => {
           const f = p.fatherId && map.get(p.fatherId)?.name;
           const m = !f && p.motherId && map.get(p.motherId)?.name;
-          const parTxt = f ? ` — فرزند ${f}` : (m ? ` — فرزند ${m}` : '');
+          const parTxt = f ? ` — ${t.childOf(f)}` : (m ? ` — ${t.childOf(m)}` : '');
           return `<option value="${p.id}">${p.name}${parTxt} (${tribeName(p.tribe)})</option>`;
         }).join('');
         const optsAll = `<option value="">${t.none}</option>` + optsPeople;
-        const optsRel = `<option value="">${t.none}</option><option value="__NEW__">➕ در لیست نیست — تایپ نام جدید...</option>` + optsPeople;
+        const optsRel = `<option value="">${t.none}</option><option value="__NEW__">${t.notInListOpt}</option>` + optsPeople;
         document.getElementById('fTribe').innerHTML = TRIBES.map(tr => `<option value="${tr.id}">${tribeName(tr.id)}</option>`).join('');
         document.getElementById('fFather').innerHTML = optsRel;
         document.getElementById('fMother').innerHTML = optsRel;
@@ -4485,15 +4639,16 @@
       function renderHistoryList(history) {
         const wrap = document.getElementById('historyListWrap');
         if (!wrap) return;
+        const t = T();
         const list = Array.isArray(history) ? history : loadCachedHistory();
         if (!list.length) {
-          wrap.innerHTML = '<div style="font-size:13px;color:var(--muted);">هنوز تغییری در تاریخچه ثبت نشده است.</div>';
+          wrap.innerHTML = `<div style="font-size:13px;color:var(--muted);">${t.histEmpty}</div>`;
           return;
         }
-        const actionLabel = { add: 'افزودن', update: 'ویرایش', delete: 'حذف', rollback: 'برگشت', add_tribe: 'طایفه جدید' };
+        const actionLabel = { add: t.actAdd, update: t.actUpdate, delete: t.actDelete, rollback: t.actRollback, add_tribe: t.actAddTribe };
         wrap.innerHTML = list.slice(0, 30).map(item => {
           const badge = actionLabel[item.action] || item.action;
-          const who = item.editorName ? ` · ثبت‌کننده: ${item.editorName}` : '';
+          const who = item.editorName ? ` · ${t.histEditorPrefix}: ${item.editorName}` : '';
           const ts = item.timestamp ? toFa(item.timestamp) : '';
           const safeEntryId = String(item.entryId || '').replace(/'/g, '');
           const safeName = String(item.personName || item.personId || '').replace(/</g, '&lt;');
@@ -4505,7 +4660,7 @@
                 </div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">${ts}${who}</div>
               </div>
-              <button type="button" class="btn btn-sm" onclick="rollbackHistoryEntry('${safeEntryId}')">برگرداندن</button>
+              <button type="button" class="btn btn-sm" onclick="rollbackHistoryEntry('${safeEntryId}')">${t.btnRollback}</button>
             </div>
           `;
         }).join('');
@@ -4531,11 +4686,11 @@
         const inp = document.getElementById('cloudApiUrlInput');
         if (inp && !inp.value && url) inp.value = url;
         if (!url) {
-          setCloudStatus('آفلاین (داده محلی)', false);
+          setCloudStatus(T().cloudOffline, false);
           renderHistoryList([]);
           return false;
         }
-        setCloudStatus('در حال همگام‌سازی...', false);
+        setCloudStatus(T().cloudSyncing, false);
         try {
           const res = await fetch(url, { method: 'GET' });
           const data = await res.json();
@@ -4551,15 +4706,16 @@
           }
           populateFormSelects();
           renderTribesTab();
+          if (state.tab === 'atlas') renderAtlasTab();
           renderShamsaSection();
           renderKinship();
-          setCloudStatus(`همگام با کلود (${toFa(data.members.length)} عضو${data.pendingCount ? ' · ' + toFa(data.pendingCount) + ' در انتظار تأیید' : ''})`, true);
+          setCloudStatus(T().cloudSynced(toFa(data.members.length), data.pendingCount ? toFa(data.pendingCount) : ''), true);
           const meta = document.getElementById('cloudSyncMeta');
-          if (meta && data.updatedAt) meta.textContent = `آخرین همگام‌سازی: ${toFa(data.updatedAt)} · تغییرات برای همه دستگاه‌ها ماندگار است.`;
+          if (meta && data.updatedAt) meta.textContent = T().cloudUpdatedMeta(toFa(data.updatedAt));
           if (showMessage) showToast(`همگام‌سازی انجام شد (${toFa(data.members.length)} عضو).`);
           return true;
         } catch (err) {
-          setCloudStatus('آفلاین — نسخه کش‌شده فعال است', false);
+          setCloudStatus(T().cloudOfflineCache, false);
           renderHistoryList(loadCachedHistory());
           if (showMessage) showToast('اتصال به کلود برقرار نشد؛ نسخه محلی فعال است.');
           return false;
@@ -4569,7 +4725,7 @@
       async function sendCloudMutation(payload) {
         const url = getCloudApiUrl();
         if (!url) return { skipped: true };
-        setCloudStatus('در حال ذخیره روی کلود...', false);
+        setCloudStatus(T().cloudSaving, false);
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4577,7 +4733,7 @@
         });
         const data = await res.json();
         if (!data || !data.ok) {
-          setCloudStatus('خطا در ذخیره کلود', false);
+          setCloudStatus(T().cloudErrSave, false);
           throw new Error((data && data.error) || 'ثبت روی کلود ناموفق بود.');
         }
         state.people = data.members;
@@ -4586,9 +4742,10 @@
           try { localStorage.setItem(CLOUD_HISTORY_KEY, JSON.stringify(data.history)); } catch (e) {}
           renderHistoryList(data.history);
         }
-        setCloudStatus(`همگام با کلود (${toFa(data.members.length)} عضو)`, true);
+        setCloudStatus(T().cloudSynced(toFa(data.members.length), ''), true);
         populateFormSelects();
         renderTribesTab();
+        if (state.tab === 'atlas') renderAtlasTab();
         renderShamsaSection();
         renderKinship();
         return data;
@@ -4622,6 +4779,7 @@
         persistPeople();
         populateFormSelects();
         renderTribesTab();
+        if (state.tab === 'atlas') renderAtlasTab();
         renderShamsaSection();
         renderKinship();
         resetForm();
@@ -4744,6 +4902,7 @@
         persistPeople();
         populateFormSelects();
         renderTribesTab();
+        if (state.tab === 'atlas') renderAtlasTab();
         renderShamsaSection();
         renderKinship();
         resetForm();
@@ -4864,13 +5023,14 @@
       }
 
       function personMetaLabel(p, map) {
+        const t = T();
         const f = p.fatherId && map.get(p.fatherId)?.name;
         const m = p.motherId && map.get(p.motherId)?.name;
-        if (f && m) return `فرزند ${f} و ${m}`;
-        if (f) return `فرزند ${f}`;
-        if (m) return `فرزند ${m}`;
+        if (f && m) return t.childOfBoth(f, m);
+        if (f) return t.childOf(f);
+        if (m) return t.childOf(m);
         const sp = getSpouses(p, map).map(x => x.name);
-        if (sp.length) return `همسر ${sp.join('، ')}`;
+        if (sp.length) return t.spouseOf(sp.join('، '));
         return p.origin || '';
       }
 
@@ -4888,12 +5048,12 @@
           return `
           <button class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:right;" onclick="selectPicked('${p.id}')">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:14.5px;">${p.name}${p.status === 'deceased' ? ' <span style="font-size:11px;font-weight:600;color:var(--muted);">(درگذشته)</span>' : ''}</strong>
+              <strong style="font-size:14.5px;">${p.name}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
               ${meta ? `<span style="font-size:12px;color:var(--muted);">${meta}</span>` : ''}
             </div>
             <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span>
           </button>`;
-        }).join('') || '<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">هیچ عضوی با این مشخصات پیدا نشد.</div>';
+        }).join('') || `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">${T().noSearchMatch}</div>`;
       }
 
       window.selectPicked = function (id) {
