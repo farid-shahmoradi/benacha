@@ -176,7 +176,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     .bnav-btn {
@@ -889,6 +889,75 @@
     }
     .ftree-toggle:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
     .ftree li.is-collapsed > ul { display:none; }
+  
+    /* === Tab 5: Grand Pan-Tribe Genealogy Atlas (شجره کل طوایف) === */
+    .atlas-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF7F0 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 14px rgba(30,32,34,.04);
+    }
+    .atlas-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .atlas-stats { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .atlas-chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
+    .atlas-chip {
+      border:1.5px solid var(--border); background:#FFFFFF; color:var(--ink);
+      border-radius:999px; padding:5px 12px; font-family:inherit; font-size:12.5px;
+      font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+      transition:all .14s ease;
+    }
+    .atlas-chip:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .atlas-chip.active { background:var(--accent); color:#FFFFFF; border-color:var(--accent); }
+    .atlas-chip.active .dot { background:#FFFFFF !important; }
+    .atlas-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .atlas-search-wrap { position:relative; flex:1; min-width:210px; max-width:340px; }
+    .atlas-viewport {
+      position:relative; width:100%; height:76vh; min-height:520px; overflow:auto;
+      -webkit-overflow-scrolling:touch;
+      background-color:#FAF8F3;
+      background-image:radial-gradient(#DFD9CD 1px, transparent 1px);
+      background-size:22px 22px;
+      border:1.5px solid var(--border-strong); border-radius:16px;
+      padding:30px 24px; cursor:grab; direction:ltr;
+      box-shadow:inset 0 2px 14px rgba(30,32,34,.04);
+    }
+    .atlas-viewport.is-dragging { cursor:grabbing; user-select:none; }
+    .atlas-viewport.is-fullscreen {
+      position:fixed; inset:0; z-index:9999; width:100vw; height:100vh;
+      max-height:none; border-radius:0; border:none; padding:74px 24px 28px;
+    }
+    .atlas-fs-bar {
+      display:none; position:fixed; top:14px; left:50%; transform:translateX(-50%);
+      z-index:10000; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+      border:1.5px solid var(--border-strong); border-radius:999px;
+      padding:6px 14px; box-shadow:0 8px 26px rgba(0,0,0,.14);
+      gap:8px; align-items:center; direction:rtl;
+    }
+    .atlas-fs-bar.show { display:flex; }
+    .atlas-crown {
+      direction:rtl; display:inline-flex; align-items:center; gap:12px;
+      background:linear-gradient(135deg, #7A1C28 0%, #58121B 100%);
+      color:#FFFFFF; padding:12px 22px; border-radius:16px;
+      box-shadow:0 8px 24px rgba(122,28,40,.22);
+      border:2px solid #E4C2A1;
+    }
+    .atlas-crown img { width:46px; height:46px; border-radius:10px; background:#fff; padding:2px; object-fit:contain; }
+    .atlas-tribe-banner {
+      direction:rtl; min-width:210px; padding:11px 16px; border-radius:14px;
+      background:#FFFFFF; border:2px solid var(--tc, var(--accent));
+      box-shadow:0 4px 14px rgba(30,32,34,.07); text-align:center;
+    }
+    .atlas-tribe-banner-title { font-size:16px; font-weight:900; color:var(--tc, var(--accent)); }
+    .atlas-tribe-banner-sub { font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:700; }
+    .ftree-card.atlas-hit {
+      border-color:#D97706 !important;
+      background:#FFFBEB !important;
+      box-shadow:0 0 0 5px rgba(217,119,6,.28), 0 8px 24px rgba(122,28,40,.18) !important;
+      transform:scale(1.06);
+      z-index:5;
+    }
   </style>
 </head>
 <body>
@@ -901,6 +970,7 @@
 
       <nav class="desktop-tabs" aria-label="منوی اصلی">
         <button class="dtab-btn active" data-tab="tribes" onclick="switchTab('tribes')" id="dtab-tribes">طوایف</button>
+        <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
         <button class="dtab-btn" data-tab="shamsa" onclick="switchTab('shamsa')" id="dtab-shamsa">شمسه</button>
         <button class="dtab-btn" data-tab="kinship" onclick="switchTab('kinship')" id="dtab-kinship">نسبت‌یاب</button>
         <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت و پشتیبان</button>
@@ -933,6 +1003,47 @@
     </section>
 
     <!-- TAB 2: SHAMSAH FAN CHART & SIMPLE GENERATIONS -->
+    <section id="tab-atlas" class="hidden">
+      <div class="atlas-hero">
+        <div class="atlas-top">
+          <div>
+            <h2 class="h-title" style="margin:0;">شجره جامع کل طوایف بنه‌چه</h2>
+            <p class="h-sub" style="margin:4px 0 0;">نمای گسترده و یکپارچه همه طوایف و نسل‌ها — با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.</p>
+          </div>
+          <div class="atlas-stats" id="atlasStats"></div>
+        </div>
+        <div class="atlas-chips" id="atlasTribeChips"></div>
+        <div class="atlas-controls">
+          <div class="atlas-search-wrap">
+            <input id="atlasSearchInput" class="input" type="search" placeholder="پیدا کردن و زوم روی نام در شجره کل..." oninput="spotlightAtlasPerson(this.value)" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
+            <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
+            <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
+            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
+            <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه (۴ نسل)</button>
+            <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="atlasFsBar" class="atlas-fs-bar">
+        <strong style="font-size:13px;color:var(--accent);">شجره کل بنه‌چه</strong>
+        <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)">+</button>
+        <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)">−</button>
+        <button type="button" class="btn btn-sm" onclick="resetAtlasZoom()">۸۵٪</button>
+        <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
+      </div>
+
+      <div id="atlasViewport" class="atlas-viewport">
+        <div id="atlasScale" class="ftree-scale">
+          <div id="atlasCanvas" class="ftree"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-shamsa" class="hidden">
       <div class="panel" style="padding:14px 16px;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
@@ -1176,6 +1287,10 @@
       <svg viewBox="0 0 24 24"><path d="M12 3v6M12 9H6v4M12 9h6v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="13" width="6" height="5" rx="1"/><rect x="15" y="13" width="6" height="5" rx="1"/></svg>
       <span id="btab-tribes">طوایف</span>
     </button>
+    <button class="bnav-btn" data-tab="atlas" onclick="switchTab('atlas')">
+      <svg viewBox="0 0 24 24"><path d="M12 3v5M12 8H6v4M12 8h6v4M6 12v4M18 12v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
+      <span id="btab-atlas">شجره کل</span>
+    </button>
     <button class="bnav-btn" data-tab="shamsa" onclick="switchTab('shamsa')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg>
       <span id="btab-shamsa">شمسه</span>
@@ -1259,7 +1374,7 @@
       const I18N = {
         fa: {
           brandSub: 'بنه‌چه',
-          tabs: { tribes: 'طوایف', shamsa: 'شمسه', kinship: 'نسبت‌یاب', manage: 'ثبت و پشتیبان' },
+          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', manage: 'ثبت و پشتیبان' },
           homeTitle: 'بنه‌چه',
           homeSub: 'جست‌وجوی نام...',
           searchPh: 'جست‌وجوی نام...',
@@ -1540,7 +1655,7 @@
         lang: localStorage.getItem(LANG_KEY) || 'fa',
         people: loadPeople(),
         tab: 'tribes',
-        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1,
+        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'all', atlasZoom: 0.85, atlasCompact: true,
         focusId: 'farid_shahmoradi',
         viewMode: 'wheel',
         depth: 5,
@@ -1604,7 +1719,7 @@
         const t = T();
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
         if (document.getElementById('brandSub')) document.getElementById('brandSub').textContent = t.brandSub;
-        ['tribes', 'shamsa', 'kinship', 'manage'].forEach(k => {
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'manage'].forEach(k => {
           document.getElementById(`dtab-${k}`).textContent = t.tabs[k];
           document.getElementById(`btab-${k}`).textContent = t.tabs[k];
         });
@@ -1868,6 +1983,200 @@
           btn.textContent = btn.textContent.replace(/^[+−]\s*/, collapse ? '+ ' : '− ');
         });
       };
+      
+      /* ==================== GRAND PAN-TRIBE ATLAS (شجره کل طوایف) ==================== */
+      let atlasPanBound = false;
+      function bindAtlasPan() {
+        if (atlasPanBound) return;
+        const vp = document.getElementById('atlasViewport');
+        if (!vp) return;
+        atlasPanBound = true;
+        let down = false, sx = 0, sy = 0, sl = 0, st = 0;
+        vp.addEventListener('mousedown', e => {
+          if (e.target.closest('button, a, input')) return;
+          down = true; vp.classList.add('is-dragging');
+          sx = e.pageX - vp.offsetLeft; sy = e.pageY - vp.offsetTop;
+          sl = vp.scrollLeft; st = vp.scrollTop;
+        });
+        window.addEventListener('mouseup', () => { down = false; vp.classList.remove('is-dragging'); });
+        vp.addEventListener('mousemove', e => {
+          if (!down) return;
+          e.preventDefault();
+          const x = e.pageX - vp.offsetLeft, y = e.pageY - vp.offsetTop;
+          vp.scrollLeft = sl - (x - sx);
+          vp.scrollTop = st - (y - sy);
+        });
+      }
+
+      window.setAtlasTribe = function (tid) {
+        state.atlasTribe = tid;
+        renderAtlasTab();
+      };
+
+      window.setAtlasDepthMode = function (mode) {
+        state.atlasCompact = (mode === 'compact');
+        renderAtlasTab();
+      };
+
+      window.zoomAtlas = function (factor) {
+        state.atlasZoom = Math.max(0.35, Math.min(1.4, (state.atlasZoom || 0.85) * factor));
+        const sc = document.getElementById('atlasScale');
+        if (sc) sc.style.transform = `scale(${state.atlasZoom})`;
+        const lbl = document.getElementById('atlasZoomLbl');
+        if (lbl) lbl.textContent = toFa(Math.round(state.atlasZoom * 100)) + '٪';
+      };
+
+      window.resetAtlasZoom = function () {
+        state.atlasZoom = 0.85;
+        const sc = document.getElementById('atlasScale');
+        if (sc) sc.style.transform = 'scale(0.85)';
+        const lbl = document.getElementById('atlasZoomLbl');
+        if (lbl) lbl.textContent = '۸۵٪';
+      };
+
+      window.toggleAtlasFullscreen = function () {
+        const vp = document.getElementById('atlasViewport');
+        const bar = document.getElementById('atlasFsBar');
+        if (!vp || !bar) return;
+        const active = vp.classList.toggle('is-fullscreen');
+        bar.classList.toggle('show', active);
+        document.body.style.overflow = active ? 'hidden' : '';
+      };
+
+      window.spotlightAtlasPerson = function (raw) {
+        const q = normFaName(raw);
+        document.querySelectorAll('#atlasCanvas .atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
+        if (!q || q.length < 2) return;
+        const cards = Array.from(document.querySelectorAll('#atlasCanvas .ftree-card'));
+        const hit = cards.find(c => normFaName(c.dataset.pname || '').includes(q));
+        if (!hit) return;
+        // Auto-expand any collapsed ancestor branches
+        let parentLi = hit.closest('li');
+        while (parentLi) {
+          if (parentLi.classList.contains('is-collapsed')) {
+            parentLi.classList.remove('is-collapsed');
+            const btn = parentLi.querySelector(':scope > .ftree-card > .ftree-toggle');
+            if (btn) btn.textContent = btn.textContent.replace(/^\+\s*/, '− ');
+          }
+          parentLi = parentLi.parentElement ? parentLi.parentElement.closest('li') : null;
+        }
+        hit.classList.add('atlas-hit');
+        hit.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      };
+
+      function renderAtlasTab() {
+        bindAtlasPan();
+        const map = byId(), t = T();
+        const counts = {};
+        state.people.forEach(p => { counts[p.tribe] = (counts[p.tribe] || 0) + 1; });
+
+        const statsEl = document.getElementById('atlasStats');
+        if (statsEl) {
+          statsEl.innerHTML = `
+            <span class="pill"><span class="dot" style="background:var(--accent);"></span>${toFa(TRIBES.length)} طایفه</span>
+            <span class="pill"><span class="dot" style="background:#2E6F40;"></span>${toFa(state.people.length)} عضو ثبت‌شده</span>
+          `;
+        }
+
+        const chipsEl = document.getElementById('atlasTribeChips');
+        if (chipsEl) {
+          const allActive = state.atlasTribe === 'all';
+          chipsEl.innerHTML =
+            `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">همه طوایف (${toFa(state.people.length)})</button>` +
+            TRIBES.map(tr => `
+              <button type="button" class="atlas-chip ${state.atlasTribe === tr.id ? 'active' : ''}" onclick="setAtlasTribe('${tr.id}')">
+                <span class="dot" style="background:${tr.color};"></span>${tribeName(tr.id)} (${toFa(counts[tr.id] || 0)})
+              </button>
+            `).join('');
+        }
+
+        const selectedTribes = state.atlasTribe === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === state.atlasTribe);
+        const collapseDepth = state.atlasCompact ? 3 : 99;
+
+        function buildTribeSubtree(tr) {
+          const mems = state.people.filter(p => p.tribe === tr.id);
+          const idSet = new Set(mems.map(m => m.id));
+          const roots = [];
+          mems.forEach(m => {
+            const hasParentInTribe = (m.fatherId && idSet.has(m.fatherId)) || (m.motherId && idSet.has(m.motherId));
+            if (hasParentInTribe) return;
+            const hasKids = getChildren(m.id).length > 0;
+            const hasParentOutside = (m.fatherId && map.has(m.fatherId)) || (m.motherId && map.has(m.motherId));
+            const hasSpouseInTribe = (m.spouseIds || []).some(sid => idSet.has(sid));
+            if (hasKids || hasParentOutside || hasSpouseInTribe) {
+              const partnerWithParents = (m.spouseIds || []).some(sid => idSet.has(sid) && (map.get(sid)?.fatherId || map.get(sid)?.motherId));
+              if (!partnerWithParents) roots.push(m);
+            }
+          });
+
+          const vis = new Set();
+          function nodeHtml(id, depth) {
+            if (depth > 12 || vis.has(id)) return '';
+            vis.add(id);
+            const p = map.get(id);
+            if (!p) return '';
+            const sp = getSpouses(p, map);
+            const kids = getChildren(p.id).filter(k => !vis.has(k.id));
+            const col = tribeColor(p.tribe);
+            const safeName = String(p.name || '').replace(/</g, '&lt;');
+            const status = p.status === 'deceased' ? ' · درگذشته' : '';
+            const spHtml = sp.length
+              ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join('، ')}</div>`
+              : '';
+            const startCollapsed = kids.length > 0 && depth >= collapseDepth;
+            const toggleBtn = kids.length
+              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : '− '}${toFa(kids.length)} فرزند</button>`
+              : '';
+            const childrenHtml = kids.length
+              ? `<ul>${kids.map(k => nodeHtml(k.id, depth + 1)).join('')}</ul>`
+              : '';
+            return `<li class="${startCollapsed ? 'is-collapsed' : ''}">
+              <div class="ftree-card" data-pname="${safeName}" style="--tc:${col};">
+                <div class="ftree-gen">نسل ${toFa(depth + 1)}${status}</div>
+                <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
+                ${spHtml}
+                <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
+                ${toggleBtn}
+              </div>
+              ${childrenHtml}
+            </li>`;
+          }
+
+          const rootsHtml = roots.map(r => nodeHtml(r.id, 0)).join('');
+          return `<li>
+            <div class="atlas-tribe-banner" style="--tc:${tr.color};">
+              <div class="atlas-tribe-banner-title">${tribeName(tr.id)}</div>
+              <div class="atlas-tribe-banner-sub">${tr.origin || ''} · ${toFa(counts[tr.id] || 0)} عضو</div>
+            </div>
+            ${rootsHtml ? `<ul>${rootsHtml}</ul>` : ''}
+          </li>`;
+        }
+
+        const canvasEl = document.getElementById('atlasCanvas');
+        if (canvasEl) {
+          canvasEl.innerHTML = `
+            <ul>
+              <li>
+                <div class="atlas-crown">
+                  <img src="${BANECHE_LOGO_DATA_URL}" alt="بنه‌چه" />
+                  <div>
+                    <div style="font-size:18px;font-weight:900;">شجره جامع بنه‌چه</div>
+                    <div style="font-size:12px;opacity:.9;">${toFa(selectedTribes.length)} طایفه · ${toFa(state.people.length)} عضو ثبت‌شده</div>
+                  </div>
+                </div>
+                <ul>
+                  ${selectedTribes.map(buildTribeSubtree).join('')}
+                </ul>
+              </li>
+            </ul>
+          `;
+        }
+        const sc = document.getElementById('atlasScale');
+        if (sc) sc.style.transform = `scale(${state.atlasZoom || 0.85})`;
+        const lbl = document.getElementById('atlasZoomLbl');
+        if (lbl) lbl.textContent = toFa(Math.round((state.atlasZoom || 0.85) * 100)) + '٪';
+      }
+
       window.toggleTribeTree = function (trId) {
         state.expandedTribe = state.expandedTribe === trId ? null : trId;
         renderTribesTab();
@@ -3605,9 +3914,10 @@
 
       window.switchTab = function (tab) {
         state.tab = tab;
-        ['tribes', 'shamsa', 'kinship', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
         document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         if (tab === 'tribes') renderTribesTab();
+        if (tab === 'atlas') renderAtlasTab();
         if (tab === 'shamsa') renderShamsaSection();
         if (tab === 'kinship') renderKinship();
         if (tab === 'manage') populateFormSelects();
