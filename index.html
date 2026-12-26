@@ -1802,6 +1802,279 @@
       .najjar-tribes-grid { grid-template-columns: 1fr; }
     }
 
+  
+    /* === Baneche v32 — Farid Design Master: Senior-Friendly Clarity & Heritage Color Polish === */
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEAE0;
+      --border: #DDD5C7;
+      --border-strong: #C2B8A8;
+      --ink: #16181B;
+      --ink-2: #443E37;
+      --accent: #7A1C28;
+      --accent-hover: #64141F;
+      --accent-soft: #FDEEEF;
+      --accent-border: #EAB8C0;
+      --teal: #0D665F;
+      --teal-soft: #EBF7F5;
+      --teal-border: #A8DBD5;
+      --amber: #9A4406;
+      --amber-soft: #FEF4E8;
+      --navy: #1E4278;
+      --navy-soft: #EEF4FC;
+      --shadow-card: 0 2px 10px rgba(28, 22, 16, 0.055);
+      --shadow-hover: 0 6px 18px rgba(28, 22, 16, 0.09);
+    }
+
+    html, body {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header: Crisp Heritage Accent Stripe & Clear Active Tabs */
+    .top-header {
+      border-top: 4px solid var(--accent);
+      border-bottom: 1.5px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 2px 12px rgba(28, 22, 16, 0.045);
+    }
+    .brand-title { font-size: 20px; font-weight: 900; color: var(--ink); }
+    .brand-sub { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+    .dtab-btn {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 9px 15px;
+      border-radius: 11px;
+      transition: all 0.16s ease;
+    }
+    .dtab-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    .dtab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(122, 28, 40, 0.22);
+    }
+
+    .bottom-nav {
+      border-top: 1.5px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 -3px 14px rgba(28, 22, 16, 0.06);
+    }
+    .bnav-btn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      border-radius: 12px;
+    }
+    .bnav-btn svg { width: 22px; height: 22px; }
+    .bnav-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(122, 28, 40, 0.24);
+    }
+
+    /* Panels, Headings & Large Easy-Tap Buttons */
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .h-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .h-sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 9px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      border-width: 1.5px;
+      border-radius: 11px;
+      transition: all 0.16s ease;
+    }
+    .btn-sm {
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(122, 28, 40, 0.18);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .input {
+      min-height: 48px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 28, 40, 0.14);
+    }
+
+    /* Tribe Cards: Clean Color-Coded Heritage Identity */
+    .tribe-card {
+      background: linear-gradient(to left, color-mix(in srgb, var(--tc, #7A1C28) 7%, #FFFFFF) 0%, #FFFFFF 58%);
+      border: 1.5px solid color-mix(in srgb, var(--tc, #7A1C28) 24%, #DDD5C7);
+      border-right: 6px solid var(--tc, #7A1C28);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .tribe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--tc, #7A1C28);
+    }
+    .tribe-card-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .tribe-card-origin {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+    .tribe-card .pill {
+      background: color-mix(in srgb, var(--tc, #7A1C28) 12%, #FFFFFF);
+      color: var(--tc, #7A1C28);
+      border: 1px solid color-mix(in srgb, var(--tc, #7A1C28) 28%, transparent);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+    }
+    .tribe-card .btn-primary {
+      background: var(--tc, #7A1C28);
+      border-color: var(--tc, #7A1C28);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--tc, #7A1C28) 26%, transparent);
+    }
+    .tribe-card .btn-primary:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Tree Rows & Person Cards: High-Contrast & Effortless Scanning */
+    .tree-box {
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .tree-row {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(28, 22, 16, 0.03);
+    }
+    .tree-row:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .tree-kids {
+      border-right: 2px solid color-mix(in srgb, var(--accent) 32%, var(--border-strong));
+    }
+
+    .p-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--teal);
+      padding: 13px 15px;
+      box-shadow: 0 2px 6px rgba(28, 22, 16, 0.04);
+    }
+    .p-card:hover {
+      border-color: var(--accent);
+      background: #FFFCFC;
+      box-shadow: var(--shadow-hover);
+    }
+    .p-card-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .p-card-meta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Pills, Segmented Controls & Quick Chips */
+    .pill {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+    }
+    .rep-chip {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink);
+    }
+    .rep-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .seg-btn {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+    }
+    .seg-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    /* Kinship Finder: Distinct Semantic Colors */
+    .picker-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--teal);
+      box-shadow: var(--shadow-card);
+    }
+    .kin-hero {
+      background: linear-gradient(135deg, #FDEEEF 0%, #FFF9F3 100%);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--shadow-card);
+    }
+    .kin-big {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .gen-title {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--teal);
+    }
+
   </style>
 </head>
 <body>
@@ -2428,7 +2701,7 @@
             moazi: 'معاذی',
             ghaderi: 'قادری نجار',
             moradi_najjar: 'مرادی نجار',
-            moradi_paveh: 'مرادی پاوه (کابلی)',
+            moradi_paveh: 'مرادی پاوه',
             mohammadmoradi: 'محمدمرادی',
             ahmadi: 'احمدی', rostami: 'رستمی'
           },
@@ -2593,7 +2866,7 @@
             moazi: 'معازی',
             ghaderi: 'قادری نەجار',
             moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە (کابلی)',
+            moradi_paveh: 'مرادی پاوە',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
@@ -2758,7 +3031,7 @@
             moazi: 'معازی',
             ghaderi: 'قادری نەجار',
             moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە (کابلی)',
+            moradi_paveh: 'مرادی پاوە',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
@@ -2923,7 +3196,7 @@
             moazi: 'معازی',
             ghaderi: 'قادری نەجار',
             moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە (کابلی)',
+            moradi_paveh: 'مرادی پاوە',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی'
           },
@@ -2982,13 +3255,13 @@
          ======================================================================== */
       const TRIBES = [
         { id: 'shahmoradi', color: '#7A1C28', origin: 'نجار', repId: 'farid_shahmoradi' },
-        { id: 'moazi', color: '#8B5A2B', origin: 'نجار', repId: 'hares_moazi' },
+        { id: 'moazi', color: '#7C4A1E', origin: 'نجار', repId: 'hares_moazi' },
         { id: 'ghaderi', color: '#2B4C7E', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
         { id: 'moradi_najjar', color: '#5B4B8A', origin: 'نجار', repId: 'arman_jaza_moradi' },
-        { id: 'moradi_paveh', color: '#B45309', origin: 'پاوه (کابلی)', repId: 'peyman_kaboli' },
-        { id: 'mohammadmoradi', color: '#374151', origin: 'نجار', repId: 'kamran_ayoub_mm' },
+        { id: 'moradi_paveh', color: '#9A4406', origin: 'پاوه', repId: 'peyman_kaboli' },
+        { id: 'mohammadmoradi', color: '#2C4257', origin: 'نجار', repId: 'kamran_ayoub_mm' },
         { id: 'ahmadi', color: '#7C2D12', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
-        { id: 'rostami', name: 'رستمی', color: '#0F766E', origin: 'نجار', repId: 'heiman_gholam_rostami' }
+        { id: 'rostami', name: 'رستمی', color: '#0D665F', origin: 'نجار', repId: 'heiman_gholam_rostami' }
       ];
       const TRIBE_MAP = Object.fromEntries(TRIBES.map(t => [t.id, t]));
 
@@ -3001,7 +3274,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v31';
+      const STORAGE_KEY = 'baneche_db_v32';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -3484,7 +3757,7 @@
         document.getElementById('tribesGrid').innerHTML = TRIBES.map(tr => {
           const rep = map.get(tr.repId);
           const isExp = state.expandedTribe === tr.id;
-          return `<div class="tribe-card" style="border-right-color:${tr.color};">
+          return `<div class="tribe-card" style="--tc:${tr.color}; border-right-color:${tr.color};">
             <div class="tribe-card-head">
               <div>
                 <div class="tribe-card-name">${tribeName(tr.id)}</div>
