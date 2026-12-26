@@ -1303,6 +1303,7 @@
     }
     #shamsaSvg { background: transparent !important; direction: rtl; touch-action: none; cursor: grab; }
     #shamsaSvg.is-panning { cursor: grabbing; }
+    #kinOutput, .vector-card { min-width: 0; max-width: 100%; }
     .vector-stage {
       background-color: #FAF9F6;
       border: 1px solid var(--border);
@@ -1310,6 +1311,10 @@
       overflow: hidden;
       padding: 12px 8px;
       direction: ltr;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
     }
     .vector-stage svg {
       width: 100%;
@@ -1898,6 +1903,10 @@
           memberShort: 'عضو',
           childUnit: 'فرزند',
           genLabel: (n) => `نسل ${n}`,
+          treeModeVisual: 'نمودار درختی', treeModeList: 'نمای فهرستی', collapseAll: 'بستن همه',
+          treeParents: 'والدین', treeGp: 'پدربزرگ و مادربزرگ', treeAncGen: (n) => `اجداد نسل ${n}`, treeGenUp: (n) => `نسل ${n} بالا`,
+          treeSelectedSpouse: 'فرد منتخب و همسر', treeGrandkids: 'نوادگان',
+          noAncNotice: '${T().noAncNotice}', editAddParents: 'ویرایش و افزودن والدین',
           viewTree: 'درخت کامل طایفه',
           viewRepShamsa: (n) => `مشاهده شمسه ${n}`,
           pendingSection: 'اعضای در انتظار تکمیل پیوند والدین',
@@ -1997,6 +2006,10 @@
           memberShort: 'ئەندام',
           childUnit: 'منداڵ',
           genLabel: (n) => `نەوەی ${n}`,
+          treeModeVisual: 'هێڵکاریی درەختی', treeModeList: 'دیمەنی لیستی', collapseAll: 'داخستنی هەموو',
+          treeParents: 'دایک و باوک', treeGp: 'باپیرە و داپیرە', treeAncGen: (n) => `باپیرانی نەوەی ${n}`, treeGenUp: (n) => `نەوەی ${n} سەرەوە`,
+          treeSelectedSpouse: 'کەسی هەڵبژێردراو و هاوسەر', treeGrandkids: 'نەوەکان',
+          noAncNotice: 'باپیری تۆمارکراوی نییە؛ بۆ بەستنەوە دوگمەی دەستکاری بەکاربهێنە.', editAddParents: 'دەستکاری و زیادکردنی دایک و باوک',
           viewTree: 'داری تەواوی هۆز',
           viewRepShamsa: (n) => `شەمسەی ${n}`,
           pendingSection: 'ئەندامانی چاوەڕوانی بەستنەوەی دایک و باوک',
@@ -2096,6 +2109,10 @@
           memberShort: 'ئەندام',
           childUnit: 'زاڕۆڵە',
           genLabel: (n) => `نەوەو ${n}`,
+          treeModeVisual: 'نەخشەو دارێ', treeModeList: 'وێنەو لیستی', collapseAll: 'بەستەی گرڏی',
+          treeParents: 'ئەڏا و تاتە', treeGp: 'باپیرە و نەنە', treeAncGen: (n) => `باپیرێ نەوەو ${n}`, treeGenUp: (n) => `نەوەو ${n} سەرەوە`,
+          treeSelectedSpouse: 'کەسو هۆرچنیای و هامسەر', treeGrandkids: 'نەوەکێ',
+          noAncNotice: 'باپیرێ تۆمارکریاش نیا؛ پەی بەستەیۆ دوگمەو فاڕای بەکار بارە.', editAddParents: 'فاڕای و زیادکەردەی ئەڏا و تاتەی',
           viewTree: 'دارەو تەمامو هۆزی',
           viewRepShamsa: (n) => `شەمسەو ${n}`,
           pendingSection: 'ئەندامێ چەمەڕێ تەمامکەردەو پەیوەندیی ئەڏا و تاتەی',
@@ -2195,6 +2212,10 @@
           memberShort: 'ئەندام',
           childUnit: 'مناڵ',
           genLabel: (n) => `نەوەی ${n}`,
+          treeModeVisual: 'نەخشەی درەختی', treeModeList: 'پیشاندانی لیستی', collapseAll: 'بەستنی هەموو',
+          treeParents: 'دایک و باوک', treeGp: 'باپیر و نەنک', treeAncGen: (n) => `باپیرانی نەوەی ${n}`, treeGenUp: (n) => `نەوەی ${n} سەرەوە`,
+          treeSelectedSpouse: 'کەسی هەڵبژێریاگ و هاوسەر', treeGrandkids: 'نەوەکان',
+          noAncNotice: 'باپیری تۆمارکریاگی نییە؛ بۆ بەستنەوە دوگمەی دەستکاری بەکار بێنە.', editAddParents: 'دەستکاری و زیادکردنی دایک و باوک',
           viewTree: 'داری تەواوی تایفە',
           viewRepShamsa: (n) => `شەمسەی ${n}`,
           pendingSection: 'ئەندامانی چاوەڕوانی تەواوکردنی پەیوەندی دایک و باوک',
@@ -2299,7 +2320,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v21';
+      const STORAGE_KEY = 'baneche_db_v22';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -2823,7 +2844,7 @@
             ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join('، ')}</div>`
             : '';
           const toggleBtn = kids.length
-            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">− ${toFa(kids.length)} فرزند</button>`
+            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">− ${toFa(kids.length)} ${t.childUnit}</button>`
             : '';
           const childrenHtml = kids.length
             ? `<ul>${kids.map(k => renderVisualNode(k.id, depth + 1)).join('')}</ul>`
@@ -2857,14 +2878,14 @@
             <h2 class="h-title" style="margin:0;">${tribeName(trId)} — ${t.viewTree}</h2>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
               <div class="seg">
-                <button type="button" class="seg-btn ${isVisual ? 'active' : ''}" onclick="setTribeTreeMode('visual')">نمودار درختی</button>
-                <button type="button" class="seg-btn ${!isVisual ? 'active' : ''}" onclick="setTribeTreeMode('list')">نمای فهرستی</button>
+                <button type="button" class="seg-btn ${isVisual ? 'active' : ''}" onclick="setTribeTreeMode('visual')">${t.treeModeVisual}</button>
+                <button type="button" class="seg-btn ${!isVisual ? 'active' : ''}" onclick="setTribeTreeMode('list')">${t.treeModeList}</button>
               </div>
               ${isVisual ? `
                 <button type="button" class="btn btn-sm" onclick="zoomTribeTree(1.15)" aria-label="بزرگ‌نمایی">+</button>
                 <button type="button" class="btn btn-sm" onclick="zoomTribeTree(0.87)" aria-label="کوچک‌نمایی">−</button>
                 <button type="button" class="btn btn-sm" onclick="resetTribeTreeZoom()">۱۰۰٪</button>
-                <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">باز کردن همه</button>
+                <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">${t.atlasExpandAll}</button>
               ` : ''}
               <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
             </div>
@@ -3057,7 +3078,7 @@
               : '';
             return `<li class="${startCollapsed ? 'is-collapsed' : ''}">
               <div class="ftree-card" data-pname="${safeName}" style="--tc:${col};">
-                <div class="ftree-gen">نسل ${toFa(depth + 1)}${status}</div>
+                <div class="ftree-gen">${t.genLabel(toFa(depth + 1))}${status}</div>
                 <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
                 ${spHtml}
                 <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
@@ -3327,16 +3348,16 @@
             const kids = getChildren(root.id);
             let relHtml = '';
             if (sp.length) {
-              relHtml += `<div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">همسر:</span>` +
+              relHtml += `<div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().spouse}:</span>` +
                 sp.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
             }
             if (kids.length) {
-              relHtml += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">فرزندان:</span>` +
+              relHtml += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().children}:</span>` +
                 kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
             }
             notice.innerHTML = `<div style="font-size:14px;font-weight:700;color:var(--ink);">نیای ثبت‌شده‌ای ندارد؛ برای اتصال از دکمه ویرایش استفاده کنید.</div>
               ${relHtml}
-              <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">ویرایش و افزودن والدین</button></div>`;
+              <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">${T().editAddParents}</button></div>`;
             notice.classList.remove('hidden');
           } else {
             notice.classList.add('hidden');
@@ -3435,11 +3456,11 @@
           frontier.forEach(item => {
             if (item.p.fatherId && map.get(item.p.fatherId) && !seen.has(item.p.fatherId)) {
               seen.add(item.p.fatherId);
-              next.push({ p: map.get(item.p.fatherId), role: g === 1 ? 'پدر' : (g === 2 ? 'پدربزرگ' : `نسل ${toFa(g)} بالا`) });
+              next.push({ p: map.get(item.p.fatherId), role: g === 1 ? T().father : (g === 2 ? T().rel.gf : T().treeGenUp(toFa(g))) });
             }
             if (item.p.motherId && map.get(item.p.motherId) && !seen.has(item.p.motherId)) {
               seen.add(item.p.motherId);
-              next.push({ p: map.get(item.p.motherId), role: g === 1 ? 'مادر' : (g === 2 ? 'مادربزرگ' : `نسل ${toFa(g)} بالا`) });
+              next.push({ p: map.get(item.p.motherId), role: g === 1 ? T().mother : (g === 2 ? T().rel.gm : T().treeGenUp(toFa(g))) });
             }
           });
           if (!next.length) break;
@@ -3452,23 +3473,23 @@
         kids.forEach(k => getChildren(k.id).forEach(gk => { if (!seenGk.has(gk.id)) { seenGk.add(gk.id); grandKids.push(gk); } }));
         let out = '<div class="tree-canvas">';
         layers.forEach(layer => {
-          const lbl = layer.gen === 1 ? 'والدین' : (layer.gen === 2 ? 'پدربزرگ و مادربزرگ' : `اجداد نسل ${toFa(layer.gen)}`);
+          const lbl = layer.gen === 1 ? T().treeParents : (layer.gen === 2 ? T().treeGp : T().treeAncGen(toFa(layer.gen)));
           out += `<div class="tree-gen-block"><div class="tree-gen-lbl">${lbl}</div><div class="tree-row">`;
           out += layer.items.map(it => cardHtml(it.p, it.role, false)).join('');
           out += '</div></div><div class="tree-vconn"></div>';
         });
-        out += '<div class="tree-gen-block"><div class="tree-gen-lbl">فرد منتخب و همسر</div><div class="tree-pair">';
-        out += cardHtml(ego, 'فرد منتخب', true);
-        spouses.forEach(sp => { out += '<div class="tree-hconn"></div>' + cardHtml(sp, 'همسر', false); });
+        out += `<div class="tree-gen-block"><div class="tree-gen-lbl">${T().treeSelectedSpouse}</div><div class="tree-pair">`;
+        out += cardHtml(ego, T().gen1, true);
+        spouses.forEach(sp => { out += '<div class="tree-hconn"></div>' + cardHtml(sp, T().spouse, false); });
         out += '</div></div>';
         if (kids.length) {
-          out += '<div class="tree-vconn"></div><div class="tree-gen-block"><div class="tree-gen-lbl">فرزندان (' + toFa(kids.length) + ')</div><div class="tree-row">';
-          out += kids.map(k => cardHtml(k, k.gender === 'F' ? 'دختر' : 'پسر', false)).join('');
+          out += `<div class="tree-vconn"></div><div class="tree-gen-block"><div class="tree-gen-lbl">${T().children} (${toFa(kids.length)})</div><div class="tree-row">`;
+          out += kids.map(k => cardHtml(k, k.gender === 'F' ? T().rel.daughter : T().rel.son, false)).join('');
           out += '</div></div>';
         }
         if (grandKids.length) {
-          out += '<div class="tree-vconn"></div><div class="tree-gen-block"><div class="tree-gen-lbl">نوادگان (' + toFa(grandKids.length) + ')</div><div class="tree-row">';
-          out += grandKids.map(gk => cardHtml(gk, 'نوه', false)).join('');
+          out += `<div class="tree-vconn"></div><div class="tree-gen-block"><div class="tree-gen-lbl">${T().treeGrandkids} (${toFa(grandKids.length)})</div><div class="tree-row">`;
+          out += grandKids.map(gk => cardHtml(gk, T().rel.gc, false)).join('');
           out += '</div></div>';
         }
         out += '</div>';
@@ -3636,7 +3657,7 @@
           const totalH = firstRowY + maxRows * rowGap - 16;
 
           const lcaP = map.get(path[lcaIdx].id);
-          let svg = `<svg class="kin-svg-arch" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
+          let svg = `<svg class="kin-svg-arch" width="${W}" height="${totalH}" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
 
           svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 402 ${startY + 18} L 402 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
           svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 138 ${startY + 18} L 138 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
@@ -3678,7 +3699,7 @@
           // CASE B: Compact Centered Vertical Spine (420px viewBox -> huge, razor-sharp, 100% unclipped on mobile)
           const W = 420, cx = 210, boxW = 372, boxH = 62, rowGap = 100, startY = 18;
           const totalH = startY + path.length * rowGap - 18;
-          let svg = `<svg class="kin-svg-spine" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
+          let svg = `<svg class="kin-svg-spine" width="${W}" height="${totalH}" viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(t.vectorTitle)}">${defs}`;
 
           path.forEach((st, idx) => {
             const p = map.get(st.id);
