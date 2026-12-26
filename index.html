@@ -825,7 +825,71 @@
       .tree-card-role { font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
       .tree-card-name { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
       .tree-card-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    </style>
+    
+    /* === Visual Full-Tribe Hierarchical Tree === */
+    .ftree-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+    .ftree-viewport {
+      position:relative; width:100%; max-height:76vh; overflow:auto;
+      -webkit-overflow-scrolling:touch; background:#FCFBF8;
+      border:1px solid var(--border); border-radius:14px; padding:24px 18px;
+      direction:ltr;
+    }
+    .ftree-scale { transform-origin:top center; transition:transform .15s ease; display:inline-block; min-width:100%; text-align:center; }
+    .ftree { display:inline-flex; flex-direction:column; align-items:center; gap:28px; }
+    .ftree ul {
+      display:flex; justify-content:center; align-items:flex-start;
+      padding:22px 0 0 0; margin:0; list-style:none; position:relative;
+    }
+    .ftree > ul { padding-top:0; }
+    .ftree li {
+      display:flex; flex-direction:column; align-items:center;
+      position:relative; padding:22px 8px 0 8px;
+    }
+    .ftree > ul > li { padding-top:0; }
+    .ftree li::before, .ftree li::after {
+      content:''; position:absolute; top:0; right:50%; width:50%; height:22px;
+      border-top:2px solid #C8BFB2;
+    }
+    .ftree li::after { right:auto; left:50%; border-left:2px solid #C8BFB2; }
+    .ftree li:only-child::before, .ftree li:only-child::after { display:none; }
+    .ftree li:only-child { padding-top:0; }
+    .ftree li:first-child::before, .ftree li:last-child::after { border:0 none; }
+    .ftree li:last-child::before { border-right:2px solid #C8BFB2; border-radius:0 6px 0 0; }
+    .ftree li:first-child::after { border-radius:6px 0 0 0; }
+    .ftree > ul > li::before, .ftree > ul > li::after { display:none; }
+    .ftree ul ul::before {
+      content:''; position:absolute; top:0; left:50%; width:0; height:22px;
+      border-left:2px solid #C8BFB2; transform:translateX(-1px);
+    }
+    .ftree-card {
+      direction:rtl; min-width:154px; max-width:200px;
+      background:#FFFFFF; border:1.5px solid var(--border);
+      border-top:4px solid var(--tc, var(--accent));
+      border-radius:12px; padding:9px 11px 8px;
+      box-shadow:0 2px 8px rgba(30,32,34,.05);
+      text-align:center; position:relative;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .ftree-card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(30,32,34,.09); }
+    .ftree-gen { font-size:10.5px; color:var(--ink-2); font-weight:700; margin-bottom:2px; }
+    .ftree-name {
+      display:block; width:100%; border:none; background:transparent; padding:0;
+      font-family:inherit; font-size:14px; font-weight:800; color:var(--ink);
+      cursor:pointer; line-height:1.45;
+    }
+    .ftree-name:hover { color:var(--accent); }
+    .ftree-sp { font-size:11.5px; color:var(--accent); font-weight:700; margin-top:4px; line-height:1.4; }
+    .ftree-sp a { color:var(--accent); text-decoration:none; }
+    .ftree-sp a:hover { text-decoration:underline; }
+    .ftree-meta { font-size:11px; color:var(--ink-2); margin-top:3px; }
+    .ftree-toggle {
+      margin-top:6px; border:1px solid var(--border-strong); background:var(--surface-soft);
+      color:var(--ink); border-radius:999px; padding:1px 9px; font-family:inherit;
+      font-size:11px; font-weight:700; cursor:pointer;
+    }
+    .ftree-toggle:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .ftree li.is-collapsed > ul { display:none; }
+  </style>
 </head>
 <body>
   <!-- ==================== COMPACT STICKY HEADER ==================== -->
@@ -1476,7 +1540,7 @@
         lang: localStorage.getItem(LANG_KEY) || 'fa',
         people: loadPeople(),
         tab: 'tribes',
-        expandedTribe: null,
+        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1,
         focusId: 'farid_shahmoradi',
         viewMode: 'wheel',
         depth: 5,
@@ -1688,8 +1752,8 @@
         });
 
         const vis = new Set();
-        function renderTreeNode(id, depth) {
-          if (depth > 7 || vis.has(id)) return '';
+        function renderTreeListNode(id, depth) {
+          if (depth > 12 || vis.has(id)) return '';
           vis.add(id);
           const p = map.get(id);
           if (!p) return '';
@@ -1701,16 +1765,72 @@
             <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${p.origin || tribeName(p.tribe)}</span>
             ${spHtml}
           </div>`;
-          if (kids.length) h += `<div class="tree-kids">${kids.map(k => renderTreeNode(k.id, depth + 1)).join('')}</div>`;
+          if (kids.length) h += `<div class="tree-kids">${kids.map(k => renderTreeListNode(k.id, depth + 1)).join('')}</div>`;
           return h;
         }
 
+        const visG = new Set();
+        function renderVisualNode(id, depth) {
+          if (depth > 12 || visG.has(id)) return '';
+          visG.add(id);
+          const p = map.get(id);
+          if (!p) return '';
+          const sp = getSpouses(p, map);
+          const kids = getChildren(p.id).filter(k => !visG.has(k.id));
+          const col = tribeColor(p.tribe);
+          const safeName = String(p.name || '').replace(/</g, '&lt;');
+          const status = p.status === 'deceased' ? ' · درگذشته' : '';
+          const spHtml = sp.length
+            ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join('، ')}</div>`
+            : '';
+          const toggleBtn = kids.length
+            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">− ${toFa(kids.length)} فرزند</button>`
+            : '';
+          const childrenHtml = kids.length
+            ? `<ul>${kids.map(k => renderVisualNode(k.id, depth + 1)).join('')}</ul>`
+            : '';
+          return `<li>
+            <div class="ftree-card" style="--tc:${col};">
+              <div class="ftree-gen">نسل ${toFa(depth + 1)}${status}</div>
+              <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
+              ${spHtml}
+              <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
+              ${toggleBtn}
+            </div>
+            ${childrenHtml}
+          </li>`;
+        }
+
+        const isVisual = (state.tribeTreeMode || 'visual') === 'visual';
+        const zoom = state.tribeTreeZoom || 1;
+        const bodyHtml = isVisual
+          ? `<div class="ftree-viewport" id="ftreeViewport">
+              <div class="ftree-scale" id="ftreeScale" style="transform:scale(${zoom});">
+                <div class="ftree">
+                  ${connectedRoots.map(r => `<ul>${renderVisualNode(r.id, 0)}</ul>`).join('')}
+                </div>
+              </div>
+            </div>`
+          : connectedRoots.map(r => renderTreeListNode(r.id, 0)).join('');
+
         expArea.innerHTML = `<div class="tree-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div class="ftree-toolbar">
             <h2 class="h-title" style="margin:0;">${tribeName(trId)} — ${t.viewTree}</h2>
-            <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <div class="seg">
+                <button type="button" class="seg-btn ${isVisual ? 'active' : ''}" onclick="setTribeTreeMode('visual')">نمودار درختی</button>
+                <button type="button" class="seg-btn ${!isVisual ? 'active' : ''}" onclick="setTribeTreeMode('list')">نمای فهرستی</button>
+              </div>
+              ${isVisual ? `
+                <button type="button" class="btn btn-sm" onclick="zoomTribeTree(1.15)" aria-label="بزرگ‌نمایی">+</button>
+                <button type="button" class="btn btn-sm" onclick="zoomTribeTree(0.87)" aria-label="کوچک‌نمایی">−</button>
+                <button type="button" class="btn btn-sm" onclick="resetTribeTreeZoom()">۱۰۰٪</button>
+                <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">باز کردن همه</button>
+              ` : ''}
+              <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
+            </div>
           </div>
-          ${connectedRoots.map(r => renderTreeNode(r.id, 0)).join('')}
+          ${bodyHtml}
           ${pendingMembers.length ? `<div class="pending-box">
             <div style="font-size:13.5px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">${t.pendingSection}</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -1720,6 +1840,34 @@
         </div>`;
       }
 
+      window.setTribeTreeMode = function (m) {
+        state.tribeTreeMode = m;
+        renderTribesTab();
+      };
+      window.zoomTribeTree = function (f) {
+        state.tribeTreeZoom = Math.max(0.45, Math.min(1.6, (state.tribeTreeZoom || 1) * f));
+        const el = document.getElementById('ftreeScale');
+        if (el) el.style.transform = `scale(${state.tribeTreeZoom})`;
+      };
+      window.resetTribeTreeZoom = function () {
+        state.tribeTreeZoom = 1;
+        const el = document.getElementById('ftreeScale');
+        if (el) el.style.transform = 'scale(1)';
+      };
+      window.toggleFtreeBranch = function (btn, count) {
+        const li = btn.closest('li');
+        if (!li) return;
+        const collapsed = li.classList.toggle('is-collapsed');
+        btn.textContent = (collapsed ? '+ ' : '− ') + toFa(count) + ' فرزند';
+      };
+      window.setAllFtreeBranches = function (collapse) {
+        document.querySelectorAll('#ftreeViewport li').forEach(li => {
+          const btn = li.querySelector(':scope > .ftree-card > .ftree-toggle');
+          if (!btn) return;
+          li.classList.toggle('is-collapsed', collapse);
+          btn.textContent = btn.textContent.replace(/^[+−]\s*/, collapse ? '+ ' : '− ');
+        });
+      };
       window.toggleTribeTree = function (trId) {
         state.expandedTribe = state.expandedTribe === trId ? null : trId;
         renderTribesTab();
