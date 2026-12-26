@@ -994,7 +994,7 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2316181B' stroke-opacity='0.048' stroke-width='0.85'%3E%3Cpath d='M0 28 L28 0 L56 28 L28 56 Z'/%3E%3Cpath d='M14 28 L28 14 L42 28 L28 42 Z' stroke-opacity='0.035'/%3E%3C/g%3E%3Cpath d='M28 25.5 L30.5 28 L28 30.5 L25.5 28 Z' fill='%238C1D2E' fill-opacity='0.12'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3C/svg%3E");
       background-attachment: fixed;
       color: var(--ink);
-      letter-spacing: -0.005em;
+      letter-spacing: 0;
     }
 
     /* Crisp Frosted Architectural Header */
@@ -1295,7 +1295,18 @@
       border-radius: 20px;
       box-shadow: var(--shadow-sm);
     }
-    #shamsaSvg { background: transparent !important; }
+    
+    /* Strict Persian/Arabic SVG Shaping & Mobile Safari/Chrome Anti-Garble Lock */
+    svg, svg text, svg tspan {
+      letter-spacing: 0 !important;
+      word-spacing: 0 !important;
+      font-kerning: auto;
+      font-variant-ligatures: normal;
+      text-rendering: geometricPrecision;
+      direction: rtl;
+      unicode-bidi: plaintext;
+    }
+    #shamsaSvg { background: transparent !important; direction: rtl; }
     .vector-stage {
       background-color: #FAF9F6;
       border: 1px solid var(--border);
@@ -2126,7 +2137,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v18';
+      const STORAGE_KEY = 'baneche_db_v19';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -3630,26 +3641,27 @@
           const radialSpace = (rOut - rIn) - 18;
           const arcSpace = Math.max(24, span * midR - 10);
           const maxLineChars = Math.max(first.length, last ? last.length : 0, 4);
-          if (span >= 0.36 && arcSpace >= 80) {
-            const fs = Math.max(13, Math.min(sl.ring <= 2 ? 20 : sl.ring === 3 ? 18 : 16.5, (arcSpace * 0.90) / (maxLineChars * 0.50)));
-            const dy = fs * 0.64;
-            textSvg = `<text x="${tx.toFixed(1)}" y="${(ty - (last ? dy : 0)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="#2B2D2F">${first}</text>` +
-              (last ? `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(12, fs - 1.5).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` : '');
+          const rtlAttr = 'direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em"';
+          if (span >= 0.40 && arcSpace >= 92) {
+            const fs = Math.max(10.5, Math.min(sl.ring <= 2 ? 19 : sl.ring === 3 ? 16.5 : 14.5, (arcSpace * 0.84) / (maxLineChars * 0.60)));
+            const dy = fs * 0.72;
+            textSvg = `<text x="${tx.toFixed(1)}" y="${(ty - (last ? dy : 0)).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${first}</text>` +
+              (last ? `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${Math.max(9.5, fs - 1.8).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` : '');
           } else {
             const normDeg = ((deg % 360) + 360) % 360;
             const flip = normDeg > 90 && normDeg < 270;
             const rot = flip ? deg + 180 : deg;
-            if (last && arcSpace >= 30) {
-              const fs = Math.max(11, Math.min(16, (radialSpace * 0.96) / (maxLineChars * 0.52), (arcSpace - 8) / 2.2));
-              const dy = fs * 0.64;
+            if (last && arcSpace >= 32) {
+              const fs = Math.max(8.5, Math.min(14.5, (radialSpace * 0.88) / (maxLineChars * 0.62), (arcSpace - 8) / 2.45));
+              const dy = fs * 0.70;
               textSvg = `<g transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})">` +
-                `<text x="${tx.toFixed(1)}" y="${(ty - dy).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="#2B2D2F">${first}</text>` +
-                `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(10.5, fs - 1.2).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` +
+                `<text x="${tx.toFixed(1)}" y="${(ty - dy).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${first}</text>` +
+                `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${Math.max(8, fs - 1.4).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` +
               `</g>`;
             } else {
               const charCount = Math.max(4, sl.p.name.length);
-              const fs = Math.max(10.5, Math.min(15.5, (radialSpace * 0.96) / (charCount * 0.50), arcSpace * 0.68));
-              textSvg = `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="${fs.toFixed(1)}" font-weight="800" fill="#2B2D2F">${sl.p.name}</text>`;
+              const fs = Math.max(8, Math.min(13.5, (radialSpace * 0.88) / (charCount * 0.62), arcSpace * 0.58));
+              textSvg = `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" ${rtlAttr} transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${sl.p.name}</text>`;
             }
           }
 
@@ -3667,9 +3679,9 @@
         }
         out += `<g class="fan-slice" onclick="openSheet('${root.id}')">
           <circle cx="0" cy="0" r="${ringRadii[1]}" fill="#FFFFFF" stroke="${egoCol}" stroke-width="4" />
-          <text x="0" y="-16" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="900" fill="#2B2D2F">${eFirst}</text>
-          ${eLast ? `<text x="0" y="11" text-anchor="middle" dominant-baseline="middle" font-size="16.5" font-weight="700" fill="#5C554E">${eLast}</text>` : ''}
-          <text x="0" y="38" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? 'طایفه ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>
+          <text x="0" y="-16" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="21" font-weight="900" fill="#16181B">${eFirst}</text>
+          ${eLast ? `<text x="0" y="11" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="16" font-weight="700" fill="#4B4F55">${eLast}</text>` : ''}
+          <text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? 'طایفه ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>
         </g>`;
 
         svg.innerHTML = out;
