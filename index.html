@@ -994,15 +994,18 @@
             </div>
             <div class="field">
               <label for="fFather" id="lblFFather">پدر</label>
-              <select id="fFather" class="input"></select>
+              <select id="fFather" class="input" onchange="toggleCustomRel('Father')"></select>
+              <input id="fFatherNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی پدر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
               <label for="fMother" id="lblFMother">مادر</label>
-              <select id="fMother" class="input"></select>
+              <select id="fMother" class="input" onchange="toggleCustomRel('Mother')"></select>
+              <input id="fMotherNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی مادر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
               <label for="fSpouse" id="lblFSpouse">همسر</label>
-              <select id="fSpouse" class="input"></select>
+              <select id="fSpouse" class="input" onchange="toggleCustomRel('Spouse')"></select>
+              <input id="fSpouseNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی همسر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
               <label for="fStatus" id="lblFStatus">وضعیت حیات</label>
@@ -2796,11 +2799,13 @@
       function populateFormSelects() {
         const t = T();
         const sorted = [...state.people].sort((a, b) => a.name.localeCompare(b.name, 'fa'));
-        const optsAll = `<option value="">${t.none}</option>` + sorted.map(p => `<option value="${p.id}">${p.name} (${tribeName(p.tribe)})</option>`).join('');
+        const optsPeople = sorted.map(p => `<option value="${p.id}">${p.name} (${tribeName(p.tribe)})</option>`).join('');
+        const optsAll = `<option value="">${t.none}</option>` + optsPeople;
+        const optsRel = `<option value="">${t.none}</option><option value="__NEW__">➕ در لیست نیست — تایپ نام جدید...</option>` + optsPeople;
         document.getElementById('fTribe').innerHTML = TRIBES.map(tr => `<option value="${tr.id}">${tribeName(tr.id)}</option>`).join('');
-        document.getElementById('fFather').innerHTML = optsAll;
-        document.getElementById('fMother').innerHTML = optsAll;
-        document.getElementById('fSpouse').innerHTML = optsAll;
+        document.getElementById('fFather').innerHTML = optsRel;
+        document.getElementById('fMother').innerHTML = optsRel;
+        document.getElementById('fSpouse').innerHTML = optsRel;
         document.getElementById('fEditId').innerHTML = optsAll;
       }
 
@@ -2827,10 +2832,29 @@
         document.getElementById('fStatus').value = p.status || 'alive';
         document.getElementById('fHonorific').value = p.honorific || '';
         document.getElementById('fNote').value = p.note || '';
+        clearCustomRels();
       };
+
+      window.toggleCustomRel = function (kind) {
+        const sel = document.getElementById('f' + kind);
+        const inp = document.getElementById('f' + kind + 'New');
+        if (!sel || !inp) return;
+        const show = sel.value === '__NEW__';
+        inp.classList.toggle('hidden', !show);
+        if (show) inp.focus();
+        else inp.value = '';
+      };
+
+      function clearCustomRels() {
+        ['Father', 'Mother', 'Spouse'].forEach(k => {
+          const inp = document.getElementById('f' + k + 'New');
+          if (inp) { inp.value = ''; inp.classList.add('hidden'); }
+        });
+      }
 
       window.resetForm = function () {
         document.getElementById('personForm').reset();
+        clearCustomRels();
       };
 
       const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxwCfvgNZsZgB3Ho9alHXypAYnhjvP-0221LOlI_9d3y0UI0cUqeyzcHYRWOla-diat/exec';
@@ -3044,23 +3068,42 @@
         const gender = document.getElementById('fGender').value;
         const tribe = document.getElementById('fTribe').value;
         const origin = document.getElementById('fOrigin').value.trim();
-        const fatherId = document.getElementById('fFather').value || null;
-        const motherId = document.getElementById('fMother').value || null;
-        const spouseId = document.getElementById('fSpouse').value || null;
+        const rawFather = document.getElementById('fFather').value;
+        const rawMother = document.getElementById('fMother').value;
+        const rawSpouse = document.getElementById('fSpouse').value;
+        const fatherNew = rawFather === '__NEW__' ? (document.getElementById('fFatherNew')?.value || '').trim() : '';
+        const motherNew = rawMother === '__NEW__' ? (document.getElementById('fMotherNew')?.value || '').trim() : '';
+        const spouseNew = rawSpouse === '__NEW__' ? (document.getElementById('fSpouseNew')?.value || '').trim() : '';
+        const fatherId = (rawFather && rawFather !== '__NEW__') ? rawFather : null;
+        const motherId = (rawMother && rawMother !== '__NEW__') ? rawMother : null;
+        const spouseId = (rawSpouse && rawSpouse !== '__NEW__') ? rawSpouse : null;
         const status = document.getElementById('fStatus').value;
         const honorific = document.getElementById('fHonorific').value.trim();
-        const note = document.getElementById('fNote').value.trim();
+        let note = document.getElementById('fNote').value.trim();
         const editorName = (document.getElementById('fEditorName')?.value || '').trim();
 
+        if (rawFather === '__NEW__' && !fatherNew) { showToast('لطفاً نام پدر جدید را وارد کنید.'); return; }
+        if (rawMother === '__NEW__' && !motherNew) { showToast('لطفاً نام مادر جدید را وارد کنید.'); return; }
+        if (rawSpouse === '__NEW__' && !spouseNew) { showToast('لطفاً نام همسر جدید را وارد کنید.'); return; }
+
         // اعتبارسنجی سمت کلاینت هماهنگ با سرور
-        if ([name, origin, honorific, note, editorName].some(hasPhoneClient)) {
+        if ([name, origin, honorific, note, editorName, fatherNew, motherNew, spouseNew].some(hasPhoneClient)) {
           showToast('درج شماره تلفن در هیچ فیلدی مجاز نیست.');
           return;
         }
-        const badHon = findBannedHonClient(name);
-        if (badHon) {
-          showToast(`لقب «${badHon}» را در فیلد نام وارد نکنید؛ آن را در فیلد لقب/عنوان بنویسید.`);
-          return;
+        for (const nmCheck of [name, fatherNew, motherNew, spouseNew].filter(Boolean)) {
+          const badHon = findBannedHonClient(nmCheck);
+          if (badHon) {
+            showToast(`لقب «${badHon}» را در فیلد نام وارد نکنید؛ آن را در فیلد لقب/عنوان بنویسید.`);
+            return;
+          }
+        }
+        const relNotes = [];
+        if (fatherNew) relNotes.push(`پدر پیشنهادی: ${fatherNew}`);
+        if (motherNew) relNotes.push(`مادر پیشنهادی: ${motherNew}`);
+        if (spouseNew) relNotes.push(`همسر پیشنهادی: ${spouseNew}`);
+        if (relNotes.length) {
+          note = note ? `${note} | ${relNotes.join(' · ')}` : relNotes.join(' · ');
         }
 
         const map = byId();
