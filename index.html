@@ -1463,7 +1463,6 @@
             <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
             <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
             <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openPdfExportModal(state.atlasTribe || 'all')">دانلود PDF / چاپ</button>
             <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
           </div>
         </div>
@@ -1475,7 +1474,6 @@
         <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)">−</button>
         <button type="button" class="btn btn-sm" onclick="resetAtlasZoom()">۸۵٪</button>
         <button type="button" class="btn btn-sm" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-        <button type="button" class="btn btn-sm btn-dark" onclick="openPdfExportModal(state.atlasTribe || 'all')">دانلود PDF / چاپ</button>
         <button type="button" class="btn btn-sm btn-primary" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
       </div>
 
@@ -1795,48 +1793,7 @@
     </div>
   </div>
 
-  <div id="pdfBackdrop" class="backdrop hidden" style="z-index:12500 !important;" onclick="closePdfModal()"></div>
-  <div id="pdfModal" class="modal-box hidden" style="z-index:12510 !important;max-width:480px;">
-    <div class="sheet-head">
-      <strong id="pdfModalTitle" style="font-size:16px;">دانلود مستقیم PDF و عکس شجره‌نامه</strong>
-      <button class="btn btn-sm" onclick="closePdfModal()">بستن</button>
-    </div>
-    <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
-      <div style="font-size:13px;color:var(--ink-2);line-height:1.7;">
-        فایل <b>PDF واقعی</b> به‌صورت مستقیم و فوری روی دستگاه شما دانلود می‌شود (بدون پنجره چاپ مرورگر). در حالت «شجره کل»، هر طایفه در یک صفحه مستقل و خوانا قرار می‌گیرد.
-      </div>
-      <div class="field">
-        <label for="pdfPaperSize">سایز صفحه PDF</label>
-        <select id="pdfPaperSize" class="input">
-          <option value="A4 landscape">A4 افقی (خانگی / اداری)</option>
-          <option value="A3 landscape" selected>A3 افقی (پیشنهادی — خوانا و استاندارد)</option>
-          <option value="A2 landscape">A2 افقی (پوستر متوسط)</option>
-          <option value="A1 landscape">A1 افقی (پوستر بزرگ دیواری)</option>
-          <option value="A0 landscape">A0 افقی (پوستر دیواری چاپخانه)</option>
-          <option value="A4 portrait">A4 عمودی</option>
-          <option value="A3 portrait">A3 عمودی</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="pdfDepthSelect">عمق نسل‌ها در خروجی</label>
-        <select id="pdfDepthSelect" class="input">
-          <option value="12" selected>همه نسل‌های ثبت‌شده (کامل)</option>
-          <option value="5">تا ۵ نسل اول (درشت‌تر و خواناتر)</option>
-          <option value="3">تا ۳ نسل اول (خلاصه)</option>
-        </select>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
-        <button type="button" id="btnRunRealPdf" class="btn btn-primary" style="width:100%;" onclick="runVectorPrintPDF()">دانلود مستقیم فایل PDF</button>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-dark" style="flex:1;" onclick="downloadVectorPNG()">دانلود عکس JPG (فوری)</button>
-          <button type="button" class="btn btn-soft" style="flex:1;" onclick="downloadVectorSVG()">دانلود فایل برداری SVG</button>
-        </div>
-      </div>
-      <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:9px 11px;border-radius:10px;line-height:1.6;">
-        راهنما: فایل <b>PDF</b> مستقیم در پوشه Downloads ذخیره می‌شود و در موبایل و کامپیوتر آماده چاپ است. برای چاپ پوسترهای خیلی بزرگ در چاپخانه، فایل <b>SVG</b> کیفیت بی‌نهایت دارد.
-      </div>
-    </div>
-  </div>
+  
 
   <div id="toast" class="toast hidden"></div>
 
@@ -2135,7 +2092,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v16';
+      const STORAGE_KEY = 'baneche_db_v17';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -3236,7 +3193,6 @@
                 <button type="button" class="btn btn-sm" onclick="resetTribeTreeZoom()">۱۰۰٪</button>
                 <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">باز کردن همه</button>
               ` : ''}
-              <button type="button" class="btn btn-sm btn-primary" onclick="openPdfExportModal('${trId}')">دانلود PDF / چاپ</button>
               <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
             </div>
           </div>
