@@ -963,7 +963,7 @@
     #exportModal, #personSheet, #pickerModal { z-index: 12010 !important; }
     #toast { z-index: 13000 !important; }
   
-    /* === BANECHE HAWRAMI ARCHITECTURAL DESIGN SYSTEM v16 === */
+    /* === BANECHE HAWRAMI ARCHITECTURAL DESIGN SYSTEM v18 === */
     :root {
       --bg: #F3F1EC;
       --surface: #FFFFFF;
@@ -978,8 +978,8 @@
       --accent-hover: #731624;
       --accent-soft: #F7ECEE;
       --accent-border: rgba(140, 29, 46, 0.24);
-      --gold: #D4B483;
-      --gold-soft: rgba(212, 180, 131, 0.24);
+      --gold: #D8B784;
+      --gold-soft: rgba(216, 183, 132, 0.24);
       --obsidian: #16181B;
       --shadow-xs: 0 1px 2px rgba(22, 24, 27, 0.045);
       --shadow-sm: 0 2px 6px rgba(22, 24, 27, 0.04), 0 10px 26px -12px rgba(22, 24, 27, 0.10);
@@ -987,11 +987,11 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Crisp Architectural Alabaster Canvas + Subtle Hawrami Cap Lattice (Zero pink halo, <650 bytes SVG) */
+    /* Crisp Architectural Alabaster Canvas + Subtle Hawrami Cap Lattice */
     body {
       background-color: var(--bg);
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2316181B' stroke-opacity='0.045' stroke-width='0.85'%3E%3Cpath d='M0 28 L28 0 L56 28 L28 56 Z'/%3E%3Cpath d='M14 28 L28 14 L42 28 L28 42 Z' stroke-opacity='0.032'/%3E%3C/g%3E%3Cpath d='M28 25.5 L30.5 28 L28 30.5 L25.5 28 Z' fill='%238C1D2E' fill-opacity='0.11'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2316181B' stroke-opacity='0.048' stroke-width='0.85'%3E%3Cpath d='M0 28 L28 0 L56 28 L28 56 Z'/%3E%3Cpath d='M14 28 L28 14 L42 28 L28 42 Z' stroke-opacity='0.035'/%3E%3C/g%3E%3Cpath d='M28 25.5 L30.5 28 L28 30.5 L25.5 28 Z' fill='%238C1D2E' fill-opacity='0.12'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3C/svg%3E");
       background-attachment: fixed;
       color: var(--ink);
       letter-spacing: -0.005em;
@@ -999,31 +999,36 @@
 
     /* Crisp Frosted Architectural Header */
     .top-header {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 4px 20px -14px rgba(22, 24, 27, 0.14);
     }
-    .header-inner { padding: 8px 18px; }
+    .header-inner { padding: 8px 16px; }
     .brand-btn { transition: opacity 0.2s var(--ease); }
     .brand-btn:hover { opacity: 0.86; }
+    /* Strict 1:1 Circular Header Emblem (never oval on any viewport!) */
     .brand-logo-svg {
-      width: 54px;
-      height: 54px;
-      max-height: 54px;
+      width: 52px !important;
+      height: 52px !important;
+      max-height: none !important;
       padding: 7px;
       box-sizing: border-box;
       object-fit: contain;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 1px solid rgba(22, 24, 27, 0.14);
+      border: 1px solid rgba(22, 24, 27, 0.15);
       box-shadow: 0 2px 8px -3px rgba(22, 24, 27, 0.18);
+      flex-shrink: 0;
+    }
+    @media (min-width: 860px) {
+      .brand-logo-svg { width: 56px !important; height: 56px !important; padding: 7px; }
     }
     .brand-title { letter-spacing: -0.02em; color: var(--ink); font-weight: 900; }
     .brand-sub { color: var(--muted); font-weight: 600; }
 
-    /* Sharp Obsidian Pill Navigation (Linear / Apple / Lebedev Grade) */
+    /* Sharp Obsidian Pill Navigation */
     .desktop-tabs {
       background: var(--surface-soft);
       padding: 4px;
@@ -1039,7 +1044,7 @@
       color: var(--ink-2);
       transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
-    .dtab-btn:hover { background: rgba(255, 255, 255, 0.8); color: var(--ink); }
+    .dtab-btn:hover { background: rgba(255, 255, 255, 0.85); color: var(--ink); }
     .dtab-btn.active {
       background: var(--obsidian);
       color: #FFFFFF;
@@ -1054,7 +1059,7 @@
       border-radius: 999px;
       padding: 3px;
     }
-    .lang-btn { border-radius: 999px; padding: 5px 11px; min-height: 32px; font-size: 12.5px; }
+    .lang-btn { border-radius: 999px; padding: 5px 10px; min-height: 32px; font-size: 12px; }
     .lang-btn.active {
       background: var(--obsidian);
       color: #FFFFFF;
@@ -1063,7 +1068,7 @@
 
     /* Mobile Bottom Tab Bar */
     .bottom-nav {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       border-top: 1px solid var(--border);
@@ -1082,37 +1087,37 @@
     }
 
     /* ==========================================================================
-       SIGNATURE HAWRAMI CAP (کڵاو هه‌ورامی) OBSIDIAN HERO MASTHEAD
+       SIGNATURE HAWRAMI CAP (کڵاو هه‌ورامی) OBSIDIAN HERO — HIGH-CLARITY TEXTURE
+       SVG weave is layered ON TOP of the obsidian base gradient so every diamond
+       stitch & garnet knot is crisp, unmistakably visible, and ultra-sharp!
        ========================================================================== */
     .hero-minimal-panel {
       position: relative;
       overflow: visible;
       border-radius: 24px;
-      padding: 36px 24px 30px;
+      padding: 38px 24px 32px;
       margin-bottom: 18px;
-      background-color: #16181B;
+      background-color: #14171B;
       background-image:
-        linear-gradient(165deg, rgba(28, 32, 38, 0.88) 0%, rgba(17, 19, 23, 0.94) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23D4B483' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M0 22 L22 0 L44 22 L22 44 Z'/%3E%3Cpath d='M11 22 L22 11 L33 22 L22 33 Z' stroke-opacity='0.14'/%3E%3Cline x1='0' y1='0' x2='44' y2='44' stroke-opacity='0.09'/%3E%3Cline x1='44' y1='0' x2='0' y2='44' stroke-opacity='0.09'/%3E%3C/g%3E%3Cpath d='M22 19.2 L24.8 22 L22 24.8 L19.2 22 Z' fill='%23C8233C' fill-opacity='0.78'/%3E%3Ccircle cx='0' cy='22' r='1.3' fill='%23D4B483' fill-opacity='0.45'/%3E%3Ccircle cx='44' cy='22' r='1.3' fill='%23D4B483' fill-opacity='0.45'/%3E%3Ccircle cx='22' cy='0' r='1.3' fill='%23D4B483' fill-opacity='0.45'/%3E%3Ccircle cx='22' cy='44' r='1.3' fill='%23D4B483' fill-opacity='0.45'/%3E%3C/svg%3E");
-      background-blend-mode: normal;
-      border: 1px solid rgba(212, 180, 131, 0.28);
-      box-shadow: 0 20px 48px -18px rgba(15, 17, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23E4C2A1'%3E%3Cpath d='M0 26 L26 0 L52 26 L26 52 Z' stroke-opacity='0.34' stroke-width='1.1'/%3E%3Cpath d='M13 26 L26 13 L39 26 L26 39 Z' stroke-opacity='0.18' stroke-width='0.85'/%3E%3Cline x1='0' y1='0' x2='52' y2='52' stroke-opacity='0.10' stroke-width='0.75'/%3E%3Cline x1='52' y1='0' x2='0' y2='52' stroke-opacity='0.10' stroke-width='0.75'/%3E%3C/g%3E%3Cpath d='M26 22.2 L29.8 26 L26 29.8 L22.2 26 Z' fill='%23D92B45' fill-opacity='0.88'/%3E%3Ccircle cx='26' cy='26' r='1.1' fill='%23F7E4C8' fill-opacity='0.85'/%3E%3Cpath d='M0 23.8 L2.2 26 L0 28.2 Z' fill='%23E4C2A1' fill-opacity='0.52'/%3E%3Cpath d='M52 23.8 L49.8 26 L52 28.2 Z' fill='%23E4C2A1' fill-opacity='0.52'/%3E%3Cpath d='M23.8 0 L26 2.2 L28.2 0 Z' fill='%23E4C2A1' fill-opacity='0.52'/%3E%3Cpath d='M23.8 52 L26 49.8 L28.2 52 Z' fill='%23E4C2A1' fill-opacity='0.52'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 68% 72% at 50% 42%, rgba(44, 50, 58, 0.55) 0%, rgba(16, 18, 22, 0.96) 75%),
+        linear-gradient(165deg, #1E2228 0%, #111317 100%);
+      background-size: 52px 52px, 100% 100%, 100% 100%;
+      border: 1.5px solid rgba(228, 194, 161, 0.38);
+      box-shadow: 0 22px 52px -18px rgba(15, 17, 20, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10);
       gap: 22px;
     }
-    /* Crisp subtle geometric gold corner hairline accent */
     .hero-minimal-panel::before {
       content: '';
       position: absolute;
-      inset: 8px;
-      border-radius: 17px;
-      border: 1px solid rgba(212, 180, 131, 0.16);
+      inset: 9px;
+      border-radius: 16px;
+      border: 1px solid rgba(228, 194, 161, 0.24);
       pointer-events: none;
     }
-    .hero-minimal-panel::after {
-      content: none;
-    }
+    .hero-minimal-panel::after { content: none; }
 
-    /* 100% Unclipped Pure-White Circular Emblem Medallion (Mathematically guaranteed zero clipping) */
+    /* 100% Unclipped Pure-White Circular Emblem Medallion */
     .hero-logo-wrap { position: relative; z-index: 2; }
     .hero-logo-img {
       width: 236px;
@@ -1124,40 +1129,36 @@
       object-fit: contain;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 2px solid rgba(212, 180, 131, 0.72);
+      border: 2px solid rgba(228, 194, 161, 0.85);
       box-shadow:
-        0 0 0 6px rgba(212, 180, 131, 0.14),
-        0 20px 44px -10px rgba(0, 0, 0, 0.58);
+        0 0 0 6px rgba(228, 194, 161, 0.16),
+        0 20px 44px -10px rgba(0, 0, 0, 0.62);
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .hero-logo-img:hover {
       transform: scale(1.025);
       box-shadow:
-        0 0 0 8px rgba(212, 180, 131, 0.22),
-        0 24px 52px -10px rgba(0, 0, 0, 0.65);
-    }
-    @media (max-width: 640px) {
-      .hero-minimal-panel { padding: 26px 16px 22px; gap: 16px; border-radius: 20px; }
-      .hero-logo-img { width: 192px; height: 192px; padding: 28px; }
+        0 0 0 8px rgba(228, 194, 161, 0.24),
+        0 24px 52px -10px rgba(0, 0, 0, 0.68);
     }
 
-    /* Crisp Floating White Search Pill inside Obsidian Hero */
+    /* Crisp Floating White Search Pill */
     .hero-search-wrap { position: relative; z-index: 10; width: 100%; max-width: 520px; }
     .hero-search-wrap .input {
       background: #FFFFFF;
       color: var(--ink);
-      border: 1.5px solid rgba(212, 180, 131, 0.45);
+      border: 1.5px solid rgba(228, 194, 161, 0.55);
       border-radius: 999px;
       padding: 13px 22px;
       font-size: 15px;
       font-weight: 600;
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.48);
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
     .hero-search-wrap .input::placeholder { color: #7C818A; font-weight: 500; }
     .hero-search-wrap .input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(212, 180, 131, 0.30), 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 0 4px rgba(228, 194, 161, 0.34), 0 14px 34px -10px rgba(0, 0, 0, 0.58);
       outline: none;
     }
 
@@ -1241,12 +1242,7 @@
       box-shadow: var(--shadow-md);
       border-color: rgba(22, 24, 27, 0.16);
     }
-    .tribe-card-name {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
+    .tribe-card-name { font-size: 18px; font-weight: 900; letter-spacing: -0.015em; color: var(--ink); }
     .tribe-card-origin { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .pill {
       background: var(--surface-soft);
@@ -1258,17 +1254,14 @@
       color: var(--ink);
     }
 
-    /* Shamseh, Tree & Atlas Stages */
+    /* Shamseh, Tree, Vector & Atlas Stages (Desktop + Mobile Verified) */
     .rep-chip {
       background: #FFFFFF;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-xs);
       transition: all 0.18s var(--ease);
     }
-    .rep-chip:hover {
-      border-color: var(--obsidian);
-      transform: translateY(-1px);
-    }
+    .rep-chip:hover { border-color: var(--obsidian); transform: translateY(-1px); }
     .rep-chip.active {
       background: var(--obsidian);
       border-color: var(--obsidian);
@@ -1302,6 +1295,17 @@
       border-radius: 20px;
       box-shadow: var(--shadow-sm);
     }
+    #shamsaSvg { background: transparent !important; }
+    .vector-stage {
+      background-color: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px;
+    }
+    .vector-stage svg { min-width: 460px; width: 100%; height: auto; display: block; }
+
     .tree-card, .ftree-card {
       background: #FFFFFF;
       border: 1px solid var(--border-strong);
@@ -1352,7 +1356,7 @@
     }
     .atlas-crown {
       background: linear-gradient(135deg, #1E2126 0%, #121417 100%);
-      border: 1.5px solid rgba(212, 180, 131, 0.55);
+      border: 1.5px solid rgba(228, 194, 161, 0.58);
       box-shadow: 0 14px 32px -10px rgba(15, 17, 20, 0.52);
     }
 
@@ -1381,22 +1385,52 @@
       border: 1px solid var(--border-strong);
       box-shadow: 0 24px 60px -16px rgba(15, 17, 20, 0.36);
     }
-    .sheet-head {
-      background: #FAF9F6;
-      border-bottom: 1px solid var(--border);
-    }
+    .sheet-head { background: #FAF9F6; border-bottom: 1px solid var(--border); }
     .toast {
       background: rgba(22, 24, 27, 0.95);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(212, 180, 131, 0.30);
+      border: 1px solid rgba(228, 194, 161, 0.30);
       box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ==========================================================================
+       COMPREHENSIVE MOBILE & TABLET RESPONSIVE LOCK (<= 640px)
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .app-main { padding: 12px 12px calc(var(--nav-h) + 28px); }
+      .hero-minimal-panel { padding: 26px 14px 22px; gap: 16px; border-radius: 20px; }
+      .hero-minimal-panel::before { inset: 6px; border-radius: 14px; }
+      .hero-logo-img { width: 188px; height: 188px; padding: 27px; }
+      .hero-search-wrap .input { padding: 11px 16px; font-size: 14px; }
+      .tribe-card { padding: 14px; border-radius: 16px; }
+      .tribe-card-actions { flex-wrap: wrap; gap: 8px; }
+      .tribe-card-actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+      .wheel-stage { height: 74vw; min-height: 360px; max-height: 460px; border-radius: 16px; }
+      .tree-stage { padding: 14px 10px; border-radius: 16px; }
+      .toolbar { padding: 10px; gap: 8px; }
+      .tb-group { flex-wrap: wrap; gap: 6px; width: 100%; }
+      .seg { max-width: 100%; overflow-x: auto; }
+      #btnChangePerson { width: 100%; justify-content: center; }
+      .atlas-hero { padding: 14px; border-radius: 16px; }
+      .atlas-viewport { height: 64vh; min-height: 390px; padding: 16px 10px; border-radius: 16px; }
+      .ftree-viewport { max-height: 66vh; padding: 16px 10px; border-radius: 16px; }
+      .atlas-fs-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: calc(100vw - 18px);
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: 16px;
+      }
+      .modal-box { width: calc(100vw - 24px) !important; max-height: 86vh; overflow-y: auto; border-radius: 18px; }
+      .export-img { max-height: 44vh; }
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(22, 24, 27, 0.22); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(22, 24, 27, 0.42); }
-    /* === END BANECHE DESIGN SYSTEM v16 === */
+    /* === END BANECHE DESIGN SYSTEM v18 === */
 
   </style>
 </head>
@@ -2092,7 +2126,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v17';
+      const STORAGE_KEY = 'baneche_db_v18';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
