@@ -2696,8 +2696,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="exportShamsehJPG()" id="btnSaveShamseh">دانلود عکس شمسه (JPG)</button>
-            <button class="btn btn-sm" onclick="openStoryPosterModal(state.focusId)" id="btnShamsaPoster">کارت استوری و QR</button>
-            <button class="btn btn-sm" onclick="sharePersonDeepLink(state.focusId)" id="btnShamsaLink">لینک مستقیم</button>
+            <button class="btn btn-sm" onclick="window.print()" id="btnShamsaPdf">چاپ / PDF شمسه</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px;">
@@ -2948,6 +2947,7 @@
               <label for="fSpouse" id="lblFSpouse">همسر</label>
               <select id="fSpouse" class="input" onchange="toggleCustomRel('Spouse')"></select>
               <input id="fSpouseNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی همسر جدید (بدون لقب)..." style="margin-top:6px;" />
+              <div id="fSpousesChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
             </div>
             <div class="field">
               <label for="fStatus" id="lblFStatus">وضعیت حیات</label>
@@ -3108,26 +3108,7 @@
     </div>
   </div>
 
-  <!-- v53 STORY CARD & PRINT POSTER WITH QR MODAL -->
-  <div id="posterBackdrop" class="v53-backdrop hidden" onclick="if(event.target===this)closeStoryPosterModal()">
-    <div class="v53-modal" style="max-width:560px;" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
-      <div class="v53-modal-head">
-        <h3 id="posterModalTitle" class="v53-modal-title">کارت استوری و پوستر چاپی با QR</h3>
-        <button type="button" class="btn btn-sm" onclick="closeStoryPosterModal()" id="btnClosePoster">بستن</button>
-      </div>
-      <div class="v53-seg">
-        <button type="button" class="v53-seg-btn active" id="btnPosterStory" onclick="setPosterFormat('story')">استوری موبایل (۹:۱۶)</button>
-        <button type="button" class="v53-seg-btn" id="btnPosterPrint" onclick="setPosterFormat('poster')">پوستر چاپی (A4)</button>
-      </div>
-      <div class="v53-modal-body">
-        <div class="v53-poster-wrap">
-          <canvas id="storyPosterCanvas" class="v53-poster-canvas"></canvas>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
-            <button type="button" class="btn btn-primary" onclick="downloadStoryPoster()" id="btnDlPoster">دانلود تصویر باکیفیت (PNG)</button>
-            <button type="button" class="btn" onclick="sharePersonDeepLink(window._posterPid)" id="btnPosterCopyLink">کپی لینک و واتساپ</button>
-          </div>
-        </div>
-      </div>
+  
     </div>
   </div>
 
@@ -4012,7 +3993,9 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v53';
+      const STORAGE_KEY = 'baneche_db_v54';
+      const TRIBES_STORAGE_KEY = 'baneche_tribes_v54';
+      const BACKUP_PREV_KEY = 'baneche_backup_prev_v54';
       const LANG_KEY = 'baneche_lang_final';
 
       function loadPeople() {
@@ -4049,6 +4032,7 @@
       const tribeColor = (tid) => (TRIBE_MAP[tid] && TRIBE_MAP[tid].color) || '#1E2022';
       const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       const toFa = (v) => (typeof state !== 'undefined' && state.lang === 'en') ? String(v) : String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+      const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const ORIGIN_EN_MAP = [
         ['نجار و دله‌مرز', 'Najjar & Dalamarz'],
         ['قره‌داغ / دله‌مرز', 'Qaradagh / Dalamarz'],
@@ -4120,8 +4104,64 @@
         if (parts.length <= 1) return [full, ''];
         return [parts[0], parts.slice(1).join(' ')];
       }
+      function makeUniqueId(prefix) {
+        const clean = String(prefix || 'id').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 20) || 'id';
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          return clean + '_' + crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+        }
+        return clean + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+      function wouldCreateCycle(childId, candidateParentId, map) {
+        if (!childId || !candidateParentId) return false;
+        if (childId === candidateParentId) return true;
+        const visited = new Set();
+        const stack = [candidateParentId];
+        while (stack.length) {
+          const cur = stack.pop();
+          if (!cur || visited.has(cur)) continue;
+          if (cur === childId) return true;
+          visited.add(cur);
+          const node = map.get(cur);
+          if (node) {
+            if (node.fatherId) stack.push(node.fatherId);
+            if (node.motherId) stack.push(node.motherId);
+          }
+        }
+        return false;
+      }
+      function validatePeopleDataset(arr) {
+        if (!Array.isArray(arr) || !arr.length) return { ok: false, reason: 'empty' };
+        const idMap = new Map();
+        for (const item of arr) {
+          if (!item || typeof item !== 'object' || !item.id || !item.name) return { ok: false, reason: 'schema' };
+          if (idMap.has(item.id)) return { ok: false, reason: 'duplicate_id', detail: item.id };
+          idMap.set(item.id, item);
+        }
+        for (const item of arr) {
+          if (item.fatherId && !idMap.has(item.fatherId)) return { ok: false, reason: 'missing_parent', detail: item.fatherId };
+          if (item.motherId && !idMap.has(item.motherId)) return { ok: false, reason: 'missing_parent', detail: item.motherId };
+          if (item.fatherId === item.id || item.motherId === item.id) return { ok: false, reason: 'self_parent', detail: item.name };
+          if (item.fatherId && wouldCreateCycle(item.id, item.fatherId, idMap)) return { ok: false, reason: 'cycle', detail: item.name };
+          if (item.motherId && wouldCreateCycle(item.id, item.motherId, idMap)) return { ok: false, reason: 'cycle', detail: item.name };
+        }
+        return { ok: true, count: arr.length };
+      }
       function persistPeople() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.people)); } catch (e) {}
+      }
+      function persistLocalTribes(customTribe) {
+        try {
+          const cur = JSON.parse(localStorage.getItem(TRIBES_STORAGE_KEY) || '[]');
+          const list = Array.isArray(cur) ? cur : [];
+          if (customTribe && !list.some(x => x.id === customTribe.id)) list.push(customTribe);
+          localStorage.setItem(TRIBES_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+      function loadLocalTribes() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(TRIBES_STORAGE_KEY) || '[]');
+          if (Array.isArray(arr) && arr.length && typeof mergeCloudTribes === 'function') mergeCloudTribes(arr);
+        } catch (e) {}
       }
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -6120,8 +6160,10 @@
           }
           return;
         }
-        const tid = 'tribe_' + Date.now().toString().slice(-6);
-        mergeCloudTribes([{ id: tid, name, origin, color, repId: '' }]);
+        const tid = makeUniqueId('tribe');
+        const newTrObj = { id: tid, name, origin, color, repId: '' };
+        mergeCloudTribes([newTrObj]);
+        persistLocalTribes(newTrObj);
         populateFormSelects();
         renderTribesTab();
         document.getElementById('tribeForm').reset();
@@ -6144,6 +6186,24 @@
         if (mode === 'add') resetForm();
       };
 
+      window._editSpouses = [];
+      window.renderEditSpousesChips = function () {
+        const box = document.getElementById('fSpousesChips');
+        if (!box) return;
+        const map = byId();
+        if (!window._editSpouses.length) { box.innerHTML = ''; return; }
+        box.innerHTML = window._editSpouses.map(sid => {
+          const sp = map.get(sid);
+          const lbl = sp ? esc(sp.name) : esc(sid);
+          return `<span class="pill" style="font-size:12px;gap:6px;">${lbl}<button type="button" onclick="removeEditSpouse('${esc(sid)}')" style="border:none;background:none;color:var(--accent);font-weight:900;cursor:pointer;padding:0 2px;line-height:1;" aria-label="Remove">×</button></span>`;
+        }).join('');
+      };
+      window.removeEditSpouse = function (sid) {
+        window._editSpouses = window._editSpouses.filter(x => x !== sid);
+        const sel = document.getElementById('fSpouse');
+        if (sel && sel.value === sid) sel.value = '';
+        renderEditSpousesChips();
+      };
       window.loadPersonIntoForm = function (id) {
         const p = byId().get(id);
         if (!p) return;
@@ -6153,10 +6213,13 @@
         document.getElementById('fOrigin').value = p.origin || '';
         document.getElementById('fFather').value = p.fatherId || '';
         document.getElementById('fMother').value = p.motherId || '';
-        document.getElementById('fSpouse').value = (p.spouseIds && p.spouseIds[0]) || '';
+        window._editSpouses = Array.isArray(p.spouseIds) ? [...p.spouseIds] : [];
+        document.getElementById('fSpouse').value = '';
+        renderEditSpousesChips();
         document.getElementById('fStatus').value = p.status || 'alive';
         document.getElementById('fHonorific').value = p.honorific || '';
         document.getElementById('fNote').value = p.note || '';
+        window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
       };
 
@@ -6250,6 +6313,7 @@
 
       window.resetForm = function () {
         document.getElementById('personForm').reset();
+        window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
       };
 
@@ -6260,6 +6324,7 @@
 
       function getCloudApiUrl() {
         const stored = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+        if (stored === '__OFFLINE__') return '';
         return stored || DEFAULT_CLOUD_API_URL;
       }
 
@@ -6557,46 +6622,82 @@
             return;
           }
         }
-        const relNotes = [];
-        if (fatherNew) relNotes.push(`پدر پیشنهادی: ${fatherNew}`);
-        if (motherNew) relNotes.push(`مادر پیشنهادی: ${motherNew}`);
-        if (spouseNew) relNotes.push(`همسر پیشنهادی: ${spouseNew}`);
-        if (relNotes.length) {
-          note = note ? `${note} | ${relNotes.join(' · ')}` : relNotes.join(' · ');
-        }
-
         const map = byId();
         const isEdit = state.formMode === 'edit';
-        const targetId = isEdit ? document.getElementById('fEditId').value : `${tribe}_${Date.now().toString().slice(-6)}`;
+        const targetId = isEdit ? document.getElementById('fEditId').value : makeUniqueId(tribe);
         if (isEdit && !map.get(targetId)) return;
+
+        let finalFatherId = fatherId;
+        let finalMotherId = motherId;
+        let finalSpouseId = spouseId;
+        const newRelRecords = [];
+
+        // ساخت رکورد واقعی برای والد یا همسر جدید به‌جای درج در یادداشت
+        if (fatherNew) {
+          const nfId = makeUniqueId(tribe);
+          newRelRecords.push({ id: nfId, name: fatherNew, gender: 'M', tribe, origin, fatherId: null, motherId: null, spouseIds: [], status: 'alive', honorific: '', note: '' });
+          finalFatherId = nfId;
+        }
+        if (motherNew) {
+          const nmId = makeUniqueId(tribe);
+          newRelRecords.push({ id: nmId, name: motherNew, gender: 'F', tribe, origin, fatherId: null, motherId: null, spouseIds: [], status: 'alive', honorific: '', note: '' });
+          finalMotherId = nmId;
+        }
+        if (spouseNew) {
+          const nsId = makeUniqueId(tribe);
+          newRelRecords.push({ id: nsId, name: spouseNew, gender: gender === 'F' ? 'M' : 'F', tribe, origin, fatherId: null, motherId: null, spouseIds: [targetId], status: 'alive', honorific: '', note: '' });
+          finalSpouseId = nsId;
+        }
+
+        // اعتبارسنجی دقیق روابط خانوادگی (جلوگیری از چرخه، خودارجاعی و ناسازگاری جنسیت)
+        const uMsg = U53();
+        if (finalFatherId === targetId || finalMotherId === targetId || finalSpouseId === targetId) {
+          showToast(uMsg.errSelfRel); return;
+        }
+        if (finalFatherId && finalMotherId && finalFatherId === finalMotherId) {
+          showToast(uMsg.errSameParent); return;
+        }
+        if (finalFatherId && map.get(finalFatherId) && map.get(finalFatherId).gender === 'F') {
+          showToast(uMsg.errFatherGender); return;
+        }
+        if (finalMotherId && map.get(finalMotherId) && map.get(finalMotherId).gender === 'M') {
+          showToast(uMsg.errMotherGender); return;
+        }
+        if (isEdit) {
+          if (finalFatherId && wouldCreateCycle(targetId, finalFatherId, map)) { showToast(uMsg.errCycle); return; }
+          if (finalMotherId && wouldCreateCycle(targetId, finalMotherId, map)) { showToast(uMsg.errCycle); return; }
+        }
+
         if (!isEdit) {
           const dupExact = findDuplicateMatches(name, null).filter(m => m.isExact);
           if (dupExact.length) {
-            const sameFather = dupExact.find(m => fatherId && m.p.fatherId === fatherId);
+            const sameFather = dupExact.find(m => finalFatherId && m.p.fatherId === finalFatherId);
             if (sameFather) {
               showToast(`«${sameFather.p.name}» با همین پدر قبلاً در بنه‌چه ثبت شده است؛ از گزینه «ویرایش همین فرد» استفاده کنید.`);
               checkDuplicateNameLive();
               return;
             }
             const summaryList = dupExact.map(m => `${m.p.name} (${tribeName(m.p.tribe)}${m.father ? ' · فرزند ' + m.father : ''})`).join(state.lang === 'en' ? ', ' : '، ');
-            if (!confirm(`توجه: فرد هم‌نام قبلاً در بنه‌چه ثبت شده است:\n${summaryList}\n\nآیا مطمئن هستید این شخص فرد متفاوتی است و تکراری نیست؟`)) {
+            if (!confirm(`توجه: فرد هم‌نام قبلاً در بنه‌چه ثبت شده است:
+${summaryList}
+
+آیا مطمئن هستید این شخص فرد متفاوتی است و تکراری نیست؟`)) {
               checkDuplicateNameLive();
               return;
             }
           }
         }
-        if (fatherId === targetId || motherId === targetId || spouseId === targetId) {
-          showToast('فرد نمی‌تواند والد یا همسر خودش باشد.');
-          return;
-        }
 
-        const existingSpouses = isEdit ? [...(map.get(targetId).spouseIds || [])] : [];
-        const spouseIds = spouseId ? Array.from(new Set([...existingSpouses, spouseId])) : existingSpouses;
-        const personObj = { id: targetId, name, gender, tribe, origin, fatherId, motherId, spouseIds, status, honorific, note };
+        const baseSpouses = isEdit ? [...(window._editSpouses || [])] : [];
+        const spouseIds = finalSpouseId ? Array.from(new Set([...baseSpouses, finalSpouseId])) : baseSpouses;
+        const personObj = { id: targetId, name, gender, tribe, origin, fatherId: finalFatherId, motherId: finalMotherId, spouseIds, status, honorific, note };
 
         const url = getCloudApiUrl();
         if (url) {
           try {
+            for (const relRec of newRelRecords) {
+              await sendCloudMutation({ action: 'add', person: relRec, editorName });
+            }
             const res = await sendCloudMutation({ action: isEdit ? 'update' : 'add', person: personObj, editorName });
             resetForm();
             showToast((res && res.message) ? res.message : (isEdit ? 'پیشنهاد ویرایش برای تأیید مدیر ثبت شد.' : 'پیشنهاد عضو جدید برای تأیید مدیر ثبت شد.'));
@@ -6606,20 +6707,29 @@
           return;
         }
 
-        // حالت آفلاین (اگر کلود هنوز تنظیم نشده باشد)
+        // حالت آفلاین / ذخیره محلی
+        for (const relRec of newRelRecords) {
+          state.people.push(relRec);
+          map.set(relRec.id, relRec);
+        }
         if (isEdit) {
           const p = map.get(targetId);
+          const prevSpouses = [...(p.spouseIds || [])];
           Object.assign(p, personObj);
-          if (spouseId && map.get(spouseId)) {
-            const sp = map.get(spouseId);
-            sp.spouseIds = Array.from(new Set([...(sp.spouseIds || []), p.id]));
-          }
+          // همگام‌سازی دوطرفه همسران حذف‌شده و اضافه‌شده
+          prevSpouses.forEach(oldSid => {
+            if (!spouseIds.includes(oldSid) && map.get(oldSid)) {
+              map.get(oldSid).spouseIds = (map.get(oldSid).spouseIds || []).filter(x => x !== targetId);
+            }
+          });
+          spouseIds.forEach(sid => {
+            if (map.get(sid)) map.get(sid).spouseIds = Array.from(new Set([...(map.get(sid).spouseIds || []), targetId]));
+          });
         } else {
           state.people.push(personObj);
-          if (spouseId && map.get(spouseId)) {
-            const sp = map.get(spouseId);
-            sp.spouseIds = Array.from(new Set([...(sp.spouseIds || []), targetId]));
-          }
+          spouseIds.forEach(sid => {
+            if (map.get(sid)) map.get(sid).spouseIds = Array.from(new Set([...(map.get(sid).spouseIds || []), targetId]));
+          });
         }
         persistPeople();
         populateFormSelects();
@@ -6628,7 +6738,7 @@
         renderShamsaSection();
         renderKinship();
         resetForm();
-        showToast(T().toastSaved + ' (ذخیره محلی · کلود متصل نیست)');
+        showToast(T().toastSaved);
       };
 
       window.exportJSON = function () {
@@ -6639,19 +6749,28 @@
       };
 
       window.importJSON = function (e) {
-        if (!isAdminUnlocked()) { showToast('این عملیات فقط در حالت مدیر مجاز است.'); return; }
+        if (!isAdminUnlocked()) { showToast(U53().errAdminOnly); return; }
         const f = e.target.files?.[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
+          const prevBackup = JSON.stringify(state.people);
           try {
             const d = JSON.parse(r.result), arr = Array.isArray(d) ? d : d.people;
-            if (!Array.isArray(arr) || !arr.length) throw new Error();
+            const check = validatePeopleDataset(arr);
+            if (!check.ok) {
+              showToast(U53().errImportInvalid + (check.detail ? ' (' + check.detail + ')' : ''));
+              return;
+            }
+            const msg = U53().confirmImport(check.count, state.people.length);
+            if (!confirm(msg)) return;
+            try { localStorage.setItem(BACKUP_PREV_KEY, prevBackup); } catch (bkErr) {}
             state.people = arr;
             persistPeople();
             applyLanguage();
             showToast(T().toastSaved);
           } catch (err) {
-            showToast(state.lang === 'fa' ? 'فایل JSON معتبر نیست' : 'JSON نادروستە');
+            try { state.people = JSON.parse(prevBackup); persistPeople(); } catch (_) {}
+            showToast(U53().errImportInvalid);
           } finally {
             e.target.value = '';
           }
@@ -6660,10 +6779,75 @@
       };
 
       window.exportGEDCOM = function () {
-        const lines = ['0 HEAD', '1 SOUR BANECHE', '1 CHAR UTF-8', '1 GEDC', '2 VERS 5.5.1'];
+        const cleanGed = (s) => String(s || '').replace(/[\r\n]+/g, ' ').trim();
+        const map = byId();
+        const indiRef = new Map();
+        state.people.forEach((p, idx) => indiRef.set(p.id, `I${idx + 1}`));
+
+        // ساخت رکوردهای استاندارد خانواده (FAM) شامل همسران و فرزندان
+        const famMap = new Map();
+        const famsOf = new Map();
+        const famcOf = new Map();
+        const ensureFam = (husbId, wifeId) => {
+          const key = `${husbId || ''}|${wifeId || ''}`;
+          if (!famMap.has(key)) {
+            const fid = `F${famMap.size + 1}`;
+            famMap.set(key, { fid, husbId: husbId || null, wifeId: wifeId || null, children: new Set() });
+            if (husbId) { if (!famsOf.has(husbId)) famsOf.set(husbId, new Set()); famsOf.get(husbId).add(fid); }
+            if (wifeId) { if (!famsOf.has(wifeId)) famsOf.set(wifeId, new Set()); famsOf.get(wifeId).add(fid); }
+          }
+          return famMap.get(key);
+        };
+
+        // ثبت خانواده‌ها از روی روابط همسری
         state.people.forEach(p => {
-          lines.push(`0 @${p.id}@ INDI`, `1 NAME ${p.name}`, `1 SEX ${p.gender === 'F' ? 'F' : 'M'}`);
-          if (p.note) lines.push(`1 NOTE ${p.note}`);
+          (p.spouseIds || []).forEach(sid => {
+            const sp = map.get(sid);
+            if (!sp) return;
+            let h = null, w = null;
+            if (p.gender === 'M' && sp.gender === 'F') { h = p.id; w = sp.id; }
+            else if (p.gender === 'F' && sp.gender === 'M') { h = sp.id; w = p.id; }
+            else { h = p.id < sp.id ? p.id : sp.id; w = p.id < sp.id ? sp.id : p.id; }
+            ensureFam(h, w);
+          });
+        });
+
+        // اتصال فرزندان به خانواده والدین (یا ایجاد خانواده تک‌والدی)
+        state.people.forEach(p => {
+          if (!p.fatherId && !p.motherId) return;
+          const fam = ensureFam(p.fatherId || null, p.motherId || null);
+          fam.children.add(p.id);
+          famcOf.set(p.id, fam.fid);
+        });
+
+        const lines = [
+          '0 HEAD',
+          '1 SOUR BANECHE',
+          '2 NAME Baneche Digital Genealogy',
+          '2 VERS 54.0',
+          '1 CHAR UTF-8',
+          '1 GEDC',
+          '2 VERS 5.5.1',
+          '2 FORM LINEAGE-LINKED'
+        ];
+        state.people.forEach(p => {
+          const ref = indiRef.get(p.id);
+          lines.push(`0 @${ref}@ INDI`, `1 NAME ${cleanGed(p.name)}`, `1 SEX ${p.gender === 'F' ? 'F' : 'M'}`);
+          if (p.status === 'deceased') lines.push('1 DEAT Y');
+          if (p.origin) lines.push(`1 NOTE Origin: ${cleanGed(p.origin)}`);
+          if (p.note) lines.push(`1 NOTE ${cleanGed(p.note)}`);
+          if (famcOf.has(p.id)) lines.push(`1 FAMC @${famcOf.get(p.id)}@`);
+          if (famsOf.has(p.id)) {
+            famsOf.get(p.id).forEach(fid => lines.push(`1 FAMS @${fid}@`));
+          }
+        });
+        famMap.forEach(fam => {
+          lines.push(`0 @${fam.fid}@ FAM`);
+          if (fam.husbId && indiRef.has(fam.husbId)) lines.push(`1 HUSB @${indiRef.get(fam.husbId)}@`);
+          if (fam.wifeId && indiRef.has(fam.wifeId)) lines.push(`1 WIFE @${indiRef.get(fam.wifeId)}@`);
+          fam.children.forEach(cid => {
+            if (indiRef.has(cid)) lines.push(`1 CHIL @${indiRef.get(cid)}@`);
+          });
         });
         lines.push('0 TRLR');
         const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -6692,32 +6876,30 @@
         const father = p.fatherId ? map.get(p.fatherId) : null;
         const mother = p.motherId ? map.get(p.motherId) : null;
         const spouses = getSpouses(p, map), siblings = getSiblings(p), kids = getChildren(p.id);
+        const sep = state.lang === 'en' ? ', ' : '، ';
+        const link = (x) => `<a href="javascript:void(0)" onclick="openSheet('${esc(x.id)}')" style="color:var(--accent);text-decoration:none;">${esc(x.name)}</a>`;
 
         document.getElementById('sheetTitle').textContent = p.name;
         document.getElementById('sheetBody').innerHTML = `
           <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
-            <span class="pill"><span class="dot" style="background:${col};"></span>${tribeName(p.tribe)}</span>
-            ${p.honorific ? `<span class="pill">${t.honorific}: ${p.honorific}</span>` : ''}
-            <span class="pill">${p.status === 'deceased' ? t.deceased : t.alive}</span>
-            ${p.origin ? `<span class="pill">${t.origin}: ${translateOrigin(p.origin)}</span>` : ''}
+            <span class="pill"><span class="dot" style="background:${esc(col)};"></span>${esc(tribeName(p.tribe))}</span>
+            ${p.honorific ? `<span class="pill">${esc(t.honorific)}: ${esc(p.honorific)}</span>` : ''}
+            <span class="pill">${esc(p.status === 'deceased' ? t.deceased : t.alive)}</span>
+            ${p.origin ? `<span class="pill">${esc(t.origin)}: ${esc(translateOrigin(p.origin))}</span>` : ''}
           </div>
-          <div class="info-row"><span class="info-lbl">${t.father}</span><span class="info-val">${father ? `<a href="javascript:void(0)" onclick="openSheet('${father.id}')" style="color:var(--accent);text-decoration:none;">${father.name}</a>` : t.pending}</span></div>
-          <div class="info-row"><span class="info-lbl">${t.mother}</span><span class="info-val">${mother ? `<a href="javascript:void(0)" onclick="openSheet('${mother.id}')" style="color:var(--accent);text-decoration:none;">${mother.name}</a>` : t.pending}</span></div>
-          <div class="info-row"><span class="info-lbl">${t.spouse}</span><span class="info-val">${spouses.length ? spouses.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')" style="color:var(--accent);text-decoration:none;">${s.name}</a>`).join(state.lang === 'en' ? ', ' : '، ') : '—'}</span></div>
-          <div class="info-row"><span class="info-lbl">${t.siblings} (${toFa(siblings.length)})</span><span class="info-val">${siblings.length ? siblings.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')" style="color:var(--accent);text-decoration:none;">${s.name}</a>`).join(state.lang === 'en' ? ', ' : '، ') : '—'}</span></div>
-          <div class="info-row"><span class="info-lbl">${t.children} (${toFa(kids.length)})</span><span class="info-val">${kids.length ? kids.map(k => `<a href="javascript:void(0)" onclick="openSheet('${k.id}')" style="color:var(--accent);text-decoration:none;">${k.name}</a>`).join(state.lang === 'en' ? ', ' : '، ') : '—'}</span></div>
-          ${p.note ? `<div style="margin-top:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--ink);">${p.note}</div>` : ''}
+          <div class="info-row"><span class="info-lbl">${esc(t.father)}</span><span class="info-val">${father ? link(father) : esc(t.pending)}</span></div>
+          <div class="info-row"><span class="info-lbl">${esc(t.mother)}</span><span class="info-val">${mother ? link(mother) : esc(t.pending)}</span></div>
+          <div class="info-row"><span class="info-lbl">${esc(t.spouse)}</span><span class="info-val">${spouses.length ? spouses.map(link).join(sep) : '—'}</span></div>
+          <div class="info-row"><span class="info-lbl">${esc(t.siblings)} (${toFa(siblings.length)})</span><span class="info-val">${siblings.length ? siblings.map(link).join(sep) : '—'}</span></div>
+          <div class="info-row"><span class="info-lbl">${esc(t.children)} (${toFa(kids.length)})</span><span class="info-val">${kids.length ? kids.map(link).join(sep) : '—'}</span></div>
+          ${p.note ? `<div style="margin-top:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--ink);">${esc(p.note)}</div>` : ''}
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
-            <button class="btn btn-primary" onclick="openShamsaFor('${p.id}')">${t.viewShamsa}</button>
-            <button class="btn" onclick="openKinshipFor('${p.id}')">${t.findKin}</button>
-            <div class="sheet-share-row">
-              <button class="btn btn-sm" onclick="sharePersonDeepLink('${p.id}')">${state.lang === 'en' ? 'Share Link / WhatsApp' : 'ارسال لینک / واتساپ'}</button>
-              <button class="btn btn-sm" onclick="closeSheet();openStoryPosterModal('${p.id}')">${state.lang === 'en' ? 'Story & QR Poster' : 'کارت استوری و QR'}</button>
-            </div>
+            <button class="btn btn-primary" onclick="openShamsaFor('${esc(p.id)}')">${esc(t.viewShamsa)}</button>
+            <button class="btn" onclick="openKinshipFor('${esc(p.id)}')">${esc(t.findKin)}</button>
           </div>
         `;
-        document.getElementById('sheetBackdrop').classList.remove('hidden');
         document.getElementById('personSheet').classList.remove('hidden');
+        document.getElementById('sheetBackdrop').classList.remove('hidden');
       };
 
       window.closeSheet = function () {
@@ -6967,475 +7149,203 @@
           insTitle: 'آمار و پیوند طوایف', insSub: (n) => `${toFa(n)} وصلت بین‌طایفه‌ای ثبت‌شده`,
           modalTitle: 'کاوش، یادبود و آمار بنه‌چه', close: 'بستن',
           tabMem: 'یادبود درگذشتگان', tabGap: 'تکمیل شجره', tabIns: 'آمار و پیوندها',
-          posterTitle: 'کارت استوری و پوستر چاپی با QR',
-          posterStory: 'استوری موبایل (۹:۱۶)', posterPrint: 'پوستر چاپی (A4)',
-          dlPoster: 'دانلود تصویر باکیفیت (PNG)', copyLink: 'کپی لینک و واتساپ',
-          shamsaPoster: 'کارت استوری و QR', shamsaLink: 'لینک مستقیم',
+          shamsaPdf: 'چاپ / PDF شمسه',
           allMonths: 'همه ماه‌ها', allTribes: 'همه طوایف',
           months: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],
-          viewShamsa: 'مشاهده شمسه', shareWa: 'ارسال واتساپ', fillInfo: 'تکمیل اطلاعات',
+          viewShamsa: 'مشاهده شمسه', fillInfo: 'تکمیل اطلاعات',
           missingBoth: 'پدر و مادر ثبت نشده', missingFather: 'پدر ثبت نشده', missingMother: 'مادر ثبت نشده',
-          linkCopied: 'لینک اختصاصی این شخص کپی شد.',
           kpiTotal: 'اعضای متصل', kpiBoth: 'با هر دو والد', kpiInter: 'وصلت بین‌طایفه‌ای', kpiDepth: 'عمیق‌ترین نسل',
           interTitle: 'بیشترین وصلت‌های بین‌طایفه‌ای', depthTitle: 'جمعیت و عمق نسلی هر طایفه',
           genUnit: 'نسل', marriageUnit: 'وصلت',
-          scanHint: 'برای مشاهده شمسه زنده اسکن کنید', lineageLbl: 'زنجیره نسلی تا نیای ثبت‌شده',
           noMemMatch: 'در این ماه یادبود تاریخ‌داری ثبت نشده است.',
-          noGapMatch: 'همه اعضای این فیلتر کامل هستند.'
+          noGapMatch: 'همه اعضای این فیلتر کامل هستند.',
+          errSelfRel: 'فرد نمی‌تواند والد یا همسر خودش باشد.',
+          errSameParent: 'پدر و مادر نمی‌توانند یک شخص واحد باشند.',
+          errFatherGender: 'شخص انتخاب‌شده برای پدر نمی‌تواند زن باشد.',
+          errMotherGender: 'شخص انتخاب‌شده برای مادر نمی‌تواند مرد باشد.',
+          errCycle: 'این اتصال باعث ایجاد حلقه در شجره‌نامه می‌شود و مجاز نیست.',
+          errAdminOnly: 'این عملیات فقط در حالت مدیر مجاز است.',
+          errImportInvalid: 'فایل JSON معتبر نیست یا دارای خطای ساختاری/چرخه‌ای است.',
+          confirmImport: (n, cur) => `فایل معتبر است (${toFa(n)} رکورد). جایگزین ${toFa(cur)} رکورد فعلی شود؟ (نسخه فعلی به‌عنوان پشتیبان ذخیره می‌شود)`
         },
         en: {
           stripTitle: 'Explore, Memorials & Insights',
-          memTitle: 'Memorial Calendar', memSub: (n) => `${n} dated memorials recorded`,
-          gapTitle: 'Help Complete the Tree', gapSub: (n) => `${n} profiles missing parent links`,
-          insTitle: 'Tribe Insights & Bonds', insSub: (n) => `${n} inter-tribe marriages recorded`,
+          memTitle: 'Memorial Calendar', memSub: (n) => `${toFa(n)} dated memorials recorded`,
+          gapTitle: 'Help Complete the Tree', gapSub: (n) => `${toFa(n)} profiles missing parent links`,
+          insTitle: 'Tribe Insights & Bonds', insSub: (n) => `${toFa(n)} inter-tribe marriages recorded`,
           modalTitle: 'Baneche Explore & Insights', close: 'Close',
           tabMem: 'Memorials', tabGap: 'Complete Tree', tabIns: 'Insights',
-          posterTitle: 'Story Card & Printable QR Poster',
-          posterStory: 'Mobile Story (9:16)', posterPrint: 'Print Poster (A4)',
-          dlPoster: 'Download High-Res PNG', copyLink: 'Copy Link & WhatsApp',
-          shamsaPoster: 'Story & QR Poster', shamsaLink: 'Direct Link',
+          shamsaPdf: 'Print / PDF Shamsa',
           allMonths: 'All Months', allTribes: 'All Tribes',
           months: ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'],
-          viewShamsa: 'Open Shamsa', shareWa: 'WhatsApp', fillInfo: 'Complete Profile',
+          viewShamsa: 'View Shamsa', fillInfo: 'Complete Info',
           missingBoth: 'Both parents missing', missingFather: 'Father missing', missingMother: 'Mother missing',
-          linkCopied: 'Direct profile link copied to clipboard.',
           kpiTotal: 'Connected Members', kpiBoth: 'Both Parents Linked', kpiInter: 'Inter-Tribe Marriages', kpiDepth: 'Deepest Lineage',
           interTitle: 'Top Inter-Tribe Marriages', depthTitle: 'Tribe Size & Generational Depth',
           genUnit: 'gen', marriageUnit: 'marriages',
-          scanHint: 'Scan to open live interactive Shamsa', lineageLbl: 'Recorded Paternal Lineage',
-          noMemMatch: 'No dated memorials recorded for this month.',
-          noGapMatch: 'All members in this filter are complete.'
+          noMemMatch: 'No dated memorials recorded in this month.',
+          noGapMatch: 'All profiles in this filter have both parents linked.',
+          errSelfRel: 'A person cannot be their own parent or spouse.',
+          errSameParent: 'Father and mother cannot be the same person.',
+          errFatherGender: 'Selected father cannot have female gender.',
+          errMotherGender: 'Selected mother cannot have male gender.',
+          errCycle: 'This link would create a circular ancestry loop.',
+          errAdminOnly: 'This action is restricted to admin mode.',
+          errImportInvalid: 'Invalid JSON file or structural/cycle error detected.',
+          confirmImport: (n, cur) => `Valid backup (${n} records). Replace current ${cur} records? (Current data will be backed up automatically)`
+        },
+        ckb: {
+          stripTitle: 'گەڕان، یادەوەری و تەواوکردنی شەجەرە',
+          memTitle: 'یادەوەری کۆچکردووان', memSub: (n) => `${toFa(n)} یادەوەری بە بەرواری تۆمارکراو`,
+          gapTitle: 'هاوکاری تەواوکردنی شەجەرە', gapSub: (n) => `${toFa(n)} ئەندام پێویستیان بە تەواوکردنی دایک و باوکە`,
+          insTitle: 'ئامار و پەیوەندی هۆزەکان', insSub: (n) => `${toFa(n)} خزمایەتی نێوان هۆزەکان`,
+          modalTitle: 'گەڕان، یادەوەری و ئاماری بنەچە', close: 'داخستن',
+          tabMem: 'یادەوەرییەکان', tabGap: 'تەواوکردنی شەجەرە', tabIns: 'ئامار و پەیوەندی',
+          shamsaPdf: 'چاپ / PDF شەمسە',
+          allMonths: 'هەموو مانگەکان', allTribes: 'هەموو هۆزەکان',
+          months: ['خاکەلێوە','گوڵان','جۆزەردان','پووشپەڕ','گەلاوێژ','خەرمانان','ڕەزبەر','خەزەڵوەر','سەرماوەز','بەفرانبار','ڕێبەندان','ڕەشەمێ'],
+          viewShamsa: 'بینینی شەمسە', fillInfo: 'تەواوکردنی زانیاری',
+          missingBoth: 'دایک و باوک تۆمار نەکراون', missingFather: 'باوک تۆمار نەکراوە', missingMother: 'دایک تۆمار نەکراوە',
+          kpiTotal: 'ئەندامانی بەستراو', kpiBoth: 'بە هەردوو دایک و باوک', kpiInter: 'خزمایەتی نێوان هۆزەکان', kpiDepth: 'قووڵترین پشت',
+          interTitle: 'زۆرترین پەیوەندی نێوان هۆزەکان', depthTitle: 'ژمارە و قووڵایی پشتی هەر هۆزێک',
+          genUnit: 'پشت', marriageUnit: 'خزمایەتی',
+          noMemMatch: 'لەم مانگەدا یادەوەری بە بەروار تۆمار نەکراوە.',
+          noGapMatch: 'هەموو ئەندامانی ئەم هۆزە زانیارییان تەواوە.',
+          errSelfRel: 'کەسێک ناتوانێت دایک، باوک یان هاوسەری خۆی بێت.',
+          errSameParent: 'دایک و باوک ناتوانن یەک کەس بن.',
+          errFatherGender: 'باوکی هەڵبژێردراو ناتوانێت مێ بێت.',
+          errMotherGender: 'دایکی هەڵبژێردراو ناتوانێت نێر بێت.',
+          errCycle: 'ئەم بەستنەوەیە بازنەی هەڵە لە شەجەرە دروست دەکات.',
+          errAdminOnly: 'ئەم کردارە تەنها بۆ بەڕێوەبەرە.',
+          errImportInvalid: 'فایلی JSON نادروستە یان هەڵەی پێکهاتەیی تێدایە.',
+          confirmImport: (n, cur) => `فایلەکە دروستە (${toFa(n)} تۆمار). جێگەی ${toFa(cur)} تۆماری ئێستا بگرێتەوە؟`
+        },
+        hac: {
+          stripTitle: 'گێڵای، یادەوەری و تەمامکەردەی شەجەرەی',
+          memTitle: 'یادەوەری کۆچکەردەکا', memSub: (n) => `${toFa(n)} یادەوەری بە تاریخو تۆمارکریا`,
+          gapTitle: 'یارمەتی تەمامکەردەی شەجەرەی', gapSub: (n) => `${toFa(n)} ئەندامێ بێ تەمامکەردەی تاتە و ئەدێ`,
+          insTitle: 'ئامار و پێوەندی هۆزەکا', insSub: (n) => `${toFa(n)} خزمایەتی بەینو هۆزەکا`,
+          modalTitle: 'گێڵای، یادەوەری و ئامارو بنەچەی', close: 'بەستەی',
+          tabMem: 'یادەوەرییەکێ', tabGap: 'تەمامکەردەی شەجەرەی', tabIns: 'ئامار و پێوەندی',
+          shamsaPdf: 'چاپ / PDF شەمسە',
+          allMonths: 'گردوو مانگەکا', allTribes: 'گردوو هۆزەکا',
+          months: ['نەورۆز','پاژەرەژ','چێڵکڕ','کۆپڕ','گەلاوێژ','ئاوەوەرە','ترازیێ','گەڵاخەزان','کەڵەهەرز','ئارگا','ڕابڕان','سیاوکام'],
+          viewShamsa: 'دیەی شەمسەی', fillInfo: 'تەمامکەردەی زانیاری',
+          missingBoth: 'تاتە و ئەدێ تۆمار نەکریێنێ', missingFather: 'تاتە تۆمار نەکریا', missingMother: 'ئەدێ تۆمار نەکریا',
+          kpiTotal: 'ئەندامێ بەستریای', kpiBoth: 'بە هەردوو تاتە و ئەدێ', kpiInter: 'خزمایەتی بەینو هۆزەکا', kpiDepth: 'قووڵتەرین پشت',
+          interTitle: 'فرەتەرین پێوەندی بەینو هۆزەکا', depthTitle: 'ژمارە و قووڵایی پشتو هەر هۆزێ',
+          genUnit: 'پشت', marriageUnit: 'خزمایەتی',
+          noMemMatch: 'ئینە مانگەنە یادەوەری تاریخدار تۆمار نەکریا.',
+          noGapMatch: 'گردوو ئەندامەکا ئینە بەشێ زانیاریشا تەمامەن.',
+          errSelfRel: 'کەسێ نمتاوۆ تاتە، ئەدێ یا هامسەروو وێش بۆ.',
+          errSameParent: 'تاتە و ئەدێ نمتاوا یەک کەس با.',
+          errFatherGender: 'تاتەی هۆرچنیا نمتاوۆ ژەنی بۆ.',
+          errMotherGender: 'ئەدێ هۆرچنیا نمتاوۆ پیا بۆ.',
+          errCycle: 'ئینە بەستەیۆ بازنەی هەڵە شەجەرەنە وەش کەرۆ.',
+          errAdminOnly: 'ئینە کارە تەنیا پەی مدیرین.',
+          errImportInvalid: 'فایلوو JSON نادروستەن یا هەڵەش تێنەن.',
+          confirmImport: (n, cur) => `فایلەکە دروستەن (${toFa(n)} تۆمار). جیاگێ ${toFa(cur)} تۆمارو ئیسەی بگیرو؟`
+        },
+        jaf: {
+          stripTitle: 'گەڕان، یادەوەری و تەواوکردن شەجەرە',
+          memTitle: 'یادەوەری کۆچکردگەیل', memSub: (n) => `${toFa(n)} یادەوەری وە بەروار تۆمارکریاگ`,
+          gapTitle: 'هاوکاری تەواوکردن شەجەرە', gapSub: (n) => `${toFa(n)} ئەندام وە بێ دایک یا باوک`,
+          insTitle: 'ئامار و پەیوەندی تایفەیل', insSub: (n) => `${toFa(n)} خزمایەتی نێوان تایفەیل`,
+          modalTitle: 'گەڕان، یادەوەری و ئامار بنەچە', close: 'بەسانن',
+          tabMem: 'یادەوەرییەیل', tabGap: 'تەواوکردن شەجەرە', tabIns: 'ئامار و پەیوەندی',
+          shamsaPdf: 'چاپ / PDF شەمسە',
+          allMonths: 'گشت مانگەیل', allTribes: 'گشت تایفەیل',
+          months: ['فەروەردین','ئوردیبەهەشت','خورداد','تیر','مورداد','شەهریوەر','مێهر','ئابان','ئازەر','دەی','بەهمەن','ئیسفەند'],
+          viewShamsa: 'دین شەمسە', fillInfo: 'تەواوکردن زانیاری',
+          missingBoth: 'دایک و باوک تۆمار نەکریاگە', missingFather: 'باوک تۆمار نەکریاگە', missingMother: 'دایک تۆمار نەکریاگە',
+          kpiTotal: 'ئەندامەیل وەسڵکریاگ', kpiBoth: 'وە هەردوو دایک و باوک', kpiInter: 'خزمایەتی نێوان تایفەیل', kpiDepth: 'قووڵترین پشت',
+          interTitle: 'فرەترین پەیوەندی نێوان تایفەیل', depthTitle: 'ژمارە و قووڵایی پشت هەر تایفەیگ',
+          genUnit: 'پشت', marriageUnit: 'خزمایەتی',
+          noMemMatch: 'لە ئی مانگە یادەوەری تاریخدار تۆمار نەکریاگە.',
+          noGapMatch: 'گشت ئەندامەیل ئی بەشە تەواون.',
+          errSelfRel: 'کەسێگ نەتوانێ باوک، دایک یا هاوسەر خوەی بوود.',
+          errSameParent: 'دایک و باوک نەتوانن یەک کەس بوون.',
+          errFatherGender: 'باوک هەڵوژیاگ نەتوانێ ژن بوود.',
+          errMotherGender: 'دایک هەڵوژیاگ نەتوانێ پیاگ بوود.',
+          errCycle: 'ئی وەسڵکردنە بازنەی هەڵە لە شەجەرە دروست کەێ.',
+          errAdminOnly: 'ئی کارە تەنیا ئەڕا مدیرە.',
+          errImportInvalid: 'فایل JSON نادروستە یا هەڵەی پێکهاتەیی دیرێ.',
+          confirmImport: (n, cur) => `فایلەگە دروستە (${toFa(n)} تۆمار). جیگەی ${toFa(cur)} تۆمار ئیسە بگرێدەو؟`
         }
       };
-      function U53() { return state.lang === 'en' ? V53_UI.en : V53_UI.fa; }
 
+      function U53() { return V53_UI[state.lang] || V53_UI.fa; }
       function toEnDigits(s) {
-        return String(s || '').replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+        return String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
       }
 
-      // 1) Deep Link Helper & Share
-      window.getPersonDeepLink = function (id) {
-        const base = (location.protocol === 'http:' || location.protocol === 'https:')
-          ? (location.origin + location.pathname)
-          : 'https://farid-shahmoradi.github.io/benacha/';
-        return `${base}?p=${encodeURIComponent(id)}`;
-      };
-
-      window.sharePersonDeepLink = async function (id) {
-        const p = byId().get(id);
-        if (!p) return;
-        const url = getPersonDeepLink(id);
-        const text = state.lang === 'en'
-          ? `Explore ${p.name}'s family lineage on Baneche:`
-          : `مشاهده شجره‌نامه و شمسه «${p.name}» در بنه‌چه:`;
-        if (navigator.share) {
-          try { await navigator.share({ title: p.name, text, url }); return; } catch (e) {}
-        }
-        try { await navigator.clipboard.writeText(`${text}\n${url}`); } catch (e) {}
-        showToast(U53().linkCopied);
-      };
-
-      window.shareMemorialWhatsApp = function (id, dateStr) {
-        const p = byId().get(id);
-        if (!p) return;
-        const url = getPersonDeepLink(id);
-        const msg = state.lang === 'en'
-          ? `In loving memory of ${p.name} (${dateStr}). View their family lineage on Baneche: ${url}`
-          : `به یاد مرحوم/مرحومه ${p.name} (${dateStr}) · روحشان شاد و یادشان گرامی.\nمشاهده شجره در بنه‌چه: ${url}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      };
-
-      function checkInitialDeepLink() {
-        try {
-          const params = new URLSearchParams(location.search);
-          let pid = params.get('p');
-          if (!pid && location.hash && location.hash.startsWith('#p=')) {
-            pid = decodeURIComponent(location.hash.slice(3));
-          }
-          if (pid && byId().has(pid)) {
-            state.focusId = pid;
-            switchTab('shamsa');
-            setTimeout(() => openSheet(pid), 120);
-          }
-        } catch (e) {}
-      }
-
-      // 2) Pure-JS Compact QR Code Generator (Version 1-6 Byte Mode, ECC-L)
-      function generateQRMatrix(text) {
-        const bytes = Array.from(new TextEncoder().encode(text));
-        // Version capacity table (ECC-L byte mode): [version, size, dataCodewords, ecCodewordsPerBlock, numBlocks]
-        const VER = [
-          [1, 21, 19, 7, 1],
-          [2, 25, 34, 10, 1],
-          [3, 29, 55, 15, 1],
-          [4, 33, 80, 20, 1],
-          [5, 37, 108, 26, 1],
-          [6, 41, 136, 18, 2]
-        ];
-        const vInfo = VER.find(v => bytes.length + 3 <= v[2]) || VER[VER.length - 1];
-        const [ver, N, totalData, ecLen, blocks] = vInfo;
-        const data = bytes.slice(0, totalData - 3);
-        const bits = [];
-        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-        pushBits(0b0100, 4);
-        pushBits(data.length, 8);
-        data.forEach(b => pushBits(b, 8));
-        pushBits(0, Math.min(4, totalData * 8 - bits.length));
-        while (bits.length % 8) bits.push(0);
-        const cw = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-          cw.push(b);
-        }
-        const pads = [0xEC, 0x11];
-        let pi = 0;
-        while (cw.length < totalData) cw.push(pads[pi++ % 2]);
-
-        // GF(256)
-        const exp = new Uint8Array(512), log = new Uint8Array(256);
-        let x = 1;
-        for (let i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
-        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
-        const gfMul = (a, b) => (a && b) ? exp[log[a] + log[b]] : 0;
-        const rsGen = (deg) => {
-          let g = [1];
-          for (let i = 0; i < deg; i++) {
-            const next = new Array(g.length + 1).fill(0);
-            for (let j = 0; j < g.length; j++) {
-              next[j] ^= g[j];
-              next[j + 1] ^= gfMul(g[j], exp[i]);
-            }
-            g = next;
-          }
-          return g;
-        };
-        const rsRem = (msg, gen) => {
-          const out = msg.concat(new Array(gen.length - 1).fill(0));
-          for (let i = 0; i < msg.length; i++) {
-            const c = out[i];
-            if (c) for (let j = 0; j < gen.length; j++) out[i + j] ^= gfMul(gen[j], c);
-          }
-          return out.slice(msg.length);
-        };
-        const gen = rsGen(ecLen);
-        const blockSize = Math.floor(totalData / blocks);
-        const dataBlocks = [], ecBlocks = [];
-        for (let b = 0; b < blocks; b++) {
-          const blk = cw.slice(b * blockSize, (b + 1) * blockSize);
-          dataBlocks.push(blk);
-          ecBlocks.push(rsRem(blk, gen));
-        }
-        const finalCw = [];
-        for (let i = 0; i < blockSize; i++) for (let b = 0; b < blocks; b++) finalCw.push(dataBlocks[b][i]);
-        for (let i = 0; i < ecLen; i++) for (let b = 0; b < blocks; b++) finalCw.push(ecBlocks[b][i]);
-
-        const mat = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
-        const res = Array.from({ length: N }, () => new Uint8Array(N));
-        const setMod = (r, c, v, isRes) => { if (r >= 0 && r < N && c >= 0 && c < N) { mat[r][c] = v; if (isRes) res[r][c] = 1; } };
-        const finder = (r0, c0) => {
-          for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-            const v = (r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))) ? 1 : 0;
-            setMod(r0 + r, c0 + c, v, true);
-          }
-        };
-        finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
-        if (ver >= 2) {
-          const pos = [6, N - 7];
-          const r0 = pos[1], c0 = pos[1];
-          for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
-            const v = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0;
-            setMod(r0 + r, c0 + c, v, true);
-          }
-        }
-        for (let i = 8; i < N - 8; i++) { setMod(6, i, (i % 2 === 0) ? 1 : 0, true); setMod(i, 6, (i % 2 === 0) ? 1 : 0, true); }
-        setMod(N - 8, 8, 1, true);
-        for (let i = 0; i < 9; i++) { if (!res[8][i]) res[8][i] = 1; if (!res[i][8]) res[i][8] = 1; }
-        for (let i = 0; i < 8; i++) { res[8][N - 1 - i] = 1; res[N - 1 - i][8] = 1; }
-
-        const bitStream = [];
-        finalCw.forEach(b => { for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1); });
-        let bi = 0, up = true;
-        for (let col = N - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let step = 0; step < N; step++) {
-            const row = up ? N - 1 - step : step;
-            for (let dc = 0; dc < 2; dc++) {
-              const c = col - dc;
-              if (!res[row][c]) {
-                const bit = bi < bitStream.length ? bitStream[bi++] : 0;
-                // Mask 0: (row + c) % 2 === 0
-                mat[row][c] = ((row + c) % 2 === 0) ? (bit ^ 1) : bit;
-              }
-            }
-          }
-          up = !up;
-        }
-        // Format info for ECC-L (01) + Mask 0 (000) -> 0b111011111000100 (0x77C4)
-        const fmt = 0x77C4;
-        for (let i = 0; i < 15; i++) {
-          const v = (fmt >> i) & 1;
-          if (i < 6) mat[i][8] = v;
-          else if (i < 8) mat[i + 1][8] = v;
-          else mat[N - 15 + i][8] = v;
-          if (i < 8) mat[8][N - 1 - i] = v;
-          else if (i < 9) mat[8][15 - i] = v;
-          else mat[8][14 - i] = v;
-        }
-        return mat;
-      }
-
-      // 3) Story Card (1080x1920) & Print Poster (1240x1754) Renderer
-      window._posterPid = null;
-      window._posterFmt = 'story';
-
-      window.openStoryPosterModal = function (pid) {
-        const id = pid || state.focusId;
-        if (!byId().has(id)) return;
-        window._posterPid = id;
-        window._posterFmt = 'story';
-        document.getElementById('btnPosterStory').classList.add('active');
-        document.getElementById('btnPosterPrint').classList.remove('active');
-        document.getElementById('posterBackdrop').classList.remove('hidden');
-        renderStoryPoster();
-      };
-
-      window.closeStoryPosterModal = function () {
-        document.getElementById('posterBackdrop').classList.add('hidden');
-      };
-
-      window.setPosterFormat = function (fmt) {
-        window._posterFmt = fmt;
-        document.getElementById('btnPosterStory').classList.toggle('active', fmt === 'story');
-        document.getElementById('btnPosterPrint').classList.toggle('active', fmt === 'poster');
-        renderStoryPoster();
-      };
-
-      function getPaternalChain(pid, map) {
-        const chain = [];
-        const seen = new Set();
-        let cur = map.get(pid);
-        while (cur && !seen.has(cur.id) && chain.length < 8) {
-          chain.push(cur);
-          seen.add(cur.id);
-          cur = cur.fatherId ? map.get(cur.fatherId) : (cur.motherId ? map.get(cur.motherId) : null);
-        }
-        return chain;
-      }
-
-      function renderStoryPoster() {
-        const map = byId();
-        const p = map.get(window._posterPid);
-        if (!p) return;
-        const isStory = window._posterFmt === 'story';
-        const W = isStory ? 1080 : 1240;
-        const H = isStory ? 1920 : 1754;
-        const cv = document.getElementById('storyPosterCanvas');
-        cv.width = W; cv.height = H;
-        const ctx = cv.getContext('2d');
-        const col = tribeColor(p.tribe) || '#7A1C28';
-        const u = U53();
-        const isEn = state.lang === 'en';
-        const fontBase = isEn ? 'Inter, Vazirmatn, sans-serif' : 'Vazirmatn, Tahoma, sans-serif';
-
-        // Warm parchment museum background
-        ctx.fillStyle = '#F8F6F1';
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle architectural double border
-        ctx.strokeStyle = '#DDD5C8';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(42, 42, W - 84, H - 84);
-        ctx.strokeStyle = col;
-        ctx.globalAlpha = 0.35;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(56, 56, W - 112, H - 112);
-        ctx.globalAlpha = 1;
-
-        // Top editorial masthead
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#5C554E';
-        ctx.font = `700 28px ${fontBase}`;
-        ctx.fillText(isEn ? 'BANECHE · FAMILY HERITAGE ARCHIVE' : 'بنه‌چه · سامانه شجره‌نامه خاندان‌های نجار و پاوه', W / 2, 132);
-
-        // Tribe Pill
-        const trLbl = tribeName(p.tribe);
-        ctx.font = `700 30px ${fontBase}`;
-        const pillW = Math.max(220, ctx.measureText(trLbl).width + 80);
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.roundRect((W - pillW) / 2, 166, pillW, 56, 28);
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(trLbl, W / 2, 204);
-
-        // Hero Person Name
-        ctx.fillStyle = '#2B2D2F';
-        ctx.font = `900 ${isStory ? 72 : 68}px ${fontBase}`;
-        ctx.fillText(p.name, W / 2, 326);
-
-        const subLine = personMetaLabel(p, map) || (p.origin || '');
-        if (subLine) {
-          ctx.fillStyle = '#5C554E';
-          ctx.font = `600 32px ${fontBase}`;
-          ctx.fillText(subLine, W / 2, 384);
-        }
-
-        // Hairline divider
-        ctx.strokeStyle = '#E2DAD0';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(140, 434); ctx.lineTo(W - 140, 434); ctx.stroke();
-
-        // Lineage Chain
-        const chain = getPaternalChain(p.id, map);
-        ctx.fillStyle = col;
-        ctx.font = `800 28px ${fontBase}`;
-        ctx.fillText(u.lineageLbl, W / 2, 492);
-
-        const startY = 550;
-        const maxH = H - 910;
-        const stepY = Math.min(118, Math.floor(maxH / Math.max(1, chain.length)));
-        chain.forEach((node, idx) => {
-          const cy = startY + idx * stepY;
-          const cardW = W - 260;
-          const cardH = Math.min(78, stepY - 22);
-          ctx.fillStyle = idx === 0 ? '#FFFFFF' : '#FCFBF8';
-          ctx.strokeStyle = idx === 0 ? col : '#DDD5C8';
-          ctx.lineWidth = idx === 0 ? 3 : 1.5;
-          ctx.beginPath();
-          ctx.roundRect((W - cardW) / 2, cy, cardW, cardH, 16);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = idx === 0 ? col : '#2B2D2F';
-          ctx.font = `${idx === 0 ? 800 : 700} 32px ${fontBase}`;
-          ctx.fillText(node.name, W / 2, cy + cardH / 2 + 11);
-
-          if (idx < chain.length - 1) {
-            ctx.strokeStyle = '#C9BFB2';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(W / 2, cy + cardH + 2);
-            ctx.lineTo(W / 2, cy + stepY - 2);
-            ctx.stroke();
-          }
-        });
-
-        // Bottom QR Footer Card
-        const qrUrl = getPersonDeepLink(p.id);
-        const qrMat = generateQRMatrix(qrUrl);
-        const qrBoxY = H - 320;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#E2DAD0';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(110, qrBoxY, W - 220, 215, 22);
-        ctx.fill();
-        ctx.stroke();
-
-        const qrSize = 165;
-        const cell = qrSize / qrMat.length;
-        const qrX = isEn ? 142 : (W - 142 - qrSize);
-        const qrY = qrBoxY + 25;
-        ctx.fillStyle = '#2B2D2F';
-        for (let r = 0; r < qrMat.length; r++) {
-          for (let c = 0; c < qrMat.length; c++) {
-            if (qrMat[r][c] === 1) ctx.fillRect(qrX + c * cell, qrY + r * cell, Math.ceil(cell), Math.ceil(cell));
-          }
-        }
-
-        ctx.textAlign = isEn ? 'left' : 'right';
-        const tx = isEn ? (qrX + qrSize + 36) : (qrX - 36);
-        ctx.fillStyle = '#2B2D2F';
-        ctx.font = `800 32px ${fontBase}`;
-        ctx.fillText(u.scanHint, tx, qrBoxY + 96);
-        ctx.fillStyle = '#5C554E';
-        ctx.font = `600 24px ${fontBase}`;
-        ctx.fillText('farid-shahmoradi.github.io/benacha', tx, qrBoxY + 144);
-        ctx.textAlign = 'center';
-      }
-
-      window.downloadStoryPoster = function () {
-        const cv = document.getElementById('storyPosterCanvas');
-        const p = byId().get(window._posterPid);
-        const a = document.createElement('a');
-        a.download = `Baneche-${window._posterFmt}-${(p && p.id) || 'card'}.png`;
-        a.href = cv.toDataURL('image/png');
-        a.click();
-        showToast(T().toastDownloaded);
-      };
-
-      // 4) Explore Hub Data Helpers (Memorials · Gaps · Intermarriage Insights)
       function getMemorialRecords() {
         const out = [];
-        for (const p of state.people) {
-          if (p.status !== 'deceased') continue;
-          const note = p.note || '';
-          const m = note.match(/فوت\s*[:：]?\s*([۰-۹0-9]{4})[\/\-]([۰-۹0-9]{1,2})(?:[\/\-]([۰-۹0-9]{1,2}))?/);
-          if (!m) continue;
+        state.people.forEach(p => {
+          if (p.status !== 'deceased') return;
+          const src = p.deathDate || p.note || '';
+          const m = src.match(/(?:فوت\s*[:：]?\s*)?([۰-۹0-9]{4})[\/\-]([۰-۹0-9]{1,2})(?:[\/\-]([۰-۹0-9]{1,2}))?/);
+          if (!m) return;
           const year = parseInt(toEnDigits(m[1]), 10);
           const month = parseInt(toEnDigits(m[2]), 10);
           const day = m[3] ? parseInt(toEnDigits(m[3]), 10) : 0;
-          if (month >= 1 && month <= 12) {
-            const rawDate = `${m[1]}/${m[2]}${m[3] ? '/' + m[3] : ''}`;
-            out.push({ p, year, month, day, rawDate });
-          }
-        }
-        out.sort((a, b) => a.month - b.month || a.day - b.day || b.year - a.year);
+          if (month < 1 || month > 12) return;
+          const rawDate = `${toFa(year)}/${toFa(month)}${day ? '/' + toFa(day) : ''}`;
+          out.push({ p, year, month, day, rawDate });
+        });
+        out.sort((a, b) => (a.month - b.month) || (a.day - b.day) || (b.year - a.year));
         return out;
       }
 
       function getGapRecords() {
-        return state.people.filter(p => !p.isPlaceholder && (!p.fatherId || !p.motherId));
+        return state.people.filter(p => !p.fatherId || !p.motherId);
       }
 
       function computeInsights() {
         const map = byId();
         const pairCounts = new Map();
         const seenPairs = new Set();
-        let interTotal = 0;
-        for (const p of state.people) {
-          for (const sid of (p.spouseIds || [])) {
+        state.people.forEach(p => {
+          (p.spouseIds || []).forEach(sid => {
             const key = p.id < sid ? `${p.id}|${sid}` : `${sid}|${p.id}`;
-            if (seenPairs.has(key)) continue;
+            if (seenPairs.has(key)) return;
             seenPairs.add(key);
             const sp = map.get(sid);
-            if (!sp || p.tribe === sp.tribe) continue;
-            interTotal++;
+            if (!sp || !sp.tribe || !p.tribe || sp.tribe === p.tribe) return;
             const tKey = p.tribe < sp.tribe ? `${p.tribe}|${sp.tribe}` : `${sp.tribe}|${p.tribe}`;
             pairCounts.set(tKey, (pairCounts.get(tKey) || 0) + 1);
-          }
-        }
+          });
+        });
         const topPairs = Array.from(pairCounts.entries())
           .map(([k, cnt]) => { const [a, b] = k.split('|'); return { a, b, cnt }; })
-          .sort((x, y) => y.cnt - x.cnt)
-          .slice(0, 8);
+          .sort((x, y) => y.cnt - x.cnt);
 
-        // Max depth per tribe
         const memo = new Map();
         const getDepth = (id, stack) => {
           if (memo.has(id)) return memo.get(id);
           if (stack.has(id)) return 1;
-          stack.add(id);
           const node = map.get(id);
           if (!node) return 0;
-          let d = 1;
-          if (node.fatherId && map.has(node.fatherId)) d = Math.max(d, 1 + getDepth(node.fatherId, stack));
-          if (node.motherId && map.has(node.motherId)) d = Math.max(d, 1 + getDepth(node.motherId, stack));
+          stack.add(id);
+          let best = 1;
+          if (node.fatherId && map.has(node.fatherId)) best = Math.max(best, 1 + getDepth(node.fatherId, stack));
+          if (node.motherId && map.has(node.motherId)) best = Math.max(best, 1 + getDepth(node.motherId, stack));
           stack.delete(id);
-          memo.set(id, d);
-          return d;
+          memo.set(id, best);
+          return best;
         };
-        let maxDepth = 1;
+
         const tribeStats = {};
-        for (const p of state.people) {
+        let maxDepth = 1;
+        state.people.forEach(p => {
           const d = getDepth(p.id, new Set());
           if (d > maxDepth) maxDepth = d;
           if (!tribeStats[p.tribe]) tribeStats[p.tribe] = { count: 0, maxDepth: 1 };
           tribeStats[p.tribe].count++;
           if (d > tribeStats[p.tribe].maxDepth) tribeStats[p.tribe].maxDepth = d;
-        }
+        });
         const bothParents = state.people.filter(p => p.fatherId && p.motherId).length;
-        return { total: state.people.length, bothParents, interTotal, maxDepth, topPairs, tribeStats };
+        return { total: state.people.length, bothParents, interCount: topPairs.reduce((s, x) => s + x.cnt, 0), maxDepth, topPairs, tribeStats };
       }
 
       window._exTab = 'memorial';
@@ -7452,22 +7362,22 @@
       };
       window.switchExploreTab = function (tab) {
         window._exTab = tab;
-        document.querySelectorAll('#exploreBackdrop .v53-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.ex === tab));
+        document.getElementById('exTabMem')?.classList.toggle('active', tab === 'memorial');
+        document.getElementById('exTabGap')?.classList.toggle('active', tab === 'gaps');
+        document.getElementById('exTabIns')?.classList.toggle('active', tab === 'insights');
         renderExploreBody();
       };
       window.jumpEditGap = function (pid) {
         closeExploreHub();
         switchTab('manage');
-        if (typeof setFormMode === 'function') setFormMode('edit');
+        setFormMode('edit');
         const sel = document.getElementById('fEditId');
-        if (sel) {
-          sel.value = pid;
-          sel.dispatchEvent(new Event('change'));
-        }
+        if (sel) { sel.value = pid; loadPersonIntoForm(pid); }
       };
 
       function renderExploreBody() {
         const box = document.getElementById('exploreModalBody');
+        if (!box) return;
         const u = U53();
         const map = byId();
 
@@ -7475,24 +7385,23 @@
           const all = getMemorialRecords();
           const filtered = window._exMonth === 0 ? all : all.filter(x => x.month === window._exMonth);
           const chips = `<div class="v53-chips">
-            <button type="button" class="v53-chip ${window._exMonth === 0 ? 'active' : ''}" onclick="window._exMonth=0;renderExploreBody()">${u.allMonths} (${toFa(all.length)})</button>
+            <button type="button" class="v53-chip ${window._exMonth === 0 ? 'active' : ''}" onclick="window._exMonth=0;renderExploreBody()">${esc(u.allMonths)} (${toFa(all.length)})</button>
             ${u.months.map((mn, i) => {
               const cnt = all.filter(x => x.month === i + 1).length;
-              return cnt ? `<button type="button" class="v53-chip ${window._exMonth === i + 1 ? 'active' : ''}" onclick="window._exMonth=${i + 1};renderExploreBody()">${mn} (${toFa(cnt)})</button>` : '';
+              return cnt ? `<button type="button" class="v53-chip ${window._exMonth === i + 1 ? 'active' : ''}" onclick="window._exMonth=${i + 1};renderExploreBody()">${esc(mn)} (${toFa(cnt)})</button>` : '';
             }).join('')}
           </div>`;
           const rows = filtered.length ? filtered.map(item => `
-            <div class="v53-item">
+            <div class="v53-list-item">
               <div class="v53-item-main">
-                <div class="v53-item-name">${item.p.name} <span class="pill" style="margin-inline-start:6px;"><span class="dot" style="background:${tribeColor(item.p.tribe)};"></span>${tribeName(item.p.tribe)}</span></div>
-                <div class="v53-item-meta">${item.rawDate} · ${personMetaLabel(item.p, map) || (item.p.origin || '')}</div>
+                <div class="v53-item-name">${esc(item.p.name)}</div>
+                <div class="v53-item-meta">${esc(tribeName(item.p.tribe))} · ${esc(u.months[item.month - 1])} · ${esc(item.rawDate)}</div>
               </div>
-              <div class="v53-item-acts">
-                <button type="button" class="btn btn-sm" onclick="closeExploreHub();openShamsaFor('${item.p.id}')">${u.viewShamsa}</button>
-                <button type="button" class="btn btn-sm" onclick="shareMemorialWhatsApp('${item.p.id}','${item.rawDate}')">${u.shareWa}</button>
+              <div class="v53-item-actions">
+                <button type="button" class="btn btn-sm" onclick="closeExploreHub();openShamsaFor('${esc(item.p.id)}')">${esc(u.viewShamsa)}</button>
               </div>
-            </div>`).join('') : `<div style="text-align:center;color:var(--ink-2);padding:24px;">${u.noMemMatch}</div>`;
-          box.innerHTML = chips + `<div class="v53-list">${rows}</div>`;
+            </div>`).join('') : `<div style="text-align:center;padding:28px;color:var(--muted);font-size:13.5px;">${esc(u.noMemMatch)}</div>`;
+          box.innerHTML = chips + rows;
           return;
         }
 
@@ -7501,54 +7410,53 @@
           const filtered = window._exGapTribe === 'all' ? all : all.filter(p => p.tribe === window._exGapTribe);
           const tribeKeys = Object.keys(TRIBE_MAP);
           const chips = `<div class="v53-chips">
-            <button type="button" class="v53-chip ${window._exGapTribe === 'all' ? 'active' : ''}" onclick="window._exGapTribe='all';renderExploreBody()">${u.allTribes} (${toFa(all.length)})</button>
+            <button type="button" class="v53-chip ${window._exGapTribe === 'all' ? 'active' : ''}" onclick="window._exGapTribe='all';renderExploreBody()">${esc(u.allTribes)} (${toFa(all.length)})</button>
             ${tribeKeys.map(tk => {
               const cnt = all.filter(p => p.tribe === tk).length;
-              return cnt ? `<button type="button" class="v53-chip ${window._exGapTribe === tk ? 'active' : ''}" onclick="window._exGapTribe='${tk}';renderExploreBody()">${tribeName(tk)} (${toFa(cnt)})</button>` : '';
+              return cnt ? `<button type="button" class="v53-chip ${window._exGapTribe === tk ? 'active' : ''}" onclick="window._exGapTribe='${esc(tk)}';renderExploreBody()">${esc(tribeName(tk))} (${toFa(cnt)})</button>` : '';
             }).join('')}
           </div>`;
           const rows = filtered.length ? filtered.slice(0, 60).map(p => {
             const gapTxt = (!p.fatherId && !p.motherId) ? u.missingBoth : (!p.fatherId ? u.missingFather : u.missingMother);
-            return `<div class="v53-item">
+            return `<div class="v53-list-item">
               <div class="v53-item-main">
-                <div class="v53-item-name">${p.name} <span class="pill" style="margin-inline-start:6px;"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span></div>
-                <div class="v53-item-meta">${gapTxt}${personMetaLabel(p, map) ? ' · ' + personMetaLabel(p, map) : ''}</div>
+                <div class="v53-item-name">${esc(p.name)}</div>
+                <div class="v53-item-meta">${esc(gapTxt)}${p.origin ? (' · ' + esc(translateOrigin(p.origin))) : ''}</div>
               </div>
-              <div class="v53-item-acts">
-                <button type="button" class="btn btn-sm btn-primary" onclick="jumpEditGap('${p.id}')">${u.fillInfo}</button>
+              <div class="v53-item-actions">
+                <button type="button" class="btn btn-sm" onclick="closeExploreHub();openSheet('${esc(p.id)}')">${esc(u.viewShamsa)}</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="jumpEditGap('${esc(p.id)}')">${esc(u.fillInfo)}</button>
               </div>
             </div>`;
-          }).join('') : `<div style="text-align:center;color:var(--ink-2);padding:24px;">${u.noGapMatch}</div>`;
-          box.innerHTML = chips + `<div class="v53-list">${rows}</div>`;
+          }).join('') : `<div style="text-align:center;padding:28px;color:var(--muted);font-size:13.5px;">${esc(u.noGapMatch)}</div>`;
+          box.innerHTML = chips + rows;
           return;
         }
 
-        // Insights tab
         const ins = computeInsights();
         const maxPair = ins.topPairs.length ? ins.topPairs[0].cnt : 1;
         const kpis = `<div class="v53-kpi-grid">
-          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.total)}</div><div class="v53-kpi-lbl">${u.kpiTotal}</div></div>
-          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.bothParents)}</div><div class="v53-kpi-lbl">${u.kpiBoth}</div></div>
-          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.interTotal)}</div><div class="v53-kpi-lbl">${u.kpiInter}</div></div>
-          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.maxDepth)} ${u.genUnit}</div><div class="v53-kpi-lbl">${u.kpiDepth}</div></div>
+          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.total)}</div><div class="v53-kpi-lbl">${esc(u.kpiTotal)}</div></div>
+          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.bothParents)}</div><div class="v53-kpi-lbl">${esc(u.kpiBoth)}</div></div>
+          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.interCount)}</div><div class="v53-kpi-lbl">${esc(u.kpiInter)}</div></div>
+          <div class="v53-kpi"><div class="v53-kpi-val">${toFa(ins.maxDepth)} ${esc(u.genUnit)}</div><div class="v53-kpi-lbl">${esc(u.kpiDepth)}</div></div>
         </div>`;
-
-        const bars = `<h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ink);">${u.interTitle}</h4>` +
-          ins.topPairs.map(pr => `<div class="v53-bar-row">
-            <span class="v53-bar-lbl">${tribeName(pr.a)} × ${tribeName(pr.b)}</span>
-            <div class="v53-bar-track"><div class="v53-bar-fill" style="width:${Math.round((pr.cnt / maxPair) * 100)}%;"></div></div>
-            <span class="v53-bar-num">${toFa(pr.cnt)}</span>
-          </div>`).join('');
-
+        const bars = `<h4 style="margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ink);">${esc(u.interTitle)}</h4>` +
+          ins.topPairs.slice(0, 8).map(pr => `
+            <div class="v53-bar-row">
+              <span class="v53-bar-lbl">${esc(tribeName(pr.a))} × ${esc(tribeName(pr.b))}</span>
+              <div class="v53-bar-track"><div class="v53-bar-fill" style="width:${Math.max(8, Math.round((pr.cnt / maxPair) * 100))}%;"></div></div>
+              <span class="v53-bar-num">${toFa(pr.cnt)}</span>
+            </div>`).join('');
         const tribesSorted = Object.entries(ins.tribeStats).sort((a, b) => b[1].count - a[1].count);
         const maxT = tribesSorted.length ? tribesSorted[0][1].count : 1;
-        const tBars = `<h4 style="margin:20px 0 10px;font-size:14px;font-weight:800;color:var(--ink);">${u.depthTitle}</h4>` +
-          tribesSorted.map(([tk, st]) => `<div class="v53-bar-row">
-            <span class="v53-bar-lbl"><span class="dot" style="background:${tribeColor(tk)};display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;"></span>${tribeName(tk)}</span>
-            <div class="v53-bar-track"><div class="v53-bar-fill" style="width:${Math.round((st.count / maxT) * 100)}%;background:${tribeColor(tk)};"></div></div>
-            <span class="v53-bar-num" style="width:88px;">${toFa(st.count)} · ${toFa(st.maxDepth)} ${u.genUnit}</span>
-          </div>`).join('');
-
+        const tBars = `<h4 style="margin:20px 0 10px;font-size:14px;font-weight:800;color:var(--ink);">${esc(u.depthTitle)}</h4>` +
+          tribesSorted.map(([tk, st]) => `
+            <div class="v53-bar-row">
+              <span class="v53-bar-lbl"><span class="dot" style="background:${esc(tribeColor(tk))};margin-inline-end:5px;"></span>${esc(tribeName(tk))}</span>
+              <div class="v53-bar-track"><div class="v53-bar-fill" style="width:${Math.max(8, Math.round((st.count / maxT) * 100))}%;background:${esc(tribeColor(tk))};"></div></div>
+              <span class="v53-bar-num">${toFa(st.count)} · ${toFa(st.maxDepth)} ${esc(u.genUnit)}</span>
+            </div>`).join('');
         box.innerHTML = kpis + bars + tBars;
       }
 
@@ -7561,13 +7469,10 @@
         setTxt('exploreStripTitle', u.stripTitle);
         setTxt('exCardMemTitle', u.memTitle); setTxt('exCardMemSub', u.memSub(memCnt));
         setTxt('exCardGapTitle', u.gapTitle); setTxt('exCardGapSub', u.gapSub(gapCnt));
-        setTxt('exCardInsTitle', u.insTitle); setTxt('exCardInsSub', u.insSub(ins.interTotal));
+        setTxt('exCardInsTitle', u.insTitle); setTxt('exCardInsSub', u.insSub(ins.interCount));
         setTxt('exploreModalTitle', u.modalTitle); setTxt('btnCloseExplore', u.close);
         setTxt('exTabMem', u.tabMem); setTxt('exTabGap', u.tabGap); setTxt('exTabIns', u.tabIns);
-        setTxt('posterModalTitle', u.posterTitle); setTxt('btnClosePoster', u.close);
-        setTxt('btnPosterStory', u.posterStory); setTxt('btnPosterPrint', u.posterPrint);
-        setTxt('btnDlPoster', u.dlPoster); setTxt('btnPosterCopyLink', u.copyLink);
-        setTxt('btnShamsaPoster', u.shamsaPoster); setTxt('btnShamsaLink', u.shamsaLink);
+        setTxt('btnShamsaPdf', u.shamsaPdf);
         setTxt('brandTitle', T().brandSub || 'بنه‌چه');
         document.title = state.lang === 'en' ? 'Baneche | Digital Family Genealogy' : 'بنه‌چه | شجره‌نامه دیجیتال و پنج‌زبانه';
         const isEn = state.lang === 'en';
@@ -7589,26 +7494,17 @@
             if (allLangs.some(L => L[key] === cur)) { csp.textContent = T()[key]; break; }
           }
         }
-        setTxt('pickerTitle', state.lang === 'en' ? 'Select Member' : 'انتخاب فرد');
-        setTxt('exportModalTitle', T().exportReady);
-        const az = document.getElementById('atlasZoomLbl'); if (az && az.textContent.includes('۸۵')) az.textContent = state.lang === 'en' ? '85%' : '۸۵٪';
-        const afz = document.getElementById('atlasFsZoomLbl'); if (afz && afz.textContent.includes('۸۵')) afz.textContent = state.lang === 'en' ? '85%' : '۸۵٪';
+        setTxt('pickerTitle', isEn ? 'Select Person' : 'انتخاب فرد');
+        setTxt('exportModalTitle', isEn ? 'Print & Export Family Tree' : 'چاپ و ذخیره شجره‌نامه');
+        const az = document.getElementById('atlasZoomLbl'); if (az && az.textContent.includes('۸۵')) az.textContent = isEn ? '85%' : '۸۵٪';
+        const afz = document.getElementById('atlasFsZoomLbl'); if (afz && afz.textContent.includes('۸۵')) afz.textContent = isEn ? '85%' : '۸۵٪';
         if (!document.getElementById('exploreBackdrop')?.classList.contains('hidden')) renderExploreBody();
-        if (!document.getElementById('posterBackdrop')?.classList.contains('hidden')) renderStoryPoster();
       };
-
-      window.addEventListener('DOMContentLoaded', () => {
-        setupWheelPan();
-        document.getElementById('pickerInput').addEventListener('input', e => renderPickerList(e.target.value));
-        applyLanguage();
-        checkInitialDeepLink();
-        syncFromCloud(false);
-      });
 
       document.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape') {
-          if (!document.getElementById('posterBackdrop')?.classList.contains('hidden')) closeStoryPosterModal();
-          else if (!document.getElementById('exploreBackdrop')?.classList.contains('hidden')) closeExploreHub();
+          
+          if (!document.getElementById('exploreBackdrop')?.classList.contains('hidden')) closeExploreHub();
           else if (!document.getElementById('exportModal')?.classList.contains('hidden')) closeExportModal();
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
