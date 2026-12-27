@@ -2860,10 +2860,27 @@
       border-color: transparent !important;
     }
     .tree-stage .tree-pair {
-      flex-wrap: wrap;
-      justify-content: center;
+      display: inline-flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      padding: 10px 14px !important;
+      width: auto;
       max-width: 100%;
       box-sizing: border-box;
+    }
+    .tree-stage .tree-pair .tree-card {
+      flex: 0 1 160px !important;
+      min-width: 116px !important;
+      max-width: 176px !important;
+    }
+    .tree-stage .tree-hconn {
+      width: 18px;
+      height: 2px;
+      background: var(--border-strong);
+      border-radius: 2px;
+      flex-shrink: 0;
     }
     .tree-stage .tree-card {
       flex: 0 1 152px;
@@ -2871,13 +2888,20 @@
       max-width: 176px;
       padding: 10px 10px 9px;
       text-align: center;
-      border-top: 3px solid var(--tc, var(--accent));
+      border-top: 1px solid var(--border-strong);
+      box-shadow: inset 0 3px 0 0 var(--tc, var(--accent)), 0 2px 8px -3px rgba(22, 24, 27, 0.08);
+      overflow: hidden;
       box-sizing: border-box;
     }
     @media (max-width: 560px) {
       .tree-stage { padding: 14px 10px !important; }
       .tree-stage .tree-gen-block { padding: 10px 8px 12px; }
-      .tree-stage .tree-card { flex: 1 1 44%; min-width: 118px; max-width: 100%; }
+      .tree-stage .tree-row .tree-card { flex: 1 1 44%; min-width: 118px; max-width: 100%; }
+    }
+    @media (max-width: 390px) {
+      .tree-stage .tree-pair { flex-direction: column !important; gap: 6px !important; width: 100%; }
+      .tree-stage .tree-pair .tree-card { width: 100%; max-width: 240px !important; flex: none !important; }
+      .tree-stage .tree-hconn { width: 2px; height: 14px; }
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
