@@ -193,7 +193,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       padding-top: 4px;
       padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     }
@@ -2977,6 +2977,800 @@
       .v53-item-actions { width: 100%; }
       .v53-item-actions .btn { flex: 1; justify-content: center; }
     }
+  
+    /* ==================== TAB 7: NAME FINDER PRO STUDIO (v69 — Farid Design Master) ==================== */
+    .nf-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      --nf-bronze: #8C6843;
+      --nf-bronze-soft: #F7F1E8;
+      --nf-emerald: #1B6B52;
+      --nf-emerald-soft: #ECF6F2;
+    }
+
+    /* Header & Controls */
+    .nf-head {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .nf-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nf-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nf-bronze);
+      letter-spacing: 0.02em;
+      margin: 0 0 4px;
+    }
+    .nf-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .nf-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin: 4px 0 0;
+      line-height: 1.55;
+    }
+
+    /* Studio Switcher (3-mode segmented bar) */
+    .nf-studio-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+    }
+    .nf-studio-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background .16s ease, color .16s ease;
+    }
+    .nf-studio-tab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .nf-studio-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(43, 45, 47, 0.08);
+    }
+
+    /* Shared Filter Bar: Gender + Surname Preview */
+    .nf-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .nf-seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+      border: 1px solid var(--border);
+    }
+    .nf-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nf-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .nf-surname-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .nf-surname-pick {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Mode Chips Row */
+    .nf-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nf-mode-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .15s ease;
+    }
+    .nf-mode-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .nf-mode-chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .nf-chip-cnt {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(43, 45, 47, 0.07);
+    }
+    .nf-mode-chip.active .nf-chip-cnt {
+      background: rgba(255, 255, 255, 0.2);
+      opacity: 1;
+    }
+
+    /* Main Editorial Stage Card */
+    .nf-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .nf-stage-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .nf-badge.modern { background: var(--nf-emerald-soft); color: var(--nf-emerald); border-color: #C4E3D7; }
+    .nf-badge.vintage { background: var(--nf-bronze-soft); color: var(--nf-bronze); border-color: #E3D3BE; }
+    .nf-badge.rare { background: #F4F1FA; color: #543D82; border-color: #DCD4EE; }
+    .nf-badge.blend { background: #EFF5FA; color: #1D5A82; border-color: #CBE0EF; }
+    .nf-gender-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .nf-name-block { padding: 6px 0 2px; }
+    .nf-name-main {
+      font-size: clamp(36px, 8vw, 52px);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      animation: nfPop .2s ease;
+    }
+    .nf-name-full {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0 0;
+      min-height: 24px;
+    }
+
+    /* Rarity & Heritage Data Strip (Tufte-clean) */
+    .nf-metrics {
+      width: 100%;
+      max-width: 580px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: start;
+    }
+    .nf-metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .nf-metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .nf-metric-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .nf-bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .nf-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width .32s cubic-bezier(.22,1,.36,1);
+    }
+    .nf-bar-fill.rare { background: #543D82; }
+    .nf-bar-fill.modern { background: var(--nf-emerald); }
+    .nf-bar-fill.vintage { background: var(--nf-bronze); }
+    .nf-gen-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .nf-gen-dot {
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.52;
+    }
+    .nf-gen-dot.on {
+      background: var(--nf-bronze);
+      border-color: var(--nf-bronze);
+      color: #FFFFFF;
+      opacity: 1;
+    }
+
+    .nf-story {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 580px;
+      width: 100%;
+      margin: 0;
+      padding: 11px 14px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nf-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nf-meta-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: border-color .15s, color .15s;
+    }
+    .nf-meta-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Primary & Secondary Action Bar */
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding-top: 4px;
+    }
+    .nf-next-btn, .nf-sec-btn {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all .15s ease;
+    }
+    .nf-next-btn svg, .nf-sec-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .nf-next-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 10px 22px;
+    }
+    .nf-next-btn:hover { background: var(--accent-hover); }
+    .nf-next-btn:active { transform: scale(0.97); }
+    .nf-sec-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .nf-sec-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nf-sec-btn.liked {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .nf-sec-btn.liked svg { fill: var(--accent); }
+
+    /* Subcards (Sibling Sets & Favorites) */
+    .nf-subcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .nf-subcard-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nf-subcard-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nf-pair-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .nf-pair-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color .15s, color .15s;
+    }
+    .nf-pair-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .nf-fav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .nf-fav-open {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+    }
+    .nf-fav-x {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 800;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+      opacity: 0.7;
+    }
+    .nf-fav-x:hover { opacity: 1; }
+
+    /* ==================== STUDIO 2: MIXER LAB (آزمایشگاه میکس‌کن) ==================== */
+    .nf-mixer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nf-reels-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .nf-reel-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .nf-reel-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .nf-reel-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .nf-reel-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .nf-reel-arrow:hover { border-color: var(--accent); color: var(--accent); }
+    .nf-reel-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      animation: nfPop .18s ease;
+    }
+    .nf-reel-mean {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      min-height: 18px;
+    }
+    .nf-reel-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--nf-bronze);
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nf-reel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      max-height: 78px;
+      overflow-y: auto;
+      padding-top: 2px;
+    }
+    .nf-mini-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nf-mini-chip.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .nf-mixer-result {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .nf-mix-status {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--nf-emerald-soft);
+      color: var(--nf-emerald);
+      border: 1px solid #C4E3D7;
+    }
+    .nf-mix-status.exists {
+      background: var(--nf-bronze-soft);
+      color: var(--nf-bronze);
+      border-color: #E3D3BE;
+    }
+
+    /* ==================== STUDIO 3: NAME DUEL (دوئل اسم‌ها) ==================== */
+    .nf-duel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nf-duel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nf-duel-round {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .nf-duel-progress {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .nf-duel-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width .25s ease;
+    }
+    .nf-duel-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .nf-duel-fighter {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color .16s ease, transform .14s ease, background .16s ease;
+    }
+    .nf-duel-fighter:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .nf-duel-fighter:active { transform: scale(0.98); }
+    .nf-duel-fname {
+      font-size: clamp(24px, 5.5vw, 34px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .nf-duel-fsurname {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .nf-duel-fmeta {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .nf-duel-vs {
+      align-self: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nf-duel-winner {
+      background: var(--bg);
+      border: 1.5px solid var(--nf-bronze);
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .nf-duel-crown {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--nf-bronze);
+      background: var(--nf-bronze-soft);
+      border: 1px solid #E3D3BE;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==================== STORY CARD PNG MODAL ==================== */
+    .nf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(26, 28, 30, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .nf-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .nf-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nf-modal-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .nf-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nf-theme-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .nf-theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nf-theme-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+    .nf-theme-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nf-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nf-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes nfPop { 0% { opacity: .25; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) {
+      .nf-metrics { grid-template-columns: 1fr; }
+      .nf-reels-grid { grid-template-columns: 1fr; }
+      .nf-reel-plus { margin: 0 auto; }
+      .nf-duel-arena { grid-template-columns: 1fr; }
+      .nf-duel-vs { margin: -2px auto; }
+      .nf-studio-tab { font-size: 12px; padding: 8px 6px; gap: 5px; }
+    }
+    @media (max-width: 480px) { .bnav-btn span { font-size: 10px; } .bnav-btn svg { width: 19px; height: 19px; } }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2998,6 +3792,7 @@
         <button class="dtab-btn" data-tab="kinship" onclick="switchTab('kinship')" id="dtab-kinship">نسبت‌یاب</button>
         <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
         <button class="dtab-btn" data-tab="najjar" onclick="switchTab('najjar')" id="dtab-najjar">نجار</button>
+        <button class="dtab-btn" data-tab="names" onclick="switchTab('names')" id="dtab-names">اسم‌ساز</button>
         <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت</button>
       </nav>
 
@@ -3286,6 +4081,276 @@
       </div>
     </section>
 
+    <!-- TAB 7: NAME FINDER PRO STUDIO (v69) -->
+    <section id="tab-names" class="hidden">
+      <div class="nf-wrap">
+        <!-- Editorial Header + 3-Studio Switcher + Shared Controls -->
+        <div class="nf-head">
+          <div class="nf-head-top">
+            <div>
+              <p class="nf-eyebrow" id="nfEyebrow">استودیوی نام‌گذاری بنه‌چه · مبتنی بر ۹۵۰ عضو واقعی</p>
+              <h2 class="nf-title" id="nfTitle">اسم‌ساز نوزادِ نجاری</h2>
+              <p class="nf-sub" id="nfSub">کشف نام‌های اصیل و تک‌دانه، ترکیب‌ساز کردی و فارسی، دوئل ۸تایی و کارت استوری آماده اشتراک‌گذاری</p>
+            </div>
+          </div>
+
+          <div class="nf-studio-bar" role="tablist" aria-label="حالت‌های استودیو">
+            <button class="nf-studio-tab active" data-nf-studio="discover" onclick="setNfStudio('discover')" id="nfTabDiscover">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.1 5.1L19.2 10l-5.1 1.9L12 17l-2.1-5.1L4.8 10l5.1-1.9L12 3z"/></svg>
+              <span>کشف اسم</span>
+            </button>
+            <button class="nf-studio-tab" data-nf-studio="mixer" onclick="setNfStudio('mixer')" id="nfTabMixer">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>
+              <span>ترکیب‌ساز</span>
+            </button>
+            <button class="nf-studio-tab" data-nf-studio="duel" onclick="setNfStudio('duel')" id="nfTabDuel">
+              <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
+              <span>دوئل اسم‌ها</span>
+            </button>
+          </div>
+
+          <div class="nf-controls-bar">
+            <div class="nf-seg" role="group" aria-label="جنسیت">
+              <button class="nf-btn active" data-nf-gender="all" onclick="setNfGender('all')" id="nfGAll">همه</button>
+              <button class="nf-btn" data-nf-gender="F" onclick="setNfGender('F')" id="nfGF">دخترانه</button>
+              <button class="nf-btn" data-nf-gender="M" onclick="setNfGender('M')" id="nfGM">پسرانه</button>
+            </div>
+            <label class="nf-surname-wrap">
+              <span id="nfSurnameLabel">پیش‌نمایش با فامیلی:</span>
+              <select class="nf-surname-pick" id="nfSurnameSelect" onchange="onNfSurnameChange(this.value)" aria-label="نام خانوادگی">
+                <option value="شاهمرادی">شاهمرادی</option>
+                <option value="معاذی">معاذی</option>
+                <option value="قادری">قادری</option>
+                <option value="مرادی">مرادی</option>
+                <option value="محمدمرادی">محمدمرادی</option>
+                <option value="احمدی">احمدی</option>
+                <option value="رستمی">رستمی</option>
+                <option value="سلیمانی">سلیمانی</option>
+                <option value="شریفی">شریفی</option>
+                <option value="فتاحی">فتاحی</option>
+                <option value="">بدون فامیلی</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1: DISCOVER ==================== -->
+        <div id="nfViewDiscover" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="nf-pill-row" id="nfModeRow">
+            <button class="nf-mode-chip active" data-nf-mode="all" onclick="setNfMode('all')" id="nfMAll"><span>همه سبک‌ها</span><span class="nf-chip-cnt" id="nfCntAll"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="modern" onclick="setNfMode('modern')" id="nfMModern"><span>جدید و امروزی</span><span class="nf-chip-cnt" id="nfCntModern"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="vintage" onclick="setNfMode('vintage')" id="nfMVintage"><span>اصیل و کهن</span><span class="nf-chip-cnt" id="nfCntVintage"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="rare" onclick="setNfMode('rare')" id="nfMRare"><span>تک‌دانه (۱ نفر)</span><span class="nf-chip-cnt" id="nfCntRare"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="blend" onclick="setNfMode('blend')" id="nfMBlend"><span>ترکیبی و خلاقانه</span><span class="nf-chip-cnt" id="nfCntBlend"></span></button>
+          </div>
+
+          <div class="nf-stage" id="nfStage">
+            <div class="nf-stage-top">
+              <span class="nf-badge" id="nfBadge">اصیل نجاری</span>
+              <span class="nf-gender-tag" id="nfGenderTag">نام دخترانه</span>
+            </div>
+
+            <div class="nf-name-block">
+              <div class="nf-name-main" id="nfNameMain">—</div>
+              <div class="nf-name-full" id="nfNameFull"></div>
+            </div>
+
+            <!-- Live Rarity & Generational Reach Meters -->
+            <div class="nf-metrics" id="nfMetrics">
+              <div class="nf-metric-box">
+                <div class="nf-metric-head">
+                  <span id="nfRarityLabel">شاخص کمیابی در بنه‌چه</span>
+                  <span class="nf-metric-val" id="nfRarityVal">—</span>
+                </div>
+                <div class="nf-bar-track"><div class="nf-bar-fill" id="nfRarityBar" style="width:0%"></div></div>
+                <div class="nf-metric-head" style="margin-top:2px;">
+                  <span id="nfCountSub">—</span>
+                  <span id="nfRarityTag" style="color:var(--accent);font-weight:700;"></span>
+                </div>
+              </div>
+              <div class="nf-metric-box">
+                <div class="nf-metric-head">
+                  <span id="nfGenLabel">ردپای نسلی در شجره</span>
+                  <span class="nf-metric-val" id="nfGenVal">—</span>
+                </div>
+                <div class="nf-gen-dots" id="nfGenDots"></div>
+                <div class="nf-metric-head" style="margin-top:2px;">
+                  <span id="nfGenSub">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="nf-story" id="nfStory"></div>
+            <div class="nf-meta-chips" id="nfMetaChips"></div>
+
+            <div class="nf-actions">
+              <button class="nf-next-btn" onclick="nextNfName()" id="nfNextBtn">
+                <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                <span>اسم بعدی</span>
+              </button>
+              <button class="nf-sec-btn" onclick="toggleNfLike()" id="nfLikeBtn">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>پسندیدم</span>
+              </button>
+              <button class="nf-sec-btn" onclick="copyNfName()" id="nfCopyBtn">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>کپی</span>
+              </button>
+              <button class="nf-sec-btn" onclick="openNfStoryCard('discover')" id="nfCardBtn">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>کارت استوری PNG</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="nf-subcard" id="nfPairsCard">
+            <div class="nf-subcard-title">
+              <span id="nfPairsTitle">ست خواهر و برادر / هم‌وزن در بنه‌چه</span>
+              <button class="nf-mode-chip" onclick="nextNfPair()" id="nfPairsRefresh" style="font-size:11.5px;padding:4px 10px;">ست بعدی</button>
+            </div>
+            <div class="nf-pair-grid" id="nfPairsGrid"></div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2: MIXER LAB ==================== -->
+        <div id="nfViewMixer" class="hidden">
+          <div class="nf-mixer-card">
+            <div class="nf-stage-top">
+              <span class="nf-badge blend" id="nfMixBadge">آزمایشگاه ترکیب‌ساز کردی و فارسی</span>
+              <button class="nf-mode-chip" onclick="randomizeNfMix()" id="nfMixRandBtn">
+                <span>میکس تصادفی</span>
+              </button>
+            </div>
+
+            <div class="nf-reels-grid">
+              <div class="nf-reel-box">
+                <span class="nf-reel-label" id="nfRootLabel">بخش اول · ریشه اصیل</span>
+                <div class="nf-reel-ctrl">
+                  <button class="nf-reel-arrow" onclick="stepNfRoot(-1)" aria-label="ریشه قبلی">‹</button>
+                  <div class="nf-reel-val" id="nfRootVal">—</div>
+                  <button class="nf-reel-arrow" onclick="stepNfRoot(1)" aria-label="ریشه بعدی">›</button>
+                </div>
+                <div class="nf-reel-mean" id="nfRootMean"></div>
+                <div class="nf-reel-chips" id="nfRootChips"></div>
+              </div>
+
+              <div class="nf-reel-plus">+</div>
+
+              <div class="nf-reel-box">
+                <span class="nf-reel-label" id="nfSuffixLabel">بخش دوم · پسوند خوش‌آهنگ</span>
+                <div class="nf-reel-ctrl">
+                  <button class="nf-reel-arrow" onclick="stepNfSuffix(-1)" aria-label="پسوند قبلی">‹</button>
+                  <div class="nf-reel-val" id="nfSuffixVal">—</div>
+                  <button class="nf-reel-arrow" onclick="stepNfSuffix(1)" aria-label="پسوند بعدی">›</button>
+                </div>
+                <div class="nf-reel-mean" id="nfSuffixMean"></div>
+                <div class="nf-reel-chips" id="nfSuffixChips"></div>
+              </div>
+            </div>
+
+            <div class="nf-mixer-result">
+              <span class="nf-mix-status" id="nfMixStatus">۱۰۰٪ جدید و بی‌سابقه در شجره</span>
+              <div class="nf-name-main" id="nfMixResultName">—</div>
+              <div class="nf-name-full" id="nfMixResultFull"></div>
+              <div class="nf-sub" id="nfMixResultMeaning" style="margin:0;max-width:480px;"></div>
+              <div class="nf-actions" style="margin-top:8px;">
+                <button class="nf-next-btn" onclick="randomizeNfMix()" id="nfMixSpinBtn">
+                  <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span>میکس جدید</span>
+                </button>
+                <button class="nf-sec-btn" onclick="toggleNfMixLike()" id="nfMixLikeBtn">
+                  <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span>پسندیدم</span>
+                </button>
+                <button class="nf-sec-btn" onclick="copyNfMix()" id="nfMixCopyBtn">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>کپی</span>
+                </button>
+                <button class="nf-sec-btn" onclick="openNfStoryCard('mixer')">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>کارت استوری PNG</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 3: NAME DUEL ==================== -->
+        <div id="nfViewDuel" class="hidden">
+          <div class="nf-duel-card">
+            <div class="nf-duel-head">
+              <div>
+                <div class="nf-duel-round" id="nfDuelRound">یک‌چهارم نهایی · مسابقه ۱ از ۷</div>
+                <div class="nf-sub" id="nfDuelHint" style="margin:2px 0 0;">روی اسمی که بیشتر به دلت می‌نشیند بزن تا به مرحله بعد برود</div>
+              </div>
+              <button class="nf-mode-chip" onclick="startNfDuel(false)" id="nfDuelRestartBtn">تورنمنت جدید</button>
+            </div>
+            <div class="nf-duel-progress"><div class="nf-duel-progress-fill" id="nfDuelProgress" style="width:14%"></div></div>
+
+            <div class="nf-duel-arena" id="nfDuelArena"></div>
+
+            <div class="nf-duel-winner hidden" id="nfDuelWinner">
+              <span class="nf-duel-crown" id="nfDuelCrownLabel">قهرمان دوئل بنه‌چه</span>
+              <div class="nf-name-main" id="nfDuelWinName">—</div>
+              <div class="nf-name-full" id="nfDuelWinFull"></div>
+              <div class="nf-sub" id="nfDuelWinStory" style="margin:0;max-width:480px;"></div>
+              <div class="nf-actions" style="margin-top:8px;">
+                <button class="nf-next-btn" onclick="startNfDuel(false)"><span>دوئل جدید</span></button>
+                <button class="nf-sec-btn" onclick="likeNfDuelWinner()" id="nfDuelWinLikeBtn"><span>ذخیره در برگزیده‌ها</span></button>
+                <button class="nf-sec-btn" onclick="openNfStoryCard('duel')"><span>کارت قهرمان PNG</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== FAVORITES BAR (SHARED) ==================== -->
+        <div class="nf-subcard hidden" id="nfFavCard">
+          <div class="nf-subcard-title">
+            <span id="nfFavTitle">برگزیده‌های من</span>
+            <div class="nf-subcard-tools">
+              <button class="nf-mode-chip hidden" onclick="startNfDuel(true)" id="nfFavDuelBtn" style="font-size:11.5px;padding:4px 10px;">دوئل برگزیده‌ها</button>
+              <button class="nf-mode-chip" onclick="copyAllNfFavs()" id="nfFavCopyAll" style="font-size:11.5px;padding:4px 10px;">کپی همه</button>
+            </div>
+          </div>
+          <div class="nf-pair-grid" id="nfFavList"></div>
+        </div>
+      </div>
+
+      <!-- ==================== STORY CARD PNG MODAL ==================== -->
+      <div class="nf-modal-backdrop hidden" id="nfCardModal" onclick="if(event.target===this)closeNfStoryCard()">
+        <div class="nf-modal" role="dialog" aria-modal="true" aria-labelledby="nfModalTitle">
+          <div class="nf-modal-head">
+            <h3 class="nf-modal-title" id="nfModalTitle">کارت استوری آماده اشتراک‌گذاری</h3>
+            <button class="nf-modal-close" onclick="closeNfStoryCard()" aria-label="بستن">×</button>
+          </div>
+          <div class="nf-theme-row">
+            <button class="nf-theme-btn active" data-nf-theme="paper" onclick="setNfCardTheme('paper')">
+              <span class="nf-theme-dot" style="background:#F8F7F4;"></span><span>کاغذ اورامان</span>
+            </button>
+            <button class="nf-theme-btn" data-nf-theme="night" onclick="setNfCardTheme('night')">
+              <span class="nf-theme-dot" style="background:#231B1E;"></span><span>انار شبانه</span>
+            </button>
+            <button class="nf-theme-btn" data-nf-theme="emerald" onclick="setNfCardTheme('emerald')">
+              <span class="nf-theme-dot" style="background:#142A23;"></span><span>زمرد نجار</span>
+            </button>
+          </div>
+          <div class="nf-canvas-wrap">
+            <canvas id="nfStoryCanvas" width="1080" height="1080"></canvas>
+          </div>
+          <div class="nf-actions" style="margin-top:0;">
+            <button class="nf-next-btn" onclick="downloadNfStoryCard()" id="nfDownloadCardBtn" style="flex:1;">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>دانلود PNG باکیفیت</span>
+            </button>
+            <button class="nf-sec-btn" onclick="shareNfStoryCard()" id="nfShareCardBtn">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>اشتراک</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 6: MANAGE / LIVE CLOUD SYNC / BACKUP -->
     <section id="tab-manage" class="hidden">
       <div class="panel">
@@ -3481,6 +4546,10 @@
       <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20L10.5 9l4 6 2.5-3.5L20 20"/><circle cx="16.5" cy="6.5" r="2"/></svg>
       <span id="btab-najjar">نجار</span>
     </button>
+    <button class="bnav-btn" data-tab="names" onclick="switchTab('names')">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3z"/><path d="M18.5 15.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1 1-2.2z"/></svg>
+      <span id="btab-names">اسم‌ساز</span>
+    </button>
     <button class="bnav-btn" data-tab="manage" onclick="switchTab('manage')">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
       <span id="btab-manage">ثبت</span>
@@ -3621,8 +4690,8 @@
       const I18N = {
         fa: {
           brandSub: 'بنه‌چه',
-          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', manage: 'ثبت و پشتیبان' },
-          tabsShort: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', manage: 'ثبت' },
+          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت و پشتیبان' },
+          tabsShort: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت' },
           najjar: {
             eyebrow: 'میراث جهانی یونسکو · منظر فرهنگی اورامانات',
             title: 'روستای نجار (نه‌جار)',
@@ -3787,8 +4856,8 @@
         },
         en: {
           brandSub: 'Baneche',
-          tabs: { tribes: 'Tribes', atlas: 'Full Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', manage: 'Contribute' },
-          tabsShort: { tribes: 'Tribes', atlas: 'Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', manage: 'Add' },
+          tabs: { tribes: 'Tribes', atlas: 'Full Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', names: 'Names', manage: 'Contribute' },
+          tabsShort: { tribes: 'Tribes', atlas: 'Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', names: 'Names', manage: 'Add' },
           najjar: {
             eyebrow: 'UNESCO World Heritage · Hawraman Cultural Landscape',
             title: 'Najjar Village (Najar)',
@@ -3953,8 +5022,8 @@
         },
         ckb: {
           brandSub: 'شەجەرەنامەی دە هۆزی هەورامان',
-          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'هۆزەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراتی جیهانیی یوونسکۆ · دیمەنی کولتووریی هەورامان',
             title: 'گوندی نەجار (نجار)',
@@ -4119,8 +5188,8 @@
         },
         hac: {
           brandSub: 'شەجەرەنامەو دە هۆزاو هۆرامانی',
-          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'هۆزێ', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزێ', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراثوو جیهانیی یوونسکۆی · دیمەنوو فەرهەنگیی هەورامانی',
             title: 'دەگاو نەجاری (نجار)',
@@ -4285,8 +5354,8 @@
         },
         jaf: {
           brandSub: 'شەجەرەنامەی دە تایفەی نەجار و هەورامان',
-          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'تایفەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', manage: 'تۆمار' },
+          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'تایفەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراتی جیهانیی یوونسکۆ · مەنزەری فەرهەنگیی هەورامانات',
             title: 'ئاوایی نەجار (نجار)',
@@ -4483,7 +5552,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v67';
+      const STORAGE_KEY = 'baneche_db_v69';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -4794,10 +5863,11 @@
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
         if (typeof updateV53Labels === 'function') updateV53Labels();
         if (document.getElementById('brandSub')) document.getElementById('brandSub').textContent = t.brandSub;
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'manage'].forEach(k => {
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => {
           document.getElementById(`dtab-${k}`).textContent = t.tabs[k];
           document.getElementById(`btab-${k}`).textContent = (t.tabsShort && t.tabsShort[k]) || t.tabs[k];
         });
+        if (typeof nfApplyLang === 'function') nfApplyLang();
 
         if (document.getElementById('homeTitle')) document.getElementById('homeTitle').textContent = t.homeTitle;
         if (document.getElementById('homeSub')) document.getElementById('homeSub').textContent = t.homeSub;
@@ -4891,8 +5961,908 @@
         else if (state.tab === 'shamsa') renderShamsaSection();
         else if (state.tab === 'kinship') renderKinship();
         else if (state.tab === 'najjar') renderNajjarTab();
+        else if (state.tab === 'names') renderNamesTab();
         else if (state.tab === 'manage') { populateFormSelects(); renderHistoryList(loadCachedHistory()); }
       }
+
+
+      /* ========================================================================
+         5B. TAB 7: BANECHE NAME FINDER PRO STUDIO (v69 — Discover + Mixer + Duel + PNG Card)
+         ======================================================================== */
+      const NF_FAV_KEY = 'baneche_nf_favs_v1';
+      const nfState = {
+        studio: 'discover',
+        gender: 'all',
+        mode: 'all',
+        surname: 'شاهمرادی',
+        current: null,
+        pool: [],
+        idx: 0,
+        pairIdx: 0,
+        rootIdx: 0,
+        suffixIdx: 0,
+        cardTheme: 'paper',
+        cardPayload: null,
+        duel: {
+          queue: [],
+          nextRound: [],
+          pair: null,
+          matchNum: 1,
+          totalMatches: 7,
+          winner: null,
+          runnerUp: null
+        }
+      };
+
+      const NF_CREATIVE_BLENDS = [
+        { name: 'کانی‌گل', gender: 'F', parts: ['کانی', 'گل'], meaning: 'چشمه گل؛ پیوند شاعرانه هورامی و فارسی' },
+        { name: 'روژیا', gender: 'F', parts: ['روژ', 'یا'], meaning: 'روشنایی روز؛ هم‌ریتم با کردیا و کانیا' },
+        { name: 'سمن‌ناز', gender: 'F', parts: ['سمن', 'ناز'], meaning: 'الهام‌گرفته از سمن‌گل و ملک‌ناز در شجره نجار' },
+        { name: 'ژین‌آوا', gender: 'F', parts: ['ژین', 'آوا'], meaning: 'آوای زندگی؛ ترکیب امروزی و خوش‌آهنگ کردی' },
+        { name: 'آسوناز', gender: 'F', parts: ['آسو', 'ناز'], meaning: 'افق دلنشین؛ ترکیب آسو با پسوند اصیل ناز' },
+        { name: 'گل‌روژ', gender: 'F', parts: ['گل', 'روژ'], meaning: 'گل آفتاب؛ پیوند دو واژه پرکاربرد نجاری' },
+        { name: 'دیارناز', gender: 'F', parts: ['دیار', 'ناز'], meaning: 'یادگار نازنین؛ الهام‌گرفته از دیار در بنه‌چه' },
+        { name: 'چنوریا', gender: 'F', parts: ['چنور', 'یا'], meaning: 'برگرفته از گل چنور کوهستان‌های اورامان' },
+        { name: 'کانیار', gender: 'M', parts: ['کانی', 'یار'], meaning: 'یار چشمه؛ هم‌ریتم با سامیار و دیار' },
+        { name: 'شاهیار', gender: 'M', parts: ['شاه', 'یار'], meaning: 'هم‌ریشه با شاهمراد و سامیار در بنه‌چه' },
+        { name: 'هیرمان', gender: 'M', parts: ['هیر', 'مان'], meaning: 'هم‌ریتم با هیرش و آرمان در نسل جوان نجار' },
+        { name: 'آوایار', gender: 'M', parts: ['آوا', 'یار'], meaning: 'همراه آوا و نغمه؛ مدرن و خوش‌آهنگ' },
+        { name: 'روژیار', gender: 'M', parts: ['روژ', 'یار'], meaning: 'یار خورشید؛ نام امروزی و ریشه‌دار کردی' },
+        { name: 'آریامان', gender: 'M', parts: ['آریا', 'مان'], meaning: 'ماندگار و اصیل؛ هم‌وزن بردیا و آرمان' },
+        { name: 'شایار', gender: 'M', parts: ['شا', 'یار'], meaning: 'کوتاه، مدرن و هم‌نوا با شاهمرادی' },
+        { name: 'به‌هاران', gender: 'F', parts: ['بهار', 'ان'], meaning: 'الهام‌گرفته از بهار و بهاره در شجره نجار' }
+      ];
+
+      const NF_MIX_ROOTS = [
+        { text: 'کانی', mean: 'چشمه زلال (کردی)', gender: 'both' },
+        { text: 'روژ', mean: 'خورشید و روز (کردی)', gender: 'both' },
+        { text: 'ژین', mean: 'زندگی (کردی)', gender: 'F' },
+        { text: 'آسو', mean: 'افق روشن (کردی)', gender: 'both' },
+        { text: 'چنور', mean: 'گل معطر اورامان', gender: 'F' },
+        { text: 'سمن', mean: 'گل یاسمن (اصیل نجار)', gender: 'F' },
+        { text: 'گل', mean: 'گل و طراوت', gender: 'F' },
+        { text: 'آوا', mean: 'نغمه و صدا', gender: 'both' },
+        { text: 'دیار', mean: 'یادگار و سرزمین', gender: 'both' },
+        { text: 'شاه', mean: 'برتر و اصیل', gender: 'M' },
+        { text: 'هیر', mean: 'برگرفته از هیرش', gender: 'M' },
+        { text: 'آریا', mean: 'نجیب و آزاده', gender: 'M' },
+        { text: 'سام', mean: 'هم‌ریشه سامیار', gender: 'M' },
+        { text: 'بهار', mean: 'فصل شکوفایی', gender: 'F' },
+        { text: 'تریفه', mean: 'مهتاب (هورامی)', gender: 'F' },
+        { text: 'هورا', mean: 'برگرفته از اورامان', gender: 'both' }
+      ];
+
+      const NF_MIX_SUFFIXES = [
+        { text: 'یا', mean: 'پسوند لطیف امروزی', gender: 'F', zwnj: false },
+        { text: 'ناز', mean: 'دلبند و گرامی', gender: 'F', zwnj: false },
+        { text: 'گل', mean: 'شاداب و اصیل', gender: 'F', zwnj: true },
+        { text: 'آوا', mean: 'آهنگ و نغمه', gender: 'F', zwnj: true },
+        { text: 'ین', mean: 'پسوند ظرافت (مثل روژین)', gender: 'F', zwnj: false },
+        { text: 'روژ', mean: 'روشنی و آفتاب', gender: 'both', zwnj: true },
+        { text: 'یار', mean: 'همراه و یاور', gender: 'M', zwnj: false },
+        { text: 'مان', mean: 'ماندگار و استوار', gender: 'M', zwnj: false },
+        { text: 'ان', mean: 'جمع و شکوه (مثل کیهان)', gender: 'both', zwnj: false },
+        { text: 'راد', mean: 'جوانمرد و بخشنده', gender: 'M', zwnj: false },
+        { text: 'مهر', mean: 'محبت و خورشید', gender: 'both', zwnj: true },
+        { text: 'شاد', mean: 'خرم و پرنشاط', gender: 'both', zwnj: false }
+      ];
+
+      const NF_SIBLING_SETS = [
+        { label: 'ست دخترانه امروزی (شجره نجار)', names: ['کردیا', 'کانیا', 'لانیا'], gender: 'F' },
+        { label: 'ست پسرانه مدرن (شجره نجار)', names: ['سامیار', 'بردیا', 'برسام'], gender: 'M' },
+        { label: 'ست دخترانه خوش‌آهنگ', names: ['شرمین', 'شیلان', 'شهین'], gender: 'F' },
+        { label: 'ست پسرانه هم‌قافیه', names: ['پیمان', 'کیهان', 'سیوان'], gender: 'M' },
+        { label: 'ست کلاسیک نجاری', names: ['شهناز', 'مهناز', 'ملک‌ناز'], gender: 'F' },
+        { label: 'ست دوقلو / خواهر و برادر', names: ['آواز', 'آوات'], gender: 'F' },
+        { label: 'ست پسرانه اورامانی', names: ['دیار', 'هژار', 'هیرش', 'آسو'], gender: 'M' },
+        { label: 'ست دخترانه گل و نور', names: ['روشنا', 'روژین', 'چنور', 'هیدیکا'], gender: 'F' }
+      ];
+
+      const NF_SURNAME_WORDS = new Set(['شاهمرادی','معاذی','قادری','مرادی','محمدمرادی','احمدی','رستمی','سلیمانی','شریفی','فتاحی','ولدبیگی','کریم‌زاده','کریمی','رضایی','حسنی','ویسی','لطیفی','لطفی','سپهری','حسن‌پور','زیبایی','مولودی','امینی','کابلی','بزرگ','امید','محمدی','صادقی','اسماعیلی']);
+      const NF_COMPOUND_PREFIX = new Set(['محمد','سید','کاک','کاکه','ملک','گل','ولی','صیف','سیف','قطب','نظام','حسام','نور','شمس','فتح','عزت','حشمت','آقا','میر','شاه','بابا','پیر']);
+
+      function nfExtractFirst(raw) {
+        const s = String(raw || '').replace(/\([^)]*\)/g, '').trim();
+        const parts = s.split(/\s+/).filter(Boolean);
+        if (parts.length <= 1) return s;
+        if (parts.length >= 3 && NF_COMPOUND_PREFIX.has(parts[0]) && !NF_SURNAME_WORDS.has(parts[1])) {
+          return parts[0] + ' ' + parts[1];
+        }
+        return parts[0];
+      }
+
+      function nfToFa(n) {
+        if (state.lang === 'en') return String(n);
+        return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      }
+
+      function nfJoinParts(root, suffixObj) {
+        const r = root.text;
+        const s = suffixObj.text;
+        if (r === s) return r + 'ان';
+        // Avoid awkward double vowel/letter collisions
+        if (r.endsWith('ی') && s.startsWith('ی')) return r + s.slice(1);
+        if (r.endsWith('ا') && s.startsWith('ا')) return r + s.slice(1);
+        if (r.endsWith('ا') && s === 'آوا') return r + 'وا';
+        if (r.endsWith('ه') && !suffixObj.zwnj) return r + '\u200c' + s;
+        return suffixObj.zwnj ? (r + '\u200c' + s) : (r + s);
+      }
+
+      function nfRarityMeta(item) {
+        if (item.isBlend) return { score: 100, label: 'کاملاً نو و ترکیبی', cls: 'modern' };
+        const c = item.count || 1;
+        if (c === 1) return { score: 99, label: 'تک‌دانه', cls: 'rare' };
+        if (c === 2) return { score: 90, label: 'بسیار کمیاب', cls: 'rare' };
+        if (c <= 4) return { score: 74, label: 'کمیاب و خاص', cls: 'modern' };
+        if (c <= 8) return { score: 52, label: 'متعادل در شجره', cls: 'vintage' };
+        return { score: 26, label: 'کلاسیک پرکاربرد', cls: 'vintage' };
+      }
+
+      let nfCatalogCache = null;
+      let nfCatalogLen = -1;
+
+      function nfBuildCatalog() {
+        if (nfCatalogCache && nfCatalogLen === state.people.length) return nfCatalogCache;
+        const byId = new Map(state.people.map(p => [p.id, p]));
+        const genCache = new Map();
+        function getDepth(id, seen = new Set()) {
+          if (genCache.has(id)) return genCache.get(id);
+          if (seen.has(id)) return 1;
+          seen.add(id);
+          const p = byId.get(id);
+          if (!p) return 1;
+          let d = 1;
+          if (p.fatherId && byId.has(p.fatherId)) d = Math.max(d, getDepth(p.fatherId, seen) + 1);
+          if (p.motherId && byId.has(p.motherId)) d = Math.max(d, getDepth(p.motherId, seen) + 1);
+          genCache.set(id, d);
+          return d;
+        }
+        const map = new Map();
+        state.people.forEach(p => {
+          if (p.isPlaceholder) return;
+          const raw = String(p.name || '').trim();
+          if (!raw || raw.startsWith('پدر ') || raw.startsWith('مادر ')) return;
+          const fn = nfExtractFirst(raw);
+          if (fn.length < 2) return;
+          const gVal = p.gender === 'F' ? 'F' : 'M';
+          const key = fn + '|' + gVal;
+          if (!map.has(key)) {
+            map.set(key, {
+              name: fn, gender: gVal, members: [], tribes: new Set(), gens: new Set(),
+              aliveCount: 0, deceasedCount: 0, minGen: 99, maxGen: 0, isBlend: false
+            });
+          }
+          const entry = map.get(key);
+          const g = Math.min(7, Math.max(1, getDepth(p.id)));
+          entry.members.push(p);
+          entry.gens.add(g);
+          if (p.tribe) entry.tribes.add(p.tribe);
+          if (p.status === 'alive') entry.aliveCount++; else entry.deceasedCount++;
+          if (g < entry.minGen) entry.minGen = g;
+          if (g > entry.maxGen) entry.maxGen = g;
+        });
+
+        const list = Array.from(map.values()).map(e => {
+          const isCompound = e.name.includes('\u200c') || e.name.includes(' ');
+          const isVintage = e.deceasedCount > 0 && e.aliveCount === 0;
+          const isModern = e.aliveCount > 0 && e.deceasedCount === 0 && (e.maxGen >= 3 || e.members.length <= 2);
+          const isRare = e.members.length === 1;
+          return { ...e, count: e.members.length, isCompound, isVintage, isModern, isRare };
+        });
+
+        NF_CREATIVE_BLENDS.forEach(b => {
+          list.push({
+            name: b.name, gender: b.gender, members: [], tribes: new Set(), gens: new Set(),
+            aliveCount: 0, deceasedCount: 0, minGen: 0, maxGen: 0, count: 0,
+            isCompound: true, isVintage: false, isModern: true, isRare: false,
+            isBlend: true, parts: b.parts, meaning: b.meaning
+          });
+        });
+
+        nfCatalogCache = list;
+        nfCatalogLen = state.people.length;
+        return list;
+      }
+
+      function nfLoadFavs() {
+        try { return JSON.parse(localStorage.getItem(NF_FAV_KEY) || '[]'); } catch (e) { return []; }
+      }
+      function nfSaveFavs(arr) {
+        try { localStorage.setItem(NF_FAV_KEY, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function nfUpdateModeCounts() {
+        const all = nfBuildCatalog().filter(i => nfState.gender === 'all' || i.gender === nfState.gender);
+        const setTxt = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = nfToFa(n); };
+        setTxt('nfCntAll', all.filter(i => !i.isBlend).length);
+        setTxt('nfCntModern', all.filter(i => i.isModern && !i.isBlend).length);
+        setTxt('nfCntVintage', all.filter(i => i.isVintage).length);
+        setTxt('nfCntRare', all.filter(i => i.isRare && !i.isBlend).length);
+        setTxt('nfCntBlend', all.filter(i => i.isBlend || i.isCompound).length);
+      }
+
+      function nfRebuildPool() {
+        const all = nfBuildCatalog();
+        let filtered = all.filter(item => {
+          if (nfState.gender !== 'all' && item.gender !== nfState.gender) return false;
+          if (nfState.mode === 'modern') return item.isModern && !item.isBlend;
+          if (nfState.mode === 'vintage') return item.isVintage;
+          if (nfState.mode === 'rare') return item.isRare && !item.isBlend;
+          if (nfState.mode === 'blend') return item.isBlend || item.isCompound;
+          return !item.isBlend;
+        });
+        if (!filtered.length) filtered = all.filter(i => !i.isBlend);
+        for (let i = filtered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+        }
+        nfState.pool = filtered;
+        nfState.idx = 0;
+        nfState.current = filtered[0] || null;
+        nfUpdateModeCounts();
+      }
+
+      window.nfApplyLang = function () {
+        const isEn = state.lang === 'en';
+        const isKu = state.lang === 'ckb' || state.lang === 'hac' || state.lang === 'jaf';
+        const set = (id, fa, ku, en) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
+        };
+        set('nfEyebrow', `استودیوی نام‌گذاری بنه‌چه · مبتنی بر ${nfToFa(state.people.length)} عضو واقعی`, `ستۆدیۆی ناوسازی بنەچە · لەسەر بنەمای ${nfToFa(state.people.length)} ئەندام`, `Baneche Naming Studio · Grounded in ${state.people.length} Real Members`);
+        set('nfTitle', 'اسم‌ساز نوزادِ نجاری', 'ناوسازی منداڵی نەجاری', 'Najjar Heritage Name Studio');
+        set('nfSub', 'کشف نام‌های اصیل و تک‌دانه، ترکیب‌ساز کردی و فارسی، دوئل ۸تایی و کارت استوری آماده اشتراک‌گذاری', 'دۆزینەوەی ناوە ڕەسەن و دەگمەنەکان، تێکەڵکەری ناو، پێشبڕکێی ٨ ناو و کارتی ستۆری', 'Discover authentic & rare heritage names, blend Kurdish/Persian roots, run an 8-name duel, and export PNG story cards');
+        set('nfGAll', 'همه', 'هەموو', 'All');
+        set('nfGF', 'دخترانه', 'کچانە', 'Girl');
+        set('nfGM', 'پسرانه', 'کوڕانە', 'Boy');
+        set('nfSurnameLabel', 'پیش‌نمایش با فامیلی:', 'پێشبینین لەگەڵ نازناو:', 'Surname preview:');
+        const tabSet = (id, fa, ku, en) => {
+          const el = document.querySelector(`#${id} span`);
+          if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
+        };
+        tabSet('nfTabDiscover', 'کشف اسم', 'دۆزینەوە', 'Discover');
+        tabSet('nfTabMixer', 'ترکیب‌ساز', 'تێکەڵکەر', 'Mixer Lab');
+        tabSet('nfTabDuel', 'دوئل اسم‌ها', 'پێشبڕکێ', 'Name Duel');
+        nfUpdateModeCounts();
+      };
+
+      window.setNfStudio = function (studio) {
+        nfState.studio = studio;
+        document.querySelectorAll('[data-nf-studio]').forEach(b => b.classList.toggle('active', b.dataset.nfStudio === studio));
+        document.getElementById('nfViewDiscover')?.classList.toggle('hidden', studio !== 'discover');
+        document.getElementById('nfViewMixer')?.classList.toggle('hidden', studio !== 'mixer');
+        document.getElementById('nfViewDuel')?.classList.toggle('hidden', studio !== 'duel');
+        if (studio === 'mixer') nfPaintMixer();
+        if (studio === 'duel' && !nfState.duel.pair && !nfState.duel.winner) startNfDuel(false);
+      };
+
+      window.setNfGender = function (g) {
+        nfState.gender = g;
+        document.querySelectorAll('[data-nf-gender]').forEach(b => b.classList.toggle('active', b.dataset.nfGender === g));
+        nfRebuildPool();
+        nfPaintCard();
+        if (nfState.studio === 'mixer') {
+          nfState.rootIdx = 0;
+          nfState.suffixIdx = 0;
+          nfPaintMixer();
+        }
+        if (nfState.studio === 'duel') startNfDuel(false);
+      };
+
+      window.setNfMode = function (m) {
+        nfState.mode = m;
+        document.querySelectorAll('[data-nf-mode]').forEach(b => b.classList.toggle('active', b.dataset.nfMode === m));
+        nfRebuildPool();
+        nfPaintCard();
+      };
+
+      window.onNfSurnameChange = function (val) {
+        nfState.surname = val;
+        nfPaintCard();
+        if (nfState.studio === 'mixer') nfPaintMixer();
+        if (nfState.studio === 'duel') nfPaintDuel();
+      };
+
+      window.nextNfName = function () {
+        if (!nfState.pool.length) nfRebuildPool();
+        nfState.idx = (nfState.idx + 1) % nfState.pool.length;
+        nfState.current = nfState.pool[nfState.idx];
+        nfPaintCard();
+      };
+
+      window.pickNfCustomName = function (nameStr) {
+        const cleanFirst = nfExtractFirst(nameStr);
+        const all = nfBuildCatalog();
+        const found = all.find(x => x.name === nameStr || x.name === cleanFirst);
+        if (found) {
+          setNfStudio('discover');
+          nfState.current = found;
+          nfPaintCard();
+          document.getElementById('nfStage')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      };
+
+      function nfToggleFavLabel(label) {
+        const favs = nfLoadFavs();
+        const pos = favs.indexOf(label);
+        if (pos === -1) favs.unshift(label); else favs.splice(pos, 1);
+        nfSaveFavs(favs.slice(0, 30));
+        nfPaintFavs();
+        return pos === -1;
+      }
+
+      window.toggleNfLike = function () {
+        if (!nfState.current) return;
+        const label = nfState.surname ? `${nfState.current.name} ${nfState.surname}` : nfState.current.name;
+        nfToggleFavLabel(label);
+        nfPaintCard();
+      };
+
+      window.removeNfFav = function (label) {
+        const favs = nfLoadFavs().filter(x => x !== label);
+        nfSaveFavs(favs);
+        nfPaintCard();
+        if (nfState.studio === 'mixer') nfPaintMixer();
+        nfPaintFavs();
+      };
+
+      window.copyNfName = function () {
+        if (!nfState.current) return;
+        const txt = nfState.surname ? `${nfState.current.name} ${nfState.surname}` : nfState.current.name;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const span = document.querySelector('#nfCopyBtn span');
+        if (span) { const old = span.textContent; span.textContent = 'کپی شد'; setTimeout(() => { span.textContent = old; }, 1200); }
+      };
+
+      window.copyAllNfFavs = function () {
+        const favs = nfLoadFavs();
+        if (!favs.length) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(favs.join(' · ')).catch(() => {});
+        const btn = document.getElementById('nfFavCopyAll');
+        if (btn) { const old = btn.textContent; btn.textContent = 'کپی شد'; setTimeout(() => { btn.textContent = old; }, 1200); }
+      };
+
+      window.nextNfPair = function () {
+        nfState.pairIdx = (nfState.pairIdx + 1) % NF_SIBLING_SETS.length;
+        nfPaintPairs();
+      };
+
+      function nfPaintPairs() {
+        const grid = document.getElementById('nfPairsGrid');
+        if (!grid) return;
+        const set = NF_SIBLING_SETS[nfState.pairIdx % NF_SIBLING_SETS.length];
+        grid.innerHTML = `<div style="width:100%;font-size:12px;color:var(--ink-2);margin-bottom:2px;">${set.label}</div>` +
+          set.names.map(n => `<button class="nf-pair-chip" onclick="pickNfCustomName('${n}')">${n}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('');
+      }
+
+      function nfPaintFavs() {
+        const card = document.getElementById('nfFavCard');
+        const list = document.getElementById('nfFavList');
+        const duelBtn = document.getElementById('nfFavDuelBtn');
+        if (!card || !list) return;
+        const favs = nfLoadFavs();
+        card.classList.toggle('hidden', favs.length === 0);
+        if (duelBtn) duelBtn.classList.toggle('hidden', favs.length < 4);
+        list.innerHTML = favs.map(f => {
+          const safe = f.replace(/'/g, "\'");
+          return `<span class="nf-fav-chip"><button class="nf-fav-open" onclick="pickNfCustomName('${safe}')">${f}</button><button class="nf-fav-x" onclick="removeNfFav('${safe}')" aria-label="حذف">×</button></span>`;
+        }).join('');
+      }
+
+      function nfPaintCard() {
+        const item = nfState.current;
+        if (!item) return;
+        const t = T();
+        const badgeEl = document.getElementById('nfBadge');
+        const gTagEl = document.getElementById('nfGenderTag');
+        const mainEl = document.getElementById('nfNameMain');
+        const fullEl = document.getElementById('nfNameFull');
+        const storyEl = document.getElementById('nfStory');
+        const chipsEl = document.getElementById('nfMetaChips');
+        const likeBtn = document.getElementById('nfLikeBtn');
+        const likeSpan = likeBtn ? likeBtn.querySelector('span') : null;
+
+        mainEl.style.animation = 'none';
+        void mainEl.offsetWidth;
+        mainEl.style.animation = '';
+        mainEl.textContent = item.name;
+        fullEl.textContent = nfState.surname ? `${item.name} ${nfState.surname}` : '';
+        if (gTagEl) gTagEl.textContent = item.gender === 'F' ? 'نام دخترانه' : 'نام پسرانه';
+
+        badgeEl.className = 'nf-badge';
+        if (item.isBlend) { badgeEl.classList.add('blend'); badgeEl.textContent = 'ترکیب خلاقانه نجاری'; }
+        else if (item.isVintage) { badgeEl.classList.add('vintage'); badgeEl.textContent = 'قدیمی و اصیل'; }
+        else if (item.isRare) { badgeEl.classList.add('rare'); badgeEl.textContent = 'تک‌دانه در بنه‌چه'; }
+        else if (item.isModern) { badgeEl.classList.add('modern'); badgeEl.textContent = 'جدید و امروزی'; }
+        else { badgeEl.textContent = 'ماندگار در نسل‌ها'; }
+
+        // Rarity & Generation Meters
+        const rMeta = nfRarityMeta(item);
+        const rVal = document.getElementById('nfRarityVal');
+        const rBar = document.getElementById('nfRarityBar');
+        const rSub = document.getElementById('nfCountSub');
+        const rTag = document.getElementById('nfRarityTag');
+        if (rVal) rVal.textContent = `${nfToFa(rMeta.score)}٪`;
+        if (rBar) {
+          rBar.className = 'nf-bar-fill ' + rMeta.cls;
+          rBar.style.width = `${rMeta.score}%`;
+        }
+        if (rSub) rSub.textContent = item.isBlend ? 'ساخته‌شده از ریشه‌های شجره' : `${nfToFa(item.count)} نفر از ${nfToFa(state.people.length)} عضو`;
+        if (rTag) rTag.textContent = rMeta.label;
+
+        const genDots = document.getElementById('nfGenDots');
+        const genVal = document.getElementById('nfGenVal');
+        const genSub = document.getElementById('nfGenSub');
+        if (genDots) {
+          genDots.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(g =>
+            `<span class="nf-gen-dot${item.gens && item.gens.has(g) ? ' on' : ''}">${nfToFa(g)}</span>`
+          ).join('');
+        }
+        if (item.isBlend) {
+          if (genVal) genVal.textContent = 'نسل نو';
+          if (genSub) genSub.textContent = 'پیشنهاد ترکیبی جدید برای نسل آینده';
+        } else {
+          if (genVal) genVal.textContent = item.minGen === item.maxGen ? `نسل ${nfToFa(item.minGen)}` : `نسل ${nfToFa(item.minGen)} تا ${nfToFa(item.maxGen)}`;
+          if (genSub) genSub.textContent = item.aliveCount > 0 && item.deceasedCount > 0
+            ? `${nfToFa(item.aliveCount)} در قید حیات · ${nfToFa(item.deceasedCount)} درگذشته`
+            : (item.aliveCount > 0 ? 'زنده و پویا در نسل فعلی' : 'یادگار نسل‌های پیشین نجار');
+        }
+
+        if (item.isBlend) {
+          storyEl.textContent = `${item.parts.join(' + ')} ← ${item.name} · ${item.meaning}`;
+          chipsEl.innerHTML = `<span class="nf-meta-chip">${item.gender === 'F' ? 'دخترانه' : 'پسرانه'}</span><span class="nf-meta-chip">ترکیب اختصاصی بنه‌چه</span>`;
+        } else {
+          const tribeNames = Array.from(item.tribes).map(k => (t.tribes && t.tribes[k]) || k).slice(0, 3).join('، ');
+          const genText = item.minGen < 99 ? `قدیمی‌ترین ثبت آن در نسل ${nfToFa(item.minGen)} است` : '';
+          storyEl.textContent = `تا امروز ${nfToFa(item.count)} نفر در بنه‌چه این نام را داشته‌اند${tribeNames ? ' (در طوایف ' + tribeNames + ')' : ''}${genText ? '؛ ' + genText : ''}.`;
+          chipsEl.innerHTML = item.members.slice(0, 4).map(m =>
+            `<button class="nf-meta-chip" onclick="switchTab('shamsa');setFocus('${m.id}');">${m.name}</button>`
+          ).join('');
+        }
+
+        const favs = nfLoadFavs();
+        const label = nfState.surname ? `${item.name} ${nfState.surname}` : item.name;
+        const liked = favs.includes(label);
+        if (likeBtn) likeBtn.classList.toggle('liked', liked);
+        if (likeSpan) likeSpan.textContent = liked ? 'در برگزیده‌ها' : 'پسندیدم';
+        nfPaintPairs();
+        nfPaintFavs();
+      }
+
+      /* ==================== STUDIO 2: MIXER LAB LOGIC ==================== */
+      function nfFilteredRoots() {
+        return NF_MIX_ROOTS.filter(r => nfState.gender === 'all' || r.gender === 'both' || r.gender === nfState.gender);
+      }
+      function nfFilteredSuffixes() {
+        return NF_MIX_SUFFIXES.filter(s => nfState.gender === 'all' || s.gender === 'both' || s.gender === nfState.gender);
+      }
+
+      function nfGetCurrentMix() {
+        const roots = nfFilteredRoots();
+        const sufs = nfFilteredSuffixes();
+        const r = roots[((nfState.rootIdx % roots.length) + roots.length) % roots.length];
+        const s = sufs[((nfState.suffixIdx % sufs.length) + sufs.length) % sufs.length];
+        const combined = nfJoinParts(r, s);
+        const catalog = nfBuildCatalog();
+        const exact = catalog.find(x => !x.isBlend && x.name === combined);
+        return { root: r, suffix: s, name: combined, exact };
+      }
+
+      function nfPaintMixer() {
+        const roots = nfFilteredRoots();
+        const sufs = nfFilteredSuffixes();
+        const rIdx = ((nfState.rootIdx % roots.length) + roots.length) % roots.length;
+        const sIdx = ((nfState.suffixIdx % sufs.length) + sufs.length) % sufs.length;
+        nfState.rootIdx = rIdx;
+        nfState.suffixIdx = sIdx;
+        const mix = nfGetCurrentMix();
+
+        const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setEl('nfRootVal', mix.root.text);
+        setEl('nfRootMean', mix.root.mean);
+        setEl('nfSuffixVal', 'ـ' + mix.suffix.text);
+        setEl('nfSuffixMean', mix.suffix.mean);
+
+        const rChips = document.getElementById('nfRootChips');
+        if (rChips) {
+          rChips.innerHTML = roots.map((rt, i) =>
+            `<button class="nf-mini-chip${i === rIdx ? ' active' : ''}" onclick="pickNfRoot(${i})">${rt.text}</button>`
+          ).join('');
+        }
+        const sChips = document.getElementById('nfSuffixChips');
+        if (sChips) {
+          sChips.innerHTML = sufs.map((sf, i) =>
+            `<button class="nf-mini-chip${i === sIdx ? ' active' : ''}" onclick="pickNfSuffix(${i})">ـ${sf.text}</button>`
+          ).join('');
+        }
+
+        const resName = document.getElementById('nfMixResultName');
+        if (resName) {
+          resName.style.animation = 'none';
+          void resName.offsetWidth;
+          resName.style.animation = '';
+          resName.textContent = mix.name;
+        }
+        setEl('nfMixResultFull', nfState.surname ? `${mix.name} ${nfState.surname}` : '');
+        setEl('nfMixResultMeaning', `ترکیب «${mix.root.text}» (${mix.root.mean}) + «${mix.suffix.text}» (${mix.suffix.mean})`);
+
+        const statusEl = document.getElementById('nfMixStatus');
+        if (statusEl) {
+          if (mix.exact) {
+            statusEl.className = 'nf-mix-status exists';
+            statusEl.textContent = `ثبت‌شده در بنه‌چه · ${nfToFa(mix.exact.count)} عضو با این نام`;
+          } else {
+            statusEl.className = 'nf-mix-status';
+            statusEl.textContent = '۱۰۰٪ جدید و بی‌سابقه در شجره بنه‌چه';
+          }
+        }
+
+        const favs = nfLoadFavs();
+        const label = nfState.surname ? `${mix.name} ${nfState.surname}` : mix.name;
+        const likeBtn = document.getElementById('nfMixLikeBtn');
+        if (likeBtn) {
+          const liked = favs.includes(label);
+          likeBtn.classList.toggle('liked', liked);
+          const sp = likeBtn.querySelector('span');
+          if (sp) sp.textContent = liked ? 'در برگزیده‌ها' : 'پسندیدم';
+        }
+      }
+
+      window.stepNfRoot = function (delta) { nfState.rootIdx += delta; nfPaintMixer(); };
+      window.stepNfSuffix = function (delta) { nfState.suffixIdx += delta; nfPaintMixer(); };
+      window.pickNfRoot = function (i) { nfState.rootIdx = i; nfPaintMixer(); };
+      window.pickNfSuffix = function (i) { nfState.suffixIdx = i; nfPaintMixer(); };
+      window.randomizeNfMix = function () {
+        const roots = nfFilteredRoots();
+        const sufs = nfFilteredSuffixes();
+        nfState.rootIdx = Math.floor(Math.random() * roots.length);
+        nfState.suffixIdx = Math.floor(Math.random() * sufs.length);
+        nfPaintMixer();
+      };
+      window.toggleNfMixLike = function () {
+        const mix = nfGetCurrentMix();
+        const label = nfState.surname ? `${mix.name} ${nfState.surname}` : mix.name;
+        nfToggleFavLabel(label);
+        nfPaintMixer();
+      };
+      window.copyNfMix = function () {
+        const mix = nfGetCurrentMix();
+        const txt = nfState.surname ? `${mix.name} ${nfState.surname}` : mix.name;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const sp = document.querySelector('#nfMixCopyBtn span');
+        if (sp) { const old = sp.textContent; sp.textContent = 'کپی شد'; setTimeout(() => { sp.textContent = old; }, 1200); }
+      };
+
+      /* ==================== STUDIO 3: 8-NAME DUEL LOGIC ==================== */
+      window.startNfDuel = function (fromFavs) {
+        if (fromFavs) setNfStudio('duel');
+        const all = nfBuildCatalog();
+        let contenders = [];
+        if (fromFavs) {
+          const favs = nfLoadFavs();
+          favs.slice(0, 8).forEach(f => {
+            const first = nfExtractFirst(f);
+            const match = all.find(x => x.name === first);
+            contenders.push(match || { name: first, gender: nfState.gender === 'F' ? 'F' : 'M', count: 0, isBlend: true, parts: [first], meaning: 'از برگزیده‌های شما', tribes: new Set(), gens: new Set(), minGen: 0, maxGen: 0 });
+          });
+        }
+        if (contenders.length < 4) {
+          let base = all.filter(x => !x.isBlend && (nfState.gender === 'all' || x.gender === nfState.gender));
+          if (base.length < 8) base = all.filter(x => !x.isBlend);
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [base[i], base[j]] = [base[j], base[i]];
+          }
+          contenders = base.slice(0, 8);
+        } else {
+          // Trim to power of 2 (4 or 8)
+          const size = contenders.length >= 8 ? 8 : 4;
+          contenders = contenders.slice(0, size);
+        }
+
+        nfState.duel = {
+          queue: contenders.slice(2),
+          nextRound: [],
+          pair: [contenders[0], contenders[1]],
+          matchNum: 1,
+          totalMatches: contenders.length - 1,
+          winner: null,
+          runnerUp: null
+        };
+        nfPaintDuel();
+      };
+
+      window.pickNfDuelWinner = function (sideIdx) {
+        const d = nfState.duel;
+        if (!d.pair) return;
+        const win = d.pair[sideIdx];
+        const lose = d.pair[1 - sideIdx];
+        d.nextRound.push(win);
+
+        if (d.queue.length >= 2) {
+          d.pair = [d.queue.shift(), d.queue.shift()];
+          d.matchNum++;
+        } else if (d.nextRound.length === 1) {
+          d.winner = win;
+          d.runnerUp = lose;
+          d.pair = null;
+        } else {
+          d.queue = d.nextRound.slice(2);
+          d.pair = [d.nextRound[0], d.nextRound[1]];
+          d.nextRound = [];
+          d.matchNum++;
+        }
+        nfPaintDuel();
+      };
+
+      function nfPaintDuel() {
+        const d = nfState.duel;
+        const roundEl = document.getElementById('nfDuelRound');
+        const progEl = document.getElementById('nfDuelProgress');
+        const arenaEl = document.getElementById('nfDuelArena');
+        const winBox = document.getElementById('nfDuelWinner');
+        if (!arenaEl || !winBox) return;
+
+        if (d.winner) {
+          arenaEl.classList.add('hidden');
+          winBox.classList.remove('hidden');
+          if (roundEl) roundEl.textContent = 'تورنمنت به پایان رسید';
+          if (progEl) progEl.style.width = '100%';
+          document.getElementById('nfDuelWinName').textContent = d.winner.name;
+          document.getElementById('nfDuelWinFull').textContent = nfState.surname ? `${d.winner.name} ${nfState.surname}` : '';
+          const rMeta = nfRarityMeta(d.winner);
+          document.getElementById('nfDuelWinStory').textContent = `برنده فینال در برابر «${d.runnerUp ? d.runnerUp.name : ''}» · شاخص کمیابی ${nfToFa(rMeta.score)}٪ (${rMeta.label})`;
+          return;
+        }
+
+        arenaEl.classList.remove('hidden');
+        winBox.classList.add('hidden');
+        const rem = d.totalMatches - d.matchNum;
+        const stageName = rem === 0 ? 'فینال بزرگ' : (rem <= 2 ? 'نیمه‌نهایی' : 'یک‌چهارم نهایی');
+        if (roundEl) roundEl.textContent = `${stageName} · مسابقه ${nfToFa(d.matchNum)} از ${nfToFa(d.totalMatches)}`;
+        if (progEl) progEl.style.width = `${Math.round((d.matchNum / d.totalMatches) * 100)}%`;
+
+        const renderFighter = (item, idx) => {
+          const rMeta = nfRarityMeta(item);
+          const full = nfState.surname ? `${item.name} ${nfState.surname}` : (item.gender === 'F' ? 'دخترانه' : 'پسرانه');
+          const sub = item.isBlend ? 'ترکیب خلاقانه' : `${nfToFa(item.count)} نفر در بنه‌چه · ${rMeta.label}`;
+          return `<button class="nf-duel-fighter" onclick="pickNfDuelWinner(${idx})">
+            <span class="nf-badge ${rMeta.cls}" style="font-size:11px;">کمیابی ${nfToFa(rMeta.score)}٪</span>
+            <div class="nf-duel-fname">${item.name}</div>
+            <div class="nf-duel-fsurname">${full}</div>
+            <div class="nf-duel-fmeta">${sub}</div>
+          </button>`;
+        };
+        arenaEl.innerHTML = renderFighter(d.pair[0], 0) + '<div class="nf-duel-vs">VS</div>' + renderFighter(d.pair[1], 1);
+      }
+
+      window.likeNfDuelWinner = function () {
+        const w = nfState.duel.winner;
+        if (!w) return;
+        const label = nfState.surname ? `${w.name} ${nfState.surname}` : w.name;
+        nfToggleFavLabel(label);
+        const sp = document.querySelector('#nfDuelWinLikeBtn span');
+        if (sp) sp.textContent = 'ذخیره شد در برگزیده‌ها';
+      };
+
+      /* ==================== STORY CARD PNG GENERATOR (1080×1080) ==================== */
+      const NF_CARD_THEMES = {
+        paper: {
+          bg: '#F8F7F4', frame: '#CEC7BC', accent: '#7A1C28', secondary: '#8C6843',
+          ink: '#2B2D2F', muted: '#5C554E', pillBg: '#FDF2F4', pillBorder: '#F2C9D0'
+        },
+        night: {
+          bg: '#231B1E', frame: '#4D3C41', accent: '#E4C2A1', secondary: '#C9A47F',
+          ink: '#F8F5F0', muted: '#C8BFC2', pillBg: '#33272B', pillBorder: '#5C474E'
+        },
+        emerald: {
+          bg: '#142A23', frame: '#2E5246', accent: '#D4B483', secondary: '#A9C7BA',
+          ink: '#F6F2EA', muted: '#B8CEC5', pillBg: '#1D3B31', pillBorder: '#396354'
+        }
+      };
+
+      window.openNfStoryCard = function (source) {
+        let payload = null;
+        if (source === 'mixer') {
+          const mix = nfGetCurrentMix();
+          payload = {
+            name: mix.name,
+            surname: nfState.surname,
+            eyebrow: 'بنه‌چه · آزمایشگاه ترکیب‌ساز نجاری',
+            pill: mix.exact ? `ثبت‌شده در بنه‌چه · ${nfToFa(mix.exact.count)} نفر` : 'نام ترکیبی ۱۰۰٪ جدید',
+            subtitle: `${mix.root.text} (${mix.root.mean}) + ${mix.suffix.text} (${mix.suffix.mean})`
+          };
+        } else if (source === 'duel' && nfState.duel.winner) {
+          const w = nfState.duel.winner;
+          const rMeta = nfRarityMeta(w);
+          payload = {
+            name: w.name,
+            surname: nfState.surname,
+            eyebrow: 'بنه‌چه · قهرمان دوئل اسم‌ساز نجاری',
+            pill: `شاخص کمیابی ${nfToFa(rMeta.score)}٪ · ${rMeta.label}`,
+            subtitle: w.isBlend ? w.meaning : `${nfToFa(w.count)} نفر در شجره نجار · برگزیده تورنمنت خانوادگی`
+          };
+        } else if (nfState.current) {
+          const item = nfState.current;
+          const rMeta = nfRarityMeta(item);
+          payload = {
+            name: item.name,
+            surname: nfState.surname,
+            eyebrow: 'بنه‌چه · اسم‌ساز نوزادِ نجاری',
+            pill: item.isBlend ? 'ترکیب خلاقانه بنه‌چه' : `شاخص کمیابی ${nfToFa(rMeta.score)}٪ · ${rMeta.label}`,
+            subtitle: item.isBlend
+              ? item.meaning
+              : `تا امروز ${nfToFa(item.count)} نفر در شجره بنه‌چه · از نسل ${nfToFa(item.minGen)}`
+          };
+        }
+        if (!payload) return;
+        nfState.cardPayload = payload;
+        document.getElementById('nfCardModal')?.classList.remove('hidden');
+        nfDrawStoryCanvas();
+      };
+
+      window.closeNfStoryCard = function () {
+        document.getElementById('nfCardModal')?.classList.add('hidden');
+      };
+
+      window.setNfCardTheme = function (theme) {
+        nfState.cardTheme = theme;
+        document.querySelectorAll('[data-nf-theme]').forEach(b => b.classList.toggle('active', b.dataset.nfTheme === theme));
+        nfDrawStoryCanvas();
+      };
+
+      function nfDrawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      async function nfDrawStoryCanvas() {
+        const canvas = document.getElementById('nfStoryCanvas');
+        const p = nfState.cardPayload;
+        if (!canvas || !p) return;
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const ctx = canvas.getContext('2d');
+        const W = 1080, H = 1080;
+        const th = NF_CARD_THEMES[nfState.cardTheme] || NF_CARD_THEMES.paper;
+        const fontFamily = "'Vazirmatn', 'Tahoma', sans-serif";
+
+        // 1. Clean flat editorial canvas
+        ctx.fillStyle = th.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Refined double architectural frame
+        ctx.strokeStyle = th.frame;
+        ctx.lineWidth = 2;
+        nfDrawRoundRect(ctx, 52, 52, W - 104, H - 104, 34);
+        ctx.stroke();
+
+        ctx.strokeStyle = th.accent;
+        ctx.globalAlpha = 0.25;
+        ctx.lineWidth = 1.5;
+        nfDrawRoundRect(ctx, 70, 70, W - 140, H - 140, 24);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // 3. Subtle geometric corner diamond accents (minimalist Hawrami motif)
+        ctx.fillStyle = th.accent;
+        [[540, 52], [540, H - 52]].forEach(([cx, cy]) => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 8);
+          ctx.lineTo(cx + 8, cy);
+          ctx.lineTo(cx, cy + 8);
+          ctx.lineTo(cx - 8, cy);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // 4. Top Eyebrow
+        ctx.fillStyle = th.secondary;
+        ctx.font = `700 28px ${fontFamily}`;
+        ctx.fillText(p.eyebrow, W / 2, 162);
+
+        // Hairline divider under eyebrow
+        ctx.strokeStyle = th.frame;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 110, 206);
+        ctx.lineTo(W / 2 + 110, 206);
+        ctx.stroke();
+
+        // 5. Hero Name
+        ctx.fillStyle = th.ink;
+        const heroSize = p.name.length > 8 ? 112 : 144;
+        ctx.font = `800 ${heroSize}px ${fontFamily}`;
+        ctx.fillText(p.name, W / 2, 430);
+
+        // 6. Full Name with Surname
+        if (p.surname) {
+          ctx.fillStyle = th.accent;
+          ctx.font = `700 48px ${fontFamily}`;
+          ctx.fillText(`${p.name} ${p.surname}`, W / 2, 560);
+        }
+
+        // 7. Rarity / Origin Pill
+        ctx.font = `700 29px ${fontFamily}`;
+        const pillW = Math.min(760, Math.max(380, ctx.measureText(p.pill).width + 96));
+        const pillX = (W - pillW) / 2;
+        const pillY = 640;
+        nfDrawRoundRect(ctx, pillX, pillY, pillW, 68, 34);
+        ctx.fillStyle = th.pillBg;
+        ctx.fill();
+        ctx.strokeStyle = th.pillBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = th.accent;
+        ctx.fillText(p.pill, W / 2, pillY + 35);
+
+        // 8. Heritage / Meaning Subtitle
+        ctx.fillStyle = th.muted;
+        ctx.font = `500 31px ${fontFamily}`;
+        const subText = p.subtitle.length > 64 ? p.subtitle.slice(0, 62) + '…' : p.subtitle;
+        ctx.fillText(subText, W / 2, 775);
+
+        // 9. Footer Prompt for Family Group Voting
+        ctx.strokeStyle = th.frame;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(180, 882);
+        ctx.lineTo(W - 180, 882);
+        ctx.stroke();
+
+        ctx.fillStyle = th.ink;
+        ctx.font = `700 27px ${fontFamily}`;
+        ctx.fillText('نظر فامیل چیه؟  ·  شجره‌نامه دیجیتال بنه‌چه', W / 2, 940);
+      }
+
+      window.downloadNfStoryCard = function () {
+        const canvas = document.getElementById('nfStoryCanvas');
+        const p = nfState.cardPayload;
+        if (!canvas || !p) return;
+        const a = document.createElement('a');
+        a.download = `baneche-name-${p.name.replace(/\s+/g, '-')}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+
+      window.shareNfStoryCard = async function () {
+        const canvas = document.getElementById('nfStoryCanvas');
+        const p = nfState.cardPayload;
+        if (!canvas || !p) return;
+        const title = p.surname ? `${p.name} ${p.surname}` : p.name;
+        if (navigator.share && canvas.toBlob) {
+          canvas.toBlob(async blob => {
+            try {
+              const file = new File([blob], `baneche-${p.name}.png`, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: `بنه‌چه: ${title}`, text: `نظر فامیل درباره اسم «${title}» چیه؟`, files: [file] });
+                return;
+              }
+            } catch (e) {}
+            downloadNfStoryCard();
+          }, 'image/png');
+        } else {
+          downloadNfStoryCard();
+        }
+      };
+
+      window.renderNamesTab = function () {
+        nfApplyLang();
+        if (!nfState.pool.length) nfRebuildPool();
+        nfPaintCard();
+        if (nfState.studio === 'mixer') nfPaintMixer();
+        if (nfState.studio === 'duel') nfPaintDuel();
+      };
 
       /* ========================================================================
          6. TAB 1: TRIBES HOME, GLOBAL SEARCH & EXPANDABLE TREE
@@ -7768,13 +9738,14 @@ ${summaryList}
 
       window.switchTab = function (tab) {
         state.tab = tab;
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
         document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         if (tab === 'tribes') renderTribesTab();
         if (tab === 'atlas') renderAtlasTab();
         if (tab === 'shamsa') renderShamsaSection();
         if (tab === 'kinship') renderKinship();
         if (tab === 'najjar') renderNajjarTab();
+        if (tab === 'names') renderNamesTab();
         if (tab === 'manage') populateFormSelects();
         window.scrollTo(0, 0);
       };
