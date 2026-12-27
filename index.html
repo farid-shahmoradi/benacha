@@ -2528,6 +2528,7 @@
       border-left: 6px solid var(--tc, #7A1C28) !important;
     }
     .v53-bar-num { white-space: nowrap; min-width: 72px; text-align: end; font-variant-numeric: tabular-nums; }
+    .tribe-branch-tag { font-size: 0.72em; font-weight: 600; color: var(--muted); margin-inline-start: 5px; letter-spacing: 0; }
     .reps-scroll { scrollbar-width: thin; scrollbar-color: rgba(24,20,17,0.22) transparent; }
     @media (min-width: 769px) {
       html[dir="ltr"] .sheet {
@@ -3265,9 +3266,9 @@
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معاذی',
-            ghaderi: 'قادری نجار',
-            moradi_najjar: 'مرادی نجار',
-            moradi_paveh: 'مرادی پاوه',
+            ghaderi: 'قادری (نجار)',
+            moradi_najjar: 'مرادی (نجار)',
+            moradi_paveh: 'مرادی (پاوه)',
             mohammadmoradi: 'محمدمرادی',
             ahmadi: 'احمدی', rostami: 'رستمی', soleimani: 'سلیمانی', sharifi: 'شریفی'
           },
@@ -3431,9 +3432,9 @@
           tribes: {
             shahmoradi: 'Shahmoradi',
             moazi: 'Moazi',
-            ghaderi: 'Ghaderi Najjar',
-            moradi_najjar: 'Moradi Najjar',
-            moradi_paveh: 'Moradi Paveh',
+            ghaderi: 'Ghaderi (Najjar)',
+            moradi_najjar: 'Moradi (Najjar)',
+            moradi_paveh: 'Moradi (Paveh)',
             mohammadmoradi: 'Mohammadmoradi',
             ahmadi: 'Ahmadi', rostami: 'Rostami', soleimani: 'Soleimani', sharifi: 'Sharifi'
           },
@@ -3597,9 +3598,9 @@
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
-            ghaderi: 'قادری نەجار',
-            moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە',
+            ghaderi: 'قادری (نەجار)',
+            moradi_najjar: 'مرادی (نەجار)',
+            moradi_paveh: 'مرادی (پاوە)',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی', soleimani: 'سولەیمانی', sharifi: 'شەریفی'
           },
@@ -3763,9 +3764,9 @@
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
-            ghaderi: 'قادری نەجار',
-            moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە',
+            ghaderi: 'قادری (نەجار)',
+            moradi_najjar: 'مرادی (نەجار)',
+            moradi_paveh: 'مرادی (پاوە)',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی', soleimani: 'سولەیمانی', sharifi: 'شەریفی'
           },
@@ -3929,9 +3930,9 @@
           tribes: {
             shahmoradi: 'شاهمرادی',
             moazi: 'معازی',
-            ghaderi: 'قادری نەجار',
-            moradi_najjar: 'مرادی نەجار',
-            moradi_paveh: 'مرادی پاوە',
+            ghaderi: 'قادری (نەجار)',
+            moradi_najjar: 'مرادی (نەجار)',
+            moradi_paveh: 'مرادی (پاوە)',
             mohammadmoradi: 'محەمەدمرادی',
             ahmadi: 'ئەحمەدی', rostami: 'ڕۆستەمی', soleimani: 'سولەیمانی', sharifi: 'شەریفی'
           },
@@ -4592,7 +4593,7 @@
           return `<div class="tribe-card" style="--tc:${tr.color};">
             <div class="tribe-card-head">
               <div>
-                <div class="tribe-card-name">${tribeName(tr.id)}</div>
+                <div class="tribe-card-name">${tribeName(tr.id).replace(/\s*(\([^)]+\))$/, ' <span class="tribe-branch-tag">$1</span>')}</div>
                 <div class="tribe-card-origin">${translateOrigin(tr.origin)}</div>
               </div>
               <span class="pill"><span class="dot" style="background:${tr.color};"></span>${toFa(counts[tr.id] || 0)} ${t.personUnit}</span>
