@@ -1005,11 +1005,12 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Crisp Architectural Alabaster Canvas + Subtle Hawrami Cap Lattice */
+    /* Hawraman Dry-Stone Terraced Masonry Canvas (تکسچر سنگ‌چین پلکانی هورامان) */
     body {
-      background-color: var(--bg);
+      background-color: #F6F2EB;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2316181B' stroke-opacity='0.032' stroke-width='0.85'%3E%3Cpath d='M0 28 L28 0 L56 28 L28 56 Z'/%3E%3Cpath d='M14 28 L28 14 L42 28 L28 42 Z' stroke-opacity='0.035'/%3E%3C/g%3E%3Cpath d='M28 25.5 L30.5 28 L28 30.5 L25.5 28 Z' fill='%238C1D2E' fill-opacity='0.075'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='0' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3Ccircle cx='56' cy='56' r='1.1' fill='%2316181B' fill-opacity='0.06'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='84' viewBox='0 0 168 84'%3E%3Cg fill='none' stroke='%237D6B56' stroke-opacity='0.072' stroke-width='0.9'%3E%3Cpath d='M0 0 H168 M0 21 H168 M0 42 H168 M0 63 H168'/%3E%3Cpath d='M0 0 V21 M52 0 V21 M96 0 V21 M144 0 V21'/%3E%3Cpath d='M24 21 V42 M74 21 V42 M122 21 V42 M162 21 V42'/%3E%3Cpath d='M10 42 V63 M60 42 V63 M108 42 V63 M150 42 V63'/%3E%3Cpath d='M36 63 V84 M88 63 V84 M134 63 V84'/%3E%3C/g%3E%3Cg fill='%238C7458' fill-opacity='0.022'%3E%3Crect x='1' y='1' width='50' height='19' rx='1'/%3E%3Crect x='75' y='22' width='46' height='19' rx='1'/%3E%3Crect x='109' y='43' width='40' height='19' rx='1'/%3E%3Crect x='37' y='64' width='50' height='19' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 168px 84px;
       background-attachment: fixed;
       color: var(--ink);
       letter-spacing: 0;
@@ -2380,29 +2381,46 @@
       color: var(--ink);
       margin: 0;
     }
+    .v53-modal-head { flex-shrink: 0; }
     .v53-seg {
       display: flex;
-      gap: 6px;
-      padding: 10px 18px;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .v53-seg-btn {
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--ink-2);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.5;
       white-space: nowrap;
-      transition: all 0.16s var(--ease-out);
+      cursor: pointer;
+      transition: all 0.18s var(--ease-out);
+    }
+    .v53-seg-btn:hover {
+      border-color: rgba(122, 28, 40, 0.32);
+      color: var(--accent);
     }
     .v53-seg-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 12px -4px rgba(122, 28, 40, 0.42);
     }
     .v53-modal-body {
       padding: 16px 18px 22px;
@@ -2534,22 +2552,29 @@
     }
     .v53-bar-num { white-space: nowrap; min-width: 72px; text-align: end; font-variant-numeric: tabular-nums; }
     .legal-footer {
-      margin: 28px auto 12px;
-      padding: 16px 18px;
-      border-top: 1px solid var(--border);
+      margin: 34px auto 18px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 2px 10px -4px rgba(30, 32, 34, 0.05);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-      font-size: 12.5px;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      font-size: 12.6px;
+      line-height: 1.75;
       color: var(--muted);
     }
     .legal-footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
     }
     .legal-link-btn {
       background: none;
@@ -2562,18 +2587,44 @@
       text-decoration: underline;
       text-underline-offset: 4px;
       text-decoration-color: rgba(122, 28, 40, 0.35);
-      transition: color 0.16s ease;
+      transition: all 0.18s ease;
     }
     .legal-link-btn:hover { color: var(--accent); }
+    .legal-footer .legal-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 12.3px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .legal-footer .legal-link-btn:hover {
+      border-color: rgba(122, 28, 40, 0.35);
+      color: var(--accent);
+      background: #FDFBF9;
+      transform: translateY(-1px);
+    }
+    #btnFooterRemoval {
+      border-color: rgba(122, 28, 40, 0.24);
+      color: var(--accent);
+    }
     .legal-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 11px;
+      border-inline-start: 3px solid rgba(122, 28, 40, 0.55);
+      border-radius: 13px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
       font-size: 13.5px;
-      line-height: 1.85;
-      color: var(--ink);
+      line-height: 1.9;
     }
     .legal-box h4 {
       margin: 0 0 6px;
@@ -2620,13 +2671,99 @@
     }
     .fgate-lang-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .privacy-mode-btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      border-radius: 999px; padding: 4px 11px; font-size: 11.8px; cursor: pointer; font-family: inherit;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--ink-2);
+      font-family: inherit; font-size: 12.3px; font-weight: 700; line-height: 1.45;
+      cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: all 0.18s ease;
     }
+    .privacy-mode-btn:hover { border-color: #8C6843; color: var(--ink); transform: translateY(-1px); }
     .privacy-mode-btn.active {
-      background: #2B2D2F; color: #E4C2A1; border-color: #2B2D2F; font-weight: 700;
+      background: #2B2D2F; color: #E4C2A1; border-color: #2B2D2F;
+      box-shadow: 0 4px 12px -4px rgba(43, 45, 47, 0.4);
+    }
+
+    
+    /* ===== v58 HAWRAMAN ARCHITECTURAL MASTERPIECE POLISH ===== */
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+    .header-logo-btn {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      padding: 2px !important; border-radius: 50%; background: transparent; border: none;
+      transition: transform 0.22s var(--ease-out);
+    }
+    .header-logo-btn:hover { transform: scale(1.06); }
+    .header-logo-mini {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: contain;
+      background: #FFFFFF; padding: 3px; box-sizing: border-box;
+      border: 1.5px solid rgba(140, 104, 67, 0.36);
+      box-shadow: 0 2px 8px -2px rgba(30, 32, 34, 0.14);
+      display: block;
+    }
+    @media (max-width: 640px) { .header-logo-mini { width: 38px; height: 38px; } }
+
+    /* Stepped Hawraman Equal-Height Card Architecture */
+    .tribes-grid { align-items: stretch; gap: 16px; }
+    .tribe-card {
+      display: flex !important;
+      flex-direction: column;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(140, 118, 92, 0.22) !important;
+      border-inline-start: 3px solid var(--tc, var(--accent)) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 2px 10px -4px rgba(35, 37, 40, 0.06), 0 1px 2px rgba(35, 37, 40, 0.03) !important;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s ease !important;
+    }
+    .tribe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(35, 37, 40, 0.14), 0 2px 6px rgba(35, 37, 40, 0.04) !important;
+      border-color: rgba(140, 104, 67, 0.42) !important;
+    }
+    .tribe-card-actions {
+      margin-top: auto !important;
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tribe-card-actions .btn {
+      min-height: 36px;
+      line-height: 1.45;
+      font-size: 12.6px;
+      border-radius: 10px;
+    }
+
+    /* Typography Restraint: Zero broken ligatures in Persian/Kurdish */
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .btn, html[dir="rtl"] .tribe-card-title {
+      letter-spacing: 0 !important;
+    }
+
+    /* Live Search Match Highlight */
+    mark.srch-hl {
+      background: rgba(122, 28, 40, 0.13);
+      color: var(--accent);
+      padding: 0 2px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* Shamsa Interactive Sector Hover Focus */
+    #shamsaSvg g[onclick] { transition: opacity 0.18s ease, filter 0.18s ease; cursor: pointer; }
+    #shamsaSvg:has(g[onclick]:hover) g[onclick]:not(:hover) { opacity: 0.48; }
+    #shamsaSvg g[onclick]:hover { filter: drop-shadow(0 2px 6px rgba(35, 37, 40, 0.22)); }
+
+    /* Native Mobile Bottom-Sheet Drag Handle */
+    #personSheet::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(125, 107, 86, 0.28);
+      margin: 8px auto 2px;
+      flex-shrink: 0;
     }
 
     .legal-attest-row { display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:12.5px; line-height:1.7; color:var(--ink); cursor:pointer; }
@@ -2678,17 +2815,18 @@
   <!-- ==================== COMPACT STICKY HEADER ==================== -->
   <header class="top-header">
     <div class="header-inner">
-      <button class="brand-btn" onclick="switchTab('tribes')" aria-label="بنه‌چه" style="padding:4px 2px;">
-        <span id="brandTitle" class="brand-title" style="font-size:20px;font-weight:900;color:#2B2D2F;letter-spacing:0;">بنه‌چه</span>
+      <button class="brand-btn header-logo-btn" onclick="switchTab('tribes');window.scrollTo({top:0,behavior:'smooth'});" aria-label="بنه‌چه — صفحه اصلی" title="بنه‌چه">
+        <img id="headerLogoImg" class="header-logo-mini" alt="بنه‌چه" />
+        <span id="brandTitle" class="sr-only">بنه‌چه</span>
       </button>
 
       <nav class="desktop-tabs" aria-label="منوی اصلی">
         <button class="dtab-btn active" data-tab="tribes" onclick="switchTab('tribes')" id="dtab-tribes">طوایف</button>
-        <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
         <button class="dtab-btn" data-tab="shamsa" onclick="switchTab('shamsa')" id="dtab-shamsa">شمسه</button>
         <button class="dtab-btn" data-tab="kinship" onclick="switchTab('kinship')" id="dtab-kinship">نسبت‌یاب</button>
+        <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
         <button class="dtab-btn" data-tab="najjar" onclick="switchTab('najjar')" id="dtab-najjar">نجار</button>
-        <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت و پشتیبان</button>
+        <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت</button>
       </nav>
 
       <div class="lang-seg" role="group" aria-label="زبان">
@@ -3155,10 +3293,6 @@
       <svg viewBox="0 0 24 24"><path d="M12 3v6M12 9H6v4M12 9h6v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="13" width="6" height="5" rx="1"/><rect x="15" y="13" width="6" height="5" rx="1"/></svg>
       <span id="btab-tribes">طوایف</span>
     </button>
-    <button class="bnav-btn" data-tab="atlas" onclick="switchTab('atlas')">
-      <svg viewBox="0 0 24 24"><path d="M12 3v5M12 8H6v4M12 8h6v4M6 12v4M18 12v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
-      <span id="btab-atlas">شجره کل</span>
-    </button>
     <button class="bnav-btn" data-tab="shamsa" onclick="switchTab('shamsa')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg>
       <span id="btab-shamsa">شمسه</span>
@@ -3167,13 +3301,17 @@
       <svg viewBox="0 0 24 24"><circle cx="7" cy="7.5" r="2.75"/><circle cx="17" cy="7.5" r="2.75"/><path d="M9.8 7.5h4.4"/><path d="M2.5 19.5v-1a4.5 4.5 0 0 1 9 0v1"/><path d="M12.5 19.5v-1a4.5 4.5 0 0 1 9 0v1"/></svg>
       <span id="btab-kinship">نسبت‌یاب</span>
     </button>
+    <button class="bnav-btn" data-tab="atlas" onclick="switchTab('atlas')">
+      <svg viewBox="0 0 24 24"><path d="M12 3v5M12 8H6v4M12 8h6v4M6 12v4M18 12v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
+      <span id="btab-atlas">شجره کل</span>
+    </button>
     <button class="bnav-btn" data-tab="najjar" onclick="switchTab('najjar')">
       <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20L10.5 9l4 6 2.5-3.5L20 20"/><circle cx="16.5" cy="6.5" r="2"/></svg>
       <span id="btab-najjar">نجار</span>
     </button>
     <button class="bnav-btn" data-tab="manage" onclick="switchTab('manage')">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
-      <span id="btab-manage">ثبت و پشتیبان</span>
+      <span id="btab-manage">ثبت</span>
     </button>
   </nav>
 
@@ -3300,6 +3438,8 @@
       if (_heroEl) _heroEl.src = BANECHE_LOGO_DATA_URL;
       const _gateLogoEl = document.getElementById('fgateLogoImg');
       if (_gateLogoEl) _gateLogoEl.src = BANECHE_LOGO_DATA_URL;
+      const _hdrLogoEl = document.getElementById('headerLogoImg');
+      if (_hdrLogoEl) _hdrLogoEl.src = BANECHE_LOGO_DATA_URL;
 
       'use strict';
 
@@ -3363,8 +3503,8 @@
           treeParents: 'والدین', treeGp: 'پدربزرگ و مادربزرگ', treeAncGen: (n) => `اجداد نسل ${n}`, treeGenUp: (n) => `نسل ${n} بالا`,
           treeSelectedSpouse: 'فرد منتخب و همسر', treeGrandkids: 'نوادگان',
           noAncNotice: '', editAddParents: 'ویرایش و افزودن والدین',
-          viewTree: 'درخت کامل طایفه',
-          viewRepShamsa: (n) => `مشاهده شمسه ${n}`,
+          viewTree: 'درخت طایفه',
+          viewRepShamsa: (n) => `شمسه ${n}`,
           pendingSection: 'اعضای در انتظار تکمیل پیوند والدین',
           shamsaOf: (n) => `شمسه و پشت‌های ${n}`,
           shamsaSub: (c, tr) => `نیاکان ثبت‌شده: ${c} نفر · طایفه ${tr}`,
@@ -3530,7 +3670,7 @@
           treeSelectedSpouse: 'Selected & Spouse', treeGrandkids: 'Grandchildren',
           noAncNotice: 'No earlier ancestors recorded yet.', editAddParents: 'Edit & Add Parents',
           viewTree: 'Full Tribe Tree',
-          viewRepShamsa: (n) => `View ${n}'s Shamsa`,
+          viewRepShamsa: (n) => `${n}'s Shamsa`,
           pendingSection: 'Members awaiting parent links',
           shamsaOf: (n) => `Shamsa Lineage of ${n}`,
           shamsaSub: (c, tr) => `Recorded ancestors: ${c} · ${tr} Tribe`,
@@ -4144,15 +4284,15 @@
          ======================================================================== */
       const TRIBES = [
         { id: 'shahmoradi', color: '#7A1C28', origin: 'نجار', repId: 'farid_shahmoradi' },
-        { id: 'moazi', color: '#7C4A1E', origin: 'نجار', repId: 'hares_moazi' },
-        { id: 'ghaderi', color: '#2B4C7E', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
-        { id: 'moradi_najjar', color: '#5B4B8A', origin: 'نجار', repId: 'arman_jaza_moradi' },
-        { id: 'moradi_paveh', color: '#9A4406', origin: 'پاوه', repId: 'peyman_kaboli' },
-        { id: 'mohammadmoradi', color: '#2C4257', origin: 'نجار', repId: 'hizha_kamran_mm' },
-        { id: 'ahmadi', color: '#7C2D12', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
-        { id: 'rostami', color: '#0D665F', origin: 'نجار', repId: 'heiman_gholam_rostami' },
-        { id: 'soleimani', color: '#2E6B3E', origin: 'نجار', repId: 'osameh_soleimani' },
-        { id: 'sharifi', color: '#86196A', origin: 'نجار', repId: 'diyar_mostafa_sharifi' }
+        { id: 'moazi', color: '#6B4423', origin: 'نجار', repId: 'hares_moazi' },
+        { id: 'ghaderi', color: '#24456B', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
+        { id: 'moradi_najjar', color: '#4B3F72', origin: 'نجار', repId: 'arman_jaza_moradi' },
+        { id: 'moradi_paveh', color: '#9A4B28', origin: 'پاوه', repId: 'peyman_kaboli' },
+        { id: 'mohammadmoradi', color: '#264653', origin: 'نجار', repId: 'hizha_kamran_mm' },
+        { id: 'ahmadi', color: '#8A3324', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
+        { id: 'rostami', color: '#1E6068', origin: 'نجار', repId: 'heiman_gholam_rostami' },
+        { id: 'soleimani', color: '#3D5A36', origin: 'نجار', repId: 'osameh_soleimani' },
+        { id: 'sharifi', color: '#632B4A', origin: 'نجار', repId: 'diyar_mostafa_sharifi' }
       ];
       const TRIBE_MAP = Object.fromEntries(TRIBES.map(t => [t.id, t]));
 
@@ -4298,7 +4438,7 @@
         lang: localStorage.getItem(LANG_KEY) || 'fa',
         people: loadPeople(),
         tab: 'tribes',
-        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'all', atlasZoom: 0.85, atlasCompact: true,
+        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'shahmoradi', atlasZoom: 0.85, atlasCompact: true,
         focusId: 'farid_shahmoradi',
         viewMode: 'wheel',
         depth: 5,
@@ -4593,6 +4733,13 @@
 
       window.onGlobalSearch = function (val) {
         const dd = document.getElementById('globalSearchDD');
+        const rawQ = String(val || '').trim();
+        const hlName = (nm) => {
+          const safe = esc(nm);
+          if (!rawQ || rawQ.length < 2) return safe;
+          const safeQ = esc(rawQ).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return safe.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark class="srch-hl">$1</mark>');
+        };
         const q = normSearchFa(val);
         if (!q) { dd.classList.add('hidden'); return; }
         const qCompact = q.replace(/\s+/g, '');
@@ -5167,12 +5314,12 @@
         if (chipsEl) {
           const allActive = state.atlasTribe === 'all';
           chipsEl.innerHTML =
-            `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">${t.atlasAllTribes} (${toFa(state.people.length)})</button>` +
             TRIBES.map(tr => `
               <button type="button" class="atlas-chip ${state.atlasTribe === tr.id ? 'active' : ''}" onclick="setAtlasTribe('${tr.id}')">
-                <span class="dot" style="background:${tr.color};"></span>${tribeName(tr.id)} (${toFa(counts[tr.id] || 0)})
+                <span class="dot" style="background:${tr.color};"></span>${esc(tribeName(tr.id))} (${toFa(counts[tr.id] || 0)})
               </button>
-            `).join('');
+            `).join('') +
+            `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">${esc(t.atlasAllTribes)} (${toFa(state.people.length)})</button>`;
         }
 
         const selectedTribes = state.atlasTribe === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === state.atlasTribe);
@@ -7308,7 +7455,7 @@ ${summaryList}
           return `
           <button class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:right;" onclick="selectPicked('${p.id}')">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:14.5px;">${p.name}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
+              <strong style="font-size:14.5px;">${hlName(p.name)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
               ${meta ? `<span style="font-size:12px;color:var(--muted);">${meta}</span>` : ''}
             </div>
             <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span>
