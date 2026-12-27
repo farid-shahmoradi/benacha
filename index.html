@@ -5290,7 +5290,7 @@
             ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
             : '';
           const toggleBtn = kids.length
-            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">− ${toFa(kids.length)} ${t.childUnit}</button>`
+            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${toFa(kids.length)} ${t.childUnit}</button>`
             : '';
           const childrenHtml = kids.length
             ? `<ul>${kids.map(k => renderVisualNode(k.id, depth + 1)).join('')}</ul>`
@@ -5366,14 +5366,14 @@
         const li = btn.closest('li');
         if (!li) return;
         const collapsed = li.classList.toggle('is-collapsed');
-        btn.textContent = (collapsed ? '+ ' : '− ') + toFa(count) + ' ' + T().childUnit;
+        btn.textContent = (collapsed ? '+ ' : '') + toFa(count) + ' ' + T().childUnit;
       };
       window.setAllFtreeBranches = function (collapse) {
         document.querySelectorAll('#ftreeViewport li').forEach(li => {
           const btn = li.querySelector(':scope > .ftree-card > .ftree-toggle');
           if (!btn) return;
           li.classList.toggle('is-collapsed', collapse);
-          btn.textContent = btn.textContent.replace(/^[+−]\s*/, collapse ? '+ ' : '− ');
+          btn.textContent = btn.textContent.replace(/^[+−]\s*/, collapse ? '+ ' : '');
         });
       };
       
@@ -5461,7 +5461,7 @@
           if (parentLi.classList.contains('is-collapsed')) {
             parentLi.classList.remove('is-collapsed');
             const btn = parentLi.querySelector(':scope > .ftree-card > .ftree-toggle');
-            if (btn) btn.textContent = btn.textContent.replace(/^\+\s*/, '− ');
+            if (btn) btn.textContent = btn.textContent.replace(/^\+\s*/, '');
           }
           parentLi = parentLi.parentElement ? parentLi.parentElement.closest('li') : null;
         }
@@ -5517,7 +5517,7 @@
               : '';
             const startCollapsed = kids.length > 0 && depth >= collapseDepth;
             const toggleBtn = kids.length
-              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : '− '}${toFa(kids.length)} ${t.childUnit}</button>`
+              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : ''}${toFa(kids.length)} ${t.childUnit}</button>`
               : '';
             const childrenHtml = kids.length
               ? `<ul>${kids.map(k => nodeHtml(k.id, depth + 1)).join('')}</ul>`
