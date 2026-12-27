@@ -7847,6 +7847,10 @@ ${summaryList}
         const inp = document.getElementById('globalSearch');
         if (dd && inp && !dd.contains(ev.target) && ev.target !== inp) dd.classList.add('hidden');
       });
+      // راه‌اندازی اولیه صفحه
+      try { loadLocalTribes(); } catch (e) {}
+      applyLanguage();
+      if (typeof syncFromCloud === 'function') syncFromCloud(false);
     })();
   </script>
 </body>
