@@ -2811,6 +2811,74 @@
       .lang-btn { font-size: 11px !important; padding: 4px 6px !important; }
     }
 
+
+    /* ===== v60.1 SHAMSA TREE VIEW (.tree-stage) ZERO-CLIPPING ARCHITECTURAL LOCK ===== */
+    .tree-stage {
+      padding: 20px 16px !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box;
+    }
+    .tree-stage .tree-canvas {
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 4px 0 8px !important;
+      box-sizing: border-box;
+    }
+    .tree-stage .tree-gen-block {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 12px 12px 14px;
+      border-radius: 16px;
+      background: rgba(250, 248, 244, 0.72);
+      border: 1px solid rgba(214, 206, 194, 0.7);
+      box-sizing: border-box;
+    }
+    .tree-stage .tree-gen-lbl {
+      margin-bottom: 10px;
+      font-weight: 700;
+      padding: 3px 12px;
+      background: #FFFFFF;
+    }
+    .tree-stage .tree-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .tree-stage .tree-row:hover {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    .tree-stage .tree-pair {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .tree-stage .tree-card {
+      flex: 0 1 152px;
+      min-width: 124px;
+      max-width: 176px;
+      padding: 10px 10px 9px;
+      text-align: center;
+      border-top: 3px solid var(--tc, var(--accent));
+      box-sizing: border-box;
+    }
+    @media (max-width: 560px) {
+      .tree-stage { padding: 14px 10px !important; }
+      .tree-stage .tree-gen-block { padding: 10px 8px 12px; }
+      .tree-stage .tree-card { flex: 1 1 44%; min-width: 118px; max-width: 100%; }
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
