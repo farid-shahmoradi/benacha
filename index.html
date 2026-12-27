@@ -2946,7 +2946,7 @@
               <h1 id="shamsaTitle" class="h-title"></h1>
               <p id="shamsaSub" class="h-sub" style="margin:0;"></p>
             </div>
-            <button class="btn btn-dark btn-sm" onclick="openPicker('focus')" id="btnChangePerson" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:700;">🔍 تغییر شخص (جستجو در همه اعضا)</button>
+            <button class="btn btn-dark btn-sm" onclick="openPicker('focus')" id="btnChangePerson" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:700;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-4.2-4.2"/></svg><span>تغییر شخص (جست‌وجو در همه اعضا)</span></button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="exportShamsehJPG()" id="btnSaveShamseh">دانلود عکس شمسه (JPG)</button>
@@ -4458,6 +4458,13 @@
       const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       const toFa = (v) => (typeof state !== 'undefined' && state.lang === 'en') ? String(v) : String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
       const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const hlName = (nm, rawQ) => {
+        const safe = esc(nm);
+        const qStr = String(rawQ || '').trim();
+        if (!qStr || qStr.length < 2) return safe;
+        const safeQ = esc(qStr).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark class="srch-hl">$1</mark>');
+      };
       const ORIGIN_EN_MAP = [
         ['نجار و دله‌مرز', 'Najjar & Dalamarz'],
         ['قره‌داغ / دله‌مرز', 'Qaradagh / Dalamarz'],
@@ -4734,12 +4741,6 @@
       window.onGlobalSearch = function (val) {
         const dd = document.getElementById('globalSearchDD');
         const rawQ = String(val || '').trim();
-        const hlName = (nm) => {
-          const safe = esc(nm);
-          if (!rawQ || rawQ.length < 2) return safe;
-          const safeQ = esc(rawQ).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          return safe.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark class="srch-hl">$1</mark>');
-        };
         const q = normSearchFa(val);
         if (!q) { dd.classList.add('hidden'); return; }
         const qCompact = q.replace(/\s+/g, '');
@@ -7455,7 +7456,7 @@ ${summaryList}
           return `
           <button class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:right;" onclick="selectPicked('${p.id}')">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:14.5px;">${hlName(p.name)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
+              <strong style="font-size:14.5px;">${hlName(p.name, q)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
               ${meta ? `<span style="font-size:12px;color:var(--muted);">${meta}</span>` : ''}
             </div>
             <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span>
@@ -7566,7 +7567,7 @@ ${summaryList}
           surnamesWrap.innerHTML = NAJJAR_SOURCE_SURNAMES.map(fam => {
             const safeFam = escSvg(fam);
             return `<span class="najjar-surname-pill" style="cursor:default;"><span class="najjar-tribe-dot" style="background:var(--accent);width:6px;height:6px;opacity:.75;"></span><span>${safeFam}</span></span>`;
-          }).join('');
+          }).join('') + `<span class="najjar-surname-pill" style="cursor:default;background:transparent;border:1px dashed var(--border);color:var(--muted);font-weight:600;">${escSvg(state.lang === 'en' ? 'and other respected native families of Najjar' : (['ckb','hac','jaf'].includes(state.lang) ? 'و باقی بنەماڵە بەڕێزەکانی نەجاڕ' : 'و سایر خاندان‌های محترم بومی نجار'))}</span>`;
         }
       }
 
@@ -7894,7 +7895,7 @@ ${summaryList}
         if (sel) { sel.value = pid; loadPersonIntoForm(pid); }
       };
 
-      function renderExploreBody() {
+      window.renderExploreBody = function renderExploreBody() {
         const box = document.getElementById('exploreModalBody');
         if (!box) return;
         const u = U53();
@@ -7939,7 +7940,7 @@ ${summaryList}
             const gapTxt = (!p.fatherId && !p.motherId) ? u.missingBoth : (!p.fatherId ? u.missingFather : u.missingMother);
             return `<div class="v53-list-item">
               <div class="v53-item-main">
-                <div class="v53-item-name">${esc(p.name)}</div>
+                <div class="v53-item-name">${hlName(p.name, rawQ)}</div>
                 <div class="v53-item-meta">${esc(gapTxt)}${p.origin ? (' · ' + esc(translateOrigin(p.origin))) : ''}</div>
               </div>
               <div class="v53-item-actions">
