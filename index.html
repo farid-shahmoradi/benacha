@@ -2978,7 +2978,7 @@
       .v53-item-actions .btn { flex: 1; justify-content: center; }
     }
   
-    /* ==================== TAB 7: NAME FINDER PRO STUDIO (v69 — Farid Design Master) ==================== */
+    /* ==================== TAB 7: NAME STUDIO PRO (v70 — Baneche + Kurdish DB) ==================== */
     .nf-wrap {
       max-width: 820px;
       margin: 0 auto;
@@ -2992,7 +2992,6 @@
       --nf-emerald-soft: #ECF6F2;
     }
 
-    /* Header & Controls */
     .nf-head {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3030,7 +3029,6 @@
       line-height: 1.55;
     }
 
-    /* Studio Switcher (3-mode segmented bar) */
     .nf-studio-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -3061,7 +3059,6 @@
       box-shadow: 0 1px 3px rgba(43, 45, 47, 0.08);
     }
 
-    /* Shared Filter Bar: Gender + Surname Preview */
     .nf-controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -3085,7 +3082,7 @@
       color: var(--ink-2);
       font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
       transition: background .15s ease, color .15s ease;
     }
@@ -3112,7 +3109,6 @@
       cursor: pointer;
     }
 
-    /* Mode Chips Row */
     .nf-pill-row {
       display: flex;
       flex-wrap: wrap;
@@ -3151,7 +3147,6 @@
       opacity: 1;
     }
 
-    /* Main Editorial Stage Card */
     .nf-stage {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3187,6 +3182,7 @@
     .nf-badge.vintage { background: var(--nf-bronze-soft); color: var(--nf-bronze); border-color: #E3D3BE; }
     .nf-badge.rare { background: #F4F1FA; color: #543D82; border-color: #DCD4EE; }
     .nf-badge.blend { background: #EFF5FA; color: #1D5A82; border-color: #CBE0EF; }
+    .nf-badge.kurdish { background: #F0F7F4; color: #155E4B; border-color: #BFE0D4; }
     .nf-gender-tag {
       font-size: 11.5px;
       font-weight: 700;
@@ -3214,7 +3210,6 @@
       min-height: 24px;
     }
 
-    /* Rarity & Heritage Data Strip (Tufte-clean) */
     .nf-metrics {
       width: 100%;
       max-width: 580px;
@@ -3263,6 +3258,7 @@
     .nf-bar-fill.rare { background: #543D82; }
     .nf-bar-fill.modern { background: var(--nf-emerald); }
     .nf-bar-fill.vintage { background: var(--nf-bronze); }
+    .nf-bar-fill.kurdish { background: #155E4B; }
     .nf-gen-dots {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -3319,7 +3315,6 @@
     }
     .nf-meta-chip:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Primary & Secondary Action Bar */
     .nf-actions {
       display: flex;
       flex-wrap: wrap;
@@ -3370,7 +3365,6 @@
     }
     .nf-sec-btn.liked svg { fill: var(--accent); }
 
-    /* Subcards (Sibling Sets & Favorites) */
     .nf-subcard {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3432,7 +3426,7 @@
     }
     .nf-fav-x:hover { opacity: 1; }
 
-    /* ==================== STUDIO 2: MIXER LAB (آزمایشگاه میکس‌کن) ==================== */
+    /* ==================== STUDIO 2: COMBINER LAB (ترکیب‌ساز کردی و نجاری) ==================== */
     .nf-mixer-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3485,7 +3479,7 @@
     }
     .nf-reel-arrow:hover { border-color: var(--accent); color: var(--accent); }
     .nf-reel-val {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--ink);
       animation: nfPop .18s ease;
@@ -3513,7 +3507,7 @@
       flex-wrap: wrap;
       gap: 5px;
       justify-content: center;
-      max-height: 78px;
+      max-height: 82px;
       overflow-y: auto;
       padding-top: 2px;
     }
@@ -3540,7 +3534,29 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+    }
+    .nf-mix-variants {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .nf-var-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all .15s ease;
+    }
+    .nf-var-chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
     .nf-mix-status {
       font-size: 12px;
@@ -3557,7 +3573,7 @@
       border-color: #E3D3BE;
     }
 
-    /* ==================== STUDIO 3: NAME DUEL (دوئل اسم‌ها) ==================== */
+    /* ==================== STUDIO 3: NAME DUEL ==================== */
     .nf-duel-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3665,100 +3681,6 @@
       border: 1px solid #E3D3BE;
       padding: 4px 12px;
       border-radius: 999px;
-    }
-
-    /* ==================== STORY CARD PNG MODAL ==================== */
-    .nf-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 220;
-      background: rgba(26, 28, 30, 0.62);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .nf-modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 440px;
-      width: 100%;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .nf-modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .nf-modal-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 0;
-    }
-    .nf-modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 18px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .nf-theme-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .nf-theme-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-2);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 8px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .nf-theme-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(0,0,0,0.18);
-      flex-shrink: 0;
-    }
-    .nf-theme-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .nf-canvas-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .nf-canvas-wrap canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     @keyframes nfPop { 0% { opacity: .25; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -4081,16 +4003,16 @@
       </div>
     </section>
 
-    <!-- TAB 7: NAME FINDER PRO STUDIO (v69) -->
+    <!-- TAB 7: NAME STUDIO PRO (v70 — Baneche + Authentic Kurdish DB) -->
     <section id="tab-names" class="hidden">
       <div class="nf-wrap">
         <!-- Editorial Header + 3-Studio Switcher + Shared Controls -->
         <div class="nf-head">
           <div class="nf-head-top">
             <div>
-              <p class="nf-eyebrow" id="nfEyebrow">استودیوی نام‌گذاری بنه‌چه · مبتنی بر ۹۵۰ عضو واقعی</p>
+              <p class="nf-eyebrow" id="nfEyebrow">استودیوی نام‌گذاری بنه‌چه · ۹۵۰ عضو واقعی + ۱۰۸ اسم اصیل و امروزی کردی</p>
               <h2 class="nf-title" id="nfTitle">اسم‌ساز نوزادِ نجاری</h2>
-              <p class="nf-sub" id="nfSub">کشف نام‌های اصیل و تک‌دانه، ترکیب‌ساز کردی و فارسی، دوئل ۸تایی و کارت استوری آماده اشتراک‌گذاری</p>
+              <p class="nf-sub" id="nfSub">کشف اسم از شجره نجار و بانک اسم‌های اصیل و به‌روز کردی، ترکیب‌ساز دوحالته و دوئل ۸تایی اسم‌ها</p>
             </div>
           </div>
 
@@ -4137,11 +4059,13 @@
         <!-- ==================== VIEW 1: DISCOVER ==================== -->
         <div id="nfViewDiscover" style="display:flex;flex-direction:column;gap:14px;">
           <div class="nf-pill-row" id="nfModeRow">
-            <button class="nf-mode-chip active" data-nf-mode="all" onclick="setNfMode('all')" id="nfMAll"><span>همه سبک‌ها</span><span class="nf-chip-cnt" id="nfCntAll"></span></button>
-            <button class="nf-mode-chip" data-nf-mode="modern" onclick="setNfMode('modern')" id="nfMModern"><span>جدید و امروزی</span><span class="nf-chip-cnt" id="nfCntModern"></span></button>
-            <button class="nf-mode-chip" data-nf-mode="vintage" onclick="setNfMode('vintage')" id="nfMVintage"><span>اصیل و کهن</span><span class="nf-chip-cnt" id="nfCntVintage"></span></button>
+            <button class="nf-mode-chip active" data-nf-mode="all" onclick="setNfMode('all')" id="nfMAll"><span>همه اسم‌ها</span><span class="nf-chip-cnt" id="nfCntAll"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="ku_modern" onclick="setNfMode('ku_modern')" id="nfMKuModern"><span>کردی به‌روز</span><span class="nf-chip-cnt" id="nfCntKuModern"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="ku_vintage" onclick="setNfMode('ku_vintage')" id="nfMKuVintage"><span>کردی اصیل و کهن</span><span class="nf-chip-cnt" id="nfCntKuVintage"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="modern" onclick="setNfMode('modern')" id="nfMModern"><span>امروزی شجره</span><span class="nf-chip-cnt" id="nfCntModern"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="vintage" onclick="setNfMode('vintage')" id="nfMVintage"><span>کهن شجره</span><span class="nf-chip-cnt" id="nfCntVintage"></span></button>
             <button class="nf-mode-chip" data-nf-mode="rare" onclick="setNfMode('rare')" id="nfMRare"><span>تک‌دانه (۱ نفر)</span><span class="nf-chip-cnt" id="nfCntRare"></span></button>
-            <button class="nf-mode-chip" data-nf-mode="blend" onclick="setNfMode('blend')" id="nfMBlend"><span>ترکیبی و خلاقانه</span><span class="nf-chip-cnt" id="nfCntBlend"></span></button>
+            <button class="nf-mode-chip" data-nf-mode="blend" onclick="setNfMode('blend')" id="nfMBlend"><span>ترکیبی</span><span class="nf-chip-cnt" id="nfCntBlend"></span></button>
           </div>
 
           <div class="nf-stage" id="nfStage">
@@ -4155,7 +4079,6 @@
               <div class="nf-name-full" id="nfNameFull"></div>
             </div>
 
-            <!-- Live Rarity & Generational Reach Meters -->
             <div class="nf-metrics" id="nfMetrics">
               <div class="nf-metric-box">
                 <div class="nf-metric-head">
@@ -4196,27 +4119,26 @@
                 <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>کپی</span>
               </button>
-              <button class="nf-sec-btn" onclick="openNfStoryCard('discover')" id="nfCardBtn">
-                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span>کارت استوری PNG</span>
-              </button>
             </div>
           </div>
 
           <div class="nf-subcard" id="nfPairsCard">
             <div class="nf-subcard-title">
-              <span id="nfPairsTitle">ست خواهر و برادر / هم‌وزن در بنه‌چه</span>
+              <span id="nfPairsTitle">ست خواهر و برادر / هم‌وزن کردی و نجاری</span>
               <button class="nf-mode-chip" onclick="nextNfPair()" id="nfPairsRefresh" style="font-size:11.5px;padding:4px 10px;">ست بعدی</button>
             </div>
             <div class="nf-pair-grid" id="nfPairsGrid"></div>
           </div>
         </div>
 
-        <!-- ==================== VIEW 2: MIXER LAB ==================== -->
+        <!-- ==================== VIEW 2: COMBINER LAB ==================== -->
         <div id="nfViewMixer" class="hidden">
           <div class="nf-mixer-card">
             <div class="nf-stage-top">
-              <span class="nf-badge blend" id="nfMixBadge">آزمایشگاه ترکیب‌ساز کردی و فارسی</span>
+              <div class="nf-seg" role="group" aria-label="حالت ترکیب‌ساز">
+                <button class="nf-btn active" data-nf-mixmode="root" onclick="setNfMixMode('root')" id="nfMixModeRoot">ریشه کردی + پسوند</button>
+                <button class="nf-btn" data-nf-mixmode="pair" onclick="setNfMixMode('pair')" id="nfMixModePair">میکس دو اسم کردی</button>
+              </div>
               <button class="nf-mode-chip" onclick="randomizeNfMix()" id="nfMixRandBtn">
                 <span>میکس تصادفی</span>
               </button>
@@ -4224,11 +4146,11 @@
 
             <div class="nf-reels-grid">
               <div class="nf-reel-box">
-                <span class="nf-reel-label" id="nfRootLabel">بخش اول · ریشه اصیل</span>
+                <span class="nf-reel-label" id="nfRootLabel">بخش اول · ریشه اصیل کردی</span>
                 <div class="nf-reel-ctrl">
-                  <button class="nf-reel-arrow" onclick="stepNfRoot(-1)" aria-label="ریشه قبلی">‹</button>
+                  <button class="nf-reel-arrow" onclick="stepNfRoot(-1)" aria-label="قبلی">‹</button>
                   <div class="nf-reel-val" id="nfRootVal">—</div>
-                  <button class="nf-reel-arrow" onclick="stepNfRoot(1)" aria-label="ریشه بعدی">›</button>
+                  <button class="nf-reel-arrow" onclick="stepNfRoot(1)" aria-label="بعدی">›</button>
                 </div>
                 <div class="nf-reel-mean" id="nfRootMean"></div>
                 <div class="nf-reel-chips" id="nfRootChips"></div>
@@ -4239,9 +4161,9 @@
               <div class="nf-reel-box">
                 <span class="nf-reel-label" id="nfSuffixLabel">بخش دوم · پسوند خوش‌آهنگ</span>
                 <div class="nf-reel-ctrl">
-                  <button class="nf-reel-arrow" onclick="stepNfSuffix(-1)" aria-label="پسوند قبلی">‹</button>
+                  <button class="nf-reel-arrow" onclick="stepNfSuffix(-1)" aria-label="قبلی">‹</button>
                   <div class="nf-reel-val" id="nfSuffixVal">—</div>
-                  <button class="nf-reel-arrow" onclick="stepNfSuffix(1)" aria-label="پسوند بعدی">›</button>
+                  <button class="nf-reel-arrow" onclick="stepNfSuffix(1)" aria-label="بعدی">›</button>
                 </div>
                 <div class="nf-reel-mean" id="nfSuffixMean"></div>
                 <div class="nf-reel-chips" id="nfSuffixChips"></div>
@@ -4252,7 +4174,8 @@
               <span class="nf-mix-status" id="nfMixStatus">۱۰۰٪ جدید و بی‌سابقه در شجره</span>
               <div class="nf-name-main" id="nfMixResultName">—</div>
               <div class="nf-name-full" id="nfMixResultFull"></div>
-              <div class="nf-sub" id="nfMixResultMeaning" style="margin:0;max-width:480px;"></div>
+              <div class="nf-mix-variants hidden" id="nfMixVariants"></div>
+              <div class="nf-sub" id="nfMixResultMeaning" style="margin:0;max-width:500px;"></div>
               <div class="nf-actions" style="margin-top:8px;">
                 <button class="nf-next-btn" onclick="randomizeNfMix()" id="nfMixSpinBtn">
                   <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -4265,10 +4188,6 @@
                 <button class="nf-sec-btn" onclick="copyNfMix()" id="nfMixCopyBtn">
                   <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span>کپی</span>
-                </button>
-                <button class="nf-sec-btn" onclick="openNfStoryCard('mixer')">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  <span>کارت استوری PNG</span>
                 </button>
               </div>
             </div>
@@ -4283,21 +4202,23 @@
                 <div class="nf-duel-round" id="nfDuelRound">یک‌چهارم نهایی · مسابقه ۱ از ۷</div>
                 <div class="nf-sub" id="nfDuelHint" style="margin:2px 0 0;">روی اسمی که بیشتر به دلت می‌نشیند بزن تا به مرحله بعد برود</div>
               </div>
-              <button class="nf-mode-chip" onclick="startNfDuel(false)" id="nfDuelRestartBtn">تورنمنت جدید</button>
+              <div class="nf-subcard-tools">
+                <button class="nf-mode-chip" onclick="startNfDuel('kurdish')" id="nfDuelKuBtn">دوئل اسم‌های کردی</button>
+                <button class="nf-mode-chip" onclick="startNfDuel('all')" id="nfDuelRestartBtn">تورنمنت جدید</button>
+              </div>
             </div>
             <div class="nf-duel-progress"><div class="nf-duel-progress-fill" id="nfDuelProgress" style="width:14%"></div></div>
 
             <div class="nf-duel-arena" id="nfDuelArena"></div>
 
             <div class="nf-duel-winner hidden" id="nfDuelWinner">
-              <span class="nf-duel-crown" id="nfDuelCrownLabel">قهرمان دوئل بنه‌چه</span>
+              <span class="nf-duel-crown" id="nfDuelCrownLabel">قهرمان دوئل اسم‌ساز</span>
               <div class="nf-name-main" id="nfDuelWinName">—</div>
               <div class="nf-name-full" id="nfDuelWinFull"></div>
               <div class="nf-sub" id="nfDuelWinStory" style="margin:0;max-width:480px;"></div>
               <div class="nf-actions" style="margin-top:8px;">
-                <button class="nf-next-btn" onclick="startNfDuel(false)"><span>دوئل جدید</span></button>
+                <button class="nf-next-btn" onclick="startNfDuel('all')"><span>دوئل جدید</span></button>
                 <button class="nf-sec-btn" onclick="likeNfDuelWinner()" id="nfDuelWinLikeBtn"><span>ذخیره در برگزیده‌ها</span></button>
-                <button class="nf-sec-btn" onclick="openNfStoryCard('duel')"><span>کارت قهرمان PNG</span></button>
               </div>
             </div>
           </div>
@@ -4308,45 +4229,11 @@
           <div class="nf-subcard-title">
             <span id="nfFavTitle">برگزیده‌های من</span>
             <div class="nf-subcard-tools">
-              <button class="nf-mode-chip hidden" onclick="startNfDuel(true)" id="nfFavDuelBtn" style="font-size:11.5px;padding:4px 10px;">دوئل برگزیده‌ها</button>
+              <button class="nf-mode-chip hidden" onclick="startNfDuel('favs')" id="nfFavDuelBtn" style="font-size:11.5px;padding:4px 10px;">دوئل برگزیده‌ها</button>
               <button class="nf-mode-chip" onclick="copyAllNfFavs()" id="nfFavCopyAll" style="font-size:11.5px;padding:4px 10px;">کپی همه</button>
             </div>
           </div>
           <div class="nf-pair-grid" id="nfFavList"></div>
-        </div>
-      </div>
-
-      <!-- ==================== STORY CARD PNG MODAL ==================== -->
-      <div class="nf-modal-backdrop hidden" id="nfCardModal" onclick="if(event.target===this)closeNfStoryCard()">
-        <div class="nf-modal" role="dialog" aria-modal="true" aria-labelledby="nfModalTitle">
-          <div class="nf-modal-head">
-            <h3 class="nf-modal-title" id="nfModalTitle">کارت استوری آماده اشتراک‌گذاری</h3>
-            <button class="nf-modal-close" onclick="closeNfStoryCard()" aria-label="بستن">×</button>
-          </div>
-          <div class="nf-theme-row">
-            <button class="nf-theme-btn active" data-nf-theme="paper" onclick="setNfCardTheme('paper')">
-              <span class="nf-theme-dot" style="background:#F8F7F4;"></span><span>کاغذ اورامان</span>
-            </button>
-            <button class="nf-theme-btn" data-nf-theme="night" onclick="setNfCardTheme('night')">
-              <span class="nf-theme-dot" style="background:#231B1E;"></span><span>انار شبانه</span>
-            </button>
-            <button class="nf-theme-btn" data-nf-theme="emerald" onclick="setNfCardTheme('emerald')">
-              <span class="nf-theme-dot" style="background:#142A23;"></span><span>زمرد نجار</span>
-            </button>
-          </div>
-          <div class="nf-canvas-wrap">
-            <canvas id="nfStoryCanvas" width="1080" height="1080"></canvas>
-          </div>
-          <div class="nf-actions" style="margin-top:0;">
-            <button class="nf-next-btn" onclick="downloadNfStoryCard()" id="nfDownloadCardBtn" style="flex:1;">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>دانلود PNG باکیفیت</span>
-            </button>
-            <button class="nf-sec-btn" onclick="shareNfStoryCard()" id="nfShareCardBtn">
-              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span>اشتراک</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>
@@ -5552,7 +5439,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v69';
+      const STORAGE_KEY = 'baneche_db_v70';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -5967,7 +5854,7 @@
 
 
       /* ========================================================================
-         5B. TAB 7: BANECHE NAME FINDER PRO STUDIO (v69 — Discover + Mixer + Duel + PNG Card)
+         5B. TAB 7: BANECHE NAME STUDIO PRO (v70 — 950 Members + 108 Kurdish DB + 2-Mode Combiner + Duel)
          ======================================================================== */
       const NF_FAV_KEY = 'baneche_nf_favs_v1';
       const nfState = {
@@ -5979,10 +5866,12 @@
         pool: [],
         idx: 0,
         pairIdx: 0,
+        mixMode: 'root', // 'root' (root + suffix) | 'pair' (2 Kurdish names fused)
         rootIdx: 0,
         suffixIdx: 0,
-        cardTheme: 'paper',
-        cardPayload: null,
+        pairAIdx: 0,
+        pairBIdx: 4,
+        pairVarIdx: 0,
         duel: {
           queue: [],
           nextRound: [],
@@ -5994,68 +5883,198 @@
         }
       };
 
+      /* Curated Database of 108 Authentic & Modern Kurdish / Hawrami Names */
+      const NF_KURDISH_DB = [
+        // Modern Kurdish Girl (32)
+        { name: 'تریفه', gender: 'F', era: 'modern', meaning: 'مهتاب و نور ماه در هورامی' },
+        { name: 'هه‌نار', gender: 'F', era: 'modern', meaning: 'انار؛ نماد برکت باغ‌های اورامان' },
+        { name: 'کانی', gender: 'F', era: 'modern', meaning: 'چشمه زلال کوهستان' },
+        { name: 'کانیا', gender: 'F', era: 'modern', meaning: 'چشمه‌سار و زلالی' },
+        { name: 'کردیا', gender: 'F', era: 'modern', meaning: 'دختر سرزمین کردستان' },
+        { name: 'لانیا', gender: 'F', era: 'modern', meaning: 'آشیانه امن و آرام' },
+        { name: 'هیدیکا', gender: 'F', era: 'modern', meaning: 'نور و درخشش امروزی' },
+        { name: 'روژین', gender: 'F', era: 'modern', meaning: 'چون روز و آفتاب درخشان' },
+        { name: 'روژان', gender: 'F', era: 'modern', meaning: 'روزگار روشن و خرم' },
+        { name: 'ژینا', gender: 'F', era: 'modern', meaning: 'زندگی و سرزندگی' },
+        { name: 'ژینۆ', gender: 'F', era: 'modern', meaning: 'حیات‌بخش و پرنشاط' },
+        { name: 'آسو', gender: 'F', era: 'modern', meaning: 'افق روشن و امیدبخش' },
+        { name: 'باران', gender: 'F', era: 'modern', meaning: 'رحمت و طراوت آسمان' },
+        { name: 'چنور', gender: 'F', era: 'modern', meaning: 'گل خوش‌بوی کوهستان‌های اورامان' },
+        { name: 'شیلان', gender: 'F', era: 'modern', meaning: 'گل نسترن وحشی' },
+        { name: 'هاوین', gender: 'F', era: 'modern', meaning: 'تابستان گرم و پرنور' },
+        { name: 'به‌هار', gender: 'F', era: 'modern', meaning: 'بهار و شکوفایی' },
+        { name: 'دڵنیا', gender: 'F', era: 'modern', meaning: 'آرامش‌دل و مطمئن' },
+        { name: 'هه‌تاو', gender: 'F', era: 'modern', meaning: 'آفتاب درخشان' },
+        { name: 'ئاڤان', gender: 'F', era: 'modern', meaning: 'آب زلال و روان' },
+        { name: 'سۆلین', gender: 'F', era: 'modern', meaning: 'گل کوچک و ظریف' },
+        { name: 'لۆنا', gender: 'F', era: 'modern', meaning: 'مهتاب لطیف' },
+        { name: 'نیان', gender: 'F', era: 'modern', meaning: 'نرم‌خو و مهربان' },
+        { name: 'ڤیان', gender: 'F', era: 'modern', meaning: 'عشق و اراده' },
+        { name: 'میدیا', gender: 'F', era: 'modern', meaning: 'سرزمین کهن مادها' },
+        { name: 'بێریڤان', gender: 'F', era: 'modern', meaning: 'دوشنده پاک‌دل کوهستان' },
+        { name: 'ڕۆژدا', gender: 'F', era: 'modern', meaning: 'طلوع خورشید' },
+        { name: 'ئاوات', gender: 'F', era: 'modern', meaning: 'آرزو و امید' },
+        { name: 'کەژاڵ', gender: 'F', era: 'modern', meaning: 'آهوی کوهستان' },
+        { name: 'سەیران', gender: 'F', era: 'modern', meaning: 'گردش در طبیعت بهاری' },
+        { name: 'په‌ریشان', gender: 'F', era: 'modern', meaning: 'نام شاعرانه و مشهور کردی' },
+        { name: 'نازدار', gender: 'F', era: 'modern', meaning: 'گرامی و دلنشین' },
+        // Heritage / Classic Kurdish Girl (24)
+        { name: 'خه‌جێ', gender: 'F', era: 'vintage', meaning: 'نام کهن و افسانه‌ای کردی' },
+        { name: 'زین', gender: 'F', era: 'vintage', meaning: 'قهرمان عاشقانه مم و زین' },
+        { name: 'گه‌لاوێژ', gender: 'F', era: 'vintage', meaning: 'ستاره شعرای یمانی؛ نماد خنکای پایان تابستان' },
+        { name: 'شه‌ونم', gender: 'F', era: 'vintage', meaning: 'شبنم صبحگاهی' },
+        { name: 'نه‌سرین', gender: 'F', era: 'vintage', meaning: 'گل نسترن اصیل' },
+        { name: 'سۆزان', gender: 'F', era: 'vintage', meaning: 'پرشور و گرم‌دل' },
+        { name: 'گوڵاڵه‌', gender: 'F', era: 'vintage', meaning: 'گل شقایق دشت‌های کردستان' },
+        { name: 'گوڵستان', gender: 'F', era: 'vintage', meaning: 'باغ گل و سرسبزی' },
+        { name: 'په‌روین', gender: 'F', era: 'vintage', meaning: 'خوشه ستارگان پروین' },
+        { name: 'به‌فرین', gender: 'F', era: 'vintage', meaning: 'سپید و پاک چون برف کوهستان' },
+        { name: 'شنه‌', gender: 'F', era: 'vintage', meaning: 'نسیم خنک کوهسار' },
+        { name: 'چرا', gender: 'F', era: 'vintage', meaning: 'چراغ و روشنایی خانه' },
+        { name: 'مه‌ستووره‌', gender: 'F', era: 'vintage', meaning: 'یادگار مستوره اردلان، شاعر و مورخ کرد' },
+        { name: 'خه‌ندان', gender: 'F', era: 'vintage', meaning: 'خندان و گشاده‌رو' },
+        { name: 'نیشتمان', gender: 'F', era: 'vintage', meaning: 'میهن و سرزمین' },
+        { name: 'ته‌رزه‌', gender: 'F', era: 'vintage', meaning: 'تگرگ و طراوت بهاری' },
+        { name: 'سه‌وزه‌', gender: 'F', era: 'vintage', meaning: 'سبز و خرم' },
+        { name: 'به‌یبوون', gender: 'F', era: 'vintage', meaning: 'گل بابونه کوهی' },
+        { name: 'کوێستان', gender: 'F', era: 'vintage', meaning: 'ییلاق و کوهستان' },
+        { name: 'ئه‌ستێره‌', gender: 'F', era: 'vintage', meaning: 'ستاره آسمان شب' },
+        { name: 'ڕووناک', gender: 'F', era: 'vintage', meaning: 'روشن و شفاف' },
+        { name: 'ئه‌وین', gender: 'F', era: 'vintage', meaning: 'عشق و مهر' },
+        { name: 'سه‌مه‌ن', gender: 'F', era: 'vintage', meaning: 'گل یاسمن اصیل' },
+        { name: 'شه‌وبۆ', gender: 'F', era: 'vintage', meaning: 'گل شب‌بو' },
+        // Modern Kurdish Boy (30)
+        { name: 'ئاراس', gender: 'M', era: 'modern', meaning: 'رود خروشان و نام امروزی محبوب' },
+        { name: 'دیار', gender: 'M', era: 'modern', meaning: 'آشکار، یادگار و سرزمین' },
+        { name: 'هیرش', gender: 'M', era: 'modern', meaning: 'دلاور و پیشرو' },
+        { name: 'ڕۆژیار', gender: 'M', era: 'modern', meaning: 'یار خورشید و روز' },
+        { name: 'سامیار', gender: 'M', era: 'modern', meaning: 'همراه و حامی' },
+        { name: 'کانیار', gender: 'M', era: 'modern', meaning: 'یار چشمه و زلالی' },
+        { name: 'ئالان', gender: 'M', era: 'modern', meaning: 'پرچم‌دار و نجیب' },
+        { name: 'کاروان', gender: 'M', era: 'modern', meaning: 'همسفر و پیشگام' },
+        { name: 'زانیار', gender: 'M', era: 'modern', meaning: 'دانا و آگاه' },
+        { name: 'ڕامیار', gender: 'M', era: 'modern', meaning: 'اندیشمند و تدبیرگر' },
+        { name: 'ژیار', gender: 'M', era: 'modern', meaning: 'تمدن و زندگی بالنده' },
+        { name: 'ئاکۆ', gender: 'M', era: 'modern', meaning: 'قله کوه و بلندمرتبه' },
+        { name: 'ڕێبین', gender: 'M', era: 'modern', meaning: 'راه‌شناس و بصیر' },
+        { name: 'سۆران', gender: 'M', era: 'modern', meaning: 'نام تاریخی و محبوب کردی' },
+        { name: 'شوان', gender: 'M', era: 'modern', meaning: 'طبیعت‌دوست و نگهبان' },
+        { name: 'ئارمان', gender: 'M', era: 'modern', meaning: 'آرزوی بزرگ و هدف' },
+        { name: 'بارزان', gender: 'M', era: 'modern', meaning: 'سربلند و استوار' },
+        { name: 'ڕێباز', gender: 'M', era: 'modern', meaning: 'مسیر و آیین درست' },
+        { name: 'بڕوا', gender: 'M', era: 'modern', meaning: 'باور و اطمینان' },
+        { name: 'هه‌ڵۆ', gender: 'M', era: 'modern', meaning: 'عقاب بلندپرواز کوهستان' },
+        { name: 'ئاگری', gender: 'M', era: 'modern', meaning: 'پرشور و آتشین' },
+        { name: 'میران', gender: 'M', era: 'modern', meaning: 'امیرزاده و بخشنده' },
+        { name: 'کۆمار', gender: 'M', era: 'modern', meaning: 'همبستگی و شکوه' },
+        { name: 'هیوا', gender: 'M', era: 'modern', meaning: 'امید و فردای روشن' },
+        { name: 'پێشه‌وا', gender: 'M', era: 'modern', meaning: 'پیشرو و راهبر' },
+        { name: 'دانا', gender: 'M', era: 'modern', meaning: 'خردمند و فرزانه' },
+        { name: 'ڕاستی', gender: 'M', era: 'modern', meaning: 'راستی و درستی' },
+        { name: 'چیا', gender: 'M', era: 'modern', meaning: 'کوه استوار' },
+        { name: 'کاوه‌', gender: 'M', era: 'modern', meaning: 'نماد آزادگی و شجاعت' },
+        { name: 'هه‌ژار', gender: 'M', era: 'modern', meaning: 'یادگار استاد هژار، ادیب بزرگ کرد' },
+        // Heritage / Classic Kurdish Boy (22)
+        { name: 'شێرکۆ', gender: 'M', era: 'vintage', meaning: 'شیر کوهستان؛ یادگار شیرکو بی‌کس' },
+        { name: 'بێسارانی', gender: 'M', era: 'vintage', meaning: 'یادگار شاعر بزرگ هورامان' },
+        { name: 'مه‌وله‌وی', gender: 'M', era: 'vintage', meaning: 'یادگار مولوی کرد' },
+        { name: 'سه‌لاحه‌دین', gender: 'M', era: 'vintage', meaning: 'نام تاریخی نامدار' },
+        { name: 'که‌ریم', gender: 'M', era: 'vintage', meaning: 'بخشنده و کریم' },
+        { name: 'فه‌رهاد', gender: 'M', era: 'vintage', meaning: 'عاشق نامدار بیستون' },
+        { name: 'مه‌م', gender: 'M', era: 'vintage', meaning: 'قهرمان حماسه مم و زین' },
+        { name: 'به‌ختیار', gender: 'M', era: 'vintage', meaning: 'خوشبخت و نیک‌اقبال' },
+        { name: 'شه‌ماڵ', gender: 'M', era: 'vintage', meaning: 'باد خنک شمال در اورامان' },
+        { name: 'دڵشاد', gender: 'M', era: 'vintage', meaning: 'شاددل و خرم' },
+        { name: 'سه‌ردار', gender: 'M', era: 'vintage', meaning: 'پیشرو و فرمانده' },
+        { name: 'جه‌لال', gender: 'M', era: 'vintage', meaning: 'شکوه و بزرگی' },
+        { name: 'کامه‌ران', gender: 'M', era: 'vintage', meaning: 'کامروا و موفق' },
+        { name: 'ئومێد', gender: 'M', era: 'vintage', meaning: 'امید و روشنی' },
+        { name: 'خه‌بات', gender: 'M', era: 'vintage', meaning: 'تلاش و پایداری' },
+        { name: 'ڕزگار', gender: 'M', era: 'vintage', meaning: 'آزاده و رها' },
+        { name: 'سه‌رکه‌وت', gender: 'M', era: 'vintage', meaning: 'پیروز و موفق' },
+        { name: 'هاوڕێ', gender: 'M', era: 'vintage', meaning: 'همراه و دوست وفادار' },
+        { name: 'گۆران', gender: 'M', era: 'vintage', meaning: 'یادگار شاعر نوپرداز کرد' },
+        { name: 'پیره‌مێرد', gender: 'M', era: 'vintage', meaning: 'یادگار شاعر و ادیب بزرگ' },
+        { name: 'نالی', gender: 'M', era: 'vintage', meaning: 'یادگار شاعر کلاسیک کرد' },
+        { name: 'سالم', gender: 'M', era: 'vintage', meaning: 'پاک‌نهاد و تندرست' }
+      ];
+
       const NF_CREATIVE_BLENDS = [
         { name: 'کانی‌گل', gender: 'F', parts: ['کانی', 'گل'], meaning: 'چشمه گل؛ پیوند شاعرانه هورامی و فارسی' },
         { name: 'روژیا', gender: 'F', parts: ['روژ', 'یا'], meaning: 'روشنایی روز؛ هم‌ریتم با کردیا و کانیا' },
         { name: 'سمن‌ناز', gender: 'F', parts: ['سمن', 'ناز'], meaning: 'الهام‌گرفته از سمن‌گل و ملک‌ناز در شجره نجار' },
         { name: 'ژین‌آوا', gender: 'F', parts: ['ژین', 'آوا'], meaning: 'آوای زندگی؛ ترکیب امروزی و خوش‌آهنگ کردی' },
         { name: 'آسوناز', gender: 'F', parts: ['آسو', 'ناز'], meaning: 'افق دلنشین؛ ترکیب آسو با پسوند اصیل ناز' },
-        { name: 'گل‌روژ', gender: 'F', parts: ['گل', 'روژ'], meaning: 'گل آفتاب؛ پیوند دو واژه پرکاربرد نجاری' },
-        { name: 'دیارناز', gender: 'F', parts: ['دیار', 'ناز'], meaning: 'یادگار نازنین؛ الهام‌گرفته از دیار در بنه‌چه' },
+        { name: 'تریفه‌گل', gender: 'F', parts: ['تریفه', 'گل'], meaning: 'گل مهتاب؛ ترکیب لطیف هورامی' },
         { name: 'چنوریا', gender: 'F', parts: ['چنور', 'یا'], meaning: 'برگرفته از گل چنور کوهستان‌های اورامان' },
+        { name: 'هه‌نارناز', gender: 'F', parts: ['هه‌نار', 'ناز'], meaning: 'انار دلنشین؛ یادآور باغ‌های نجار و اورامان' },
         { name: 'کانیار', gender: 'M', parts: ['کانی', 'یار'], meaning: 'یار چشمه؛ هم‌ریتم با سامیار و دیار' },
         { name: 'شاهیار', gender: 'M', parts: ['شاه', 'یار'], meaning: 'هم‌ریشه با شاهمراد و سامیار در بنه‌چه' },
         { name: 'هیرمان', gender: 'M', parts: ['هیر', 'مان'], meaning: 'هم‌ریتم با هیرش و آرمان در نسل جوان نجار' },
-        { name: 'آوایار', gender: 'M', parts: ['آوا', 'یار'], meaning: 'همراه آوا و نغمه؛ مدرن و خوش‌آهنگ' },
+        { name: 'چیایار', gender: 'M', parts: ['چیا', 'یار'], meaning: 'یار کوهستان؛ ترکیب مدرن و استوار کردی' },
         { name: 'روژیار', gender: 'M', parts: ['روژ', 'یار'], meaning: 'یار خورشید؛ نام امروزی و ریشه‌دار کردی' },
+        { name: 'ژیارمان', gender: 'M', parts: ['ژیار', 'مان'], meaning: 'زندگی ماندگار؛ ترکیب مدرن کردی' },
         { name: 'آریامان', gender: 'M', parts: ['آریا', 'مان'], meaning: 'ماندگار و اصیل؛ هم‌وزن بردیا و آرمان' },
-        { name: 'شایار', gender: 'M', parts: ['شا', 'یار'], meaning: 'کوتاه، مدرن و هم‌نوا با شاهمرادی' },
-        { name: 'به‌هاران', gender: 'F', parts: ['بهار', 'ان'], meaning: 'الهام‌گرفته از بهار و بهاره در شجره نجار' }
+        { name: 'شایار', gender: 'M', parts: ['شا', 'یار'], meaning: 'کوتاه، مدرن و هم‌نوا با شاهمرادی' }
       ];
 
+      /* 24 Authentic Kurdish / Hawrami / Persian Roots */
       const NF_MIX_ROOTS = [
         { text: 'کانی', mean: 'چشمه زلال (کردی)', gender: 'both' },
         { text: 'روژ', mean: 'خورشید و روز (کردی)', gender: 'both' },
         { text: 'ژین', mean: 'زندگی (کردی)', gender: 'F' },
+        { text: 'تریفه', mean: 'مهتاب (هورامی)', gender: 'F' },
+        { text: 'هه‌نار', mean: 'انار اورامان (کردی)', gender: 'F' },
         { text: 'آسو', mean: 'افق روشن (کردی)', gender: 'both' },
         { text: 'چنور', mean: 'گل معطر اورامان', gender: 'F' },
+        { text: 'شیلان', mean: 'گل نسترن وحشی', gender: 'F' },
+        { text: 'هه‌تاو', mean: 'آفتاب (کردی)', gender: 'F' },
+        { text: 'به‌هار', mean: 'بهار و شکوفایی', gender: 'F' },
         { text: 'سمن', mean: 'گل یاسمن (اصیل نجار)', gender: 'F' },
         { text: 'گل', mean: 'گل و طراوت', gender: 'F' },
         { text: 'آوا', mean: 'نغمه و صدا', gender: 'both' },
         { text: 'دیار', mean: 'یادگار و سرزمین', gender: 'both' },
-        { text: 'شاه', mean: 'برتر و اصیل', gender: 'M' },
+        { text: 'چیا', mean: 'کوه استوار (کردی)', gender: 'M' },
+        { text: 'هیوا', mean: 'امید (کردی)', gender: 'both' },
+        { text: 'ژیار', mean: 'تمدن و زندگی (کردی)', gender: 'M' },
+        { text: 'زان', mean: 'دانش و آگاهی (کردی)', gender: 'M' },
+        { text: 'رام', mean: 'تدبیر و آرامش', gender: 'M' },
         { text: 'هیر', mean: 'برگرفته از هیرش', gender: 'M' },
+        { text: 'شاه', mean: 'برتر و اصیل', gender: 'M' },
         { text: 'آریا', mean: 'نجیب و آزاده', gender: 'M' },
         { text: 'سام', mean: 'هم‌ریشه سامیار', gender: 'M' },
-        { text: 'بهار', mean: 'فصل شکوفایی', gender: 'F' },
-        { text: 'تریفه', mean: 'مهتاب (هورامی)', gender: 'F' },
         { text: 'هورا', mean: 'برگرفته از اورامان', gender: 'both' }
       ];
 
+      /* 16 Melodic Kurdish & Persian Suffixes */
       const NF_MIX_SUFFIXES = [
         { text: 'یا', mean: 'پسوند لطیف امروزی', gender: 'F', zwnj: false },
         { text: 'ناز', mean: 'دلبند و گرامی', gender: 'F', zwnj: false },
         { text: 'گل', mean: 'شاداب و اصیل', gender: 'F', zwnj: true },
         { text: 'آوا', mean: 'آهنگ و نغمه', gender: 'F', zwnj: true },
         { text: 'ین', mean: 'پسوند ظرافت (مثل روژین)', gender: 'F', zwnj: false },
+        { text: 'اڵ', mean: 'پسوند کردی (مثل کەژاڵ)', gender: 'F', zwnj: false },
+        { text: 'بانو', mean: 'بانوی گرامی', gender: 'F', zwnj: true },
         { text: 'روژ', mean: 'روشنی و آفتاب', gender: 'both', zwnj: true },
         { text: 'یار', mean: 'همراه و یاور', gender: 'M', zwnj: false },
         { text: 'مان', mean: 'ماندگار و استوار', gender: 'M', zwnj: false },
-        { text: 'ان', mean: 'جمع و شکوه (مثل کیهان)', gender: 'both', zwnj: false },
+        { text: 'ان', mean: 'جمع و شکوه (مثل میران)', gender: 'both', zwnj: false },
         { text: 'راد', mean: 'جوانمرد و بخشنده', gender: 'M', zwnj: false },
+        { text: 'کو', mean: 'کوه و استواری (مثل شێرکۆ)', gender: 'M', zwnj: false },
+        { text: 'وار', mean: 'برازنده و سزاوار', gender: 'both', zwnj: false },
         { text: 'مهر', mean: 'محبت و خورشید', gender: 'both', zwnj: true },
         { text: 'شاد', mean: 'خرم و پرنشاط', gender: 'both', zwnj: false }
       ];
 
       const NF_SIBLING_SETS = [
-        { label: 'ست دخترانه امروزی (شجره نجار)', names: ['کردیا', 'کانیا', 'لانیا'], gender: 'F' },
-        { label: 'ست پسرانه مدرن (شجره نجار)', names: ['سامیار', 'بردیا', 'برسام'], gender: 'M' },
-        { label: 'ست دخترانه خوش‌آهنگ', names: ['شرمین', 'شیلان', 'شهین'], gender: 'F' },
+        { label: 'ست دخترانه امروزی کردی و نجاری', names: ['کردیا', 'کانیا', 'لانیا'], gender: 'F' },
+        { label: 'ست دخترانه شاعرانه اورامانی', names: ['تریفه', 'هه‌نار', 'چنور', 'شیلان'], gender: 'F' },
+        { label: 'ست پسرانه مدرن کردی', names: ['زانیار', 'ڕامیار', 'ڕۆژیار', 'کانیار'], gender: 'M' },
+        { label: 'ست پسرانه مدرن شجره نجار', names: ['سامیار', 'بردیا', 'برسام'], gender: 'M' },
         { label: 'ست پسرانه هم‌قافیه', names: ['پیمان', 'کیهان', 'سیوان'], gender: 'M' },
-        { label: 'ست کلاسیک نجاری', names: ['شهناز', 'مهناز', 'ملک‌ناز'], gender: 'F' },
-        { label: 'ست دوقلو / خواهر و برادر', names: ['آواز', 'آوات'], gender: 'F' },
-        { label: 'ست پسرانه اورامانی', names: ['دیار', 'هژار', 'هیرش', 'آسو'], gender: 'M' },
-        { label: 'ست دخترانه گل و نور', names: ['روشنا', 'روژین', 'چنور', 'هیدیکا'], gender: 'F' }
+        { label: 'ست دخترانه نور و زندگی', names: ['ژینا', 'روژین', 'هه‌تاو', 'هیدیکا'], gender: 'F' },
+        { label: 'ست پسرانه اورامانی', names: ['دیار', 'هژار', 'هیرش', 'ئاراس'], gender: 'M' },
+        { label: 'ست کلاسیک نجاری', names: ['شهناز', 'مهناز', 'ملک‌ناز'], gender: 'F' }
       ];
 
       const NF_SURNAME_WORDS = new Set(['شاهمرادی','معاذی','قادری','مرادی','محمدمرادی','احمدی','رستمی','سلیمانی','شریفی','فتاحی','ولدبیگی','کریم‌زاده','کریمی','رضایی','حسنی','ویسی','لطیفی','لطفی','سپهری','حسن‌پور','زیبایی','مولودی','امینی','کابلی','بزرگ','امید','محمدی','صادقی','اسماعیلی']);
@@ -6071,6 +6090,10 @@
         return parts[0];
       }
 
+      function nfNorm(s) {
+        return String(s || '').replace(/[\u200c\s]+/g, '').replace(/[ئأإآ]/g, 'ا').replace(/ڕ/g, 'ر').replace(/ڵ/g, 'ل').replace(/ۆ/g, 'و').replace(/ێ/g, 'ی').replace(/ە/g, 'ه').replace(/ک/g, 'ک').replace(/ك/g, 'ک').replace(/ي/g, 'ی');
+      }
+
       function nfToFa(n) {
         if (state.lang === 'en') return String(n);
         return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -6080,7 +6103,6 @@
         const r = root.text;
         const s = suffixObj.text;
         if (r === s) return r + 'ان';
-        // Avoid awkward double vowel/letter collisions
         if (r.endsWith('ی') && s.startsWith('ی')) return r + s.slice(1);
         if (r.endsWith('ا') && s.startsWith('ا')) return r + s.slice(1);
         if (r.endsWith('ا') && s === 'آوا') return r + 'وا';
@@ -6088,8 +6110,26 @@
         return suffixObj.zwnj ? (r + '\u200c' + s) : (r + s);
       }
 
+      function nfFuseTwoNames(nameA, nameB) {
+        const a = nameA.trim();
+        const b = nameB.trim();
+        if (a === b) return [a + '‌ناز', a + 'یار'];
+        const compound1 = a + '\u200c' + b;
+        const compound2 = b + '\u200c' + a;
+        const cleanA = a.replace(/\u200c/g, '');
+        const cleanB = b.replace(/\u200c/g, '');
+        const headLen = Math.max(2, Math.min(3, Math.ceil(cleanA.length / 2)));
+        const tailLen = Math.max(2, Math.min(3, Math.ceil(cleanB.length / 2)));
+        let head = cleanA.slice(0, headLen);
+        let tail = cleanB.slice(-tailLen);
+        if (head.endsWith(tail[0])) tail = tail.slice(1);
+        const portmanteau = head + tail;
+        return Array.from(new Set([portmanteau, compound1, compound2]));
+      }
+
       function nfRarityMeta(item) {
         if (item.isBlend) return { score: 100, label: 'کاملاً نو و ترکیبی', cls: 'modern' };
+        if (item.isKurdishBank && item.count === 0) return { score: 100, label: 'کردی اصیل · جدید در شجره', cls: 'kurdish' };
         const c = item.count || 1;
         if (c === 1) return { score: 99, label: 'تک‌دانه', cls: 'rare' };
         if (c === 2) return { score: 90, label: 'بسیار کمیاب', cls: 'rare' };
@@ -6129,7 +6169,8 @@
           if (!map.has(key)) {
             map.set(key, {
               name: fn, gender: gVal, members: [], tribes: new Set(), gens: new Set(),
-              aliveCount: 0, deceasedCount: 0, minGen: 99, maxGen: 0, isBlend: false
+              aliveCount: 0, deceasedCount: 0, minGen: 99, maxGen: 0,
+              isBlend: false, isKurdishBank: false, kuEra: null, meaning: ''
             });
           }
           const entry = map.get(key);
@@ -6150,12 +6191,34 @@
           return { ...e, count: e.members.length, isCompound, isVintage, isModern, isRare };
         });
 
+        // Merge curated 108 Kurdish DB (enrich existing Baneche names OR add as authentic Kurdish bank entries)
+        const normIndex = new Map();
+        list.forEach(item => normIndex.set(nfNorm(item.name) + '|' + item.gender, item));
+
+        NF_KURDISH_DB.forEach(k => {
+          const nk = nfNorm(k.name) + '|' + k.gender;
+          const existing = normIndex.get(nk);
+          if (existing) {
+            existing.isKurdishBank = true;
+            existing.kuEra = k.era;
+            existing.meaning = k.meaning;
+          } else {
+            list.push({
+              name: k.name, gender: k.gender, members: [], tribes: new Set(), gens: new Set(),
+              aliveCount: 0, deceasedCount: 0, minGen: 0, maxGen: 0, count: 0,
+              isCompound: k.name.includes('\u200c'), isVintage: k.era === 'vintage',
+              isModern: k.era === 'modern', isRare: false, isBlend: false,
+              isKurdishBank: true, kuEra: k.era, meaning: k.meaning
+            });
+          }
+        });
+
         NF_CREATIVE_BLENDS.forEach(b => {
           list.push({
             name: b.name, gender: b.gender, members: [], tribes: new Set(), gens: new Set(),
             aliveCount: 0, deceasedCount: 0, minGen: 0, maxGen: 0, count: 0,
             isCompound: true, isVintage: false, isModern: true, isRare: false,
-            isBlend: true, parts: b.parts, meaning: b.meaning
+            isBlend: true, isKurdishBank: false, kuEra: null, parts: b.parts, meaning: b.meaning
           });
         });
 
@@ -6175,8 +6238,10 @@
         const all = nfBuildCatalog().filter(i => nfState.gender === 'all' || i.gender === nfState.gender);
         const setTxt = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = nfToFa(n); };
         setTxt('nfCntAll', all.filter(i => !i.isBlend).length);
-        setTxt('nfCntModern', all.filter(i => i.isModern && !i.isBlend).length);
-        setTxt('nfCntVintage', all.filter(i => i.isVintage).length);
+        setTxt('nfCntKuModern', all.filter(i => i.isKurdishBank && i.kuEra === 'modern').length);
+        setTxt('nfCntKuVintage', all.filter(i => i.isKurdishBank && i.kuEra === 'vintage').length);
+        setTxt('nfCntModern', all.filter(i => i.count > 0 && i.isModern).length);
+        setTxt('nfCntVintage', all.filter(i => i.count > 0 && i.isVintage).length);
         setTxt('nfCntRare', all.filter(i => i.isRare && !i.isBlend).length);
         setTxt('nfCntBlend', all.filter(i => i.isBlend || i.isCompound).length);
       }
@@ -6185,8 +6250,10 @@
         const all = nfBuildCatalog();
         let filtered = all.filter(item => {
           if (nfState.gender !== 'all' && item.gender !== nfState.gender) return false;
-          if (nfState.mode === 'modern') return item.isModern && !item.isBlend;
-          if (nfState.mode === 'vintage') return item.isVintage;
+          if (nfState.mode === 'ku_modern') return item.isKurdishBank && item.kuEra === 'modern';
+          if (nfState.mode === 'ku_vintage') return item.isKurdishBank && item.kuEra === 'vintage';
+          if (nfState.mode === 'modern') return item.count > 0 && item.isModern;
+          if (nfState.mode === 'vintage') return item.count > 0 && item.isVintage;
           if (nfState.mode === 'rare') return item.isRare && !item.isBlend;
           if (nfState.mode === 'blend') return item.isBlend || item.isCompound;
           return !item.isBlend;
@@ -6209,9 +6276,9 @@
           const el = document.getElementById(id);
           if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
         };
-        set('nfEyebrow', `استودیوی نام‌گذاری بنه‌چه · مبتنی بر ${nfToFa(state.people.length)} عضو واقعی`, `ستۆدیۆی ناوسازی بنەچە · لەسەر بنەمای ${nfToFa(state.people.length)} ئەندام`, `Baneche Naming Studio · Grounded in ${state.people.length} Real Members`);
-        set('nfTitle', 'اسم‌ساز نوزادِ نجاری', 'ناوسازی منداڵی نەجاری', 'Najjar Heritage Name Studio');
-        set('nfSub', 'کشف نام‌های اصیل و تک‌دانه، ترکیب‌ساز کردی و فارسی، دوئل ۸تایی و کارت استوری آماده اشتراک‌گذاری', 'دۆزینەوەی ناوە ڕەسەن و دەگمەنەکان، تێکەڵکەری ناو، پێشبڕکێی ٨ ناو و کارتی ستۆری', 'Discover authentic & rare heritage names, blend Kurdish/Persian roots, run an 8-name duel, and export PNG story cards');
+        set('nfEyebrow', `استودیوی نام‌گذاری بنه‌چه · ${nfToFa(state.people.length)} عضو واقعی + ${nfToFa(NF_KURDISH_DB.length)} اسم کردی`, `ستۆدیۆی ناوسازی بنەچە · ${nfToFa(state.people.length)} ئەندام + ${nfToFa(NF_KURDISH_DB.length)} ناوی کوردی`, `Baneche Name Studio · ${state.people.length} Members + ${NF_KURDISH_DB.length} Kurdish Names`);
+        set('nfTitle', 'اسم‌ساز نوزادِ نجاری', 'ناوسازی منداڵی نەجاری', 'Najjar & Kurdish Name Studio');
+        set('nfSub', 'کشف اسم از شجره نجار و بانک اسم‌های اصیل و به‌روز کردی، ترکیب‌ساز دوحالته و دوئل ۸تایی اسم‌ها', 'دۆزینەوەی ناو لە بنەچە و بانکی ناوە کوردییەکان، تێکەڵکەری دوو شێواز و پێشبڕکێی ٨ ناو', 'Discover Baneche & Kurdish heritage/modern names, blend roots or fuse two names, and run an 8-name duel');
         set('nfGAll', 'همه', 'هەموو', 'All');
         set('nfGF', 'دخترانه', 'کچانە', 'Girl');
         set('nfGM', 'پسرانه', 'کوڕانە', 'Boy');
@@ -6221,7 +6288,7 @@
           if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
         };
         tabSet('nfTabDiscover', 'کشف اسم', 'دۆزینەوە', 'Discover');
-        tabSet('nfTabMixer', 'ترکیب‌ساز', 'تێکەڵکەر', 'Mixer Lab');
+        tabSet('nfTabMixer', 'ترکیب‌ساز', 'تێکەڵکەر', 'Combiner');
         tabSet('nfTabDuel', 'دوئل اسم‌ها', 'پێشبڕکێ', 'Name Duel');
         nfUpdateModeCounts();
       };
@@ -6233,7 +6300,7 @@
         document.getElementById('nfViewMixer')?.classList.toggle('hidden', studio !== 'mixer');
         document.getElementById('nfViewDuel')?.classList.toggle('hidden', studio !== 'duel');
         if (studio === 'mixer') nfPaintMixer();
-        if (studio === 'duel' && !nfState.duel.pair && !nfState.duel.winner) startNfDuel(false);
+        if (studio === 'duel' && !nfState.duel.pair && !nfState.duel.winner) startNfDuel('all');
       };
 
       window.setNfGender = function (g) {
@@ -6244,9 +6311,12 @@
         if (nfState.studio === 'mixer') {
           nfState.rootIdx = 0;
           nfState.suffixIdx = 0;
+          nfState.pairAIdx = 0;
+          nfState.pairBIdx = 3;
+          nfState.pairVarIdx = 0;
           nfPaintMixer();
         }
-        if (nfState.studio === 'duel') startNfDuel(false);
+        if (nfState.studio === 'duel') startNfDuel('all');
       };
 
       window.setNfMode = function (m) {
@@ -6273,7 +6343,7 @@
       window.pickNfCustomName = function (nameStr) {
         const cleanFirst = nfExtractFirst(nameStr);
         const all = nfBuildCatalog();
-        const found = all.find(x => x.name === nameStr || x.name === cleanFirst);
+        const found = all.find(x => x.name === nameStr || x.name === cleanFirst || nfNorm(x.name) === nfNorm(cleanFirst));
         if (found) {
           setNfStudio('discover');
           nfState.current = found;
@@ -6371,12 +6441,15 @@
 
         badgeEl.className = 'nf-badge';
         if (item.isBlend) { badgeEl.classList.add('blend'); badgeEl.textContent = 'ترکیب خلاقانه نجاری'; }
-        else if (item.isVintage) { badgeEl.classList.add('vintage'); badgeEl.textContent = 'قدیمی و اصیل'; }
+        else if (item.isKurdishBank && item.count === 0) {
+          badgeEl.classList.add('kurdish');
+          badgeEl.textContent = item.kuEra === 'modern' ? 'بانک کردی · امروزی و به‌روز' : 'بانک کردی · اصیل و کهن';
+        }
+        else if (item.isVintage) { badgeEl.classList.add('vintage'); badgeEl.textContent = 'قدیمی و اصیل در شجره'; }
         else if (item.isRare) { badgeEl.classList.add('rare'); badgeEl.textContent = 'تک‌دانه در بنه‌چه'; }
-        else if (item.isModern) { badgeEl.classList.add('modern'); badgeEl.textContent = 'جدید و امروزی'; }
+        else if (item.isModern) { badgeEl.classList.add('modern'); badgeEl.textContent = 'جدید و امروزی در شجره'; }
         else { badgeEl.textContent = 'ماندگار در نسل‌ها'; }
 
-        // Rarity & Generation Meters
         const rMeta = nfRarityMeta(item);
         const rVal = document.getElementById('nfRarityVal');
         const rBar = document.getElementById('nfRarityBar');
@@ -6387,7 +6460,11 @@
           rBar.className = 'nf-bar-fill ' + rMeta.cls;
           rBar.style.width = `${rMeta.score}%`;
         }
-        if (rSub) rSub.textContent = item.isBlend ? 'ساخته‌شده از ریشه‌های شجره' : `${nfToFa(item.count)} نفر از ${nfToFa(state.people.length)} عضو`;
+        if (rSub) {
+          rSub.textContent = item.isBlend
+            ? 'ساخته‌شده از ریشه‌های شجره'
+            : (item.count === 0 ? `هنوز در ${nfToFa(state.people.length)} عضو ثبت نشده` : `${nfToFa(item.count)} نفر از ${nfToFa(state.people.length)} عضو`);
+        }
         if (rTag) rTag.textContent = rMeta.label;
 
         const genDots = document.getElementById('nfGenDots');
@@ -6398,9 +6475,9 @@
             `<span class="nf-gen-dot${item.gens && item.gens.has(g) ? ' on' : ''}">${nfToFa(g)}</span>`
           ).join('');
         }
-        if (item.isBlend) {
+        if (item.isBlend || item.count === 0) {
           if (genVal) genVal.textContent = 'نسل نو';
-          if (genSub) genSub.textContent = 'پیشنهاد ترکیبی جدید برای نسل آینده';
+          if (genSub) genSub.textContent = item.isKurdishBank ? 'پیشنهاد اصیل کردی برای نسل آینده بنه‌چه' : 'پیشنهاد ترکیبی جدید برای نسل آینده';
         } else {
           if (genVal) genVal.textContent = item.minGen === item.maxGen ? `نسل ${nfToFa(item.minGen)}` : `نسل ${nfToFa(item.minGen)} تا ${nfToFa(item.maxGen)}`;
           if (genSub) genSub.textContent = item.aliveCount > 0 && item.deceasedCount > 0
@@ -6411,10 +6488,14 @@
         if (item.isBlend) {
           storyEl.textContent = `${item.parts.join(' + ')} ← ${item.name} · ${item.meaning}`;
           chipsEl.innerHTML = `<span class="nf-meta-chip">${item.gender === 'F' ? 'دخترانه' : 'پسرانه'}</span><span class="nf-meta-chip">ترکیب اختصاصی بنه‌چه</span>`;
+        } else if (item.count === 0 && item.isKurdishBank) {
+          storyEl.textContent = `معنی: ${item.meaning}. این نام اصیل کردی هنوز در شجره بنه‌چه تکرار نشده و برای نوزاد جدید کاملاً منحصربه‌فرد است.`;
+          chipsEl.innerHTML = `<span class="nf-meta-chip">${item.kuEra === 'modern' ? 'کردی امروزی' : 'کردی اصیل و کهن'}</span><span class="nf-meta-chip">بی‌سابقه در ۹۵۰ عضو بنه‌چه</span>`;
         } else {
           const tribeNames = Array.from(item.tribes).map(k => (t.tribes && t.tribes[k]) || k).slice(0, 3).join('، ');
           const genText = item.minGen < 99 ? `قدیمی‌ترین ثبت آن در نسل ${nfToFa(item.minGen)} است` : '';
-          storyEl.textContent = `تا امروز ${nfToFa(item.count)} نفر در بنه‌چه این نام را داشته‌اند${tribeNames ? ' (در طوایف ' + tribeNames + ')' : ''}${genText ? '؛ ' + genText : ''}.`;
+          const meanPrefix = item.meaning ? `معنی کردی: ${item.meaning} · ` : '';
+          storyEl.textContent = `${meanPrefix}تا امروز ${nfToFa(item.count)} نفر در بنه‌چه این نام را داشته‌اند${tribeNames ? ' (در طوایف ' + tribeNames + ')' : ''}${genText ? '؛ ' + genText : ''}.`;
           chipsEl.innerHTML = item.members.slice(0, 4).map(m =>
             `<button class="nf-meta-chip" onclick="switchTab('shamsa');setFocus('${m.id}');">${m.name}</button>`
           ).join('');
@@ -6429,51 +6510,109 @@
         nfPaintFavs();
       }
 
-      /* ==================== STUDIO 2: MIXER LAB LOGIC ==================== */
+      /* ==================== STUDIO 2: 2-MODE COMBINER LAB ==================== */
+      window.setNfMixMode = function (mode) {
+        nfState.mixMode = mode;
+        document.querySelectorAll('[data-nf-mixmode]').forEach(b => b.classList.toggle('active', b.dataset.nfMixmode === mode));
+        nfPaintMixer();
+      };
+
       function nfFilteredRoots() {
         return NF_MIX_ROOTS.filter(r => nfState.gender === 'all' || r.gender === 'both' || r.gender === nfState.gender);
       }
       function nfFilteredSuffixes() {
         return NF_MIX_SUFFIXES.filter(s => nfState.gender === 'all' || s.gender === 'both' || s.gender === nfState.gender);
       }
+      function nfFilteredKurdishList() {
+        return NF_KURDISH_DB.filter(k => nfState.gender === 'all' || k.gender === nfState.gender);
+      }
 
       function nfGetCurrentMix() {
+        const catalog = nfBuildCatalog();
+        if (nfState.mixMode === 'pair') {
+          const list = nfFilteredKurdishList();
+          const a = list[((nfState.pairAIdx % list.length) + list.length) % list.length];
+          const b = list[((nfState.pairBIdx % list.length) + list.length) % list.length];
+          const variants = nfFuseTwoNames(a.name, b.name);
+          const vIdx = ((nfState.pairVarIdx % variants.length) + variants.length) % variants.length;
+          const combined = variants[vIdx];
+          const exact = catalog.find(x => x.count > 0 && nfNorm(x.name) === nfNorm(combined));
+          return {
+            mode: 'pair', left: a, right: b, name: combined, variants, vIdx, exact,
+            formulaText: `ترکیب دو اسم کردی «${a.name}» (${a.meaning}) + «${b.name}» (${b.meaning})`
+          };
+        }
         const roots = nfFilteredRoots();
         const sufs = nfFilteredSuffixes();
         const r = roots[((nfState.rootIdx % roots.length) + roots.length) % roots.length];
         const s = sufs[((nfState.suffixIdx % sufs.length) + sufs.length) % sufs.length];
         const combined = nfJoinParts(r, s);
-        const catalog = nfBuildCatalog();
-        const exact = catalog.find(x => !x.isBlend && x.name === combined);
-        return { root: r, suffix: s, name: combined, exact };
+        const exact = catalog.find(x => x.count > 0 && nfNorm(x.name) === nfNorm(combined));
+        return {
+          mode: 'root', left: r, right: s, name: combined, variants: [], vIdx: 0, exact,
+          formulaText: `ترکیب «${r.text}» (${r.mean}) + «${s.text}» (${s.mean})`
+        };
       }
 
       function nfPaintMixer() {
-        const roots = nfFilteredRoots();
-        const sufs = nfFilteredSuffixes();
-        const rIdx = ((nfState.rootIdx % roots.length) + roots.length) % roots.length;
-        const sIdx = ((nfState.suffixIdx % sufs.length) + sufs.length) % sufs.length;
-        nfState.rootIdx = rIdx;
-        nfState.suffixIdx = sIdx;
         const mix = nfGetCurrentMix();
-
         const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        setEl('nfRootVal', mix.root.text);
-        setEl('nfRootMean', mix.root.mean);
-        setEl('nfSuffixVal', 'ـ' + mix.suffix.text);
-        setEl('nfSuffixMean', mix.suffix.mean);
-
         const rChips = document.getElementById('nfRootChips');
-        if (rChips) {
-          rChips.innerHTML = roots.map((rt, i) =>
-            `<button class="nf-mini-chip${i === rIdx ? ' active' : ''}" onclick="pickNfRoot(${i})">${rt.text}</button>`
-          ).join('');
-        }
         const sChips = document.getElementById('nfSuffixChips');
-        if (sChips) {
-          sChips.innerHTML = sufs.map((sf, i) =>
-            `<button class="nf-mini-chip${i === sIdx ? ' active' : ''}" onclick="pickNfSuffix(${i})">ـ${sf.text}</button>`
-          ).join('');
+        const varWrap = document.getElementById('nfMixVariants');
+
+        if (mix.mode === 'pair') {
+          const list = nfFilteredKurdishList();
+          const aIdx = ((nfState.pairAIdx % list.length) + list.length) % list.length;
+          const bIdx = ((nfState.pairBIdx % list.length) + list.length) % list.length;
+          nfState.pairAIdx = aIdx;
+          nfState.pairBIdx = bIdx;
+          setEl('nfRootLabel', 'اسم کردی اول (بانک ۱۰۸ اسم)');
+          setEl('nfSuffixLabel', 'اسم کردی دوم (بانک ۱۰۸ اسم)');
+          setEl('nfRootVal', mix.left.name);
+          setEl('nfRootMean', mix.left.meaning);
+          setEl('nfSuffixVal', mix.right.name);
+          setEl('nfSuffixMean', mix.right.meaning);
+          if (rChips) {
+            rChips.innerHTML = list.map((it, i) =>
+              `<button class="nf-mini-chip${i === aIdx ? ' active' : ''}" onclick="pickNfRoot(${i})">${it.name}</button>`
+            ).join('');
+          }
+          if (sChips) {
+            sChips.innerHTML = list.map((it, i) =>
+              `<button class="nf-mini-chip${i === bIdx ? ' active' : ''}" onclick="pickNfSuffix(${i})">${it.name}</button>`
+            ).join('');
+          }
+          if (varWrap) {
+            varWrap.classList.remove('hidden');
+            varWrap.innerHTML = mix.variants.map((v, i) =>
+              `<button class="nf-var-chip${i === mix.vIdx ? ' active' : ''}" onclick="pickNfMixVariant(${i})">${v}</button>`
+            ).join('');
+          }
+        } else {
+          const roots = nfFilteredRoots();
+          const sufs = nfFilteredSuffixes();
+          const rIdx = ((nfState.rootIdx % roots.length) + roots.length) % roots.length;
+          const sIdx = ((nfState.suffixIdx % sufs.length) + sufs.length) % sufs.length;
+          nfState.rootIdx = rIdx;
+          nfState.suffixIdx = sIdx;
+          setEl('nfRootLabel', 'بخش اول · ریشه اصیل کردی');
+          setEl('nfSuffixLabel', 'بخش دوم · پسوند خوش‌آهنگ');
+          setEl('nfRootVal', mix.left.text);
+          setEl('nfRootMean', mix.left.mean);
+          setEl('nfSuffixVal', 'ـ' + mix.right.text);
+          setEl('nfSuffixMean', mix.right.mean);
+          if (rChips) {
+            rChips.innerHTML = roots.map((rt, i) =>
+              `<button class="nf-mini-chip${i === rIdx ? ' active' : ''}" onclick="pickNfRoot(${i})">${rt.text}</button>`
+            ).join('');
+          }
+          if (sChips) {
+            sChips.innerHTML = sufs.map((sf, i) =>
+              `<button class="nf-mini-chip${i === sIdx ? ' active' : ''}" onclick="pickNfSuffix(${i})">ـ${sf.text}</button>`
+            ).join('');
+          }
+          if (varWrap) varWrap.classList.add('hidden');
         }
 
         const resName = document.getElementById('nfMixResultName');
@@ -6484,7 +6623,7 @@
           resName.textContent = mix.name;
         }
         setEl('nfMixResultFull', nfState.surname ? `${mix.name} ${nfState.surname}` : '');
-        setEl('nfMixResultMeaning', `ترکیب «${mix.root.text}» (${mix.root.mean}) + «${mix.suffix.text}» (${mix.suffix.mean})`);
+        setEl('nfMixResultMeaning', mix.formulaText);
 
         const statusEl = document.getElementById('nfMixStatus');
         if (statusEl) {
@@ -6508,15 +6647,43 @@
         }
       }
 
-      window.stepNfRoot = function (delta) { nfState.rootIdx += delta; nfPaintMixer(); };
-      window.stepNfSuffix = function (delta) { nfState.suffixIdx += delta; nfPaintMixer(); };
-      window.pickNfRoot = function (i) { nfState.rootIdx = i; nfPaintMixer(); };
-      window.pickNfSuffix = function (i) { nfState.suffixIdx = i; nfPaintMixer(); };
+      window.stepNfRoot = function (delta) {
+        if (nfState.mixMode === 'pair') { nfState.pairAIdx += delta; nfState.pairVarIdx = 0; }
+        else nfState.rootIdx += delta;
+        nfPaintMixer();
+      };
+      window.stepNfSuffix = function (delta) {
+        if (nfState.mixMode === 'pair') { nfState.pairBIdx += delta; nfState.pairVarIdx = 0; }
+        else nfState.suffixIdx += delta;
+        nfPaintMixer();
+      };
+      window.pickNfRoot = function (i) {
+        if (nfState.mixMode === 'pair') { nfState.pairAIdx = i; nfState.pairVarIdx = 0; }
+        else nfState.rootIdx = i;
+        nfPaintMixer();
+      };
+      window.pickNfSuffix = function (i) {
+        if (nfState.mixMode === 'pair') { nfState.pairBIdx = i; nfState.pairVarIdx = 0; }
+        else nfState.suffixIdx = i;
+        nfPaintMixer();
+      };
+      window.pickNfMixVariant = function (i) {
+        nfState.pairVarIdx = i;
+        nfPaintMixer();
+      };
       window.randomizeNfMix = function () {
-        const roots = nfFilteredRoots();
-        const sufs = nfFilteredSuffixes();
-        nfState.rootIdx = Math.floor(Math.random() * roots.length);
-        nfState.suffixIdx = Math.floor(Math.random() * sufs.length);
+        if (nfState.mixMode === 'pair') {
+          const list = nfFilteredKurdishList();
+          nfState.pairAIdx = Math.floor(Math.random() * list.length);
+          nfState.pairBIdx = Math.floor(Math.random() * list.length);
+          if (nfState.pairBIdx === nfState.pairAIdx) nfState.pairBIdx = (nfState.pairAIdx + 1) % list.length;
+          nfState.pairVarIdx = 0;
+        } else {
+          const roots = nfFilteredRoots();
+          const sufs = nfFilteredSuffixes();
+          nfState.rootIdx = Math.floor(Math.random() * roots.length);
+          nfState.suffixIdx = Math.floor(Math.random() * sufs.length);
+        }
         nfPaintMixer();
       };
       window.toggleNfMixLike = function () {
@@ -6534,20 +6701,25 @@
       };
 
       /* ==================== STUDIO 3: 8-NAME DUEL LOGIC ==================== */
-      window.startNfDuel = function (fromFavs) {
-        if (fromFavs) setNfStudio('duel');
+      window.startNfDuel = function (sourceMode) {
+        if (sourceMode === 'favs') setNfStudio('duel');
         const all = nfBuildCatalog();
         let contenders = [];
-        if (fromFavs) {
+        if (sourceMode === 'favs') {
           const favs = nfLoadFavs();
           favs.slice(0, 8).forEach(f => {
             const first = nfExtractFirst(f);
-            const match = all.find(x => x.name === first);
-            contenders.push(match || { name: first, gender: nfState.gender === 'F' ? 'F' : 'M', count: 0, isBlend: true, parts: [first], meaning: 'از برگزیده‌های شما', tribes: new Set(), gens: new Set(), minGen: 0, maxGen: 0 });
+            const match = all.find(x => x.name === first || nfNorm(x.name) === nfNorm(first));
+            contenders.push(match || { name: first, gender: nfState.gender === 'F' ? 'F' : 'M', count: 0, isBlend: true, isKurdishBank: false, parts: [first], meaning: 'از برگزیده‌های شما', tribes: new Set(), gens: new Set(), minGen: 0, maxGen: 0 });
           });
         }
         if (contenders.length < 4) {
-          let base = all.filter(x => !x.isBlend && (nfState.gender === 'all' || x.gender === nfState.gender));
+          let base = all.filter(x => {
+            if (x.isBlend) return false;
+            if (nfState.gender !== 'all' && x.gender !== nfState.gender) return false;
+            if (sourceMode === 'kurdish') return x.isKurdishBank;
+            return true;
+          });
           if (base.length < 8) base = all.filter(x => !x.isBlend);
           for (let i = base.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -6555,7 +6727,6 @@
           }
           contenders = base.slice(0, 8);
         } else {
-          // Trim to power of 2 (4 or 8)
           const size = contenders.length >= 8 ? 8 : 4;
           contenders = contenders.slice(0, size);
         }
@@ -6611,7 +6782,8 @@
           document.getElementById('nfDuelWinName').textContent = d.winner.name;
           document.getElementById('nfDuelWinFull').textContent = nfState.surname ? `${d.winner.name} ${nfState.surname}` : '';
           const rMeta = nfRarityMeta(d.winner);
-          document.getElementById('nfDuelWinStory').textContent = `برنده فینال در برابر «${d.runnerUp ? d.runnerUp.name : ''}» · شاخص کمیابی ${nfToFa(rMeta.score)}٪ (${rMeta.label})`;
+          const meanTxt = d.winner.meaning ? ` · ${d.winner.meaning}` : '';
+          document.getElementById('nfDuelWinStory').textContent = `برنده فینال در برابر «${d.runnerUp ? d.runnerUp.name : ''}»${meanTxt} · شاخص کمیابی ${nfToFa(rMeta.score)}٪`;
           return;
         }
 
@@ -6625,7 +6797,9 @@
         const renderFighter = (item, idx) => {
           const rMeta = nfRarityMeta(item);
           const full = nfState.surname ? `${item.name} ${nfState.surname}` : (item.gender === 'F' ? 'دخترانه' : 'پسرانه');
-          const sub = item.isBlend ? 'ترکیب خلاقانه' : `${nfToFa(item.count)} نفر در بنه‌چه · ${rMeta.label}`;
+          const sub = item.meaning
+            ? item.meaning
+            : (item.count > 0 ? `${nfToFa(item.count)} نفر در بنه‌چه · ${rMeta.label}` : rMeta.label);
           return `<button class="nf-duel-fighter" onclick="pickNfDuelWinner(${idx})">
             <span class="nf-badge ${rMeta.cls}" style="font-size:11px;">کمیابی ${nfToFa(rMeta.score)}٪</span>
             <div class="nf-duel-fname">${item.name}</div>
@@ -6643,217 +6817,6 @@
         nfToggleFavLabel(label);
         const sp = document.querySelector('#nfDuelWinLikeBtn span');
         if (sp) sp.textContent = 'ذخیره شد در برگزیده‌ها';
-      };
-
-      /* ==================== STORY CARD PNG GENERATOR (1080×1080) ==================== */
-      const NF_CARD_THEMES = {
-        paper: {
-          bg: '#F8F7F4', frame: '#CEC7BC', accent: '#7A1C28', secondary: '#8C6843',
-          ink: '#2B2D2F', muted: '#5C554E', pillBg: '#FDF2F4', pillBorder: '#F2C9D0'
-        },
-        night: {
-          bg: '#231B1E', frame: '#4D3C41', accent: '#E4C2A1', secondary: '#C9A47F',
-          ink: '#F8F5F0', muted: '#C8BFC2', pillBg: '#33272B', pillBorder: '#5C474E'
-        },
-        emerald: {
-          bg: '#142A23', frame: '#2E5246', accent: '#D4B483', secondary: '#A9C7BA',
-          ink: '#F6F2EA', muted: '#B8CEC5', pillBg: '#1D3B31', pillBorder: '#396354'
-        }
-      };
-
-      window.openNfStoryCard = function (source) {
-        let payload = null;
-        if (source === 'mixer') {
-          const mix = nfGetCurrentMix();
-          payload = {
-            name: mix.name,
-            surname: nfState.surname,
-            eyebrow: 'بنه‌چه · آزمایشگاه ترکیب‌ساز نجاری',
-            pill: mix.exact ? `ثبت‌شده در بنه‌چه · ${nfToFa(mix.exact.count)} نفر` : 'نام ترکیبی ۱۰۰٪ جدید',
-            subtitle: `${mix.root.text} (${mix.root.mean}) + ${mix.suffix.text} (${mix.suffix.mean})`
-          };
-        } else if (source === 'duel' && nfState.duel.winner) {
-          const w = nfState.duel.winner;
-          const rMeta = nfRarityMeta(w);
-          payload = {
-            name: w.name,
-            surname: nfState.surname,
-            eyebrow: 'بنه‌چه · قهرمان دوئل اسم‌ساز نجاری',
-            pill: `شاخص کمیابی ${nfToFa(rMeta.score)}٪ · ${rMeta.label}`,
-            subtitle: w.isBlend ? w.meaning : `${nfToFa(w.count)} نفر در شجره نجار · برگزیده تورنمنت خانوادگی`
-          };
-        } else if (nfState.current) {
-          const item = nfState.current;
-          const rMeta = nfRarityMeta(item);
-          payload = {
-            name: item.name,
-            surname: nfState.surname,
-            eyebrow: 'بنه‌چه · اسم‌ساز نوزادِ نجاری',
-            pill: item.isBlend ? 'ترکیب خلاقانه بنه‌چه' : `شاخص کمیابی ${nfToFa(rMeta.score)}٪ · ${rMeta.label}`,
-            subtitle: item.isBlend
-              ? item.meaning
-              : `تا امروز ${nfToFa(item.count)} نفر در شجره بنه‌چه · از نسل ${nfToFa(item.minGen)}`
-          };
-        }
-        if (!payload) return;
-        nfState.cardPayload = payload;
-        document.getElementById('nfCardModal')?.classList.remove('hidden');
-        nfDrawStoryCanvas();
-      };
-
-      window.closeNfStoryCard = function () {
-        document.getElementById('nfCardModal')?.classList.add('hidden');
-      };
-
-      window.setNfCardTheme = function (theme) {
-        nfState.cardTheme = theme;
-        document.querySelectorAll('[data-nf-theme]').forEach(b => b.classList.toggle('active', b.dataset.nfTheme === theme));
-        nfDrawStoryCanvas();
-      };
-
-      function nfDrawRoundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      async function nfDrawStoryCanvas() {
-        const canvas = document.getElementById('nfStoryCanvas');
-        const p = nfState.cardPayload;
-        if (!canvas || !p) return;
-        if (document.fonts && document.fonts.ready) {
-          try { await document.fonts.ready; } catch (e) {}
-        }
-        const ctx = canvas.getContext('2d');
-        const W = 1080, H = 1080;
-        const th = NF_CARD_THEMES[nfState.cardTheme] || NF_CARD_THEMES.paper;
-        const fontFamily = "'Vazirmatn', 'Tahoma', sans-serif";
-
-        // 1. Clean flat editorial canvas
-        ctx.fillStyle = th.bg;
-        ctx.fillRect(0, 0, W, H);
-
-        // 2. Refined double architectural frame
-        ctx.strokeStyle = th.frame;
-        ctx.lineWidth = 2;
-        nfDrawRoundRect(ctx, 52, 52, W - 104, H - 104, 34);
-        ctx.stroke();
-
-        ctx.strokeStyle = th.accent;
-        ctx.globalAlpha = 0.25;
-        ctx.lineWidth = 1.5;
-        nfDrawRoundRect(ctx, 70, 70, W - 140, H - 140, 24);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-
-        // 3. Subtle geometric corner diamond accents (minimalist Hawrami motif)
-        ctx.fillStyle = th.accent;
-        [[540, 52], [540, H - 52]].forEach(([cx, cy]) => {
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - 8);
-          ctx.lineTo(cx + 8, cy);
-          ctx.lineTo(cx, cy + 8);
-          ctx.lineTo(cx - 8, cy);
-          ctx.closePath();
-          ctx.fill();
-        });
-
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        // 4. Top Eyebrow
-        ctx.fillStyle = th.secondary;
-        ctx.font = `700 28px ${fontFamily}`;
-        ctx.fillText(p.eyebrow, W / 2, 162);
-
-        // Hairline divider under eyebrow
-        ctx.strokeStyle = th.frame;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 110, 206);
-        ctx.lineTo(W / 2 + 110, 206);
-        ctx.stroke();
-
-        // 5. Hero Name
-        ctx.fillStyle = th.ink;
-        const heroSize = p.name.length > 8 ? 112 : 144;
-        ctx.font = `800 ${heroSize}px ${fontFamily}`;
-        ctx.fillText(p.name, W / 2, 430);
-
-        // 6. Full Name with Surname
-        if (p.surname) {
-          ctx.fillStyle = th.accent;
-          ctx.font = `700 48px ${fontFamily}`;
-          ctx.fillText(`${p.name} ${p.surname}`, W / 2, 560);
-        }
-
-        // 7. Rarity / Origin Pill
-        ctx.font = `700 29px ${fontFamily}`;
-        const pillW = Math.min(760, Math.max(380, ctx.measureText(p.pill).width + 96));
-        const pillX = (W - pillW) / 2;
-        const pillY = 640;
-        nfDrawRoundRect(ctx, pillX, pillY, pillW, 68, 34);
-        ctx.fillStyle = th.pillBg;
-        ctx.fill();
-        ctx.strokeStyle = th.pillBorder;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = th.accent;
-        ctx.fillText(p.pill, W / 2, pillY + 35);
-
-        // 8. Heritage / Meaning Subtitle
-        ctx.fillStyle = th.muted;
-        ctx.font = `500 31px ${fontFamily}`;
-        const subText = p.subtitle.length > 64 ? p.subtitle.slice(0, 62) + '…' : p.subtitle;
-        ctx.fillText(subText, W / 2, 775);
-
-        // 9. Footer Prompt for Family Group Voting
-        ctx.strokeStyle = th.frame;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(180, 882);
-        ctx.lineTo(W - 180, 882);
-        ctx.stroke();
-
-        ctx.fillStyle = th.ink;
-        ctx.font = `700 27px ${fontFamily}`;
-        ctx.fillText('نظر فامیل چیه؟  ·  شجره‌نامه دیجیتال بنه‌چه', W / 2, 940);
-      }
-
-      window.downloadNfStoryCard = function () {
-        const canvas = document.getElementById('nfStoryCanvas');
-        const p = nfState.cardPayload;
-        if (!canvas || !p) return;
-        const a = document.createElement('a');
-        a.download = `baneche-name-${p.name.replace(/\s+/g, '-')}.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-      };
-
-      window.shareNfStoryCard = async function () {
-        const canvas = document.getElementById('nfStoryCanvas');
-        const p = nfState.cardPayload;
-        if (!canvas || !p) return;
-        const title = p.surname ? `${p.name} ${p.surname}` : p.name;
-        if (navigator.share && canvas.toBlob) {
-          canvas.toBlob(async blob => {
-            try {
-              const file = new File([blob], `baneche-${p.name}.png`, { type: 'image/png' });
-              if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                await navigator.share({ title: `بنه‌چه: ${title}`, text: `نظر فامیل درباره اسم «${title}» چیه؟`, files: [file] });
-                return;
-              }
-            } catch (e) {}
-            downloadNfStoryCard();
-          }, 'image/png');
-        } else {
-          downloadNfStoryCard();
-        }
       };
 
       window.renderNamesTab = function () {
