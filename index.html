@@ -33,7 +33,7 @@
   <meta name="apple-mobile-web-app-title" content="بنه‌چه" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#F8F7F4" />
+  <meta name="theme-color" content="#F6F2EB" />
   <link id="banecheFavicon" rel="icon" type="image/png" href="icon-192.png" />
   <style>
     /* ==========================================================================
@@ -2021,7 +2021,7 @@
     .p-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
-      border-right: 4px solid var(--teal);
+      border-inline-start: 4px solid var(--teal);
       padding: 13px 15px;
       box-shadow: 0 2px 6px rgba(28, 22, 16, 0.04);
     }
@@ -2870,6 +2870,14 @@
       max-width: 100%;
       box-sizing: border-box;
     }
+    .tree-stage .tree-pair.is-multi-spouse {
+      display: flex !important;
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      width: 100%;
+      gap: 4px !important;
+      padding: 12px !important;
+    }
     .tree-stage .tree-pair .tree-card {
       flex: 0 1 160px !important;
       min-width: 116px !important;
@@ -3053,7 +3061,7 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px;">
           <span id="repsLabel" style="font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;">نماینده نمونه هر طایفه</span>
-          <span id="repsHint" style="font-size:12.5px;color:var(--muted);">این ۸ نفر فقط نمونه هر طایفه هستند؛ برای دیدن شمسه هر عضو دیگر دکمه «تغییر شخص» را بزنید.</span>
+          <span id="repsHint" style="font-size:12.5px;color:var(--muted);">این ۱۰ نفر فقط نمونه هر طایفه هستند؛ برای دیدن شمسه هر عضو دیگر دکمه «تغییر شخص» را بزنید.</span>
         </div>
         <div id="repsRow" class="reps-scroll" aria-label="نمایندگان نمونه ده طایفه"></div>
       </div>
@@ -3363,7 +3371,7 @@
           <button type="button" id="btnAdminToggle" class="btn btn-sm" style="font-size:12px;color:var(--muted);border-color:var(--border);" onclick="toggleAdminMode()">ورود مدیر</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;">
-          <button class="btn btn-primary" onclick="exportLogoJPG()" id="btnExpLogo">دانلود لوگوی بنه‌چه (JPG)</button>
+          <button class="btn btn-primary" onclick="exportLogoJPG()" id="btnExpLogo">دانلود لوگوی بنه‌چه (PNG)</button>
           <button class="btn btn-dark hidden admin-only-el" onclick="exportJSON()" id="btnExpJson">خروجی پشتیبان (JSON)</button>
           <button class="btn hidden admin-only-el" onclick="exportGEDCOM()" id="btnExpGed">خروجی GEDCOM 5.5.1</button>
           <label class="btn hidden admin-only-el" style="cursor:pointer;">
@@ -3608,11 +3616,11 @@
           shamsaSub: (c, tr) => `نیاکان ثبت‌شده: ${c} نفر · طایفه ${tr}`,
           changePerson: '🔍 تغییر شخص (جستجو در همه اعضا)',
           repsLabel: 'نماینده نمونه هر طایفه',
-          repsHint: 'این ۸ نفر فقط نمونه هر طایفه هستند؛ برای دیدن شمسه هر عضو دیگر دکمه «تغییر شخص» را بزنید.',
+          repsHint: 'این ۱۰ نفر فقط نمونه هر طایفه هستند؛ برای دیدن شمسه هر عضو دیگر دکمه «تغییر شخص» را بزنید.',
           saveShamseh: 'دانلود عکس شمسه (JPG)',
           saveTree: 'دانلود عکس درختی (JPG)',
           saveKinCard: 'دانلود کارت نسبت (JPG)',
-          saveLogo: 'دانلود لوگوی بنه‌چه (JPG)',
+          saveLogo: 'دانلود لوگوی بنه‌چه (PNG)',
           modeWheel: 'شمسه دایره‌ای',
           modeSimple: 'نمای ساده پشت‌ها',
           modeTree: 'درختی',
@@ -3778,7 +3786,7 @@
           saveShamseh: 'Download Shamsa (JPG)',
           saveTree: 'Download Tree (JPG)',
           saveKinCard: 'Download Kinship Card (JPG)',
-          saveLogo: 'Download Baneche Logo (JPG)',
+          saveLogo: 'Download Baneche Logo (PNG)',
           modeWheel: 'Shamsa Wheel',
           modeSimple: 'Simple Generations',
           modeTree: 'Family Tree',
@@ -3940,11 +3948,11 @@
           shamsaSub: (c, tr) => `باپیرانی تۆمارکراو: ${c} کەس · هۆزی ${tr}`,
           changePerson: '🔍 گۆڕینی کەس (گەڕان لە هەموو ئەندامان)',
           repsLabel: 'نوێنەری نموونەی هەر هۆزێک',
-          repsHint: 'ئەم ٨ کەسە تەنها نموونەی هەر هۆزێکن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» دابگرە.',
+          repsHint: 'ئەم ١٠ کەسە تەنها نموونەی هەر هۆزێکن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» دابگرە.',
           saveShamseh: 'داگرتنی وێنەی شەمسە (JPG)',
           saveTree: 'داگرتنی وێنەی درەختی (JPG)',
           saveKinCard: 'داگرتنی کارتی خزمایەتی (JPG)',
-          saveLogo: 'داگرتنی لۆگۆی بنەچە (JPG)',
+          saveLogo: 'داگرتنی لۆگۆی بنەچە (PNG)',
           modeWheel: 'شەمسەی بازنەیی',
           modeSimple: 'دیمەنی سادەی پشتەکان',
           modeTree: 'درەختی',
@@ -4106,11 +4114,11 @@
           shamsaSub: (c, tr) => `باپیرێ تۆمارکریێ: ${c} کەسێ · هۆزو ${tr}`,
           changePerson: '🔍 فاڕای کەسی (گێڵای جە گرڏ ئەندامانە)',
           repsLabel: 'نموونەو هەر هۆزێ',
-          repsHint: 'ئی ٨ کەسێ تەنیا نموونەو هەر هۆزێنێ؛ پەی دییەو شەمسەو هەر کەسێ تەری دوگمەو «فاڕای کەسی» بدە.',
+          repsHint: 'ئی ١٠ کەسێ تەنیا نموونەو هەر هۆزێنێ؛ پەی دییەو شەمسەو هەر کەسێ تەری دوگمەو «فاڕای کەسی» بدە.',
           saveShamseh: 'ئاوردەی وێنەو شەمسەی (JPG)',
           saveTree: 'ئاوردەی وێنەو دارێ (JPG)',
           saveKinCard: 'ئاوردەی کارتو خزمایەتی (JPG)',
-          saveLogo: 'ئاوردەی لۆگۆو بنەچەی (JPG)',
+          saveLogo: 'ئاوردەی لۆگۆو بنەچەی (PNG)',
           modeWheel: 'شەمسەو گردڵێ',
           modeSimple: 'وێنەو سادەو پشتەکا',
           modeTree: 'دارەیی',
@@ -4272,11 +4280,11 @@
           shamsaSub: (c, tr) => `باپیرانی تۆمارکریاگ: ${c} کەس · تایفەی ${tr}`,
           changePerson: '🔍 گۆڕینی کەس (گەڕیان لە هەموو ئەندامەکان)',
           repsLabel: 'نوێنەری نموونەی هەر تایفە',
-          repsHint: 'ئەم ٨ کەسە تەنیا نموونەی هەر تایفەن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» لێ بدە.',
+          repsHint: 'ئەم ١٠ کەسە تەنیا نموونەی هەر تایفەن؛ بۆ بینینی شەمسەی هەر ئەندامێکی تر دوگمەی «گۆڕینی کەس» لێ بدە.',
           saveShamseh: 'داگرتنی وێنەی شەمسە (JPG)',
           saveTree: 'داگرتنی وێنەی درەختی (JPG)',
           saveKinCard: 'داگرتنی کارتی خزمایەتی (JPG)',
-          saveLogo: 'داگرتنی لۆگۆی بنەچە (JPG)',
+          saveLogo: 'داگرتنی لۆگۆی بنەچە (PNG)',
           modeWheel: 'شەمسەی بازنەیی',
           modeSimple: 'پیشاندانی سادەی پشتەکان',
           modeTree: 'درەختی',
@@ -4409,7 +4417,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v60';
+      const STORAGE_KEY = 'baneche_db_v61';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -5849,10 +5857,18 @@
           out += layer.items.map(it => cardHtml(it.p, it.role, false)).join('');
           out += '</div></div><div class="tree-vconn"></div>';
         });
-        out += `<div class="tree-gen-block"><div class="tree-gen-lbl">${T().treeSelectedSpouse}</div><div class="tree-pair">`;
-        out += cardHtml(ego, T().gen1, true);
-        spouses.forEach(sp => { out += '<div class="tree-hconn"></div>' + cardHtml(sp, T().spouse, false); });
-        out += '</div></div>';
+        if (spouses.length > 1) {
+          out += `<div class="tree-gen-block"><div class="tree-gen-lbl">${T().treeSelectedSpouse} (${toFa(spouses.length)})</div><div class="tree-pair is-multi-spouse">`;
+          out += cardHtml(ego, T().gen1, true);
+          out += '<div class="tree-vconn" style="height:12px;"></div><div class="tree-row">';
+          out += spouses.map(sp => cardHtml(sp, T().spouse, false)).join('');
+          out += '</div></div></div>';
+        } else {
+          out += `<div class="tree-gen-block"><div class="tree-gen-lbl">${T().treeSelectedSpouse}</div><div class="tree-pair">`;
+          out += cardHtml(ego, T().gen1, true);
+          spouses.forEach(sp => { out += '<div class="tree-hconn"></div>' + cardHtml(sp, T().spouse, false); });
+          out += '</div></div>';
+        }
         if (kids.length) {
           out += `<div class="tree-vconn"></div><div class="tree-gen-block"><div class="tree-gen-lbl">${T().children} (${toFa(kids.length)})</div><div class="tree-row">`;
           out += kids.map(k => cardHtml(k, k.gender === 'F' ? T().rel.daughter : T().rel.son, false)).join('');
