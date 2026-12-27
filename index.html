@@ -6926,10 +6926,10 @@
           if (state.tab === 'najjar') renderNajjarTab();
           renderShamsaSection();
           renderKinship();
-          setCloudStatus(T().cloudSynced(toFa(data.members.length), data.pendingCount ? toFa(data.pendingCount) : ''), true);
+          setCloudStatus(T().cloudSynced(toFa(state.people.length), data.pendingCount ? toFa(data.pendingCount) : ''), true);
           const meta = document.getElementById('cloudSyncMeta');
           if (meta && data.updatedAt) meta.textContent = T().cloudUpdatedMeta(toFa(data.updatedAt));
-          if (showMessage) showToast(`همگام‌سازی انجام شد (${toFa(data.members.length)} عضو).`);
+          if (showMessage) showToast(`همگام‌سازی انجام شد (${toFa(state.people.length)} عضو).`);
           return true;
         } catch (err) {
           setCloudStatus(T().cloudOfflineCache, false);
