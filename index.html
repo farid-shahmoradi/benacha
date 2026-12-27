@@ -7952,14 +7952,44 @@ ${summaryList}
         if ([targetName, requester, detail].some(hasSensitivePIIClient)) { showToast(l.reqNoPhone); return; }
 
         const trackCode = 'BN-' + String(Math.floor(1000 + Math.random() * 9000));
-        const targetId = window._legalTargetId || '';
+        const map = byId();
+        let targetObj = window._legalTargetId ? map.get(window._legalTargetId) : null;
+        if (!targetObj && typeof normFaName === 'function') {
+          const nTarget = normFaName(targetName);
+          targetObj = state.people.find(x => normFaName(x.name) === nTarget) || null;
+        }
+        const targetId = targetObj ? targetObj.id : (window._legalTargetId || '');
+        const reqTag = reqType === 'delete' ? 'حذف کامل' : (reqType === 'fix' ? 'اصلاح' : 'عضو محفوظ');
+        const reqNote = `[درخواست حریم خصوصی | ${reqTag} | ${trackCode}] درخواست‌کننده: ${requester}${detail ? ' · ' + detail : ''}`;
+
+        // ساخت پیلود ۱۰۰٪ سازگار با شیت Pending گوگل شیت (از طریق update/add تا مستقیم در صف تایید مدیر ثبت شود)
+        const pendingAction = targetObj ? 'update' : 'add';
+        const pendingPerson = targetObj ? {
+          ...targetObj,
+          name: reqType === 'anonymize' ? 'عضو محفوظ' : (reqType === 'delete' ? `[درخواست حذف] ${targetObj.name}` : targetObj.name),
+          honorific: reqType === 'anonymize' ? '' : (targetObj.honorific || ''),
+          origin: reqType === 'anonymize' ? '' : (targetObj.origin || ''),
+          note: reqNote
+        } : {
+          id: makeUniqueId('priv'),
+          name: `[درخواست ${reqTag}] ${targetName}`,
+          gender: 'M',
+          tribe: 'shahmoradi',
+          origin: '',
+          fatherId: null,
+          motherId: null,
+          spouseIds: [],
+          status: 'alive',
+          honorific: '',
+          note: reqNote
+        };
         const reqPayload = {
-          id: targetId || makeUniqueId('priv'),
+          id: targetId || pendingPerson.id,
           name: targetName,
           requestType: reqType,
           trackingCode: trackCode,
           requester,
-          note: `[PRIVACY:${reqType}:${trackCode}] ${requester}${detail ? ' · ' + detail : ''}`
+          note: reqNote
         };
 
         // ناشناس‌سازی آنی روی دستگاه کاربر برای آرامش خاطر فوری تا اعمال دائمی در کلود
@@ -7977,7 +8007,11 @@ ${summaryList}
         const url = getCloudApiUrl();
         if (url) {
           try {
-            await sendCloudMutation({ action: 'privacy_request', person: reqPayload, editorName: requester });
+            await sendCloudMutation({
+              action: pendingAction,
+              person: pendingPerson,
+              editorName: `[حریم خصوصی ${trackCode}] ${requester}`
+            });
             closeLegalModal();
             showToast(l.reqSuccessCloud(trackCode));
             return;
