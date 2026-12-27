@@ -2,23 +2,24 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
   <title>بنه‌چه | شجره‌نامه دیجیتال و پنج‌زبانه</title>
-  <meta name="description" content="شجره‌نامه دیجیتال، تعاملی و چهارزبانه (فارسی، کوردی سۆرانی، هۆرامی و جافی) ده طایفه هم‌ریشه نجار، پاوه و هورامان با امکان جست‌وجو، نسبت‌یابی و ثبت آنلاین اعضای جدید." />
+  <meta name="description" content="بنه‌چه؛ آرشیو فرهنگی، غیرانتفاعی و پنج‌زبانه شجره‌نامه خانوادگی و پیوندهای خویشاوندی (بدون اطلاعات شخصی، عکس یا شماره تماس)." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="بنه‌چه" />
-  <meta property="og:title" content="بنه‌چه | شجره‌نامه تعاملی و چهارزبانه ده طایفه هم‌ریشه" />
-  <meta property="og:description" content="شجره کل، شمسه خانوادگی، نسبت‌یاب و ثبت آنلاین اعضای جدید به چهار زبان فارسی، سۆرانی، هۆرامی و جافی." />
+  <meta property="og:title" content="بنه‌چه | آرشیو فرهنگی شجره‌نامه خانوادگی" />
+  <meta property="og:description" content="آرشیو فرهنگی و غیرانتفاعی شجره‌نامه خانوادگی به پنج زبان (بدون اطلاعات شخصی یا شماره تماس)." />
   <meta property="og:url" content="https://farid-shahmoradi.github.io/benacha/" />
   <meta property="og:image" content="https://farid-shahmoradi.github.io/benacha/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="بنه‌چه | شجره‌نامه تعاملی و چهارزبانه" />
-  <meta name="twitter:description" content="شجره‌نامه دیجیتال و تعاملی ده طایفه هم‌ریشه نجار، پاوه و هورامان." />
+  <meta name="twitter:title" content="بنه‌چه | آرشیو فرهنگی شجره‌نامه خانوادگی" />
+  <meta name="twitter:description" content="آرشیو فرهنگی و غیرانتفاعی شجره‌نامه خانوادگی (بدون اطلاعات شخصی، عکس یا شماره تماس)." />
   <meta name="twitter:image" content="https://farid-shahmoradi.github.io/benacha/og-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2578,6 +2579,11 @@
       font-weight: 800;
       color: var(--accent);
     }
+    .legal-attest-row { display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:12.5px; line-height:1.7; color:var(--ink); cursor:pointer; }
+    .legal-attest-row input[type="checkbox"] { margin-top:4px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0; cursor:pointer; }
+    .private-badge { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; padding:2px 8px; border-radius:999px; background:#F3EFEA; color:#6A5D52; border:1px solid var(--border); }
+    .print-legal-banner { display:none; }
+    @media print { .print-legal-banner { display:block !important; margin-top:16px; padding-top:8px; border-top:1px solid #ccc; font-size:11px; color:#555; text-align:center; } }
     .legal-consent-note {
       margin-top: 8px;
       padding: 9px 12px;
@@ -3011,7 +3017,7 @@
             </div>
             <div class="field">
               <label for="fStatus" id="lblFStatus">وضعیت حیات</label>
-              <select id="fStatus" class="input">
+              <select id="fStatus" class="input" onchange="syncNoteFieldByStatus()">
                 <option value="alive" id="optAlive">در قید حیات</option>
                 <option value="deceased" id="optDeceased">درگذشته</option>
               </select>
@@ -3023,6 +3029,12 @@
             <div class="field">
               <label for="fNote" id="lblFNote">توضیحات</label>
               <input id="fNote" class="input" type="text" />
+            </div>
+            <div class="field" style="grid-column:1 / -1;">
+              <label class="legal-attest-row" for="fLegalAttest">
+                <input id="fLegalAttest" type="checkbox" required />
+                <span id="formLegalAttestLbl">تأیید می‌کنم این اطلاعات فاقد داده شخصی حساس (تلفن، نشانی، کدملی یا عکس) است، با حسن‌نیت ثبت می‌شود و برای افراد زیر ۱۸ سال رضایت ولی قانونی اخذ شده است.</span>
+              </label>
             </div>
             <div class="field" style="grid-column:1 / -1;"><div id="formPrivacyNotice" class="legal-consent-note">سیاست حداقل داده: برای افراد در قید حیات فقط نام و نسبت خانوادگی ثبت می‌شود (درج شماره تماس، آدرس، عکس، تاریخ تولد دقیق یا یادداشت شخصی مجاز نیست). ثبت اطلاعات افراد زیر ۱۸ سال صرفاً با رضایت والدین انجام شود.</div></div>
             <div class="field">
@@ -3083,6 +3095,7 @@
         <button type="button" class="legal-link-btn" id="btnFooterRemoval" onclick="openLegalModal('removal')">درخواست اصلاح یا حذف نام من</button>
       </div>
     </footer>
+    <div class="print-legal-banner" id="printLegalBanner">بنه‌چه · آرشیو فرهنگی و غیرانتفاعی شجره‌نامه خانوادگی · بدون داده حساس · فاقد اعتبار رسمی، ثبت‌احوالی یا قضایی</div>
   </main>
 
   <!-- ==================== NATIVE BOTTOM NAVIGATION BAR ==================== -->
@@ -4077,20 +4090,95 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v55';
-      const TRIBES_STORAGE_KEY = 'baneche_tribes_v55';
-      const BACKUP_PREV_KEY = 'baneche_backup_prev_v55';
+      const STORAGE_KEY = 'baneche_db_v56';
+      const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
+      const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
+      const MASKED_IDS_KEY = 'baneche_local_masked_v56';
       const LANG_KEY = 'baneche_lang_final';
+
+      function getLocalMaskedIds() {
+        try {
+          const raw = localStorage.getItem(MASKED_IDS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) { return new Set(); }
+      }
+      function addLocalMaskedId(id) {
+        if (!id) return;
+        try {
+          const s = getLocalMaskedIds();
+          s.add(String(id));
+          localStorage.setItem(MASKED_IDS_KEY, JSON.stringify([...s]));
+        } catch (e) {}
+      }
+      function getPrivateMemberLabel() {
+        const lg = (typeof state !== 'undefined' && state && state.lang) ? state.lang : (localStorage.getItem(LANG_KEY) || 'fa');
+        if (lg === 'en') return 'Private Member';
+        if (lg === 'ckb' || lg === 'hac' || lg === 'jaf') return 'ئەندامی پارێزراو';
+        return 'عضو محفوظ';
+      }
+      function isPrivateMarkerName(nm) {
+        const s = String(nm || '').trim().toLowerCase();
+        return !s || s === 'عضو محفوظ' || s === 'محفوظ' || s === 'private' || s === 'private member' || s === 'ئەندامی پارێزراو' || s === 'مخفی';
+      }
+      function scrubPiiText(str) {
+        let s = String(str || '').trim();
+        if (!s) return '';
+        s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, '');
+        s = s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '');
+        s = s.replace(/(?:^|\s)@[A-Za-z0-9_.]{3,}/g, '');
+        s = s.replace(/(?:\+?98|0098|0)[\s\-().]*9(?:[\s\-().]*[0-9۰-۹٠-٩]){9}/g, '');
+        s = s.replace(/(?:^|\D)(?:[0-9۰-۹٠-٩][\s\-().]*){10,}(?:\D|$)/g, ' ');
+        return s.replace(/\s{2,}/g, ' ').trim();
+      }
+      function stripLivingResidence(origin) {
+        let s = scrubPiiText(origin);
+        if (!s) return '';
+        if (/(?:ساکن|مقیم|فعلاً\s*در|محل\s*سکونت|آدرس|نشانی|خیابان|کوچه|پلاک|کد\s*پستی|living\s+in|residing\s+in)/i.test(s)) {
+          s = s.replace(/[\s،,(\-ـ]*(?:ساکن|مقیم|فعلاً\s*در)[^،,)؛;\n]*/gi, '').replace(/[()]/g, '').trim();
+          if (/(?:ساکن|مقیم|آدرس|نشانی|خیابان|کوچه|پلاک|کد\s*پستی|living\s+in|residing\s+in)/i.test(s)) return '';
+        }
+        return s;
+      }
+      function sanitizeMemberRecord(raw, maskedSet) {
+        if (!raw || typeof raw !== 'object') return raw;
+        const p = { ...raw };
+        const masked = maskedSet || getLocalMaskedIds();
+        const isPriv = Boolean(p.isPrivate) || masked.has(String(p.id)) || isPrivateMarkerName(p.name);
+        if (isPriv) {
+          p.isPrivate = true;
+          p.name = getPrivateMemberLabel();
+          p.honorific = '';
+          p.origin = '';
+          p.note = '';
+          return p;
+        }
+        p.name = scrubPiiText(p.name);
+        p.honorific = scrubPiiText(p.honorific || '');
+        if (p.status !== 'deceased') {
+          p.note = '';
+          p.origin = stripLivingResidence(p.origin || '');
+        } else {
+          p.origin = scrubPiiText(p.origin || '');
+          p.note = scrubPiiText(p.note || '');
+        }
+        return p;
+      }
+      function sanitizePeopleList(arr) {
+        if (!Array.isArray(arr)) return [];
+        const masked = getLocalMaskedIds();
+        return arr.map(item => sanitizeMemberRecord(item, masked));
+      }
 
       function loadPeople() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length >= 20) return arr;
+            if (Array.isArray(arr) && arr.length >= 20) return sanitizePeopleList(arr);
           }
         } catch (e) {}
-        return JSON.parse(JSON.stringify(INITIAL_PEOPLE));
+        return sanitizePeopleList(JSON.parse(JSON.stringify(INITIAL_PEOPLE)));
       }
 
       const state = {
@@ -6302,7 +6390,7 @@
         renderEditSpousesChips();
         document.getElementById('fStatus').value = p.status || 'alive';
         document.getElementById('fHonorific').value = p.honorific || '';
-        document.getElementById('fNote').value = p.note || '';
+        document.getElementById('fNote').value = (p.status === 'deceased' ? (p.note || '') : ''); if (typeof syncNoteFieldByStatus === 'function') syncNoteFieldByStatus();
         window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
       };
@@ -6426,6 +6514,36 @@
         if (/(?:^|\D)(?:\d[\s\-().]*){10,}(?:\D|$)/.test(norm)) return true;
         return false;
       }
+      function hasSensitivePIIClient(str) {
+        const raw = String(str || '').trim();
+        if (!raw) return false;
+        if (hasPhoneClient(raw)) return true;
+        if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(raw)) return true;
+        if (/(?:https?:\/\/|www\.|t\.me\/|instagram\.com\/|wa\.me\/)/i.test(raw)) return true;
+        if (/(?:^|\s)@[A-Za-z0-9_.]{3,}/.test(raw)) return true;
+        return false;
+      }
+      function hasLivingAddressClient(str) {
+        const raw = String(str || '').trim();
+        if (!raw) return false;
+        return /(?:ساکن|مقیم|آدرس|نشانی|کد\s*پستی|خیابان|کوچه|پلاک|living\s+in|residing\s+in)/i.test(raw);
+      }
+      window.syncNoteFieldByStatus = function () {
+        const st = document.getElementById('fStatus')?.value || 'alive';
+        const noteEl = document.getElementById('fNote');
+        if (!noteEl) return;
+        const l = typeof L55 === 'function' ? L55() : null;
+        if (st !== 'deceased') {
+          noteEl.value = '';
+          noteEl.disabled = true;
+          noteEl.style.opacity = '0.62';
+          noteEl.placeholder = (l && l.noteDisabledPh) ? l.noteDisabledPh : 'توضیحات صرفاً برای یادبود درگذشتگان فعال است';
+        } else {
+          noteEl.disabled = false;
+          noteEl.style.opacity = '1';
+          noteEl.placeholder = (l && l.noteDeceasedPh) ? l.noteDeceasedPh : 'یادبود کوتاه تاریخی (بدون شماره تماس یا آدرس)...';
+        }
+      };
 
       function findBannedHonClient(name) {
         const tokens = String(name || '').trim().split(/[\s،,.\-ـ()]+/).filter(Boolean);
@@ -6511,7 +6629,7 @@
           if (!data || !data.ok || !Array.isArray(data.members)) {
             throw new Error((data && data.error) || 'پاسخ کلود نامعتبر است.');
           }
-          state.people = data.members;
+          state.people = sanitizePeopleList(data.members);
           if (Array.isArray(data.tribes)) mergeCloudTribes(data.tribes);
           persistPeople();
           if (Array.isArray(data.history)) {
@@ -6694,10 +6812,22 @@
         if (rawMother === '__NEW__' && !motherNew) { showToast('لطفاً نام مادر جدید را وارد کنید.'); return; }
         if (rawSpouse === '__NEW__' && !spouseNew) { showToast('لطفاً نام همسر جدید را وارد کنید.'); return; }
 
-        // اعتبارسنجی سمت کلاینت هماهنگ با سرور
-        if ([name, origin, honorific, note, editorName, fatherNew, motherNew, spouseNew].some(hasPhoneClient)) {
-          showToast('درج شماره تلفن در هیچ فیلدی مجاز نیست.');
+        // سپر حقوقی و اعتبارسنجی سمت کلاینت (مواد ۵۸، ۵۹ تجارت الکترونیکی و ۱۶-۱۸ جرایم رایانه‌ای)
+        const attestBox = document.getElementById('fLegalAttest');
+        if (attestBox && !attestBox.checked) {
+          showToast(L55().errNeedAttest);
           return;
+        }
+        if ([name, origin, honorific, note, editorName, fatherNew, motherNew, spouseNew].some(hasSensitivePIIClient)) {
+          showToast(L55().errSensitivePii);
+          return;
+        }
+        if (status !== 'deceased') {
+          if (hasLivingAddressClient(origin) || hasLivingAddressClient(note)) {
+            showToast(L55().errLivingAddress);
+            return;
+          }
+          note = '';
         }
         for (const nmCheck of [name, fatherNew, motherNew, spouseNew].filter(Boolean)) {
           const badHon = findBannedHonClient(nmCheck);
@@ -6826,7 +6956,8 @@ ${summaryList}
       };
 
       window.exportJSON = function () {
-        const blob = new Blob([JSON.stringify({ app: 'بنه‌چه', exportedAt: new Date().toISOString(), count: state.people.length, people: state.people }, null, 2)], { type: 'application/json' });
+        const safePeople = sanitizePeopleList(state.people);
+        const blob = new Blob([JSON.stringify({ app: 'بنه‌چه', privacyPolicy: 'v56-living-minimized', disclaimer: 'Non-profit cultural genealogy archive; no official civil-registry validity.', exportedAt: new Date().toISOString(), count: safePeople.length, people: safePeople }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = 'baneche-backup.json'; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -6848,7 +6979,7 @@ ${summaryList}
             const msg = U53().confirmImport(check.count, state.people.length);
             if (!confirm(msg)) return;
             try { localStorage.setItem(BACKUP_PREV_KEY, prevBackup); } catch (bkErr) {}
-            state.people = arr;
+            state.people = sanitizePeopleList(arr);
             persistPeople();
             applyLanguage();
             showToast(T().toastSaved);
@@ -6907,14 +7038,15 @@ ${summaryList}
         const lines = [
           '0 HEAD',
           '1 SOUR BANECHE',
-          '2 NAME Baneche Digital Genealogy',
-          '2 VERS 54.0',
+          '2 NAME Baneche Cultural Family Genealogy',
+          '2 VERS 56.0',
           '1 CHAR UTF-8',
           '1 GEDC',
           '2 VERS 5.5.1',
-          '2 FORM LINEAGE-LINKED'
+          '2 FORM LINEAGE-LINKED',
+          '1 NOTE Non-profit cultural family genealogy archive (privacy-minimized for living members; no official civil-registry validity).'
         ];
-        state.people.forEach(p => {
+        sanitizePeopleList(state.people).forEach(p => {
           const ref = indiRef.get(p.id);
           lines.push(`0 @${ref}@ INDI`, `1 NAME ${cleanGed(p.name)}`, `1 SEX ${p.gender === 'F' ? 'F' : 'M'}`);
           if (p.status === 'deceased') lines.push('1 DEAT Y');
@@ -6980,7 +7112,7 @@ ${summaryList}
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
             <button class="btn btn-primary" onclick="openShamsaFor('${esc(p.id)}')">${esc(t.viewShamsa)}</button>
             <button class="btn" onclick="openKinshipFor('${esc(p.id)}')">${esc(t.findKin)}</button>
-            ${p.status !== 'deceased' ? `<button type="button" class="legal-link-btn" style="margin-top:6px;text-align:center;font-size:12.5px;" onclick="closeSheet();openLegalModal('removal','${esc(p.id)}')">${esc(L55().reqRemoveBtn)}</button>` : ''}
+            ${!p.isPrivate ? `<button type="button" class="legal-link-btn" style="margin-top:6px;text-align:center;font-size:12.5px;" onclick="closeSheet();openLegalModal('removal','${esc(p.id)}')">${esc(L55().reqRemoveBtn)}</button>` : `<div style="text-align:center;margin-top:6px;"><span class="private-badge">${esc(L55().privateBadge)}</span></div>`}
           </div>
         `;
         document.getElementById('personSheet').classList.remove('hidden');
@@ -7551,18 +7683,29 @@ ${summaryList}
          ======================================================================== */
       const LEGAL_UI = {
         fa: {
-          footerNote: 'بنه‌چه · آرشیو فرهنگی و غیرانتفاعی شجره‌نامه طوایف (بدون اطلاعات شخصی، عکس یا شماره تماس)',
-          footerCharter: 'مرامنامه فرهنگی و حریم خصوصی',
+          footerNote: 'بنه‌چه · آرشیو فرهنگی و غیرانتفاعی شجره‌نامه خانوادگی (بدون داده شخصی حساس · فاقد اعتبار رسمی/ثبت‌احوالی)',
+          footerCharter: 'مرامنامه حقوقی و حریم خصوصی',
           footerRemoval: 'درخواست اصلاح یا حذف نام من',
-          modalTitle: 'مرامنامه فرهنگی و حریم خصوصی بنه‌چه',
-          tabCharter: 'مرامنامه و حریم خصوصی',
+          modalTitle: 'مرامنامه فرهنگی، حقوقی و حریم خصوصی بنه‌چه',
+          tabCharter: 'مرامنامه و اصول حقوقی',
           tabRemoval: 'درخواست حذف یا اصلاح نام',
-          reqRemoveBtn: 'درخواست اصلاح یا حذف نام این فرد از شجره‌نامه',
-          formNotice: 'سیاست حداقل داده: برای افراد در قید حیات فقط نام و نسبت خانوادگی ثبت می‌شود (درج شماره تماس، آدرس، عکس، تاریخ تولد دقیق یا یادداشت شخصی مجاز نیست). ثبت اطلاعات افراد زیر ۱۸ سال صرفاً با رضایت والدین انجام شود.',
+          reqRemoveBtn: 'درخواست اصلاح، ناشناس‌سازی یا حذف این نام از شجره‌نامه',
+          privateBadge: 'نام این عضو به درخواست حریم خصوصی محفوظ است',
+          formNotice: 'سیاست حداقل داده: برای افراد در قید حیات صرفاً نام و نسبت خانوادگی ثبت می‌شود (درج تلفن، نشانی، کدملی، عکس، تاریخ تولد دقیق یا یادداشت شخصی مسدود است). تمام پیشنهادها پیش از انتشار توسط مدیر بررسی می‌شوند.',
+          formAttest: 'تأیید می‌کنم این اطلاعات فاقد داده شخصی حساس (تلفن، نشانی، کدملی یا عکس) است، با حسن‌نیت ثبت می‌شود و برای افراد زیر ۱۸ سال رضایت ولی قانونی اخذ شده است.',
+          noteDisabledPh: 'یادداشت صرفاً برای یادبود درگذشتگان فعال است',
+          noteDeceasedPh: 'یادبود کوتاه تاریخی و محترمانه (بدون تلفن، نشانی یا مسائل خصوصی)...',
+          errNeedAttest: 'لطفاً تیک تأیید رعایت حریم خصوصی و رضایت ولی (برای زیر ۱۸ سال) را بزنید.',
+          errSensitivePii: 'درج شماره تلفن، کد ملی، ایمیل، لینک یا شناسه شبکه اجتماعی در هیچ فیلدی مجاز نیست.',
+          errLivingAddress: 'درج نشانی یا محل سکونت فعلی (ساکن/مقیم) برای افراد در قید حیات مجاز نیست.',
+          printBanner: 'بنه‌چه · آرشیو فرهنگی و غیرانتفاعی شجره‌نامه خانوادگی · بدون داده حساس · فاقد اعتبار رسمی، ثبت‌احوالی یا قضایی',
           charterBlocks: [
-            { h: '۱. ماهیت صرفاً فرهنگی، غیرانتفاعی و غیرسیاسی', p: 'بنه‌چه یک طرح مستقل، غیرانتفاعی و فرهنگی برای ثبت پیوندهای خویشاوندی و حفظ یاد نیاکان طوایف منطقه است و هیچ‌گونه کارکرد تجاری، تبلیغاتی یا سیاسی ندارد.' },
-            { h: '۲. سیاست سخت‌گیرانه حداقل داده و صیانت از حریم خصوصی', p: 'در بنه‌چه هیچ‌گونه داده حساس یا قابل ردیابی از جمله شماره تماس، نشانی محل سکونت، کد ملی، عکس، فایل صوتی، تاریخ تولد دقیق یا اطلاعات عقیدتی جمع‌آوری و منتشر نمی‌شود. برای اعضای در قید حیات صرفاً نام و نسبت خانوادگی نمایش داده می‌شود و ایندکس شدن صفحات در موتورهای جست‌وجو (مانند گوگل) مسدود شده است.' },
-            { h: '۳. حق قانونی اصلاح، ناشناس‌سازی یا حذف فوری نام', p: 'با احترام کامل به حریم خصوصی اشخاص و اصل رضایت در نگهداری داده‌های شخصی، هر فرد در قید حیات (یا ولی قانونی افراد زیر ۱۸ سال) می‌تواند در هر زمان درخواست اصلاح، ناشناس‌سازی نام به «عضو محفوظ» (بدون شکستن زنجیره شجره) یا حذف کامل نام خود را ثبت کند تا در کوتاه‌ترین زمان (حداکثر ۴۸ ساعت) اعمال شود.' }
+            { h: '۱. ماهیت صرفاً فرهنگی، غیرانتفاعی و فاقد اعتبار رسمی', p: 'بنه‌چه یک آرشیو مستقل، فرهنگی، غیرانتفاعی و غیرسیاسی برای ثبت پیوندهای خویشاوندی و حفظ یاد نیاکان است. اطلاعات این سامانه صرفاً جنبه فرهنگی و خانوادگی دارد و هیچ‌گونه اعتبار رسمی، ثبت‌احوالی، حقوقی یا استنادی در امور ارث و دعاوی ندارد.' },
+            { h: '۲. سیاست سخت‌گیرانه حداقل داده و منع داده‌های حساس', p: 'مطابق اصل صیانت از حریم خصوصی، هیچ‌گونه داده حساس یا قابل ردیابی (شماره تماس، نشانی محل سکونت، کد ملی، ایمیل، عکس، صوت، تاریخ تولد دقیق، یادداشت شخصی افراد زنده یا دسته‌بندی سیاسی و عقیدتی) در بنه‌چه جمع‌آوری یا نمایش داده نمی‌شود و فیلتر خودکار سامانه از ثبت آن جلوگیری می‌کند.' },
+            { h: '۳. مسدودسازی جست‌وجوی گوگل و عدم انتشار وایرال', p: 'ایندکس شدن صفحات بنه‌چه در موتورهای جست‌وجو (مانند گوگل) به صورت فنی مسدود شده است (noindex/nofollow/noarchive). همچنین هیچ بخش نظرات عمومی، گفت‌وگو یا دکمه اشتراک‌گذاری شبکه‌های اجتماعی در سامانه وجود ندارد.' },
+            { h: '۴. حمایت ویژه از افراد زیر ۱۸ سال', p: 'ثبت نام افراد زیر ۱۸ سال صرفاً با رضایت صریح پدر، مادر یا ولی قانونی مجاز است و در صورت درخواست ولی، نام کودک بلافاصله حذف یا به «عضو محفوظ» تبدیل می‌شود.' },
+            { h: '۵. نظارت دستی پیش از انتشار و حفظ صحت اطلاعات', p: 'هیچ پیشنهاد یا تغییری به‌صورت خودکار منتشر نمی‌شود؛ همه ورودی‌ها پیش از ثبت نهایی توسط مدیر بررسی می‌شوند و هرگونه خطای املایی یا نسبت خانوادگی بلافاصله پس از اطلاع اصلاح خواهد شد.' },
+            { h: '۶. حق بی‌قیدوشرط اصلاح، ناشناس‌سازی یا حذف ظرف ۴۸ ساعت', p: 'هر فرد در قید حیات (یا ولی قانونی او) می‌تواند در هر زمان بدون نیاز به ذکر دلیل، درخواست تبدیل نام خود به «عضو محفوظ» (حفظ ساختار درخت بدون نمایش نام) یا حذف کامل نام را ثبت کند. درخواست بلافاصله روی دستگاه شما اعمال شده و حداکثر ظرف ۴۸ ساعت از نسخه کلود و عمومی نیز حذف می‌شود.' }
           ],
           reqNameLbl: 'نام فرد در شجره‌نامه',
           reqActionLbl: 'نوع درخواست',
@@ -7570,120 +7713,169 @@ ${summaryList}
           actDelete: 'حذف کامل نام از شجره‌نامه',
           actFix: 'اصلاح خطای املایی یا نسبت خانوادگی',
           reqWhoLbl: 'نام درخواست‌کننده و نسبت با فرد (مثلاً: خود فرد / والدین)',
-          reqDetailLbl: 'توضیح کوتاه (اختیاری؛ لطفاً شماره تماس یا آدرس وارد نکنید)',
-          reqSubmit: 'ثبت رسمی درخواست',
-          reqSuccessCloud: 'درخواست شما با موفقیت ثبت شد و حداکثر ظرف ۴۸ ساعت توسط مدیر بررسی و اعمال می‌شود.',
-          reqSuccessLocal: 'درخواست شما ثبت شد. در حال حاضر ارتباط کلود غیرفعال است؛ لطفاً کد پیگیری را برای مدیر شجره ارسال کنید.',
+          reqDetailLbl: 'توضیح کوتاه (اختیاری؛ لطفاً شماره تماس، کدملی یا آدرس وارد نکنید)',
+          reqAttest: 'تأیید می‌کنم شخصاً صاحب نام، ولی قانونی یا عضو درجه یک خانواده هستم و این درخواست را با حسن‌نیت ثبت می‌کنم.',
+          reqSubmit: 'ثبت رسمی درخواست و اعمال آنی',
+          reqSuccessCloud: (code) => `درخواست شما با کد پیگیری ${code} ثبت شد و حداکثر ظرف ۴۸ ساعت در نسخه عمومی اعمال می‌شود.`,
+          reqSuccessLocal: (code) => `درخواست شما با کد پیگیری ${code} ثبت و روی این دستگاه اعمال شد. لطفاً در صورت نیاز کد را به مدیر اطلاع دهید.`,
           reqNeedName: 'لطفاً نام فرد مورد نظر را وارد کنید.',
-          reqNoPhone: 'برای حفظ حریم خصوصی، درج شماره تلفن در این فرم مجاز نیست.'
+          reqNoPhone: 'برای حفظ حریم خصوصی، درج شماره تلفن، کدملی، ایمیل یا لینک در این فرم مجاز نیست.'
         },
         en: {
-          footerNote: 'Baneche · Non-profit cultural genealogy archive (no personal data, photos, or contact info)',
-          footerCharter: 'Cultural Charter & Privacy',
+          footerNote: 'Baneche · Non-profit cultural family archive (no sensitive personal data · no official civil-registry validity)',
+          footerCharter: 'Legal Charter & Privacy',
           footerRemoval: 'Request Name Removal / Edit',
-          modalTitle: 'Baneche Cultural Charter & Privacy',
-          tabCharter: 'Charter & Privacy',
+          modalTitle: 'Baneche Cultural, Legal & Privacy Charter',
+          tabCharter: 'Charter & Legal Shield',
           tabRemoval: 'Removal / Edit Request',
           reqRemoveBtn: 'Request edit, anonymization, or removal of this name',
-          formNotice: 'Data Minimization Policy: For living individuals, only name and family ties are recorded (no phone numbers, addresses, photos, exact birth dates, or personal notes). Minors under 18 require explicit parental consent.',
+          privateBadge: 'This name is protected as Private Member',
+          formNotice: 'Data Minimization: For living individuals, only name and family ties are recorded (phones, addresses, national IDs, photos, exact birth dates, and personal notes are blocked). All entries are manually reviewed before publication.',
+          formAttest: 'I confirm this entry contains no sensitive personal data (phone, address, national ID, or photo), is submitted in good faith, and has explicit parental consent for minors under 18.',
+          noteDisabledPh: 'Notes are enabled only for deceased ancestors',
+          noteDeceasedPh: 'Brief respectful historical note (no phone, address, or private details)...',
+          errNeedAttest: 'Please check the privacy & parental consent confirmation box first.',
+          errSensitivePii: 'Phone numbers, national IDs, emails, links, or social handles are strictly blocked.',
+          errLivingAddress: 'Current residence or street addresses are not permitted for living individuals.',
+          printBanner: 'Baneche · Non-profit cultural family genealogy archive · Privacy-minimized · No official civil-registry or legal validity',
           charterBlocks: [
-            { h: '1. Purely Cultural & Non-Profit Scope', p: 'Baneche is an independent, non-profit cultural initiative dedicated solely to preserving ancestral lineages and family ties, with zero commercial or political purpose.' },
-            { h: '2. Strict Data Minimization & Search-Engine Exclusion', p: 'No sensitive or contact data (phone numbers, residential addresses, national IDs, photos, audio, exact birth dates, or personal notes) is collected or published for living individuals. Search engine indexing (noindex/nofollow) is disabled across the site.' },
-            { h: '3. Immediate Right to Correction, Anonymization, or Removal', p: 'Any living person (or legal parent/guardian of a minor under 18) may request at any time to correct their entry, anonymize their name to "Private Member" (preserving lineage links), or remove their name completely within 48 hours.' }
+            { h: '1. Purely Cultural, Non-Profit & Non-Official Scope', p: 'Baneche is an independent, non-profit, non-political cultural archive dedicated solely to preserving family kinship and ancestor heritage. It carries no official civil-registry, inheritance, or legal evidentiary status.' },
+            { h: '2. Strict Data Minimization & Automated PII Blocking', p: 'No sensitive or traceable personal data (phone numbers, residential addresses, national IDs, emails, photos, audio, exact birth dates, living personal notes, or ideological labels) is collected or displayed, and automated filters block such entries.' },
+            { h: '3. Search-Engine Blocking & Zero Social Sharing', p: 'Search-engine indexing is technically blocked (noindex, nofollow, noarchive, nosnippet). Baneche has no public comment sections, chat rooms, user accounts, or social-media sharing buttons.' },
+            { h: '4. Special Protection for Minors Under 18', p: 'Listing individuals under 18 requires explicit parental or legal-guardian consent. Upon guardian request, a minor’s name is removed or anonymized immediately.' },
+            { h: '5. Human Moderation & Good-Faith Accuracy', p: 'No user submission is auto-published. All additions and corrections are manually verified before publication, and reported inaccuracies are corrected promptly.' },
+            { h: '6. Unconditional 48-Hour Removal or Anonymization Right', p: 'Any living person (or legal guardian) may request correction, anonymization to “Private Member” (preserving tree links without showing the name), or complete removal at any time with no reason required. Masking takes effect immediately on your device and permanently on the public archive within 48 hours.' }
           ],
-          reqNameLbl: 'Person Name in Tree',
-          reqActionLbl: 'Request Type',
-          actAnon: 'Anonymize to "Private Member" (keep tree links, hide name)',
+          reqNameLbl: 'Person’s name in the tree',
+          reqActionLbl: 'Request type',
+          actAnon: 'Anonymize to “Private Member” (preserve tree links without name)',
           actDelete: 'Remove name completely from the tree',
-          actFix: 'Correct spelling or family relationship',
-          reqWhoLbl: 'Requester Name & Relation (e.g. Self / Parent)',
-          reqDetailLbl: 'Brief note (optional; please do not include phone numbers or addresses)',
-          reqSubmit: 'Submit Privacy Request',
-          reqSuccessCloud: 'Your privacy request has been submitted and will be processed by the administrator within 48 hours.',
-          reqSuccessLocal: 'Request recorded locally (cloud sync offline). Please share the reference code with the tree administrator.',
-          reqNeedName: 'Please enter the person name.',
-          reqNoPhone: 'For your privacy, phone numbers are not permitted in this form.'
+          actFix: 'Fix spelling or family relationship error',
+          reqWhoLbl: 'Your name & relation (e.g. Self / Parent)',
+          reqDetailLbl: 'Short note (optional; do not include phone, ID, or address)',
+          reqAttest: 'I confirm I am the named individual, a legal guardian, or an immediate family member acting in good faith.',
+          reqSubmit: 'Submit Request & Apply Locally',
+          reqSuccessCloud: (code) => `Request submitted (Tracking Code: ${code}). It will be applied to the public archive within 48 hours.`,
+          reqSuccessLocal: (code) => `Request logged (Code: ${code}) and masked locally on this device.`,
+          reqNeedName: 'Please enter the person’s name.',
+          reqNoPhone: 'Phone numbers, IDs, emails, or links are not allowed in this form.'
         },
         ckb: {
-          footerNote: 'بنەچە · ئەرشیفی کولتووری و قازانجنەویستی شەجەرەنامە (بێ زانیاری کەسی، وێنە یان ژمارە تەلەفۆن)',
-          footerCharter: 'مەرامنامە و نهێنیپارێزی',
-          footerRemoval: 'داواکاری سڕینەوە یان چاککردنی ناوم',
-          modalTitle: 'مەرامنامەی کولتووری و نهێنیپارێزی بنەچە',
-          tabCharter: 'مەرامنامە و نهێنیپارێزی',
+          footerNote: 'بنەچە · ئەرشیفی فەرهەنگی و قازانج‌نەویستی شەجەرەنامەی خێزانی (بەبێ زانیاری کەسی هەستیار · بەبێ بایەخی فەرمی تۆماری باری شارستانی)',
+          footerCharter: 'مەرامنامەی یاسایی و پاراستنی نهێنی',
+          footerRemoval: 'داواکاری چاککردن یان سڕینەوەی ناوم',
+          modalTitle: 'مەرامنامەی فەرهەنگی، یاسایی و پاراستنی نهێنی بنەچە',
+          tabCharter: 'مەرامنامە و بنەما یاساییەکان',
           tabRemoval: 'داواکاری سڕینەوە یان چاککردن',
-          reqRemoveBtn: 'داواکاری چاککردن یان سڕینەوەی ناوی ئەم کەسە',
-          formNotice: 'سیاسەتی کەمترین داتا: بۆ کەسانی زیندوو تەنها ناو و پەیوەندی خێزانی تۆمار دەکرێت (ژمارە تەلەفۆن، ناونیشان، وێنە و تێبینی کەسی ڕێگەپێدراو نییە). تۆمارکردنی کەسانی ژێر ١٨ ساڵ تەنها بە ڕەزامەندی دایک و باوکە.',
+          reqRemoveBtn: 'داواکاری چاککردن، شاردنەوە یان سڕینەوەی ئەم ناوە',
+          privateBadge: 'ناوی ئەم ئەندامە بە داوای پاراستنی نهێنی پارێزراوە',
+          formNotice: 'سیاسەتی کەمترین زانیاری: بۆ کەسانی زیندوو تەنیا ناو و پەیوەندی خێزانی تۆمار دەکرێت (ژمارە تەلەفۆن، ناونیشان، وێنە و تێبینی کەسی ڕێگەپێنەدراوە).',
+          formAttest: 'پشتڕاستی دەکەمەوە ئەم زانیارییە بێ زانیاری هەستیارە و بۆ کەسانی خوار ١٨ ساڵ ڕەزامەندی دایک و باوک وەرگیراوە.',
+          noteDisabledPh: 'تێبینی تەنیا بۆ یادکردنەوەی کۆچکردووان چالاکە',
+          noteDeceasedPh: 'تێبینی کورتی مێژوویی (بەبێ تەلەفۆن یان ناونیشان)...',
+          errNeedAttest: 'تکایە خانەی پشتڕاستکردنەوەی پاراستنی نهێنی هەڵبژێرە.',
+          errSensitivePii: 'نووسینی ژمارە تەلەفۆن، کۆدی نیشتمانی، ئیمەیڵ یان لینک ڕێگەپێدراو نییە.',
+          errLivingAddress: 'نووسینی شوێنی نیشتەجێبوونی ئێستا بۆ کەسانی زیندوو ڕێگەپێدراو نییە.',
+          printBanner: 'بنەچە · ئەرشیفی فەرهەنگی شەجەرەنامەی خێزانی · بەبێ بایەخی فەرمی و یاسایی',
           charterBlocks: [
-            { h: '١. ئامانجی کولتووری و قازانجنەویست', p: 'بنەچە پرۆژەیەکی سەربەخۆ و کولتوورییە تەنها بۆ پاراستنی پەیوەندی خزمایەتی و مێژووی باپیران و هیچ ئامانجێکی بازرگانی یان سیاسی نییە.' },
-            { h: '٢. پاراستنی نهێنی و کەمترین زانیاری', p: 'هیچ زانیارییەکی هەستیار وەک ژمارە تەلەفۆن، ناونیشان، وێنە، دەنگ یان بەرواری لەدایکبوون بڵاو ناکرێتەوە و دەرکەوتنی لاپەڕەکان لە گووگڵ ڕاگیراوە.' },
-            { h: '٣. مافی سڕینەوە یان شاردنەوەی خێرای ناو', p: 'هەر کەسێکی زیندوو (یان دایک و باوکی منداڵانی ژێر ١٨ ساڵ) دەتوانێت لە هەر کاتێکدا داوای چاککردن، گۆڕینی ناو بۆ «ئەندامی پارێزراو» یان سڕینەوەی تەواوی ناوی خۆی بکات.' }
+            { h: '١. سروشتی فەرهەنگی، قازانج‌نەویست و نافەرمی', p: 'بنەچە ئەرشیفێکی فەرهەنگی و خێزانییە بۆ پاراستنی پەیوەندی خزمایەتی و هیچ بایەخێکی فەرمی، تۆماری باری شارستانی یان دادوەری نییە.' },
+            { h: '٢. کەمترین زانیاری و قەدەغەکردنی داتای هەستیار', p: 'هیچ ژمارە تەلەفۆن، ناونیشان، کۆدی نیشتمانی، وێنە، دەنگ یان تێبینی کەسی بۆ کەسانی زیندوو کۆناکرێتەوە و سیستەم بە شێوەی خۆکار ڕێگری لێدەکات.' },
+            { h: '٣. داخستنی گەڕانی گووگڵ و نەبوونی هاوبەشکردنی تۆڕە کۆمەڵایەتییەکان', p: 'پەڕەکانی بنەچە لە گەڕانەکانی گووگڵدا بلۆک کراون و هیچ بەشی کۆمێنت یان هاوبەشکردنی تۆڕە کۆمەڵایەتییەکان بوونی نییە.' },
+            { h: '٤. پاراستنی منداڵانی خوار ١٨ ساڵ', p: 'تۆمارکردنی ناوی کەسانی خوار ١٨ ساڵ تەنیا بە ڕەزامەندی دایک و باوک ڕێگەپێدراوە و بە داواکاری ئەوان دەستبەجێ دەسڕدرێتەوە.' },
+            { h: '٥. پشکنینی دەستی پێش بڵاوکردنەوە', p: 'هیچ پێشنیارێک بە خۆکار بڵاونابێتەوە و هەموو گۆڕانکارییەکان پێش تۆمارکردن لەلایەن بەڕێوەبەرەوە پشکنینیان بۆ دەکرێت.' },
+            { h: '٦. مافی سڕینەوە یان شاردنەوەی ناو لە ماوەی ٤٨ کاتژمێردا', p: 'هەر کەسێک دەتوانێت بێ هۆکار داوای گۆڕینی ناوەکەی بۆ «ئەندامی پارێزراو» یان سڕینەوەی تەواوی بکات تا لە ماوەی ٤٨ کاتژمێردا جێبەجێ بکرێت.' }
           ],
-          reqNameLbl: 'ناوی کەسەکە لە شەجەرەدا',
+          reqNameLbl: 'ناوی کەسەکە لە شەجەرەنامەدا',
           reqActionLbl: 'جۆری داواکاری',
-          actAnon: 'گۆڕینی ناو بۆ «ئەندامی پارێزراو» (بەبێ شکاندنی زنجیرەی شەجەرە)',
-          actDelete: 'سڕینەوەی تەواوی ناو لە شەجەرە',
-          actFix: 'چاککردنی هەڵەی ڕێنووسی یان پەیوەندی',
-          reqWhoLbl: 'ناوی داواکار و پەیوەندی (بۆ نموونە: خودی کەسەکە / دایک و باوک)',
-          reqDetailLbl: 'تێبینی کورت (ئارەزوومەندانە؛ تکایە ژمارە تەلەفۆن مەنووسە)',
-          reqSubmit: 'تۆمارکردنی فەرمی داواکاری',
-          reqSuccessCloud: 'داواکارییەکەت بە سەرکەوتوویی تۆمار کرا و تا ٤٨ کاتژمێر جێبەجێ دەکرێت.',
-          reqSuccessLocal: 'داواکارییەکە بە شێوەی ناوخۆیی تۆمار کرا.',
+          actAnon: 'شاردنەوەی ناو وەک «ئەندامی پارێزراو»',
+          actDelete: 'سڕینەوەی تەواوی ناو لە شەجەرەنامە',
+          actFix: 'چاککردنی هەڵەی ڕێنووس یان پەیوەندی خێزانی',
+          reqWhoLbl: 'ناوی داواکار و پەیوەندی',
+          reqDetailLbl: 'ڕوونکردنەوەی کورت (تەلەفۆن یان ناونیشان مەنووسە)',
+          reqAttest: 'پشتڕاستی دەکەمەوە خۆم خاوەن ناوەکەم یان ئەندامی پلە یەکی خێزانم.',
+          reqSubmit: 'تۆمارکردنی داواکاری',
+          reqSuccessCloud: (code) => `داواکارییەکەت بە کۆدی ${code} تۆمار کرا و لە ماوەی ٤٨ کاتژمێردا جێبەجێ دەکرێت.`,
+          reqSuccessLocal: (code) => `داواکارییەکەت بە کۆدی ${code} لەسەر ئەم ئامێرە جێبەجێ کرا.`,
           reqNeedName: 'تکایە ناوی کەسەکە بنووسە.',
-          reqNoPhone: 'بۆ پاراستنی نهێنی، نووسینی ژمارە تەلەفۆن ڕێگەپێدراو نییە.'
+          reqNoPhone: 'نووسینی ژمارە تەلەفۆن، ئیمەیڵ یان لینک ڕێگەپێدراو نییە.'
         },
         hac: {
-          footerNote: 'بنەچە · ئەرشیفوو فەرهەنگی شەجەرەنامەی (بێ زانیاری کەسی، وێنە یا ژمارە تەلەفۆن)',
-          footerCharter: 'مەرامنامە و پارێزنای نهێنی',
-          footerRemoval: 'داواو سڕیەیۆ یا ڕاستکەردەی نامێم',
-          modalTitle: 'مەرامنامەی فەرهەنگی و نهێنیپارێزی بنەچەی',
-          tabCharter: 'مەرامنامە و نهێنیپارێزی',
-          tabRemoval: 'داواو سڕیەیۆ یا چاککەردەی',
-          reqRemoveBtn: 'داواو ڕاستکەردەی یا سڕیەیۆ نامێ ئینە کەسەی',
-          formNotice: 'پەی کەسە زیندەکا تەنیا نامێ و خزمایەتی تۆمار کریۆ (ژمارە تەلەفۆن، ناونیشان و وێنە قەدەغەن). تۆمارکەردەی زارۆڵەکا ژێروو ١٨ ساڵی تەنیا بە ڕەزامەندی تاتە و ئەدێن.',
+          footerNote: 'بنەچە · ئەرشیڤی فەرهەنگی و قازانج‌نەویستی شەجەرەو خێزانی (بێ زانیاری کەسی هەستیار · بێ بایەخی فەرمی)',
+          footerCharter: 'مەرامنامەی یاسایی و پارێزنای نهێنی',
+          footerRemoval: 'داواکاری ڕاسکەردەی یا سڕیەیۆ نامێم',
+          modalTitle: 'مەرامنامەی فەرهەنگی و پارێزنای نهێنی بنەچە',
+          tabCharter: 'مەرامنامە و بنەما یاساییەکێ',
+          tabRemoval: 'داواکاری سڕیەیۆ یا ڕاسکەردەی',
+          reqRemoveBtn: 'داواکاری ڕاسکەردەی، شارایۆ یا سڕیەیۆ ئی نامێ',
+          privateBadge: 'نامێ ئی ئەندامیە پەی پارێزنای نهێنی پارێزیێنە',
+          formNotice: 'کەمتەرین زانیاری: پەی زینڎەکا تەنیا نامێ و پەیوەندی خێزانی تۆمار کریۆ (تەلەفۆن، ناونیشان، وێنە و تێبینی ڕێگەپێدریا نییەن).',
+          formAttest: 'پشتڕاسش کەرەووە ئی زانیارییە بێ داتای هەستیارەن و پەی چێرو ١٨ ساڵی ڕەزامەندی واڵڎەینی وەزگیێن.',
+          noteDisabledPh: 'تێبینی تەنیا پەی یادکەردەی کۆچکەردەکا چالاکەن',
+          noteDeceasedPh: 'تێبینی کورتی مێژوویی (بێ تەلەفۆن یا ناونیشان)...',
+          errNeedAttest: 'تکایە خانەو پشتڕاسکەردەی پارێزنای نهێنی هۆرچنە.',
+          errSensitivePii: 'نویستەی ژمارە تەلەفۆن، کۆدی نیشتمانی، ئیمەیڵ یا لینک ڕێگەپێدریا نییەن.',
+          errLivingAddress: 'نویستەی یاگێ نیشتەجێبیەی پەی زینڎەکا ڕێگەپێدریا نییەن.',
+          printBanner: 'بنەچە · ئەرشیڤی فەرهەنگی شەجەرەو خێزانی · بێ بایەخی فەرمی و یاسایی',
           charterBlocks: [
-            { h: '١. ئامانجوو فەرهەنگی', p: 'بنەچە پرۆژێوە فەرهەنگی و بێقازانجەن پەی پارێزنای یادوو باپیرەکا و خزمایەتی، و هیچ ئامانجێ بازرگانی یا سیاسیش نییەن.' },
-            { h: '٢. پارێزنای حەریموو کەسی', p: 'هیچ زانیاریێ هەستیار وەک تەلەفۆن، ناونیشان، وێنە یا دەنگ بڵاو نەکریۆ و نیشاندای لاپەڕەکا گووگڵەنە بەسریان.' },
-            { h: '٣. مافوو سڕیەیۆ یا شارایۆ نامێ', p: 'هەر کەسێ زیندە متاوۆ هەر وەختێ داواو گۆڕای نامێش پەی «ئەنداموو پارێزیا» یا سڕیەیۆ تەماموو نامێش کەرۆ تا ٤٨ سەعاتێ جێبەجێ کریۆ.' }
+            { h: '١. فەرهەنگی، قازانج‌نەویست و نافەرمی', p: 'بنەچە ئەرشیڤێوی فەرهەنگی و خێزانیین پەی پارێزنای پەیوەندی خزمایەتی و هیچ بایەخێوی فەرمی و دادوەریش نییەن.' },
+            { h: '٢. کەمتەرین زانیاری و قەدەغەو داتای هەستیاری', p: 'هیچ تەلەفۆن، ناونیشان، کۆدی نیشتمانی، وێنە، دەنگ یا تێبینی کەسی پەی زینڎەکا کۆنەکریۆوە.' },
+            { h: '٣. بەستەی گەڕای گووگڵی', p: 'پەڕەکێ بنەچەی جە گووگڵنە بلۆک کریێنێ و هیچ بەشی کۆمێنت یا هاوبەشکەردەی تۆڕە کۆمەڵایەتیەکا نییەن.' },
+            { h: '٤. پارێزنای زارۆڵا چێرو ١٨ ساڵی', p: 'تۆمارکەردەی زارۆڵا چێرو ١٨ ساڵی تەنیا بە ڕەزامەندی ئەڎا و تاتەی ڕێگەپێدریا و بە داوایشا دەمبەدەم سڕیۆوە.' },
+            { h: '٥. پشکنینی دەسی وەڵێ وەڵاکەردەی', p: 'هیچ گۆڕانکارییێو بە خۆکار وەڵا نەبۆوە و گردو داواکاریەکا جە لای بەڕێوەبەریۆ پشکنینشا پەی کریۆ.' },
+            { h: '٦. مافو سڕیەیۆ یا شارایۆ جە ٤٨ سەعاتێنە', p: 'هەر کەسێو تاوۆ داواو گۆڕای نامێش پەی «ئەندامی پارێزراو» یا سڕیەیۆ تەواوی بکەرۆ تا جە ٤٨ سەعاتێنە جێبەجێ کریۆ.' }
           ],
-          reqNameLbl: 'نامێ کەسەکەی شەجەرەنە',
-          reqActionLbl: 'جۆروو داواکاری',
-          actAnon: 'گۆڕای نامێ پەی «ئەنداموو پارێزیا»',
-          actDelete: 'سڕیەیۆ تەماموو نامێ جە شەجەرەی',
-          actFix: 'ڕاستکەردەی هەڵەی نگارشی یا خزمایەتی',
-          reqWhoLbl: 'نامێ داواکاری و پێوەندی',
-          reqDetailLbl: 'تێبینی کورت (تکایە ژمارە تەلەفۆن مەنویسە)',
+          reqNameLbl: 'نامێ کەسەکەی جە شەجەرەنە',
+          reqActionLbl: 'جۆرو داواکاری',
+          actAnon: 'شارایۆ نامێ پێسە «ئەندامی پارێزراو»',
+          actDelete: 'سڕیەیۆ تەواو نامێ جە شەجەرە',
+          actFix: 'ڕاسکەردەی هەڵەی ڕێنووس یا پەیوەندی',
+          reqWhoLbl: 'نامێ داواکاری و پەیوەندی',
+          reqDetailLbl: 'تێبینی کورت (تەلەفۆن یا ناونیشان مەنویسە)',
+          reqAttest: 'پشتڕاسش کەرەووە وێم خاوەن نامێم یا ئەندامو نزیکو خێزانیم.',
           reqSubmit: 'تۆمارکەردەی داواکاری',
-          reqSuccessCloud: 'داواکاریەکەت تۆمار کریا و تا ٤٨ سەعاتێ جێبەجێ کریۆ.',
-          reqSuccessLocal: 'داواکاریەکە بە شێوەی ناوخۆیی تۆمار کریا.',
+          reqSuccessCloud: (code) => `داواکارییەکەت بە کۆدو ${code} تۆمار کریا و جە ٤٨ سەعاتێنە جێبەجێ کریۆ.`,
+          reqSuccessLocal: (code) => `داواکارییەکەت بە کۆدو ${code} سەرو ئی ئامێرەی جێبەجێ کریا.`,
           reqNeedName: 'تکایە نامێ کەسەکەی بنویسە.',
-          reqNoPhone: 'نویستەی ژمارە تەلەفۆنی ڕێگەپێدریا نییەن.'
+          reqNoPhone: 'نویستەی ژمارە تەلەفۆن، ئیمەیڵ یا لینک ڕێگەپێدریا نییەن.'
         },
         jaf: {
-          footerNote: 'بنەچە · ئەرشیف فەرهەنگی شەجەرەنامە (بێ زانیاری کەسی، وێنە یا ژمارە تەلەفۆن)',
-          footerCharter: 'مەرامنامە و نهێنیپارێزی',
-          footerRemoval: 'داواکاری سڕینەوە یا چاککردن ناوم',
-          modalTitle: 'مەرامنامەی فەرهەنگی و نهێنیپارێزی بنەچە',
-          tabCharter: 'مەرامنامە و نهێنیپارێزی',
-          tabRemoval: 'داواکاری سڕینەوە یا چاککردن',
-          reqRemoveBtn: 'داواکاری چاککردن یا سڕینەوەی ناو ئی کەسە',
-          formNotice: 'ئەڕا کەسەیل زیندگ تەنیا ناو و خزمایەتی تۆمار کرێد (ژمارە تەلەفۆن، ئادرەس و وێنە ڕێگەپێدریاگ نییە). تۆمارکردن مناڵەیل ژێر ١٨ ساڵ تەنیا وە ڕەزامەندی دایک و باوکە.',
+          footerNote: 'بنەچە · ئەرشیف فەرهەنگی و خێزانی شەجەرەنامە (بێ زانیاری هەستیار · بێ بایەخ فەرمی)',
+          footerCharter: 'مەرامنامەی یاسایی و پاراستن نهێنی',
+          footerRemoval: 'داواکاری ڕاسەوکردن یا سڕینەوەی ناوم',
+          modalTitle: 'مەرامنامەی فەرهەنگی و پاراستن نهێنی بنەچە',
+          tabCharter: 'مەرامنامە و بنەما یاساییەگان',
+          tabRemoval: 'داواکاری سڕینەوە یا ڕاسەوکردن',
+          reqRemoveBtn: 'داواکاری ڕاسەوکردن، شاردنەوە یا سڕینەوەی ئی ناوە',
+          privateBadge: 'ناو ئی ئەندامە وە داوای پاراستن نهێنی پارێزیاگە',
+          formNotice: 'سیاسەت کەمترین زانیاری: ئەڕا کەسە زیندووەگان تەنیا ناو و پەیوەندی خێزانی تۆمار کرێد (تەلەفۆن، ناونیشان، وێنە و تێبینی ڕێگەپێدریاگ نییە).',
+          formAttest: 'پشتڕاس کەمەوە ئی زانیارییە بێ داتای هەستیارە و ئەڕا خوار ١٨ ساڵ ڕەزامەندی دایک و باوگ وەزگیریاگە.',
+          noteDisabledPh: 'تێبینی تەنیا ئەڕا یادکردن کۆچکردووەگان چالاکە',
+          noteDeceasedPh: 'تێبینی کورت مێژوویی (بێ تەلەفۆن یا ناونیشان)...',
+          errNeedAttest: 'تکایە خانەی پشتڕاسکردن پاراستن نهێنی هەڵبژێرە.',
+          errSensitivePii: 'نووسین ژمارە تەلەفۆن، کۆد نیشتمانی، ئیمەیڵ یا لینک ڕێگەپێدریاگ نییە.',
+          errLivingAddress: 'نووسین شوێن نیشتەجێبوون ئەڕا کەسە زیندووەگان ڕێگەپێدریاگ نییە.',
+          printBanner: 'بنەچە · ئەرشیف فەرهەنگی شەجەرەنامەی خێزانی · بێ بایەخ فەرمی و یاسایی',
           charterBlocks: [
-            { h: '١. ئامانج فەرهەنگی و بێقازانج', p: 'بنەچە پرۆژەیگ فەرهەنگی و سەربەخۆس ئەڕا پاراستن خزمایەتی و مێژوو باپیرەیل و هیچ ئامانج بازرگانی یا سیاسی نەیرێ.' },
-            { h: '٢. پاراستن حەریم شەخسی', p: 'هیچ زانیاری حەساسیگ جۆر تەلەفۆن، ئادرەس، وێنە یا دەنگ بڵاو نەکرێد و گەڕان لە گووگڵ بەسیاس.' },
-            { h: '٣. حەق سڕینەوە یا شاردنەوەی ناو', p: 'هەر کەسێگ زیندگ توانێ هەر وەختێگ داوای چاککردن، گۆڕین ناوی ئەڕا «ئەندام پارێزیاگ» یا سڕینەوەی تەواو ناوی بکەێ.' }
+            { h: '١. فەرهەنگی، قازانج‌نەویست و نافەرمی', p: 'بنەچە ئەرشیفێ فەرهەنگی و خێزانییە ئەڕا پاراستن پەیوەندی خزمایەتی و هیچ بایەخ فەرمی یا دادوەری نەیرێد.' },
+            { h: '٢. کەمترین زانیاری و قەدەغەی داتای هەستیار', p: 'هیچ ژمارە تەلەفۆن، ناونیشان، کۆد نیشتمانی، وێنە، دەنگ یا تێبینی کەسی ئەڕا کەسە زیندووەگان کۆنەکرێدەوە.' },
+            { h: '٣. داخستن گەڕان گووگڵ', p: 'پەڕەگان بنەچە لە گووگڵ بلۆک کریانە و هیچ بەش کۆمێنت یا هاوبەشکردن تۆڕە کۆمەڵایەتییەگان نییە.' },
+            { h: '٤. پاراستن مناڵەگان خوار ١٨ ساڵ', p: 'تۆمارکردن کەسەگان خوار ١٨ ساڵ تەنیا وە ڕەزامەندی دایک و باوگ ڕێگەپێدریاگە و وە داوایان دەستبەجێ سڕێدەوە.' },
+            { h: '٥. پشکنین دەسی وەرجە بڵاوکردن', p: 'هیچ گۆڕانکارییێ وە خۆکار بڵاونەبێد و گشت پێشنیارەگان لەلای بەڕێوەبەر پشکنین ئەڕایان کرێد.' },
+            { h: '٦. ماف سڕینەوە یا شاردنەوە لە ٤٨ سەعات', p: 'هەر کەسێ توەنێد داوای گۆڕین ناو خوەی وە «ئەندامی پارێزراو» یا سڕینەوەی تەواو بکەید تا لە ٤٨ سەعات جێبەجێ بکرێد.' }
           ],
           reqNameLbl: 'ناو کەسەگە لە شەجەرە',
           reqActionLbl: 'جۆر داواکاری',
-          actAnon: 'گۆڕین ناو ئەڕا «ئەندام پارێزیاگ»',
+          actAnon: 'شاردنەوەی ناو وەک «ئەندامی پارێزراو»',
           actDelete: 'سڕینەوەی تەواو ناو لە شەجەرە',
-          actFix: 'چاککردن هەڵەی ئیملایی یا خزمایەتی',
+          actFix: 'ڕاسەوکردن هەڵەی ڕێنووس یا پەیوەندی',
           reqWhoLbl: 'ناو داواکار و پەیوەندی',
-          reqDetailLbl: 'تێبینی کورت (تکایە ژمارە تەلەفۆن نەنووسە)',
+          reqDetailLbl: 'تێبینی کورت (تەلەفۆن یا ناونیشان مەنووسە)',
+          reqAttest: 'پشتڕاس کەمەوە خوەم خاوەن ناوەم یا ئەندام نزیک خێزانم.',
           reqSubmit: 'تۆمارکردن داواکاری',
-          reqSuccessCloud: 'داواکاریەگەت تۆمار کریا و تا ٤٨ سەعات جێبەجێ کرێد.',
-          reqSuccessLocal: 'داواکاریەگە لە ناوخۆ تۆمار کریا.',
+          reqSuccessCloud: (code) => `داواکارییەگەت وە کۆد ${code} تۆمار کریا و لە ٤٨ سەعات جێبەجێ کرێد.`,
+          reqSuccessLocal: (code) => `داواکارییەگەت وە کۆد ${code} لەسەر ئی ئامێرە جێبەجێ کریا.`,
           reqNeedName: 'تکایە ناو کەسەگە بنووسە.',
-          reqNoPhone: 'نووسین ژمارە تەلەفۆن ڕێگەپێدریاگ نییە.'
+          reqNoPhone: 'نووسین ژمارە تەلەفۆن، ئیمەیڵ یا لینک ڕێگەپێدریاگ نییە.'
         }
       };
 
@@ -7739,6 +7931,10 @@ ${summaryList}
               <label for="prNote">${esc(l.reqDetailLbl)}</label>
               <textarea id="prNote" class="input" rows="2"></textarea>
             </div>
+            <label class="legal-attest-row" for="prAttest">
+              <input id="prAttest" type="checkbox" required />
+              <span>${esc(l.reqAttest)}</span>
+            </label>
             <button type="submit" class="btn btn-primary">${esc(l.reqSubmit)}</button>
           </form>
         `;
@@ -7750,34 +7946,52 @@ ${summaryList}
         const reqType = document.getElementById('prAction')?.value || 'anonymize';
         const requester = (document.getElementById('prRequester')?.value || '').trim();
         const detail = (document.getElementById('prNote')?.value || '').trim();
+        const attest = document.getElementById('prAttest');
         if (!targetName) { showToast(l.reqNeedName); return; }
-        if ([targetName, requester, detail].some(hasPhoneClient)) { showToast(l.reqNoPhone); return; }
+        if (attest && !attest.checked) { showToast(l.errNeedAttest); return; }
+        if ([targetName, requester, detail].some(hasSensitivePIIClient)) { showToast(l.reqNoPhone); return; }
 
+        const trackCode = 'BN-' + String(Math.floor(1000 + Math.random() * 9000));
+        const targetId = window._legalTargetId || '';
         const reqPayload = {
-          id: window._legalTargetId || makeUniqueId('priv'),
+          id: targetId || makeUniqueId('priv'),
           name: targetName,
           requestType: reqType,
+          trackingCode: trackCode,
           requester,
-          note: `[PRIVACY:${reqType}] ${requester}${detail ? ' · ' + detail : ''}`
+          note: `[PRIVACY:${reqType}:${trackCode}] ${requester}${detail ? ' · ' + detail : ''}`
         };
+
+        // ناشناس‌سازی آنی روی دستگاه کاربر برای آرامش خاطر فوری تا اعمال دائمی در کلود
+        if ((reqType === 'anonymize' || reqType === 'delete') && targetId) {
+          addLocalMaskedId(targetId);
+          state.people = sanitizePeopleList(state.people);
+          persistPeople();
+          renderTribesTab();
+          if (state.tab === 'atlas') renderAtlasTab();
+          if (state.tab === 'najjar') renderNajjarTab();
+          renderShamsaSection();
+          renderKinship();
+        }
+
         const url = getCloudApiUrl();
         if (url) {
           try {
             await sendCloudMutation({ action: 'privacy_request', person: reqPayload, editorName: requester });
             closeLegalModal();
-            showToast(l.reqSuccessCloud);
+            showToast(l.reqSuccessCloud(trackCode));
             return;
           } catch (err) {
             // fallback to local log
           }
         }
         try {
-          const prev = JSON.parse(localStorage.getItem('baneche_privacy_requests_v55') || '[]');
+          const prev = JSON.parse(localStorage.getItem('baneche_privacy_requests_v56') || '[]');
           prev.push({ ...reqPayload, at: new Date().toISOString() });
-          localStorage.setItem('baneche_privacy_requests_v55', JSON.stringify(prev));
+          localStorage.setItem('baneche_privacy_requests_v56', JSON.stringify(prev));
         } catch (_) {}
         closeLegalModal();
-        showToast(l.reqSuccessLocal);
+        showToast(l.reqSuccessLocal(trackCode));
       };
 
       window.updateV53Labels = function () {
@@ -7828,6 +8042,9 @@ ${summaryList}
         setTxt('lgTabCharter', l55.tabCharter);
         setTxt('lgTabRemoval', l55.tabRemoval);
         setTxt('formPrivacyNotice', l55.formNotice);
+        setTxt('formLegalAttestLbl', l55.formAttest);
+        setTxt('printLegalBanner', l55.printBanner);
+        if (typeof syncNoteFieldByStatus === 'function') syncNoteFieldByStatus();
         if (!document.getElementById('legalBackdrop')?.classList.contains('hidden')) renderLegalBody();
       };
 
