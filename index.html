@@ -3362,7 +3362,7 @@
           treeModeVisual: 'نمودار درختی', treeModeList: 'نمای فهرستی', collapseAll: 'بستن همه',
           treeParents: 'والدین', treeGp: 'پدربزرگ و مادربزرگ', treeAncGen: (n) => `اجداد نسل ${n}`, treeGenUp: (n) => `نسل ${n} بالا`,
           treeSelectedSpouse: 'فرد منتخب و همسر', treeGrandkids: 'نوادگان',
-          noAncNotice: '${T().noAncNotice}', editAddParents: 'ویرایش و افزودن والدین',
+          noAncNotice: '', editAddParents: 'ویرایش و افزودن والدین',
           viewTree: 'درخت کامل طایفه',
           viewRepShamsa: (n) => `مشاهده شمسه ${n}`,
           pendingSection: 'اعضای در انتظار تکمیل پیوند والدین',
@@ -4258,12 +4258,37 @@
         return arr.map(item => sanitizeMemberRecord(item, masked));
       }
 
+      function mergeCloudWithBaseline(cloudMembers) {
+        const mergedMap = new Map();
+        (Array.isArray(cloudMembers) ? cloudMembers : []).forEach(c => {
+          if (c && c.id) mergedMap.set(c.id, { ...c });
+        });
+        (Array.isArray(INITIAL_PEOPLE) ? INITIAL_PEOPLE : []).forEach(base => {
+          if (!base || !base.id) return;
+          const cur = mergedMap.get(base.id);
+          if (!cur) {
+            mergedMap.set(base.id, { ...base });
+          } else {
+            // حفظ پیوندهای والدین و همسران و نام کامل‌تر نسخه پایه در صورت نبود در گوگل‌شیت
+            if (!cur.fatherId && base.fatherId) cur.fatherId = base.fatherId;
+            if (!cur.motherId && base.motherId) cur.motherId = base.motherId;
+            const cSp = Array.isArray(cur.spouseIds) ? cur.spouseIds : [];
+            const bSp = Array.isArray(base.spouseIds) ? base.spouseIds : [];
+            if (bSp.length) cur.spouseIds = [...new Set([...cSp, ...bSp])];
+            const cn = String(cur.name || '').trim();
+            const bn = String(base.name || '').trim();
+            if (cn && bn && !cn.includes(' ') && bn.startsWith(cn + ' ')) cur.name = bn;
+            mergedMap.set(base.id, cur);
+          }
+        });
+        return [...mergedMap.values()];
+      }
       function loadPeople() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length >= 20) return sanitizePeopleList(arr);
+            if (Array.isArray(arr) && arr.length >= 20) return sanitizePeopleList(mergeCloudWithBaseline(arr));
           }
         } catch (e) {}
         return sanitizePeopleList(JSON.parse(JSON.stringify(INITIAL_PEOPLE)));
@@ -5456,8 +5481,7 @@
               relHtml += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().children}:</span>` +
                 kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
             }
-            notice.innerHTML = `<div style="font-size:14px;font-weight:700;color:var(--ink);">${T().noAncNotice}</div>
-              ${relHtml}
+            notice.innerHTML = `${relHtml}
               <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">${T().editAddParents}</button></div>`;
             notice.classList.remove('hidden');
           } else {
@@ -5621,8 +5645,7 @@
         }
         if (Object.keys(slots).length <= 1) {
           html += `<div style="margin-top:12px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:center;">
-            <div style="font-size:14px;font-weight:700;color:var(--ink);">${T().noAncNotice}</div>
-            <div style="margin-top:10px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${ego.id}')">${T().editAddParents}</button></div>
+            <div><button class="btn btn-sm btn-primary" onclick="openEditFor('${ego.id}')">${T().editAddParents}</button></div>
           </div>`;
         }
         document.getElementById('simpleWrap').innerHTML = html;
@@ -6736,7 +6759,7 @@
           if (!data || !data.ok || !Array.isArray(data.members)) {
             throw new Error((data && data.error) || 'پاسخ کلود نامعتبر است.');
           }
-          state.people = sanitizePeopleList(data.members);
+          state.people = sanitizePeopleList(mergeCloudWithBaseline(data.members));
           if (Array.isArray(data.tribes)) mergeCloudTribes(data.tribes);
           persistPeople();
           if (Array.isArray(data.history)) {
