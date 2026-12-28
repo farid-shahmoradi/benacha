@@ -8479,7 +8479,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       }
 
       function nfLoadFavs() {
-        try { return JSON.parse(localStorage.getItem(NF_FAV_KEY) || '[]'); } catch (e) { return []; }
+        try {
+          const raw = JSON.parse(localStorage.getItem(NF_FAV_KEY) || '[]');
+          if (!Array.isArray(raw)) return [];
+          const clean = raw.filter(x => typeof x === 'string' && x.trim().length > 0);
+          if (clean.length !== raw.length) {
+            try { localStorage.setItem(NF_FAV_KEY, JSON.stringify(clean)); } catch (e) {}
+          }
+          return clean;
+        } catch (e) { return []; }
       }
       function nfSaveFavs(arr) {
         try { localStorage.setItem(NF_FAV_KEY, JSON.stringify(arr)); } catch (e) {}
@@ -8933,6 +8941,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       };
 
       function nfToggleFavLabel(label) {
+        if (!label || typeof label !== 'string' || !label.trim()) return false;
         const favs = nfLoadFavs();
         const pos = favs.indexOf(label);
         if (pos === -1) favs.unshift(label); else favs.splice(pos, 1);
@@ -15137,7 +15146,7 @@ ${summaryList}
         else favs.unshift(lbl);
         nfSaveFavs(favs);
         nfPaintFavs();
-        if (typeof nfToggleFavLabel === 'function') nfToggleFavLabel();
+        if (typeof nfPaintCard === 'function') nfPaintCard();
         nfpRenderModal();
       };
 
