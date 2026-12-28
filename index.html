@@ -5473,6 +5473,30 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       .nfw-stages { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
     }
 
+
+    /* === v87.1 NAME PASSPORT MOBILE CHROME/SAFARI SAFE VIEWPORT FIX === */
+    .nfp-backdrop {
+      align-items: flex-start !important;
+      padding: max(14px, env(safe-area-inset-top, 14px)) 10px max(16px, env(safe-area-inset-bottom, 16px)) !important;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nfp-shell {
+      margin: auto 0;
+      max-height: calc(100dvh - 30px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 768px) {
+      .nfp-backdrop {
+        padding: max(12px, env(safe-area-inset-top, 12px)) 8px max(14px, env(safe-area-inset-bottom, 14px)) !important;
+      }
+      .nfp-shell {
+        margin: 0 auto;
+        max-height: calc(100dvh - 26px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+        border-radius: 18px;
+      }
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11415,6 +11439,16 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             if (u1 === 1 && d1 === 0) {
               const _sc = { fa: 'فرزندِ همسر', en: isM ? 'Stepson' : 'Stepdaughter', ckb: isM ? 'زڕکوڕ' : 'زڕکچ', hac: isM ? 'زڕکوڕ' : 'زڕکناچێ', jaf: isM ? 'زڕکوڕ' : 'زڕکچ' };
               return _sc[state.lang] || _sc.fa;
+            }
+            if (u1 === 2 && d1 === 1 && !isFa) {
+              if (state.lang === 'en') return isM ? "Spouse's Nephew" : "Spouse's Niece";
+              if (state.lang === 'hac') return (map.get(leftPath[1].id)?.gender === 'M') ? 'برازای هاوسەری' : 'واڵەزای هاوسەری';
+              return (map.get(leftPath[1].id)?.gender === 'M') ? 'برازای هاوسەر' : 'خوشکەزای هاوسەر';
+            }
+            if (u1 === 0 && d1 === 2 && !isFa) {
+              if (state.lang === 'en') return isM ? "Spouse's Grandfather" : "Spouse's Grandmother";
+              if (state.lang === 'hac') return isM ? 'باپیرەو هاوسەری' : 'داپیرەو هاوسەری';
+              return isM ? 'باپیری هاوسەر' : 'داپیری هاوسەر';
             }
             if (isFa && L1 <= 4) {
               const r1Title = computePureBloodTitle(a, x, leftPath, leftInfo, map);
