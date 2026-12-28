@@ -5687,39 +5687,14 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             <input id="atlasSearchInput" class="input" aria-label="جست‌وجو در شجره کل" type="search" placeholder="جست‌وجوی نام و دیدن مسیر نسب تا ریشه..." oninput="spotlightAtlasPerson(this.value)" />
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <div class="atlas-mode-seg" role="tablist">
-              <button type="button" class="seg-btn active" id="btnAtlasOutline" onclick="setAtlasMode('outline')">نمای عمودی</button>
-              <button type="button" class="seg-btn" id="btnAtlasTree" onclick="setAtlasMode('tree')">نمای افقی</button>
-            </div>
             <button type="button" class="btn btn-sm" id="btnAtlasAll" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
             <button type="button" class="btn btn-sm" id="btnAtlasCompact" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
-            <span id="atlasTreeTools" class="hidden" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;">
-              <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
-              <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
-              <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
-              <button type="button" class="btn btn-sm btn-dark" id="btnAtlasFs" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
-            </span>
           </div>
         </div>
         <div id="atlasSearchStatus" class="atlas-search-status"></div>
       </div>
 
       <div id="atlasOutlineWrap" class="atlas-outline-wrap"></div>
-
-      <div id="atlasFsBar" class="atlas-fs-bar">
-        <strong id="atlasFsTitle" style="font-size:13px;color:var(--accent);">شجره کل بنه‌چه</strong>
-        <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)">+</button>
-        <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)">−</button>
-        <button type="button" class="btn btn-sm" id="atlasFsZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
-        <button type="button" class="btn btn-sm" id="btnAtlasFsAll" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btnAtlasFsExit" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
-      </div>
-
-      <div id="atlasViewport" class="atlas-viewport hidden">
-        <div id="atlasScale" class="ftree-scale">
-          <div id="atlasCanvas" class="ftree"></div>
-        </div>
-      </div>
     </section>
 
     <section id="tab-shamsa" class="hidden">
@@ -10145,7 +10120,6 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         document.getElementById('tribesGrid').innerHTML = TRIBES.map(tr => {
           const rep = map.get(tr.repId);
-          const isExp = state.expandedTribe === tr.id;
           const safeTribeHtml = esc(tribeName(tr.id)).replace(/\s*(\([^)]+\))$/, ' <span class="tribe-branch-tag">$1</span>');
           return `<div class="tribe-card" style="--tc:${esc(tr.color)};">
             <div class="tribe-card-head">
@@ -10157,107 +10131,13 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             </div>
             <div class="tribe-card-actions">
               ${rep ? `<button type="button" class="btn btn-sm btn-primary" onclick="openShamsaFor('${esc(rep.id)}')">${esc(t.viewRepShamsa(rep.name))}</button>` : ''}
-              <button type="button" class="btn btn-sm ${isExp ? 'btn-dark' : ''}" onclick="toggleTribeTree('${esc(tr.id)}')">${esc(t.viewTree)}</button>
+              <button type="button" class="btn btn-sm" onclick="toggleTribeTree('${esc(tr.id)}')">${esc(t.viewTree)}</button>
             </div>
           </div>`;
         }).join('');
 
         const expArea = document.getElementById('expandedTribeArea');
-        if (!state.expandedTribe) { expArea.classList.add('hidden'); return; }
-        expArea.classList.remove('hidden');
-
-        const trId = state.expandedTribe;
-        const { connectedRoots, pendingMembers } = computeTribeRoots(trId, map);
-
-        const vis = new Set();
-        function renderTreeListNode(id, depth) {
-          if (depth > 12 || vis.has(id)) return '';
-          vis.add(id);
-          const p = map.get(id);
-          if (!p) return '';
-          const sp = getSpouses(p, map);
-          const kids = getTribeChildren(p.id, trId);
-          const spHtml = sp.length ? `<span style="font-size:12.5px;color:var(--ink-2);">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')" style="color:var(--accent);font-weight:700;text-decoration:none;">${s.name}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</span>` : '';
-          let h = `<div class="tree-row">
-            <button style="border:none;background:transparent;padding:0;font-weight:800;font-size:15px;color:var(--ink);" onclick="openSheet('${p.id}')">${p.name}</button>
-            ${isPreSurnameAncestor(p) ? '' : `<span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${p.origin || tribeName(p.tribe)}</span>`}
-            ${spHtml}
-          </div>`;
-          if (kids.length) h += `<div class="tree-kids">${kids.map(k => renderTreeListNode(k.id, depth + 1)).join('')}</div>`;
-          return h;
-        }
-
-        const visG = new Set();
-        function renderVisualNode(id, depth) {
-          if (depth > 12 || visG.has(id)) return '';
-          visG.add(id);
-          const p = map.get(id);
-          if (!p) return '';
-          const sp = getSpouses(p, map);
-          const kids = getTribeChildren(p.id, trId).filter(k => !visG.has(k.id));
-          const col = tribeColor(p.tribe);
-          const safeName = esc(p.name || '');
-          const status = p.status === 'deceased' ? ` · ${esc(T().deceased)}` : '';
-          const spHtml = sp.length
-            ? `<div class="ftree-sp">${esc(t.spouse)}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${esc(s.id)}')">${esc(s.name || '')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
-            : '';
-          const toggleBtn = kids.length
-            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${toFa(kids.length)} ${esc(t.childUnit)}</button>`
-            : '';
-          const childrenHtml = kids.length
-            ? `<ul>${kids.map(k => renderVisualNode(k.id, depth + 1)).join('')}</ul>`
-            : '';
-          return `<li>
-            <div class="ftree-card" style="--tc:${esc(col)};">
-              <div class="ftree-gen">${esc(t.genLabel(toFa(depth + 1)))}${status}</div>
-              <button type="button" class="ftree-name" onclick="openSheet('${esc(p.id)}')">${safeName}</button>
-              ${spHtml}
-              ${isPreSurnameAncestor(p) ? '' : `<div class="ftree-meta">${esc(translateOrigin(p.origin) || tribeName(p.tribe))}</div>`}
-              ${toggleBtn}
-            </div>
-            ${childrenHtml}
-          </li>`;
-        }
-
-        const isVisual = (state.tribeTreeMode || 'visual') === 'visual';
-        const zoom = state.tribeTreeZoom || 1;
-        const bodyHtml = isVisual
-          ? `<div class="ftree-viewport" id="ftreeViewport">
-              <div class="ftree-scale" id="ftreeScale" style="transform:scale(${zoom});">
-                <div class="ftree">
-                  ${connectedRoots.map(r => `<ul>${renderVisualNode(r.id, 0)}</ul>`).join('')}
-                </div>
-              </div>
-            </div>`
-          : connectedRoots.map(r => renderTreeListNode(r.id, 0)).join('');
-
-        expArea.innerHTML = `<div class="tree-box">
-          <div class="ftree-toolbar">
-            <h2 class="h-title" style="margin:0;">${tribeName(trId)} · ${t.viewTree}</h2>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-              <div class="seg">
-                <button type="button" class="seg-btn ${isVisual ? 'active' : ''}" onclick="setTribeTreeMode('visual')">${t.treeModeVisual}</button>
-                <button type="button" class="seg-btn ${!isVisual ? 'active' : ''}" onclick="setTribeTreeMode('list')">${t.treeModeList}</button>
-              </div>
-              ${isVisual ? `
-                <button type="button" class="btn btn-sm" onclick="zoomTribeTree(1.15)" aria-label="بزرگ‌نمایی">+</button>
-                <button type="button" class="btn btn-sm" onclick="zoomTribeTree(0.87)" aria-label="کوچک‌نمایی">−</button>
-                <button type="button" class="btn btn-sm" onclick="resetTribeTreeZoom()">۱۰۰٪</button>
-                <button type="button" class="btn btn-sm" onclick="setAllFtreeBranches(false)">${t.atlasExpandAll}</button>
-              ` : ''}
-              <button class="btn btn-sm" onclick="toggleTribeTree(null)">${t.close}</button>
-            </div>
-          </div>
-          ${bodyHtml}
-          ${pendingMembers.length ? `<div class="pending-box">
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">${t.pendingSection}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${pendingMembers.map(pm => `<button class="btn btn-sm" onclick="openSheet('${pm.id}')">${pm.name}</button>`).join('')}
-            </div>
-          </div>` : ''}
-        </div>`;
-        const fvp = document.getElementById('ftreeViewport');
-        if (fvp) requestAnimationFrame(() => { fvp.scrollLeft = Math.round(Math.max(0, fvp.scrollWidth - fvp.clientWidth) / 2); fvp.scrollTop = 0; });
+        if (expArea) { expArea.classList.add('hidden'); expArea.innerHTML = ''; }
       }
 
       window.setTribeTreeMode = function (m) {
@@ -10377,98 +10257,53 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const q = normFaName(raw);
         const t = T();
         const statusEl = document.getElementById('atlasSearchStatus');
-        const isOutline = (state.atlasMode !== 'tree');
-
-        if (isOutline) {
-          const wrap = document.getElementById('atlasOutlineWrap');
-          if (!wrap) return;
-          wrap.querySelectorAll('.ao-row.atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
-          wrap.querySelectorAll('.ao-item.ao-dimmed').forEach(el => el.classList.remove('ao-dimmed'));
-          if (!q || q.length < 2) {
-            if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
-            return;
-          }
-          const rows = Array.from(wrap.querySelectorAll('.ao-row'));
-          const hits = rows.filter(r => normFaName(r.dataset.pname || '').includes(q));
-          if (!hits.length) {
-            if (statusEl) { statusEl.textContent = t.atlasNoMatch || ''; statusEl.classList.add('show'); }
-            return;
-          }
-          const keepItems = new Set();
-          hits.forEach(row => {
-            row.classList.add('atlas-hit');
-            let li = row.closest('li.ao-item');
-            while (li) {
-              keepItems.add(li);
-              if (li.classList.contains('is-collapsed')) {
-                li.classList.remove('is-collapsed');
-                const btn = li.querySelector(':scope > .ao-row .ao-toggle');
-                if (btn) btn.textContent = btn.textContent.replace(/^▸/, '▾');
-              }
-              li = li.parentElement ? li.parentElement.closest('li.ao-item') : null;
-            }
-          });
-          wrap.querySelectorAll('li.ao-item').forEach(li => {
-            if (!keepItems.has(li)) li.classList.add('ao-dimmed');
-          });
-          if (statusEl) {
-            statusEl.textContent = typeof t.atlasMatches === 'function' ? t.atlasMatches(hits.length) : String(hits.length);
-            statusEl.classList.add('show');
-          }
-          hits[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
-
-        document.querySelectorAll('#atlasCanvas .atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
+        const wrap = document.getElementById('atlasOutlineWrap');
+        if (!wrap) return;
+        wrap.querySelectorAll('.ao-row.atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
+        wrap.querySelectorAll('.ao-item.ao-dimmed').forEach(el => el.classList.remove('ao-dimmed'));
         if (!q || q.length < 2) {
           if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
           return;
         }
-        const cards = Array.from(document.querySelectorAll('#atlasCanvas .ftree-card'));
-        const hit = cards.find(c => normFaName(c.dataset.pname || '').includes(q));
-        if (!hit) {
+        const rows = Array.from(wrap.querySelectorAll('.ao-row'));
+        const hits = rows.filter(r => normFaName(r.dataset.pname || '').includes(q));
+        if (!hits.length) {
           if (statusEl) { statusEl.textContent = t.atlasNoMatch || ''; statusEl.classList.add('show'); }
           return;
         }
-        let parentLi = hit.closest('li');
-        while (parentLi) {
-          if (parentLi.classList.contains('is-collapsed')) {
-            parentLi.classList.remove('is-collapsed');
-            const btn = parentLi.querySelector(':scope > .ftree-card > .ftree-toggle');
-            if (btn) btn.textContent = btn.textContent.replace(/^\+\s*/, '');
+        const keepItems = new Set();
+        hits.forEach(row => {
+          row.classList.add('atlas-hit');
+          let li = row.closest('li.ao-item');
+          while (li) {
+            keepItems.add(li);
+            if (li.classList.contains('is-collapsed')) {
+              li.classList.remove('is-collapsed');
+              const btn = li.querySelector(':scope > .ao-row .ao-toggle');
+              if (btn) btn.textContent = btn.textContent.replace(/^▸/, '▾');
+            }
+            li = li.parentElement ? li.parentElement.closest('li.ao-item') : null;
           }
-          parentLi = parentLi.parentElement ? parentLi.parentElement.closest('li') : null;
+        });
+        wrap.querySelectorAll('li.ao-item').forEach(li => {
+          if (!keepItems.has(li)) li.classList.add('ao-dimmed');
+        });
+        if (statusEl) {
+          statusEl.textContent = typeof t.atlasMatches === 'function' ? t.atlasMatches(hits.length) : String(hits.length);
+          statusEl.classList.add('show');
         }
-        hit.classList.add('atlas-hit');
-        if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
-        hit.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        hits[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
       function renderAtlasTab() {
         const map = byId(), t = T();
-        const isOutline = (state.atlasMode !== 'tree');
         const counts = {};
         state.people.forEach(p => { counts[p.tribe] = (counts[p.tribe] || 0) + 1; });
-
-        const btnOut = document.getElementById('btnAtlasOutline');
-        const btnTr = document.getElementById('btnAtlasTree');
-        if (btnOut) btnOut.classList.toggle('active', isOutline);
-        if (btnTr) btnTr.classList.toggle('active', !isOutline);
 
         const btnAll = document.getElementById('btnAtlasAll');
         const btnCmp = document.getElementById('btnAtlasCompact');
         if (btnAll) btnAll.classList.toggle('btn-primary', !state.atlasCompact);
         if (btnCmp) btnCmp.classList.toggle('btn-primary', !!state.atlasCompact);
-
-        const treeTools = document.getElementById('atlasTreeTools');
-        const outlineWrap = document.getElementById('atlasOutlineWrap');
-        const viewportEl = document.getElementById('atlasViewport');
-        if (treeTools) {
-          treeTools.classList.toggle('hidden', isOutline);
-          treeTools.style.display = isOutline ? 'none' : 'inline-flex';
-        }
-        if (outlineWrap) outlineWrap.classList.toggle('hidden', !isOutline);
-        if (viewportEl) viewportEl.classList.toggle('hidden', isOutline);
 
         const statsEl = document.getElementById('atlasStats');
         if (statsEl) {
@@ -10494,176 +10329,110 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const collapseDepth = state.atlasCompact ? (state.atlasTribe === 'all' ? 1 : 2) : 99;
         const searchEl = document.getElementById('atlasSearchInput');
         const activeQuery = searchEl ? searchEl.value : '';
+        const arrowSep = state.lang === 'en' ? ' › ' : ' ← ';
 
-        if (isOutline) {
-          const arrowSep = state.lang === 'en' ? ' › ' : ' ← ';
-          function buildOutlineTribe(tr) {
-            const { connectedRoots: roots } = computeTribeRoots(tr.id, map);
-            const vis = new Set();
-
-            function renderNode(id, depth, ancestors) {
-              if (depth > 14 || vis.has(id)) return '';
-              vis.add(id);
-              const p = map.get(id);
-              if (!p) return '';
-              const sp = getSpouses(p, map);
-              const kids = getTribeChildren(p.id, tr.id).filter(k => !vis.has(k.id));
-              const col = tribeColor(p.tribe);
-              const safeName = esc(p.name || '');
-              const deceasedHtml = p.status === 'deceased' ? `<span class="ao-deceased">· ${esc(t.deceased)}</span>` : '';
-
-              let lineageHtml = '';
-              if (ancestors.length === 1) {
-                lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(ancestors[0])}</strong></div>`;
-              } else if (ancestors.length > 1) {
-                const trail = ancestors.length <= 3
-                  ? ancestors.slice().reverse().join(arrowSep)
-                  : `${ancestors[ancestors.length - 1]}${arrowSep}${ancestors[ancestors.length - 2]}${arrowSep}…${arrowSep}${ancestors[0]}`;
-                lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(trail)}</strong></div>`;
-              } else if (!isPreSurnameAncestor(p) && (p.origin || tribeName(p.tribe))) {
-                lineageHtml = `<div class="ao-lineage">${esc(p.origin || tribeName(p.tribe))}</div>`;
-              }
-
-              const spHtml = sp.length
-                ? `<div class="ao-sp">${esc(t.spouse)}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${escJsAttr(s.id)}')">${esc(s.name || '')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
-                : '';
-
-              const startCollapsed = kids.length > 0 && depth >= collapseDepth;
-              const toggleBtn = kids.length
-                ? `<button type="button" class="ao-toggle" onclick="toggleAtlasOutlineBranch(this, ${kids.length})">${startCollapsed ? '▸' : '▾'} ${toFa(kids.length)} ${esc(t.childUnit)}</button>`
-                : '';
-              const shamsaBtn = `<button type="button" class="ao-shamsa-btn" onclick="openShamsaFor('${escJsAttr(p.id)}')">${esc(t.atlasShamsaBtn || 'شمسه')}</button>`;
-              const nextAnc = ancestors.concat([p.name || '']);
-              const childrenHtml = kids.length
-                ? `<ul class="ao-list">${kids.map(k => renderNode(k.id, depth + 1, nextAnc)).join('')}</ul>`
-                : '';
-
-              return `<li class="ao-item ${startCollapsed ? 'is-collapsed' : ''}">
-                <div class="ao-row" data-pname="${safeName}" style="--tc:${esc(col)};">
-                  <div class="ao-main">
-                    <div class="ao-top-line">
-                      <span class="ao-gen">${esc(t.genLabel(toFa(depth + 1)))}</span>
-                      <button type="button" class="ao-name" onclick="openSheet('${escJsAttr(p.id)}')">${safeName}</button>
-                      ${deceasedHtml}
-                    </div>
-                    ${lineageHtml}
-                    ${spHtml}
-                  </div>
-                  <div class="ao-actions">
-                    ${toggleBtn}
-                    ${shamsaBtn}
-                  </div>
-                </div>
-                ${childrenHtml}
-              </li>`;
-            }
-
-            const rootsHtml = roots.map(r => renderNode(r.id, 0, [])).join('');
-            return `<div class="ao-tribe-block">
-              <div class="ao-tribe-head" style="--tc:${esc(tr.color)};">
-                <div class="ao-tribe-title"><span class="dot" style="background:${esc(tr.color)};"></span>${esc(tribeName(tr.id))}</div>
-                <div class="ao-tribe-sub">${esc(tribeOrigin(tr.id, tr.origin))} · ${toFa(counts[tr.id] || 0)} ${esc(t.memberShort)}</div>
-              </div>
-              <div class="ao-body">
-                <ul class="ao-list">${rootsHtml}</ul>
-              </div>
-            </div>`;
-          }
-
-          if (outlineWrap) {
-            outlineWrap.innerHTML = selectedTribes.map(buildOutlineTribe).join('');
-          }
-          if (activeQuery && normFaName(activeQuery).length >= 2) {
-            spotlightAtlasPerson(activeQuery);
-          } else {
-            const statusEl = document.getElementById('atlasSearchStatus');
-            if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
-          }
-          return;
-        }
-
-        bindAtlasPan();
-        function buildTribeSubtree(tr) {
-          const { connectedRoots: roots } = computeTribeRoots(tr.id, map);
-
+        function buildOutlineTribe(tr) {
+          const { connectedRoots: roots, pendingMembers } = computeTribeRoots(tr.id, map);
           const vis = new Set();
-          function nodeHtml(id, depth) {
-            if (depth > 12 || vis.has(id)) return '';
+
+          function renderNode(id, depth, ancestors) {
+            if (depth > 14 || vis.has(id)) return '';
             vis.add(id);
             const p = map.get(id);
             if (!p) return '';
             const sp = getSpouses(p, map);
             const kids = getTribeChildren(p.id, tr.id).filter(k => !vis.has(k.id));
             const col = tribeColor(p.tribe);
-            const safeName = String(p.name || '').replace(/</g, '&lt;');
-            const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
+            const safeName = esc(p.name || '');
+            const deceasedHtml = p.status === 'deceased' ? `<span class="ao-deceased">· ${esc(t.deceased)}</span>` : '';
+
+            let lineageHtml = '';
+            if (ancestors.length === 1) {
+              lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(ancestors[0])}</strong></div>`;
+            } else if (ancestors.length > 1) {
+              const trail = ancestors.length <= 3
+                ? ancestors.slice().reverse().join(arrowSep)
+                : `${ancestors[ancestors.length - 1]}${arrowSep}${ancestors[ancestors.length - 2]}${arrowSep}…${arrowSep}${ancestors[0]}`;
+              lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(trail)}</strong></div>`;
+            } else if (!isPreSurnameAncestor(p) && (p.origin || tribeName(p.tribe))) {
+              lineageHtml = `<div class="ao-lineage">${esc(p.origin || tribeName(p.tribe))}</div>`;
+            }
+
             const spHtml = sp.length
-              ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
+              ? `<div class="ao-sp">${esc(t.spouse)}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${escJsAttr(s.id)}')">${esc(s.name || '')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
               : '';
+
             const startCollapsed = kids.length > 0 && depth >= collapseDepth;
             const toggleBtn = kids.length
-              ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${startCollapsed ? '+ ' : ''}${toFa(kids.length)} ${t.childUnit}</button>`
+              ? `<button type="button" class="ao-toggle" onclick="toggleAtlasOutlineBranch(this, ${kids.length})">${startCollapsed ? '▸' : '▾'} ${toFa(kids.length)} ${esc(t.childUnit)}</button>`
               : '';
+            const shamsaBtn = `<button type="button" class="ao-shamsa-btn" onclick="openShamsaFor('${escJsAttr(p.id)}')">${esc(t.atlasShamsaBtn || 'شمسه')}</button>`;
+            const nextAnc = ancestors.concat([p.name || '']);
             const childrenHtml = kids.length
-              ? `<ul>${kids.map(k => nodeHtml(k.id, depth + 1)).join('')}</ul>`
+              ? `<ul class="ao-list">${kids.map(k => renderNode(k.id, depth + 1, nextAnc)).join('')}</ul>`
               : '';
-            return `<li class="${startCollapsed ? 'is-collapsed' : ''}">
-              <div class="ftree-card" data-pname="${safeName}" style="--tc:${col};">
-                <div class="ftree-gen">${t.genLabel(toFa(depth + 1))}${status}</div>
-                <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
-                ${spHtml}
-                ${isPreSurnameAncestor(p) ? '' : `<div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>`}
-                ${toggleBtn}
+
+            return `<li class="ao-item ${startCollapsed ? 'is-collapsed' : ''}">
+              <div class="ao-row" data-pname="${safeName}" style="--tc:${esc(col)};">
+                <div class="ao-main">
+                  <div class="ao-top-line">
+                    <span class="ao-gen">${esc(t.genLabel(toFa(depth + 1)))}</span>
+                    <button type="button" class="ao-name" onclick="openSheet('${escJsAttr(p.id)}')">${safeName}</button>
+                    ${deceasedHtml}
+                  </div>
+                  ${lineageHtml}
+                  ${spHtml}
+                </div>
+                <div class="ao-actions">
+                  ${toggleBtn}
+                  ${shamsaBtn}
+                </div>
               </div>
               ${childrenHtml}
             </li>`;
           }
 
-          const rootsHtml = roots.map(r => nodeHtml(r.id, 0)).join('');
-          return `<li>
-            <div class="atlas-tribe-banner" style="--tc:${tr.color};">
-              <div class="atlas-tribe-banner-title">${tribeName(tr.id)}</div>
-              <div class="atlas-tribe-banner-sub">${tribeOrigin(tr.id, tr.origin)} · ${toFa(counts[tr.id] || 0)} ${t.memberShort}</div>
+          const rootsHtml = roots.map(r => renderNode(r.id, 0, [])).join('');
+          const pendingHtml = pendingMembers.length
+            ? `<div class="pending-box" style="margin:12px 0 2px;">
+                <div style="font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">${esc(t.pendingSection)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  ${pendingMembers.map(pm => `<button type="button" class="btn btn-sm" onclick="openSheet('${escJsAttr(pm.id)}')">${esc(pm.name)}</button>`).join('')}
+                </div>
+              </div>`
+            : '';
+
+          return `<div class="ao-tribe-block">
+            <div class="ao-tribe-head" style="--tc:${esc(tr.color)};">
+              <div class="ao-tribe-title"><span class="dot" style="background:${esc(tr.color)};"></span>${esc(tribeName(tr.id))}</div>
+              <div class="ao-tribe-sub">${esc(tribeOrigin(tr.id, tr.origin))} · ${toFa(counts[tr.id] || 0)} ${esc(t.memberShort)}</div>
             </div>
-            ${rootsHtml ? `<ul>${rootsHtml}</ul>` : ''}
-          </li>`;
+            <div class="ao-body">
+              <ul class="ao-list">${rootsHtml}</ul>
+              ${pendingHtml}
+            </div>
+          </div>`;
         }
 
-        const canvasEl = document.getElementById('atlasCanvas');
-        if (canvasEl) {
-          canvasEl.innerHTML = `
-            <ul>
-              <li>
-                <div class="atlas-crown">
-                  <img src="${BANECHE_LOGO_DATA_URL}" alt="بنه‌چه" />
-                  <div>
-                    <div style="font-size:18px;font-weight:900;">${t.atlasCrownTitle}</div>
-                    <div style="font-size:12px;opacity:.9;">${toFa(selectedTribes.length)} ${t.tribeUnit} · ${toFa(state.people.length)} ${t.memberUnit}</div>
-                  </div>
-                </div>
-                <ul>
-                  ${selectedTribes.map(buildTribeSubtree).join('')}
-                </ul>
-              </li>
-            </ul>
-          `;
+        const outlineWrap = document.getElementById('atlasOutlineWrap');
+        if (outlineWrap) {
+          outlineWrap.innerHTML = selectedTribes.map(buildOutlineTribe).join('');
         }
-        const sc = document.getElementById('atlasScale');
-        if (sc) sc.style.transform = `scale(${state.atlasZoom || 0.85})`;
-        const lbl = document.getElementById('atlasZoomLbl');
-        if (lbl) lbl.textContent = toFa(Math.round((state.atlasZoom || 0.85) * 100)) + '٪';
-        centerAtlasView();
         if (activeQuery && normFaName(activeQuery).length >= 2) {
           spotlightAtlasPerson(activeQuery);
+        } else {
+          const statusEl = document.getElementById('atlasSearchStatus');
+          if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
         }
       }
 
       window.toggleTribeTree = function (trId) {
-        state.expandedTribe = state.expandedTribe === trId ? null : trId;
-        renderTribesTab();
-        if (state.expandedTribe) {
-          setTimeout(() => document.getElementById('expandedTribeArea').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-        }
+        if (!trId) return;
+        state.atlasTribe = trId;
+        state.atlasMode = 'outline';
+        const searchEl = document.getElementById('atlasSearchInput');
+        if (searchEl) searchEl.value = '';
+        switchTab('atlas');
       };
 
       window.openShamsaFor = function (id) {
