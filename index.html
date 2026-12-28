@@ -3935,22 +3935,22 @@
       body.dark-mode .kin-rel-pill { background:#1F2327; border-color:#343A40; color:#D5CFC4; }
       body.dark-mode .kin-rel-pill.active { background:#9E2B3B; border-color:#9E2B3B; color:#FFFFFF; }
 
-      /* ==================== v76 PLAYFUL CHARM POLISH FOR TAB 7 (NAME STUDIO) ==================== */
+      /* ==================== v77 CLEAN PLAYFUL CHARM POLISH FOR TAB 7 (NAME STUDIO) ==================== */
       @keyframes nfHeartPop {
         0% { transform: scale(1); }
-        40% { transform: scale(1.26) rotate(-6deg); }
-        72% { transform: scale(0.92) rotate(4deg); }
+        40% { transform: scale(1.24) rotate(-5deg); }
+        72% { transform: scale(0.93) rotate(3deg); }
         100% { transform: scale(1) rotate(0); }
       }
       @keyframes nfVsPulse {
-        0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(122, 28, 40, 0.14); }
-        50% { transform: scale(1.06); box-shadow: 0 6px 20px rgba(122, 28, 40, 0.22); }
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(122, 28, 40, 0.16); }
+        50% { transform: scale(1.05); box-shadow: 0 6px 18px rgba(122, 28, 40, 0.24); }
       }
       @keyframes nfChampPop {
         0% { opacity: 0; transform: translateY(10px) scale(0.96); }
         100% { opacity: 1; transform: translateY(0) scale(1); }
       }
-      #tab-names .nf-topbar {
+      #tab-names .nf-head {
         background: linear-gradient(135deg, #FFFDF9 0%, #FDF4EC 58%, #FCF1F3 100%);
         border: 1.5px solid #EBDCD1;
         border-radius: 22px;
@@ -3958,15 +3958,15 @@
         position: relative;
         overflow: hidden;
       }
-      #tab-names .nf-topbar::before {
+      #tab-names .nf-head::before {
         content: "";
         position: absolute;
-        top: -26px;
-        inset-inline-end: -22px;
-        width: 132px;
-        height: 132px;
+        top: -28px;
+        inset-inline-end: -24px;
+        width: 140px;
+        height: 140px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(228,194,161,0.34) 0%, rgba(228,194,161,0) 70%);
+        background: radial-gradient(circle, rgba(228,194,161,0.36) 0%, rgba(228,194,161,0) 70%);
         pointer-events: none;
       }
       #tab-names .nf-eyebrow {
@@ -3982,7 +3982,7 @@
         margin-bottom: 6px;
       }
       #tab-names .nf-studio-bar {
-        background: rgba(255, 255, 255, 0.82);
+        background: rgba(255, 255, 255, 0.86);
         border: 1.5px solid #E8DDD2;
         border-radius: 16px;
         padding: 5px;
@@ -4026,7 +4026,7 @@
         background: #2B2D2F;
         color: #FFFFFF;
       }
-      #tab-names .nf-card {
+      #tab-names .nf-stage {
         border-radius: 24px;
         border: 1.5px solid #EAE0D5;
         background: radial-gradient(circle at 50% 0%, #FFFBF6 0%, #FFFFFF 55%);
@@ -4038,12 +4038,9 @@
         border-radius: 16px;
         padding: 12px 16px;
       }
-      #tab-names .nf-fav-btn.saved {
+      #tab-names .nf-sec-btn.saved,
+      #tab-names .nf-heart-mini.saved {
         animation: nfHeartPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      #tab-names .nf-gen-fill {
-        border-radius: 999px 999px 4px 4px;
-        background: linear-gradient(180deg, #B83347 0%, #7A1C28 100%);
       }
       #tab-names .nf-browse-item {
         border-radius: 16px;
@@ -4060,32 +4057,60 @@
         border: 1.5px solid #EBDCD1;
         background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
       }
+      #tab-names .nf-duel-arena {
+        gap: 14px;
+        align-items: stretch;
+      }
       #tab-names .nf-duel-fighter {
         border-radius: 20px;
         border: 2px solid #E8DFD5;
         background: #FFFFFF;
+        padding: 18px 18px 20px;
+        overflow: hidden;
         box-shadow: 0 6px 18px rgba(43, 45, 47, 0.04);
         transition: all 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-fighter-top {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+      }
+      #tab-names .nf-heart-mini {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
       }
       #tab-names .nf-duel-arena .nf-duel-fighter:first-child:hover {
         border-color: #A62436;
         background: #FFF9FA;
-        transform: translateY(-4px) scale(1.015);
-        box-shadow: 0 12px 24px rgba(166, 36, 54, 0.14);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(166, 36, 54, 0.13);
       }
       #tab-names .nf-duel-arena .nf-duel-fighter:last-child:hover {
         border-color: #1E5B6B;
         background: #F5FBFC;
-        transform: translateY(-4px) scale(1.015);
-        box-shadow: 0 12px 24px rgba(30, 91, 107, 0.14);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(30, 91, 107, 0.13);
       }
+      /* FIX: Prevent .nf-duel-vs text clipping (auto width + pill shape + nowrap) */
       #tab-names .nf-duel-vs {
+        width: auto;
+        height: auto;
+        min-width: 64px;
+        min-height: 36px;
+        padding: 6px 14px;
+        white-space: nowrap;
+        flex-shrink: 0;
         background: linear-gradient(135deg, #8B2030 0%, #6A1722 100%);
         color: #FFFFFF;
         border: 3px solid #FFF8F2;
         border-radius: 999px;
-        padding: 9px 14px;
-        font-weight: 900;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.25;
         animation: nfVsPulse 2.8s ease-in-out infinite;
       }
       #tab-names .nf-duel-winner {
@@ -4102,7 +4127,7 @@
         border-radius: 999px;
         box-shadow: 0 4px 12px rgba(122, 28, 40, 0.22);
       }
-      #tab-names .nf-mixer-card, #tab-names .nf-mix-result {
+      #tab-names .nf-mixer-card, #tab-names .nf-mixer-result {
         border-radius: 22px;
         border: 1.5px solid #EAE0D5;
       }
@@ -4113,20 +4138,29 @@
       #tab-names .nf-mix-variant:hover {
         transform: translateY(-2px);
       }
-      body.dark-mode #tab-names .nf-topbar {
+      body.dark-mode #tab-names .nf-head {
         background: linear-gradient(135deg, #1E2125 0%, #241F21 100%);
         border-color: #343940;
       }
-      body.dark-mode #tab-names .nf-card,
+      body.dark-mode #tab-names .nf-studio-bar,
+      body.dark-mode #tab-names .nf-seg {
+        background: #1B1E22;
+        border-color: #32373E;
+      }
+      body.dark-mode #tab-names .nf-stage,
       body.dark-mode #tab-names .nf-duel-card,
       body.dark-mode #tab-names .nf-duel-fighter,
-      body.dark-mode #tab-names .nf-mixer-card {
+      body.dark-mode #tab-names .nf-mixer-card,
+      body.dark-mode #tab-names .nf-mixer-result {
         background: #1B1E22;
         border-color: #32373E;
       }
       body.dark-mode #tab-names .nf-story {
         background: #22262B;
         border-color: #3A4048;
+      }
+      body.dark-mode #tab-names .nf-duel-vs {
+        border-color: #2A2E35;
       }
       body.dark-mode #tab-names .nf-duel-winner {
         background: linear-gradient(145deg, #241E20 0%, #1F2328 100%);
@@ -5915,7 +5949,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v76';
+      const STORAGE_KEY = 'baneche_db_v77';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -6907,29 +6941,250 @@
         nfPaintBrowse();
       }
 
+      const NF_I18N = {
+        fa: {
+          eyebrow: (n, k) => `استودیوی سرگرمی و نام‌گذاری بنه‌چه · ${n} عضو شجره + ${k} اسم کردی`,
+          title: 'اسم‌ساز نوزادِ نجاری',
+          sub: 'جستجو و کشف میان بیش از ۹۰۰ اسم، ترکیب‌ساز هوشمند کردی و نجاری، آمار دقیق کمیابی و دوئل سه‌حالته اسم‌ها',
+          tabs: ['کشف اسم', 'ترکیب‌ساز', 'دوئل اسم‌ها'],
+          genders: ['همه', 'دخترانه', 'پسرانه'],
+          surnameLbl: 'پیش‌نمایش با فامیلی:',
+          noSurname: 'بدون فامیلی',
+          searchPh: 'جستجوی نام یا معنی (مثلاً: مهتاب، چشمه، تریفه، ئاراس)...',
+          browseOpen: 'فهرست سریع', browseClose: 'بستن فهرست',
+          modes: { all: 'همه', ku_modern: 'کردی به‌روز', ku_vintage: 'کردی اصیل و کهن', modern: 'امروزی شجره', vintage: 'کهن شجره', rare: 'تک‌وقوع (۱ نفر)', blend: 'ترکیبی' },
+          themes: { all: 'همه موضوع‌ها', 'طبیعت': 'طبیعت و کوهستان', 'نور': 'نور و خورشید', 'گل': 'گل و بهار', 'مهر': 'مهر و آرامش', 'دلاوری': 'دلاوری', 'دانش': 'دانش و خرد', 'اصالت': 'اصالت و تبار' },
+          rarityLbl: 'کمیابی واقعی در هم‌جنس', genLbl: 'اصالت نسلی و طایفه‌ای',
+          nextBtn: 'اسم بعدی', likeBtn: 'پسندیدم', likedBtn: 'در برگزیده‌ها', sendMixBtn: 'بفرست به ترکیب‌ساز', copyBtn: 'کپی',
+          pairsTitle: 'ست خواهر و برادر / هم‌وزن کردی و نجاری', pairsNext: 'ست بعدی',
+          mixRoot: 'ریشه کردی + پسوند (۵۰×۳۰)', mixPair: 'تلفیق دو اسم (از کل بانک)', mixRand: 'میکس تصادفی',
+          mixSpin: 'میکس جدید', reelPhA: 'جستجو در لیست اول...', reelPhB: 'جستجو در لیست دوم...',
+          duelModes: { tournament: 'تورنمنت ۸تایی', koth: 'پادشاه میدان', match: 'توافق دونفره' },
+          duelSrcs: { ku_modern: 'کردی به‌روز', ku_vintage: 'کردی اصیل', tree: 'شجره بنه‌چه', blend: 'اسم‌های ترکیبی', all: 'همه اسم‌ها', favs: 'برگزیده‌های من' },
+          favTitle: 'برگزیده‌های من', favDuel: 'دوئل برگزیده‌ها', favCopyAll: 'کپی همه',
+          vs: 'در برابر', challenger: 'مدعی',
+          newUnseen: 'جدید و بی‌سابقه', rarityPct: (p) => `کمیابی ${p}٪`, kingBadge: (s) => `پادشاه میدان · ${s} برد`,
+          rounds3: ['یک‌چهارم نهایی', 'نیمه‌نهایی', 'فینال بزرگ'], rounds2: ['نیمه‌نهایی', 'فینال بزرگ'], waiting: 'در انتظار',
+          champCrown: 'قهرمان تورنمنت اسم‌ساز', newTour: 'تورنمنت جدید', saveChamp: 'ذخیره قهرمان',
+          undoStep: 'بازگشت یک مرحله', undo: 'بازگشت', reroll: (n) => `تعویض حریف (${n})`, redraw: 'قرعه‌کشی جدید',
+          need4Tour: 'برای شروع تورنمنت دست‌کم ۴ اسم در این منبع لازم است. منبع دیگری انتخاب کنید یا چند اسم را به برگزیده‌ها اضافه کنید.',
+          need2Koth: 'حداقل ۲ اسم در این منبع برای حالت پادشاه میدان لازم است.',
+          need4Match: 'حداقل ۴ اسم در این منبع برای توافق دونفره لازم است.',
+          hofTitle: 'تالار افتخارات:', kothHint: 'با هر برد پیاپی، رتبه پادشاه بالاتر می‌رود',
+          kothWin: (rk) => `پادشاه نهایی میدان · ${rk}`, kothSub: (s) => `با ${s} برد پیاپی همه رقبا را پشت سر گذاشت.`,
+          restart: 'شروع دوباره', newArena: 'میدان جدید',
+          p1Turn: 'نوبت نفر اول', p2Turn: 'نوبت نفر دوم', nameOf: (i, t) => `اسم ${i} از ${t}`,
+          voteYes: 'می‌پسندم', voteNo: 'رد می‌کنم', newNames: 'اسم‌های جدید',
+          p1Saved: 'رأی نفر اول محرمانه ثبت شد', handoffTitle: 'گوشی را به نفر دوم بدهید',
+          handoffSub: (n) => `نفر دوم به همین ${n} اسم با ترتیب تصادفی رأی می‌دهد تا بدون لو رفتن انتخاب‌ها، اسم‌های مشترک مشخص شوند.`,
+          startP2: 'شروع رأی‌گیری نفر دوم', backP1: 'بازگشت به نفر اول',
+          matchRes: 'نتیجه توافق دونفره', match100: 'توافق ۱۰۰٪', compat: 'هم‌سلیقگی', totalNames: 'کل اسم‌ها',
+          noMatch: 'این دور هیچ اسم مشترکی نداشتید! یک دور دیگر امتحان کنید.',
+          newMatch: 'دور جدید دونفره', saveMatches: 'ذخیره همه توافق‌ها', matchesSaved: 'همه توافق‌ها ذخیره شدند',
+          treeFallback: 'نام ثبت‌شده در شجره بنه‌چه'
+        },
+        en: {
+          eyebrow: (n, k) => `Baneche Name Studio · ${n} Members + ${k} Kurdish Names`,
+          title: 'Najjar & Kurdish Name Studio',
+          sub: 'Explore 900+ Baneche & Kurdish names, synthesize blends, check calibrated rarity, and play 3 duel modes',
+          tabs: ['Discover', 'Combiner', 'Duel Arena'],
+          genders: ['All', 'Girl', 'Boy'],
+          surnameLbl: 'Surname preview:',
+          noSurname: 'No surname',
+          searchPh: 'Search name or meaning (e.g. moonlight, spring, Trifa, Aras)...',
+          browseOpen: 'Quick Browse', browseClose: 'Close List',
+          modes: { all: 'All', ku_modern: 'Modern Kurdish', ku_vintage: 'Classic Kurdish', modern: 'Tree Modern', vintage: 'Tree Heritage', rare: 'Unique (1)', blend: 'Blends' },
+          themes: { all: 'All Themes', 'طبیعت': 'Nature', 'نور': 'Light & Sun', 'گل': 'Flowers', 'مهر': 'Love & Peace', 'دلاوری': 'Valor', 'دانش': 'Wisdom', 'اصالت': 'Heritage' },
+          rarityLbl: 'Empirical Rarity (Same Gender)', genLbl: 'Generational & Tribe Depth',
+          nextBtn: 'Next Name', likeBtn: 'Favorite', likedBtn: 'Saved', sendMixBtn: 'Send to Combiner', copyBtn: 'Copy',
+          pairsTitle: 'Matching Sibling Name Sets', pairsNext: 'Next Set',
+          mixRoot: 'Kurdish Root + Suffix (50×30)', mixPair: 'Fuse Two Names (Full Bank)', mixRand: 'Random Mix',
+          mixSpin: 'New Mix', reelPhA: 'Search first list...', reelPhB: 'Search second list...',
+          duelModes: { tournament: '8-Name Bracket', koth: 'King of the Hill', match: 'Couple Match' },
+          duelSrcs: { ku_modern: 'Modern Kurdish', ku_vintage: 'Classic Kurdish', tree: 'Baneche Tree', blend: 'Blends', all: 'All Names', favs: 'My Favorites' },
+          favTitle: 'My Favorites', favDuel: 'Duel Favorites', favCopyAll: 'Copy All',
+          vs: 'VS', challenger: 'Challenger',
+          newUnseen: '100% New', rarityPct: (p) => `Rarity ${p}%`, kingBadge: (s) => `King · ${s} wins`,
+          rounds3: ['Quarterfinals', 'Semifinals', 'Grand Final'], rounds2: ['Semifinals', 'Grand Final'], waiting: 'Pending',
+          champCrown: 'Name Studio Champion', newTour: 'New Tournament', saveChamp: 'Save Champion',
+          undoStep: 'Undo Step', undo: 'Undo', reroll: (n) => `Reroll (${n})`, redraw: 'New Draw',
+          need4Tour: 'At least 4 names are needed in this source. Pick another source or save more favorites.',
+          need2Koth: 'At least 2 names are needed for King of the Hill.',
+          need4Match: 'At least 4 names are needed for Couple Match.',
+          hofTitle: 'Hall of Fame:', kothHint: 'Each win streak raises the King rank',
+          kothWin: (rk) => `Ultimate King · ${rk}`, kothSub: (s) => `Defeated all challengers with ${s} straight wins.`,
+          restart: 'Play Again', newArena: 'New Arena',
+          p1Turn: 'Player 1 Turn', p2Turn: 'Player 2 Turn', nameOf: (i, t) => `Name ${i} of ${t}`,
+          voteYes: 'Love it', voteNo: 'Pass', newNames: 'New Names',
+          p1Saved: 'Player 1 Votes Locked', handoffTitle: 'Pass the phone to Player 2',
+          handoffSub: (n) => `Player 2 votes on the same ${n} names in shuffled order so mutual favorites stay a surprise.`,
+          startP2: 'Start Player 2', backP1: 'Back to Player 1',
+          matchRes: 'Couple Match Results', match100: '100% Matches', compat: 'Compatibility', totalNames: 'Total Names',
+          noMatch: 'No shared picks this round! Try another round.',
+          newMatch: 'New Couple Round', saveMatches: 'Save All Matches', matchesSaved: 'All Matches Saved',
+          treeFallback: 'Recorded in Baneche genealogy'
+        },
+        ckb: {
+          eyebrow: (n, k) => `ستۆدیۆی ناوسازی بنەچە · ${n} ئەندام + ${k} ناوی کوردی`,
+          title: 'ناوسازی منداڵی نەجاری',
+          sub: 'گەڕان لە نێوان زیاتر لە ٩٠٠ ناو، تێکەڵکەری زیرەکی کوردی، ئاماری وردی دەگمەنی و پێشبڕکێی سێ شێواز',
+          tabs: ['دۆزینەوە', 'تێکەڵکەر', 'پێشبڕکێ'],
+          genders: ['هەموو', 'کچانە', 'کوڕانە'],
+          surnameLbl: 'پێشبینین لەگەڵ نازناو:',
+          noSurname: 'بێ نازناو',
+          searchPh: 'گەڕان بەدوای ناو یان مانا (بۆ نموونە: تریفە، ئاراس)...',
+          browseOpen: 'لیستی خێرا', browseClose: 'داخستنی لیست',
+          modes: { all: 'هەموو', ku_modern: 'کوردی نوێ', ku_vintage: 'کوردی ڕەسەن', modern: 'نوێی شەجەرە', vintage: 'دێرینی شەجەرە', rare: 'تاک‌ناو (١ کەس)', blend: 'تێکەڵاو' },
+          themes: { all: 'هەموو بابەتەکان', 'طبیعت': 'سروشت و شاخ', 'نور': 'تیشک و خۆر', 'گل': 'گوڵ و بەهار', 'مهر': 'خۆشەویستی و ئارامی', 'دلاوری': 'ئازایەتی', 'دانش': 'زانست و ژیری', 'اصالت': 'ڕەسەنایەتی' },
+          rarityLbl: 'دەگمەنیی ڕاستەقینە', genLbl: 'ڕەسەنایەتیی نەوە و هۆز',
+          nextBtn: 'ناوی داهاتوو', likeBtn: 'دڵخواز', likedBtn: 'لە دڵخوازەکاندا', sendMixBtn: 'ناردن بۆ تێکەڵکەر', copyBtn: 'کۆپی',
+          pairsTitle: 'جووتەناوی خوشک و برا', pairsNext: 'جووتی داهاتوو',
+          mixRoot: 'ڕەگی کوردی + پاشگر (٥٠×٣٠)', mixPair: 'تێکەڵکردنی دوو ناو', mixRand: 'تێکەڵی هەڕەمەکی',
+          mixSpin: 'تێکەڵی نوێ', reelPhA: 'گەڕان لە لیستی یەکەم...', reelPhB: 'گەڕان لە لیستی دووەم...',
+          duelModes: { tournament: 'پاڵەوانێتی ٨ ناو', koth: 'پاشای گۆڕەپان', match: 'ڕێککەوتنی دووکەسی' },
+          duelSrcs: { ku_modern: 'کوردی نوێ', ku_vintage: 'کوردی ڕەسەن', tree: 'شەجەرەی بنەچە', blend: 'ناوی تێکەڵاو', all: 'هەموو ناوەکان', favs: 'دڵخوازەکانم' },
+          favTitle: 'دڵخوازەکانم', favDuel: 'پێشبڕکێی دڵخوازەکان', favCopyAll: 'کۆپیکردنی هەموو',
+          vs: 'بەرامبەر', challenger: 'ڕکابەر',
+          newUnseen: 'نوێ و بێ‌وێنە', rarityPct: (p) => `دەگمەنی ${p}٪`, kingBadge: (s) => `پاشای گۆڕەپان · ${s} بردنەوە`,
+          rounds3: ['چارەکی کۆتایی', 'پێش کۆتایی', 'کۆتایی گەورە'], rounds2: ['پێش کۆتایی', 'کۆتایی گەورە'], waiting: 'چاوەڕوان',
+          champCrown: 'پاڵەوانی ناوسازی بنەچە', newTour: 'پاڵەوانێتیی نوێ', saveChamp: 'پاشەکەوتی پاڵەوان',
+          undoStep: 'گەڕانەوە یەک هەنگاو', undo: 'گەڕانەوە', reroll: (n) => `گۆڕینی ڕکابەر (${n})`, redraw: 'تیروپشکی نوێ',
+          need4Tour: 'بۆ دەستپێکردنی پاڵەوانێتی لانیکەم ٤ ناو پێویستە. سەرچاوەیەکی تر هەڵبژێرە.',
+          need2Koth: 'لانیکەم ٢ ناو بۆ پاشای گۆڕەپان پێویستە.',
+          need4Match: 'لانیکەم ٤ ناو بۆ ڕێککەوتنی دووکەسی پێویستە.',
+          hofTitle: 'تۆماری شانازی:', kothHint: 'بە هەر بردنەوەیەک پلەی پاشا بەرزتر دەبێتەوە',
+          kothWin: (rk) => `پاشای کۆتایی گۆڕەپان · ${rk}`, kothSub: (s) => `بە ${s} بردنەوەی یەک لەدوای یەک هەموو ڕکابەرەکانی بردەوە.`,
+          restart: 'دەستپێکردنەوە', newArena: 'گۆڕەپانی نوێ',
+          p1Turn: 'نۆرەی کەسی یەکەم', p2Turn: 'نۆرەی کەسی دووەم', nameOf: (i, t) => `ناوی ${i} لە ${t}`,
+          voteYes: 'بەدڵمە', voteNo: 'نا', newNames: 'ناوی نوێ',
+          p1Saved: 'دەنگی کەسی یەکەم بە نهێنی تۆمار کرا', handoffTitle: 'مۆبایلەکە بدە بە کەسی دووەم',
+          handoffSub: (n) => `کەسی دووەم بە ڕیزبەندیی هەڕەمەکی دەنگ بە هەمان ${n} ناو دەدات تا ناوە هاوبەشەکان دەربکەون.`,
+          startP2: 'دەستپێکردنی کەسی دووەم', backP1: 'گەڕانەوە بۆ کەسی یەکەم',
+          matchRes: 'ئەنجامی ڕێککەوتنی دووکەسی', match100: 'ڕێککەوتنی ١٠٠٪', compat: 'هاوسەلیقەیی', totalNames: 'کۆی ناوەکان',
+          noMatch: 'لەم خولەدا هیچ ناوێکی هاوبەش نەبوو! خولێکی تر تاقی بکەرەوە.',
+          newMatch: 'خولی نوێی دووکەسی', saveMatches: 'پاشەکەوتی هەموو ڕێککەوتنەکان', matchesSaved: 'هەموو ڕێککەوتنەکان پاشەکەوت کران',
+          treeFallback: 'ناوی تۆمارکراو لە شەجەرەی بنەچە'
+        },
+        hac: {
+          eyebrow: (n, k) => `ستۆدیۆو ناوسازی بنەچەی · ${n} ئەندامێ + ${k} نامێ کوردیێ`,
+          title: 'ناوسازو زارۆڵەو نەجاری',
+          sub: 'گێڵای جە بەینەو زیاتەر جە ٩٠٠ نامانە، تێکەڵکەرو زیرەکو کوردی و پێشبڕکێو یەرێ شێوازان',
+          tabs: ['ئێستەیۆ', 'تێکەڵکەر', 'پێشبڕکێ'],
+          genders: ['گرڎ', 'کناچانە', 'کوڕانە'],
+          surnameLbl: 'پیشاندا چەنی نازنامی:',
+          noSurname: 'بێ نازنام',
+          searchPh: 'گێڵای پەی نامێ یان مانا (بۆ نموونە: تریفە، ئاراس)...',
+          browseOpen: 'لیستو خێرای', browseClose: 'بەستەی لیست',
+          modes: { all: 'گرڎ', ku_modern: 'کوردی تازە', ku_vintage: 'کوردی ڕەسەن', modern: 'تازەو شەجەرەی', vintage: 'کۆنو شەجەرەی', rare: 'تاک‌نامێ (١ کەس)', blend: 'تێکەڵاو' },
+          themes: { all: 'گرڎ بابەتێ', 'طبیعت': 'سروشت و کەش', 'نور': 'تیشک و وەر', 'گل': 'گوڵ و وەهار', 'مهر': 'وەشەسیا و ئارامی', 'دلاوری': 'ئازایەتی', 'دانش': 'زانست و ژیری', 'اصالت': 'ڕەسەنایەتی' },
+          rarityLbl: 'دەگمەنیی ڕاستەقینە', genLbl: 'ڕەسەنایەتیی نەوە و هۆزی',
+          nextBtn: 'نامێ دووەمی', likeBtn: 'وەشم ئاما', likedBtn: 'جە دڵوازەکانە', sendMixBtn: 'کیانای پەی تێکەڵکەری', copyBtn: 'کۆپی',
+          pairsTitle: 'جووتەنامێ واڵێ و برای', pairsNext: 'جووتو دووەمی',
+          mixRoot: 'ڕەگو کوردی + پاشگر (٥٠×٣٠)', mixPair: 'تێکەڵکەردەو دوە نامان', mixRand: 'تێکەڵو هەڕەمەکی',
+          mixSpin: 'تێکەڵو تازەی', reelPhA: 'گێڵای جە لیستو یەکەمینە...', reelPhB: 'گێڵای جە لیستو دووەمینە...',
+          duelModes: { tournament: 'پاڵەوانێتی ٨ نامێ', koth: 'پاشاو گۆڕەپانی', match: 'ڕێککەوتەو دووکەسی' },
+          duelSrcs: { ku_modern: 'کوردی تازە', ku_vintage: 'کوردی ڕەسەن', tree: 'شەجەرەو بنەچەی', blend: 'نامێ تێکەڵاوێ', all: 'گرڎ نامێ', favs: 'دڵوازەکانم' },
+          favTitle: 'دڵوازەکانم', favDuel: 'پێشبڕکێو دڵوازەکان', favCopyAll: 'کۆپیکەردەو گرڎی',
+          vs: 'وەرانوەر', challenger: 'ڕکابەر',
+          newUnseen: 'تازە و بێ‌وێنە', rarityPct: (p) => `دەگمەنی ${p}٪`, kingBadge: (s) => `پاشاو گۆڕەپانی · ${s} بردەیۆ`,
+          rounds3: ['چارەکو کۆتایی', 'وەرو کۆتایی', 'کۆتایی گەورە'], rounds2: ['وەرو کۆتایی', 'کۆتایی گەورە'], waiting: 'چاوەڕوان',
+          champCrown: 'پاڵەوانو ناوسازو بنەچەی', newTour: 'پاڵەوانێتیی تازە', saveChamp: 'هۆرگێرتەو پاڵەوانی',
+          undoStep: 'گێڵایۆ یۆ هەنگام', undo: 'گێڵایۆ', reroll: (n) => `ئاڵوگۆڕو ڕکابەری (${n})`, redraw: 'تیروپشکو تازەی',
+          need4Tour: 'پەی دەسپەنەکەردەو پاڵەوانێتی لانیکەم ٤ نامێ پێویستێنێ.',
+          need2Koth: 'لانیکەم ٢ نامێ پەی پاشاو گۆڕەپانی پێویستێنێ.',
+          need4Match: 'لانیکەم ٤ نامێ پەی ڕێککەوتەو دووکەسی پێویستێنێ.',
+          hofTitle: 'تۆمارو شانازی:', kothHint: 'چەنی هەر بردەیۆی پلەو پاشای بەرزتەر بۆنە',
+          kothWin: (rk) => `پاشاو کۆتایی گۆڕەپانی · ${rk}`, kothSub: (s) => `چەنی ${s} بردەیۆی پەیاپەی گرڎ ڕکابەرێش بردێۆ.`,
+          restart: 'دەسپەنەکەردەیۆ', newArena: 'گۆڕەپانو تازەی',
+          p1Turn: 'نۆرەو کەسو یەکەمی', p2Turn: 'نۆرەو کەسو دووەمی', nameOf: (i, t) => `نامێ ${i} جە ${t}`,
+          voteYes: 'وەشم ئاما', voteNo: 'نە', newNames: 'نامێ تازێ',
+          p1Saved: 'دەنگو کەسو یەکەمی بە نهێنی تۆمار کریا', handoffTitle: 'مۆبایلەکەی بدە بە کەسو دووەمی',
+          handoffSub: (n) => `کەسو دووەم بە ڕیزبەندیی هەڕەمەکی دەنگ بە هەمان ${n} نامێ مدۆ تا نامێ هامبەشێ دیارێ با.`,
+          startP2: 'دەسپەنەکەردەو کەسو دووەمی', backP1: 'گێڵایۆ پەی کەسو یەکەمی',
+          matchRes: 'ئەنجامو ڕێککەوتەو دووکەسی', match100: 'ڕێککەوتەو ١٠٠٪', compat: 'هامسەلیقەیی', totalNames: 'کۆو نامان',
+          noMatch: 'جە ئی دەورەنە هیچ نامێ هامبەشە نەبێ! دەورێ تەر تاقی بکەرۆ.',
+          newMatch: 'دەورو تازەو دووکەسی', saveMatches: 'هۆرگێرتەو گرڎ ڕێککەوتان', matchesSaved: 'گرڎ ڕێککەوتێ هۆرگێریێ',
+          treeFallback: 'نامێ تۆمارکریا جە شەجەرەو بنەچەی'
+        },
+        jaf: null // falls back to ckb cleanly with jaf tweaks below
+      };
+      NF_I18N.jaf = { ...NF_I18N.ckb, eyebrow: (n, k) => `ستۆدیۆی ناوسازی بنەچە · ${n} ئەندام + ${k} ناوی کوردی` };
+      function nfL() { return NF_I18N[state.lang] || NF_I18N.fa; }
+
       window.nfApplyLang = function () {
-        const isEn = state.lang === 'en';
-        const isKu = state.lang === 'ckb' || state.lang === 'hac' || state.lang === 'jaf';
+        const L = nfL();
         const realN = nfStatsCache ? nfStatsCache.totalPeople : state.people.length;
-        const set = (id, fa, ku, en) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
-        };
-        set('nfEyebrow', `استودیوی نام‌گذاری بنه‌چه · ${nfToFa(realN)} عضو شجره + ${nfToFa(NF_KURDISH_DB.length)} اسم کردی`, `ستۆدیۆی ناوسازی بنەچە · ${nfToFa(realN)} ئەندام + ${nfToFa(NF_KURDISH_DB.length)} ناوی کوردی`, `Baneche Name Studio · ${realN} Members + ${NF_KURDISH_DB.length} Kurdish Names`);
-        set('nfTitle', 'اسم‌ساز نوزادِ نجاری', 'ناوسازی منداڵی نەجاری', 'Najjar & Kurdish Name Studio');
-        set('nfSub', 'جستجو و کشف میان بیش از ۹۰۰ اسم، ترکیب‌ساز هوشمند کردی و نجاری، آمار دقیق کمیابی و دوئل سه‌حالته اسم‌ها', 'گەڕان لە نێوان زیاتر لە ٩٠٠ ناو، تێکەڵکەری زیرەک، ئاماری ورد و پێشبڕکێی سێ شێواز', 'Browse 900+ Baneche & Kurdish names, synthesize blends, check calibrated rarity, and play 3 duel modes');
-        set('nfGAll', 'همه', 'هەموو', 'All');
-        set('nfGF', 'دخترانه', 'کچانە', 'Girl');
-        set('nfGM', 'پسرانه', 'کوڕانە', 'Boy');
-        set('nfSurnameLabel', 'پیش‌نمایش با فامیلی:', 'پێشبینین لەگەڵ نازناو:', 'Surname preview:');
-        const tabSet = (id, fa, ku, en) => {
-          const el = document.querySelector(`#${id} span`);
-          if (el) el.textContent = isEn ? en : (isKu ? ku : fa);
-        };
-        tabSet('nfTabDiscover', 'کشف اسم', 'دۆزینەوە', 'Discover');
-        tabSet('nfTabMixer', 'ترکیب‌ساز', 'تێکەڵکەر', 'Combiner');
-        tabSet('nfTabDuel', 'دوئل اسم‌ها', 'پێشبڕکێ', 'Duel Arena');
+        const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        const setSpan = (id, txt) => { const el = document.querySelector(`#${id} span`); if (el) el.textContent = txt; };
+
+        set('nfEyebrow', L.eyebrow(nfToFa(realN), nfToFa(NF_KURDISH_DB.length)));
+        set('nfTitle', L.title);
+        set('nfSub', L.sub);
+        setSpan('nfTabDiscover', L.tabs[0]);
+        setSpan('nfTabMixer', L.tabs[1]);
+        setSpan('nfTabDuel', L.tabs[2]);
+        set('nfGAll', L.genders[0]);
+        set('nfGF', L.genders[1]);
+        set('nfGM', L.genders[2]);
+        set('nfSurnameLabel', L.surnameLbl);
+        const noSurOpt = document.querySelector('#nfSurnameSelect option[value=""]');
+        if (noSurOpt) noSurOpt.textContent = L.noSurname;
+
+        const searchEl = document.getElementById('nfSearchInput');
+        if (searchEl) searchEl.placeholder = L.searchPh;
+        const bToggle = document.getElementById('nfBrowseToggle');
+        if (bToggle) bToggle.textContent = nfState.browseOpen ? L.browseClose : L.browseOpen;
+
+        document.querySelectorAll('#nfModeRow [data-nf-mode]').forEach(btn => {
+          const sp = btn.querySelector('span:first-child');
+          const key = btn.dataset.nfMode;
+          if (sp && L.modes[key]) sp.textContent = L.modes[key];
+        });
+        document.querySelectorAll('#nfThemeRow [data-nf-theme]').forEach(btn => {
+          const key = btn.dataset.nfTheme;
+          if (L.themes[key]) btn.textContent = L.themes[key];
+        });
+
+        set('nfRarityLabel', L.rarityLbl);
+        set('nfGenLabel', L.genLbl);
+        setSpan('nfNextBtn', L.nextBtn);
+        setSpan('nfLikeBtn', L.likeBtn);
+        setSpan('nfSendMixBtn', L.sendMixBtn);
+        setSpan('nfCopyBtn', L.copyBtn);
+        set('nfPairsTitle', L.pairsTitle);
+        set('nfPairsRefresh', L.pairsNext);
+
+        set('nfMixModeRoot', L.mixRoot);
+        set('nfMixModePair', L.mixPair);
+        set('nfMixRandBtn', L.mixRand);
+        setSpan('nfMixSpinBtn', L.mixSpin);
+        setSpan('nfMixLikeBtn', L.likeBtn);
+        setSpan('nfMixCopyBtn', L.copyBtn);
+        const rA = document.getElementById('nfReelSearchA'); if (rA) rA.placeholder = L.reelPhA;
+        const rB = document.getElementById('nfReelSearchB'); if (rB) rB.placeholder = L.reelPhB;
+
+        document.querySelectorAll('[data-duel-mode]').forEach(btn => {
+          const k = btn.dataset.duelMode;
+          if (L.duelModes[k]) btn.textContent = L.duelModes[k];
+        });
+        document.querySelectorAll('[data-duel-src]').forEach(btn => {
+          const k = btn.dataset.duelSrc;
+          if (L.duelSrcs[k]) btn.textContent = L.duelSrcs[k];
+        });
+
+        set('nfFavTitle', L.favTitle);
+        set('nfFavDuelBtn', L.favDuel);
+        set('nfFavCopyAll', L.favCopyAll);
+
         nfUpdateModeCounts();
+        // Live re-render active Name Studio panels so language switch updates 100% immediately!
+        if (nfState.pool && nfState.pool.length) {
+          nfPaintCard();
+          nfPaintBrowse();
+        }
+        if (nfState.studio === 'mixer') nfPaintMixer();
+        if (nfState.studio === 'duel') nfRenderDuel();
+        nfPaintFavs();
       };
 
       window.setNfStudio = function (studio) {
@@ -7542,20 +7797,21 @@
       };
 
       function nfFighterHtml(item, pickKey, opts = {}) {
+        const L = nfL();
         const rMeta = nfRarityMeta(item);
         const favs = nfLoadFavs();
         const label = nfState.surname ? `${item.name} ${nfState.surname}` : item.name;
         const saved = favs.includes(label);
-        const safeLbl = label.replace(/'/g, "\'");
+        const safeLbl = label.replace(/'/g, "\\'");
         const badgeText = opts.isKing
-          ? `پادشاه میدان · ${nfToFa(opts.streak)} برد`
-          : (rMeta.isNew ? 'جدید و بی‌سابقه' : `کمیابی ${nfToFa(rMeta.rarityScore)}٪`);
+          ? L.kingBadge(nfToFa(opts.streak))
+          : (rMeta.isNew ? L.newUnseen : L.rarityPct(nfToFa(rMeta.rarityScore)));
         const badgeCls = opts.isKing ? 'vintage' : (rMeta.isNew ? 'kurdish' : (rMeta.rarityScore >= 75 ? 'rare' : ''));
         const sub = item.meaning || rMeta.subText;
         return `<div class="nf-duel-fighter${opts.isKing ? ' king' : ''}" role="button" tabindex="0" data-pick="${pickKey}" onclick="${opts.onClick}">
           <div class="nf-fighter-top">
             <span class="nf-badge ${badgeCls}" style="font-size:11px;">${badgeText}</span>
-            <button type="button" class="nf-heart-mini${saved ? ' saved' : ''}" onclick="event.stopPropagation();toggleDuelFav('${safeLbl}')" aria-label="پسندیدم">
+            <button type="button" class="nf-heart-mini${saved ? ' saved' : ''}" onclick="event.stopPropagation();toggleDuelFav('${safeLbl}')" aria-label="${L.likeBtn}">
               <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
           </div>
@@ -7739,10 +7995,11 @@
         nfSaveFavs(favs.slice(0, 40));
         nfPaintFavs();
         const btn = document.getElementById('nfSaveMatchesBtn');
-        if (btn) btn.textContent = 'همه توافق‌ها ذخیره شدند';
+        if (btn) btn.textContent = nfL().matchesSaved;
       };
 
       function nfRenderDuel() {
+        const L = nfL();
         const statusEl = document.getElementById('nfDuelStatus');
         const stageEl = document.getElementById('nfDuelStage');
         const actEl = document.getElementById('nfDuelActions');
@@ -7752,19 +8009,18 @@
           const t = nfState.duelTour;
           if (!t || t.empty) {
             statusEl.innerHTML = '';
-            stageEl.innerHTML = '<div class="nf-handoff"><p class="nf-sub">برای شروع تورنمنت دست‌کم ۴ اسم در این منبع لازم است. منبع دیگری انتخاب کنید یا چند اسم را به برگزیده‌ها اضافه کنید.</p></div>';
+            stageEl.innerHTML = `<div class="nf-handoff"><p class="nf-sub">${L.need4Tour}</p></div>`;
             actEl.innerHTML = '';
             return;
           }
-          // Live Visual Bracket
-          const roundNames = t.rounds.length === 3 ? ['یک‌چهارم نهایی', 'نیمه‌نهایی', 'فینال بزرگ'] : ['نیمه‌نهایی', 'فینال بزرگ'];
+          const roundNames = t.rounds.length === 3 ? L.rounds3 : L.rounds2;
           statusEl.innerHTML = `<div class="nf-bracket">${t.rounds.map((r, ri) => `
             <div class="nf-br-col">
               <div class="nf-br-head">${roundNames[ri]}</div>
               ${r.map((m, mi) => {
                 const isAct = !t.champion && ri === t.rIdx && mi === t.mIdx;
                 const isDone = Boolean(m.winner);
-                const txt = m.winner ? m.winner.name : (m.a && m.b ? `${m.a.name} · ${m.b.name}` : 'در انتظار');
+                const txt = m.winner ? m.winner.name : (m.a && m.b ? `${m.a.name} · ${m.b.name}` : L.waiting);
                 return `<div class="nf-br-node${isAct ? ' active' : (isDone ? ' done' : '')}">${txt}</div>`;
               }).join('')}
             </div>`).join('')}</div>`;
@@ -7773,68 +8029,68 @@
             const w = t.champion;
             const rMeta = nfRarityMeta(w);
             const lbl = nfState.surname ? `${w.name} ${nfState.surname}` : w.name;
-            const safe = lbl.replace(/'/g, "\'");
+            const safe = lbl.replace(/'/g, "\\'");
             stageEl.innerHTML = `<div class="nf-duel-winner">
-              <span class="nf-duel-crown">قهرمان تورنمنت اسم‌ساز</span>
+              <span class="nf-duel-crown">${L.champCrown}</span>
               <div class="nf-name-main">${w.name}</div>
               ${nfState.surname ? `<div class="nf-name-full">${lbl}</div>` : ''}
-              <div class="nf-sub" style="margin:0;max-width:460px;">برنده فینال در برابر «${t.runnerUp.name}»${w.meaning ? ' · ' + w.meaning : ''} · ${rMeta.badge}</div>
+              <div class="nf-sub" style="margin:0;max-width:460px;">${L.vs} «${t.runnerUp.name}»${w.meaning ? ' · ' + w.meaning : ''} · ${rMeta.badge}</div>
             </div>`;
             actEl.innerHTML = `
-              <button class="nf-next-btn" onclick="nfStartActiveDuel()">تورنمنت جدید</button>
-              <button class="nf-sec-btn" onclick="toggleDuelFav('${safe}')">${nfLoadFavs().includes(lbl) ? 'در برگزیده‌ها' : 'ذخیره قهرمان'}</button>
-              <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>بازگشت</button>`;
+              <button class="nf-next-btn" onclick="nfStartActiveDuel()">${L.newTour}</button>
+              <button class="nf-sec-btn" onclick="toggleDuelFav('${safe}')">${nfLoadFavs().includes(lbl) ? L.likedBtn : L.saveChamp}</button>
+              <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>${L.undo}</button>`;
           } else {
             const m = t.rounds[t.rIdx][t.mIdx];
             stageEl.innerHTML = `<div class="nf-duel-arena">
               ${nfFighterHtml(m.a, '0', { onClick: 'pickTourWinner(0)' })}
-              <div class="nf-duel-vs">در برابر</div>
+              <div class="nf-duel-vs">${L.vs}</div>
               ${nfFighterHtml(m.b, '1', { onClick: 'pickTourWinner(1)' })}
             </div>`;
             actEl.innerHTML = `
-              <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>بازگشت یک مرحله</button>
-              <button class="nf-sec-btn" onclick="rerollTourMatch()" ${t.rerollLeft > 0 && t.reserve.length >= 2 ? '' : 'disabled'}>تعویض حریف (${nfToFa(t.rerollLeft)})</button>
-              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">قرعه‌کشی جدید</button>`;
+              <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>${L.undoStep}</button>
+              <button class="nf-sec-btn" onclick="rerollTourMatch()" ${t.rerollLeft > 0 && t.reserve.length >= 2 ? '' : 'disabled'}>${L.reroll(nfToFa(t.rerollLeft))}</button>
+              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">${L.redraw}</button>`;
           }
         } else if (nfState.duelMode === 'koth') {
           const k = nfState.duelKoth;
           if (!k || k.empty) {
             statusEl.innerHTML = '';
-            stageEl.innerHTML = '<div class="nf-handoff"><p class="nf-sub">حداقل ۲ اسم در این منبع برای حالت پادشاه میدان لازم است.</p></div>';
+            stageEl.innerHTML = `<div class="nf-handoff"><p class="nf-sub">${L.need2Koth}</p></div>`;
             actEl.innerHTML = '';
             return;
           }
           const hofHtml = nfState.duelHof.length
-            ? `<div class="nf-hof-row"><span style="font-size:11.5px;color:var(--ink-2);font-weight:700;">تالار افتخارات:</span>${nfState.duelHof.map((h, i) => `<span class="nf-hof-pill">${nfToFa(i + 1)}. ${h.name} (${nfToFa(h.streak)})</span>`).join('')}</div>`
-            : `<span style="font-size:12px;color:var(--ink-2);">با هر برد پیاپی، رتبه پادشاه بالاتر می‌رود</span>`;
+            ? `<div class="nf-hof-row"><span style="font-size:11.5px;color:var(--ink-2);font-weight:700;">${L.hofTitle}</span>${nfState.duelHof.map((h, i) => `<span class="nf-hof-pill">${nfToFa(i + 1)}. ${h.name} (${nfToFa(h.streak)})</span>`).join('')}</div>`
+            : `<span style="font-size:12px;color:var(--ink-2);">${L.kothHint}</span>`;
           statusEl.innerHTML = `<div class="nf-koth-bar">
-            <span class="nf-koth-badge">${k.king.name} · ${nfToFa(k.streak)} برد · ${nfKothRank(k.streak)}</span>
+            <span class="nf-koth-badge">${k.king.name} · ${L.kingBadge(nfToFa(k.streak))} · ${nfKothRank(k.streak)}</span>
             ${hofHtml}
           </div>`;
 
           if (k.ended) {
             stageEl.innerHTML = `<div class="nf-duel-winner">
-              <span class="nf-duel-crown">پادشاه نهایی میدان · ${nfKothRank(k.streak)}</span>
+              <span class="nf-duel-crown">${L.kothWin(nfKothRank(k.streak))}</span>
               <div class="nf-name-main">${k.king.name}</div>
               ${nfState.surname ? `<div class="nf-name-full">${k.king.name} ${nfState.surname}</div>` : ''}
-              <div class="nf-sub" style="margin:0;">با ${nfToFa(k.streak)} برد پیاپی همه رقبا را پشت سر گذاشت.</div>
+              <div class="nf-sub" style="margin:0;">${L.kothSub(nfToFa(k.streak))}</div>
             </div>`;
-            actEl.innerHTML = `<button class="nf-next-btn" onclick="nfStartActiveDuel()">شروع دوباره</button>`;
+            actEl.innerHTML = `<button class="nf-next-btn" onclick="nfStartActiveDuel()">${L.restart}</button>`;
           } else {
             stageEl.innerHTML = `<div class="nf-duel-arena">
               ${nfFighterHtml(k.king, 'king', { isKing: true, streak: k.streak, onClick: "pickKothWinner('king')" })}
-              <div class="nf-duel-vs">مدعی</div>
+              <div class="nf-duel-vs">${L.challenger}</div>
               ${nfFighterHtml(k.challenger, 'challenger', { onClick: "pickKothWinner('challenger')" })}
             </div>`;
             actEl.innerHTML = `
-              <button class="nf-sec-btn" onclick="undoKothStep()" ${k.history.length ? '' : 'disabled'}>بازگشت یک مرحله</button>
-              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">میدان جدید</button>`;
+              <button class="nf-sec-btn" onclick="undoKothStep()" ${k.history.length ? '' : 'disabled'}>${L.undoStep}</button>
+              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">${L.newArena}</button>`;
           }
         } else {
           const m = nfState.duelMatch;
           if (!m || m.empty) {
             statusEl.innerHTML = '';
-            stageEl.innerHTML = '<div class="nf-handoff"><p class="nf-sub">حداقل ۴ اسم در این منبع برای توافق دونفره لازم است.</p></div>';
+            stageEl.innerHTML = `<div class="nf-handoff"><p class="nf-sub">${L.need4Match}</p></div>`;
             actEl.innerHTML = '';
             return;
           }
@@ -7843,7 +8099,7 @@
             const item = m.items[isP1 ? m.idx : m.p2Order[m.idx]];
             const rMeta = nfRarityMeta(item);
             statusEl.innerHTML = `<div class="nf-dots-bar">
-              <span>${isP1 ? 'نوبت نفر اول' : 'نوبت نفر دوم'} · اسم ${nfToFa(m.idx + 1)} از ${nfToFa(m.items.length)}</span>
+              <span>${isP1 ? L.p1Turn : L.p2Turn} · ${L.nameOf(nfToFa(m.idx + 1), nfToFa(m.items.length))}</span>
               <div class="nf-dots">${m.items.map((_, i) => `<span class="nf-dot${i < m.idx ? ' done' : (i === m.idx ? ' cur' : '')}"></span>`).join('')}</div>
             </div>`;
             stageEl.innerHTML = `<div class="nf-solo-wrap">
@@ -7851,44 +8107,44 @@
                 <span class="nf-badge ${rMeta.isNew ? 'kurdish' : ''}">${rMeta.badge}</span>
                 <div class="nf-duel-fname">${item.name}</div>
                 ${nfState.surname ? `<div class="nf-duel-fsurname">${item.name} ${nfState.surname}</div>` : ''}
-                <div class="nf-duel-fmeta">${item.meaning || 'نام ثبت‌شده در شجره بنه‌چه'}</div>
+                <div class="nf-duel-fmeta">${item.meaning || L.treeFallback}</div>
               </div>
               <div class="nf-vote-btns">
-                <button class="nf-vote-yes" onclick="voteMatch(true)">می‌پسندم</button>
-                <button class="nf-vote-no" onclick="voteMatch(false)">رد می‌کنم</button>
+                <button class="nf-vote-yes" onclick="voteMatch(true)">${L.voteYes}</button>
+                <button class="nf-vote-no" onclick="voteMatch(false)">${L.voteNo}</button>
               </div>
             </div>`;
             actEl.innerHTML = `
-              <button class="nf-sec-btn" onclick="undoMatchStep()" ${m.history.length ? '' : 'disabled'}>بازگشت</button>
-              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">اسم‌های جدید</button>`;
+              <button class="nf-sec-btn" onclick="undoMatchStep()" ${m.history.length ? '' : 'disabled'}>${L.undo}</button>
+              <button class="nf-sec-btn" onclick="nfStartActiveDuel()">${L.newNames}</button>`;
           } else if (m.phase === 'handoff') {
             statusEl.innerHTML = '';
             stageEl.innerHTML = `<div class="nf-handoff">
-              <span class="nf-duel-crown">رأی نفر اول محرمانه ثبت شد</span>
-              <h3 class="nf-title" style="font-size:18px;">گوشی را به نفر دوم بدهید</h3>
-              <p class="nf-sub" style="max-width:340px;">نفر دوم به همین ${nfToFa(m.items.length)} اسم با ترتیب تصادفی رأی می‌دهد تا بدون لو رفتن انتخاب‌ها، اسم‌های مشترک مشخص شوند.</p>
-              <button class="nf-next-btn" onclick="startMatchP2()">شروع رأی‌گیری نفر دوم</button>
+              <span class="nf-duel-crown">${L.p1Saved}</span>
+              <h3 class="nf-title" style="font-size:18px;">${L.handoffTitle}</h3>
+              <p class="nf-sub" style="max-width:340px;">${L.handoffSub(nfToFa(m.items.length))}</p>
+              <button class="nf-next-btn" onclick="startMatchP2()">${L.startP2}</button>
             </div>`;
-            actEl.innerHTML = `<button class="nf-sec-btn" onclick="undoMatchStep()">بازگشت به نفر اول</button>`;
+            actEl.innerHTML = `<button class="nf-sec-btn" onclick="undoMatchStep()">${L.backP1}</button>`;
           } else {
             const matches = m.items.filter((_, i) => m.p1Votes[i] && m.p2Votes[i]);
             const agreed = m.items.filter((_, i) => m.p1Votes[i] === m.p2Votes[i]).length;
             const compat = Math.round((agreed / m.items.length) * 100);
             statusEl.innerHTML = '';
             stageEl.innerHTML = `<div class="nf-duel-winner">
-              <span class="nf-duel-crown">نتیجه توافق دونفره</span>
+              <span class="nf-duel-crown">${L.matchRes}</span>
               <div class="nf-match-stats">
-                <div class="nf-match-stat"><strong>${nfToFa(matches.length)}</strong><span>توافق ۱۰۰٪</span></div>
-                <div class="nf-match-stat"><strong>${nfToFa(compat)}٪</strong><span>هم‌سلیقگی</span></div>
-                <div class="nf-match-stat"><strong>${nfToFa(m.items.length)}</strong><span>کل اسم‌ها</span></div>
+                <div class="nf-match-stat"><strong>${nfToFa(matches.length)}</strong><span>${L.match100}</span></div>
+                <div class="nf-match-stat"><strong>${nfToFa(compat)}٪</strong><span>${L.compat}</span></div>
+                <div class="nf-match-stat"><strong>${nfToFa(m.items.length)}</strong><span>${L.totalNames}</span></div>
               </div>
               ${matches.length
                 ? `<div class="nf-pair-grid" style="justify-content:center;margin-top:6px;">${matches.map(it => `<button class="nf-pair-chip" onclick="pickNfCustomName('${it.name}')">${it.name}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('')}</div>`
-                : `<p class="nf-sub">این دور هیچ اسم مشترکی نداشتید! یک دور دیگر امتحان کنید.</p>`}
+                : `<p class="nf-sub">${L.noMatch}</p>`}
             </div>`;
             actEl.innerHTML = `
-              <button class="nf-next-btn" onclick="nfStartActiveDuel()">دور جدید دونفره</button>
-              ${matches.length ? `<button class="nf-sec-btn" id="nfSaveMatchesBtn" onclick="saveAllMatches()">ذخیره همه توافق‌ها</button>` : ''}`;
+              <button class="nf-next-btn" onclick="nfStartActiveDuel()">${L.newMatch}</button>
+              ${matches.length ? `<button class="nf-sec-btn" id="nfSaveMatchesBtn" onclick="saveAllMatches()">${L.saveMatches}</button>` : ''}`;
           }
         }
       }
