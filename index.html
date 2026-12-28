@@ -5386,7 +5386,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         flex: 1 1 auto;
         min-width: 0;
         max-width: 100% !important;
-        justify-content: flex-end;
+        justify-content: flex-start;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
@@ -5447,12 +5447,30 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         max-width: 100%;
       }
       .bnav-btn svg { width: 19px !important; height: 19px !important; }
-      .bnav-btn span { font-size: 9.5px !important; }
+      .bnav-btn span { font-size: 10px !important; }
       .modal-box, .fgate-card {
         width: calc(100% - 20px) !important;
         max-width: 520px;
         margin: 0 auto;
       }
+    }
+
+
+    /* === v87 PLATINUM POLISH: LTR PARITY, TOUCH TARGETS >=34px, ULTRA-NARROW MOBILE === */
+    html[dir="ltr"] .tree-stage,
+    html[dir="ltr"] .atlas-fs-bar,
+    html[dir="ltr"] .atlas-crown,
+    html[dir="ltr"] .atlas-tribe-banner,
+    html[dir="ltr"] svg,
+    html[dir="ltr"] svg text,
+    html[dir="ltr"] svg tspan,
+    html[dir="ltr"] #shamsaSvg {
+      direction: ltr;
+    }
+    .lang-btn, .nfw-chip-btn, #tab-names .nf-fighter-top { min-height: 34px !important; }
+    #tab-names .nf-heart-mini { min-width: 34px !important; min-height: 34px !important; }
+    @media (max-width: 480px) {
+      .nfw-stages { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
     }
 
   </style>
@@ -5922,7 +5940,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>
                 <span>بفرست به ترکیب‌ساز</span>
               </button>
-              <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfState.current)" id="nfOpenPassportBtn">
+              <button class="nf-sec-btn nf-pass-btn" onclick="openCurrentNfPassport()" id="nfOpenPassportBtn">
                 <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16.5" x2="16" y2="16.5"/></svg>
                 <span>پاسپورت اسم</span>
               </button>
@@ -5996,7 +6014,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                   <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                   <span>پسندیدم</span>
                 </button>
-                <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfGetCurrentMix())" id="nfMixPassportBtn">
+                <button class="nf-sec-btn nf-pass-btn" onclick="openMixNfPassport()" id="nfMixPassportBtn">
                   <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16.5" x2="16" y2="16.5"/></svg>
                   <span>پاسپورت ترکیب</span>
                 </button>
@@ -6309,7 +6327,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <details style="margin-bottom:12px;">
           <summary id="cloudSettingsSummary" style="cursor:pointer;font-size:13px;color:var(--muted);">تنظیم آدرس وب‌اپ Google Apps Script</summary>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
-            <input id="cloudApiUrlInput" class="input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
+            <input id="cloudApiUrlInput" class="input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1 1 200px;min-width:0;width:100%;" />
             <button type="button" class="btn btn-sm btn-primary" id="btnConnectSync" onclick="saveCloudApiUrl()">اتصال و همگام‌سازی</button>
           </div>
         </details>
@@ -8838,7 +8856,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (!grid) return;
         const set = NF_SIBLING_SETS[nfState.pairIdx % NF_SIBLING_SETS.length];
         grid.innerHTML = `<div style="width:100%;font-size:12px;color:var(--ink-2);margin-bottom:2px;">${set.label}</div>` +
-          set.names.map(n => `<button class="nf-pair-chip" onclick="pickNfCustomName('${n}')">${n}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('');
+          set.names.map(n => `<button class="nf-pair-chip" onclick="pickNfCustomName('${escJsAttr(n)}')">${n}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('');
       }
 
       function nfPaintFavs() {
@@ -9514,7 +9532,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             </div>`;
             actEl.innerHTML = `
               <button class="nf-next-btn" onclick="nfStartActiveDuel()">${L.newTour}</button>
-              <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfState.duelTour.champion)">${nfpL().passBtn}</button>
+              <button class="nf-sec-btn nf-pass-btn" onclick="openDuelChampionPassport()">${nfpL().passBtn}</button>
               <button class="nf-sec-btn" onclick="toggleDuelFav('${safe}')">${nfLoadFavs().includes(lbl) ? L.likedBtn : L.saveChamp}</button>
               <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>${L.undo}</button>`;
           } else {
@@ -9616,7 +9634,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 <div class="nf-match-stat"><strong>${nfToFa(m.items.length)}</strong><span>${L.totalNames}</span></div>
               </div>
               ${matches.length
-                ? `<div class="nf-pair-grid" style="justify-content:center;margin-top:6px;">${matches.map(it => `<button class="nf-pair-chip" onclick="pickNfCustomName('${it.name}')">${it.name}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('')}</div>`
+                ? `<div class="nf-pair-grid" style="justify-content:center;margin-top:6px;">${matches.map(it => `<button class="nf-pair-chip" onclick="pickNfCustomName('${escJsAttr(it.name)}')">${it.name}${nfState.surname ? ' ' + nfState.surname : ''}</button>`).join('')}</div>`
                 : `<p class="nf-sub">${L.noMatch}</p>`}
             </div>`;
             actEl.innerHTML = `
@@ -9801,7 +9819,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               return {
                 kind: 'person',
                 name: p.name,
-                sub: sp.length ? `${t.spouse}: ${sp.join(state.lang === 'en' ? ', ' : '، ')}` : (p.origin || tribeName(p.tribe)),
+                sub: sp.length ? `${t.spouse}: ${sp.join(state.lang === 'en' ? ', ' : '، ')}` : (isPreSurnameAncestor(p) ? '' : (p.origin || tribeName(p.tribe))),
                 gen: T().genLabel(toFa(depth + 1)) + (p.status === 'deceased' ? (state.lang === 'en' ? ' · Deceased' : state.lang === 'hac' ? ' · کۆچکەردە' : (state.lang === 'ckb' || state.lang === 'jaf') ? ' · کۆچکردوو' : ' · درگذشته') : ''),
                 color: tribeColor(p.tribe),
                 children: kids
@@ -10575,7 +10593,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         const slots = collectKnownAncestors(ego.id, 7, map);
         document.getElementById('shamsaTitle').textContent = t.shamsaOf(ego.name);
-        document.getElementById('shamsaSub').textContent = t.shamsaSub(toFa(Object.keys(slots).length), tribeName(ego.tribe));
+        document.getElementById('shamsaSub').textContent = isPreSurnameAncestor(ego) ? `${toFa(Object.keys(slots).length)} ${T().membersUnit || ''}` : t.shamsaSub(toFa(Object.keys(slots).length), tribeName(ego.tribe));
 
         const isWheel = state.viewMode === 'wheel';
         const isSimple = state.viewMode === 'simple';
@@ -11224,18 +11242,26 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const sideM = map.get(path[2].id)?.gender === 'M';
           return isM ? (sideM ? r.patUncle : r.matUncle) : (sideM ? r.patAunt : r.matAunt);
         }
-        if (u === 2 && d === 1) return (map.get(path[1].id)?.gender === 'M') ? r.broChild : r.sisChild;
+        if (u === 2 && d === 1) { if (state.lang === 'en') return isM ? 'Nephew' : 'Niece'; return (map.get(path[1].id)?.gender === 'M') ? r.broChild : r.sisChild; }
 
-        // Great-Uncle / Great-Aunt & Sibling's Grandchild
-        if (u === 1 && d === 3 && isFa) {
+        // Great-Uncle / Great-Aunt & Sibling's Grandchild (5 languages)
+        if (u === 1 && d === 3) {
           const gpB = map.get(path[2].id), pB = map.get(path[3].id);
-          const pLabel = pB?.gender === 'M' ? 'پدر' : 'مادر';
-          const uLabel = isM ? (gpB?.gender === 'M' ? 'عموی' : 'داییِ') : (gpB?.gender === 'M' ? 'عمه‌ی' : 'خاله‌ی');
-          return `${uLabel} ${pLabel}`;
+          if (isFa) {
+            const pLabel = pB?.gender === 'M' ? 'پدر' : 'مادر';
+            const uLabel = isM ? (gpB?.gender === 'M' ? 'عموی' : 'داییِ') : (gpB?.gender === 'M' ? 'عمه‌ی' : 'خاله‌ی');
+            return `${uLabel} ${pLabel}`;
+          }
+          if (state.lang === 'en') return isM ? 'Great-Uncle' : 'Great-Aunt';
+          if (state.lang === 'hac') return isM ? (gpB?.gender === 'M' ? 'مامۆو تاتەی/ئەڏای' : 'خاڵۆو تاتەی/ئەڏای') : (gpB?.gender === 'M' ? 'میمی تاتەی/ئەڏای' : 'خاڵۆژنو/میمی');
+          return isM ? (gpB?.gender === 'M' ? (pB?.gender === 'M' ? 'مامی باوک' : 'مامی دایک') : (pB?.gender === 'M' ? 'خاڵی باوک' : 'خاڵی دایک')) : (gpB?.gender === 'M' ? (pB?.gender === 'M' ? 'پووری باوک' : 'پووری دایک') : (pB?.gender === 'M' ? 'پووری باوک' : 'پووری دایک'));
         }
-        if (u === 3 && d === 1 && isFa) {
+        if (u === 3 && d === 1) {
           const sibA = map.get(path[2].id);
-          return (sibA?.gender === 'M') ? 'نوه‌ی برادر' : 'نوه‌ی خواهر';
+          if (isFa) return (sibA?.gender === 'M') ? 'نوه‌ی برادر' : 'نوه‌ی خواهر';
+          if (state.lang === 'en') return isM ? 'Grandnephew' : 'Grandniece';
+          if (state.lang === 'hac') return (sibA?.gender === 'M') ? 'نەوەو برای' : 'نەوەو واڵێ';
+          return (sibA?.gender === 'M') ? 'نەوەی برا' : 'نەوەی خوشک';
         }
         if (u === 1 && d === 4 && isFa) {
           const ggpB = map.get(path[2].id), gpB = map.get(path[3].id);
@@ -11343,12 +11369,26 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               if (isFa) return isM ? 'شوهرخواهر' : 'زن‌برادر';
               return isM ? r.broInLaw : r.sisInLaw;
             }
-            if (u2 === 1 && d2 === 2 && isFa) {
+            if (u2 === 1 && d2 === 2) {
               const parentB = map.get(rightPath[2].id);
-              if (y.gender === 'M') return parentB?.gender === 'M' ? 'زن‌عمو' : 'زن‌دایی';
-              return parentB?.gender === 'M' ? 'شوهرعمه' : 'شوهرخاله';
+              if (isFa) {
+                if (y.gender === 'M') return parentB?.gender === 'M' ? 'زن‌عمو' : 'زن‌دایی';
+                return parentB?.gender === 'M' ? 'شوهرعمه' : 'شوهرخاله';
+              }
+              if (state.lang === 'en') return y.gender === 'M' ? 'Aunt (by Marriage)' : 'Uncle (by Marriage)';
+              if (state.lang === 'hac') {
+                if (y.gender === 'M') return parentB?.gender === 'M' ? 'ئامۆژنە' : 'خاڵۆژنە';
+                return 'شووو میمێ';
+              }
+              if (y.gender === 'M') return parentB?.gender === 'M' ? 'ئامۆژن' : 'خاڵۆژن';
+              return 'مێردی پوور';
             }
-            if (u2 === 2 && d2 === 0 && isFa) return isM ? 'شوهرِ نوه' : 'همسرِ نوه';
+            if (u2 === 2 && d2 === 0) {
+              if (isFa) return isM ? 'شوهرِ نوه' : 'همسرِ نوه';
+              if (state.lang === 'en') return isM ? "Granddaughter's Husband" : "Grandson's Wife";
+              if (state.lang === 'hac') return isM ? 'شووو نەوێ' : 'ژەنو نەوەی';
+              return isM ? 'مێردی نەوە' : 'ژنی نەوە';
+            }
             if (isFa && L2 <= 4) {
               const r2Title = computePureBloodTitle(y, b, rightPath, rightInfo, map);
               return `${isM ? 'شوهرِ' : 'همسرِ'} ${r2Title}`;
@@ -11567,6 +11607,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const map = byId(), t = T();
         const a = map.get(state.kinA) || state.people[0];
         const b = map.get(state.kinB) || state.people[1];
+        if (!a || !b) { const _ko = document.getElementById('kinOutput'); if (_ko) _ko.innerHTML = ''; return; }
         document.getElementById('kinAName').textContent = a.name;
         document.getElementById('kinBName').textContent = b.name;
 
@@ -11613,7 +11654,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           tBlood: 'خونی', tSpouse: 'همسری', tAff: 'سببی',
           hdr: (n) => `${n} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
         };
-        const _sameLbl = { fa: 'یک فرد واحد', en: 'Same Person', ckb: 'هەمان کەس', hac: 'هەمان کەس', jaf: 'هەمان کەس' }[state.lang] || 'یک فرد واحد';
+        const _sameLbl = (T().rel && T().rel.same) || 'یک شخص واحد';
         const kindBadge = kp.activeKind === 'same' ? _sameLbl : kp.activeKind === 'blood' ? (info.isPureArch ? KIN_L.blood : KIN_L.direct) : kp.activeKind === 'spouse' ? KIN_L.spouse : KIN_L.affinal;
 
         // Multi-relationship pill switcher whenever 2+ real relationships exist between A and B!
@@ -11859,7 +11900,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           ctx.fillStyle = '#1E2022'; ctx.font = '900 58px Vazirmatn, Tahoma, sans-serif';
           ctx.fillText(`نمودار درختی ${ego.name}`, W - 360, 165);
           ctx.fillStyle = '#5A5E63'; ctx.font = '700 32px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(`${tribeName(ego.tribe)} · تا ${toFa(maxAncGen)} پشت · ${T().brandSub}`, W - 360, 224);
+          ctx.fillText(`${isPreSurnameAncestor(ego) ? '' : tribeName(ego.tribe) + ' · '}تا ${toFa(maxAncGen)} پشت · ${T().brandSub}`, W - 360, 224);
 
           // Divider
           ctx.strokeStyle = '#E5E0D8'; ctx.lineWidth = 3;
@@ -11982,7 +12023,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           ctx.fillStyle = '#1E2022'; ctx.font = '900 66px Vazirmatn, Tahoma, sans-serif';
           ctx.fillText(T().shamsaOf(root.name), W - 440, 185);
           ctx.fillStyle = '#5A5E63'; ctx.font = '700 36px Vazirmatn, Tahoma, sans-serif';
-          ctx.fillText(`${tribeName(root.tribe)} · ${T().brandSub}`, W - 440, 248);
+          ctx.fillText(`${isPreSurnameAncestor(root) ? '' : tribeName(root.tribe) + ' · '}${T().brandSub}`, W - 440, 248);
 
           // Fan Chart centered at (W/2, 1460)
           const cx = W / 2, cy = 1460;
@@ -12167,7 +12208,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const f = p.fatherId && map.get(p.fatherId)?.name;
           const m = !f && p.motherId && map.get(p.motherId)?.name;
           const parTxt = f ? ` · ${t.childOf(f)}` : (m ? ` · ${t.childOf(m)}` : '');
-          return `<option value="${esc(p.id)}">${esc(p.name)}${esc(parTxt)} (${esc(tribeName(p.tribe))})</option>`;
+          return `<option value="${esc(p.id)}">${esc(p.name)}${esc(parTxt)}${isPreSurnameAncestor(p) ? '' : ` (${esc(tribeName(p.tribe))})`}</option>`;
         }).join('');
         const optsAll = `<option value="">${esc(t.none)}</option>` + optsPeople;
         const optsRel = `<option value="">${esc(t.none)}</option><option value="__NEW__">${esc(t.notInListOpt)}</option>` + optsPeople;
@@ -12355,8 +12396,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const safeFather = m.father ? ` · فرزند ${String(m.father).replace(/</g, '&lt;')}` : '';
           const tag = m.isExact ? '<strong style="color:#7A1C28;">(هم‌نام دقیق)</strong> ' : '';
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:4px;border-top:1px dashed #E9D2A3;">
-            <span>${tag}<b>${safeName}</b> · ${tribeName(m.p.tribe)}${safeFather}</span>
-            <button type="button" class="btn btn-sm" style="padding:3px 9px;font-size:11.5px;white-space:nowrap;" onclick="switchToEditDuplicate('${m.p.id}')">ویرایش همین فرد</button>
+            <span>${tag}<b>${safeName}</b>${isPreSurnameAncestor(m.p) ? '' : ` · ${tribeName(m.p.tribe)}`}${safeFather}</span>
+            <button type="button" class="btn btn-sm" style="padding:6px 10px;min-height:34px;font-size:11.5px;white-space:nowrap;" onclick="switchToEditDuplicate('${m.p.id}')">ویرایش همین فرد</button>
           </div>`;
         }).join('');
         box.innerHTML = `<div style="font-weight:800;color:#7A1C28;">⚠️ عضو مشابه در بنه‌چه وجود دارد (قبل از ثبت جدید چک کنید):</div>${rows}`;
@@ -12476,7 +12517,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);">
               <div style="min-width:0;flex:1;">
                 <div style="font-size:13px;color:var(--ink);font-weight:600;">
-                  <span class="pill" style="font-size:11px;padding:2px 7px;margin-left:6px;">${badge}</span>${safeName}
+                  <span class="pill" style="font-size:11px;padding:2px 7px;margin-inline-end:6px;">${badge}</span>${safeName}
                 </div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">${ts}${who}</div>
               </div>
@@ -12784,7 +12825,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               checkDuplicateNameLive();
               return;
             }
-            const summaryList = dupExact.map(m => `${m.p.name} (${tribeName(m.p.tribe)}${m.father ? ' · فرزند ' + m.father : ''})`).join(state.lang === 'en' ? ', ' : '، ');
+            const _chLbl = { fa: 'فرزند ', ckb: 'مناڵی ', hac: 'ڕۆڵەو ', jaf: 'کوڕ/کچی ', en: 'child of ' }[state.lang] || 'فرزند '; const summaryList = dupExact.map(m => `${m.p.name}${isPreSurnameAncestor(m.p) ? (m.father ? ' (' + _chLbl + m.father + ')' : '') : ` (${tribeName(m.p.tribe)}${m.father ? ' · ' + _chLbl + m.father : ''})`}`).join(state.lang === 'en' ? ', ' : '، ');
             if (!confirm(`توجه: فرد هم‌نام قبلاً در بنه‌چه ثبت شده است:
 ${summaryList}
 
@@ -13182,7 +13223,7 @@ ${summaryList}
           surnamesWrap.innerHTML = NAJJAR_SOURCE_SURNAMES.map(fam => {
             const safeFam = escSvg(fam);
             return `<span class="najjar-surname-pill" style="cursor:default;"><span class="najjar-tribe-dot" style="background:var(--accent);width:6px;height:6px;opacity:.75;"></span><span>${safeFam}</span></span>`;
-          }).join('') + `<span class="najjar-surname-pill" style="cursor:default;background:transparent;border:1px dashed var(--border);color:var(--muted);font-weight:600;">${escSvg(state.lang === 'en' ? 'and other respected native families of Najjar' : (['ckb','hac','jaf'].includes(state.lang) ? 'و باقی بنەماڵە بەڕێزەکانی نەجاڕ' : 'و سایر خاندان‌های محترم بومی نجار'))}</span>`;
+          }).join('') + `<span class="najjar-surname-pill" style="cursor:default;background:transparent;border:1px dashed var(--border);color:var(--muted);font-weight:600;">${escSvg(state.lang === 'en' ? 'and other respected native families of Najjar' : (state.lang === 'hac' ? 'و بنەماڵە بەڕێزێ تەرێ نەجاڕی' : (state.lang === 'ckb' || state.lang === 'jaf') ? 'و باقی بنەماڵە بەڕێزەکانی نەجاڕ' : 'و سایر خاندان‌های محترم بومی نجار'))}</span>`;
         }
       }
 
@@ -13531,7 +13572,7 @@ ${summaryList}
             <div class="v53-list-item">
               <div class="v53-item-main">
                 <div class="v53-item-name">${esc(item.p.name)}</div>
-                <div class="v53-item-meta">${esc(tribeName(item.p.tribe))} · ${esc(u.months[item.month - 1])} · ${esc(item.rawDate)}</div>
+                <div class="v53-item-meta">${isPreSurnameAncestor(item.p) ? '' : `${esc(tribeName(item.p.tribe))} · `}${esc(u.months[item.month - 1])} · ${esc(item.rawDate)}</div>
               </div>
               <div class="v53-item-actions">
                 <button type="button" class="btn btn-sm" onclick="closeExploreHub();openShamsaFor('${esc(item.p.id)}')">${esc(u.viewShamsa)}</button>
@@ -14100,17 +14141,23 @@ ${summaryList}
         setTxt('exTabMem', u.tabMem); setTxt('exTabGap', u.tabGap); setTxt('exTabIns', u.tabIns);
         setTxt('btnShamsaPdf', u.shamsaPdf);
         setTxt('brandTitle', T().brandSub || 'بنه‌چه');
-        document.title = state.lang === 'en' ? 'Baneche | Digital Family Genealogy' : 'بنه‌چه | شجره‌نامه دیجیتال و پنج‌زبانه';
-        const isEn = state.lang === 'en';
-        const phMap = {
-          fEditorName: isEn ? 'e.g. Farid Shahmoradi' : 'مثلاً: فرید شاهمرادی',
-          tNewName: isEn ? 'e.g. Valadbeigi, Ebrahimi...' : 'مثلاً: ولدبیگی، ابراهیمی...',
-          tNewOrigin: isEn ? 'e.g. Najjar, Paveh, Dalamarz...' : 'مثلاً: نجار، پاوه، دله‌مرز...',
-          tNewEditor: isEn ? 'e.g. Farid Shahmoradi' : 'مثلاً: فرید شاهمرادی',
-          fFatherNew: isEn ? 'Full name of new father...' : 'نام و نام خانوادگی پدر جدید (بدون لقب)...',
-          fMotherNew: isEn ? 'Full name of new mother...' : 'نام و نام خانوادگی مادر جدید (بدون لقب)...',
-          fSpouseNew: isEn ? 'Full name of new spouse...' : 'نام و نام خانوادگی همسر جدید (بدون لقب)...'
+        const _titles5 = {
+          fa: 'بنه‌چه | شجره‌نامه دیجیتال و پنج‌زبانه',
+          ckb: 'بنەچە | شەجەرەی دیجیتاڵی و پێنج‌زمانە',
+          hac: 'بنەچە | شەجەرەو دیجیتاڵی و پەنج‌زوانە',
+          jaf: 'بنەچە | شەجەرەی دیجیتاڵی و پێنج‌زوانە',
+          en: 'Baneche | Digital Family Genealogy'
         };
+        document.title = _titles5[state.lang] || _titles5.fa;
+        const isEn = state.lang === 'en';
+        const _ph5 = {
+          fa: { fEditorName: 'مثلاً: فرید شاهمرادی', tNewName: 'مثلاً: ولدبیگی، ابراهیمی...', tNewOrigin: 'مثلاً: نجار، پاوه، دله‌مرز...', tNewEditor: 'مثلاً: فرید شاهمرادی', fFatherNew: 'نام و نام خانوادگی پدر جدید (بدون لقب)...', fMotherNew: 'نام و نام خانوادگی مادر جدید (بدون لقب)...', fSpouseNew: 'نام و نام خانوادگی همسر جدید (بدون لقب)...' },
+          ckb: { fEditorName: 'بۆ نموونە: فەرید شاهمرادی', tNewName: 'بۆ نموونە: وەڵەدبەگی، ئیبراهیمی...', tNewOrigin: 'بۆ نموونە: نەجاڕ، پاوە، دڵەمەرز...', tNewEditor: 'بۆ نموونە: فەرید شاهمرادی', fFatherNew: 'ناو و پاشناوی باوکی نوێ (بەبێ نازناو)...', fMotherNew: 'ناو و پاشناوی دایکی نوێ (بەبێ نازناو)...', fSpouseNew: 'ناو و پاشناوی هاوسەری نوێ (بەبێ نازناو)...' },
+          hac: { fEditorName: 'پەی نموونەی: فەرید شاهمرادی', tNewName: 'پەی نموونەی: وەڵەدبەگی، ئیبراهیمی...', tNewOrigin: 'پەی نموونەی: نەجاڕ، پاوە، دڵەمەرز...', tNewEditor: 'پەی نموونەی: فەرید شاهمرادی', fFatherNew: 'نامێ و پاشنامێ تاتەی تازەی (بێ نازنام)...', fMotherNew: 'نامێ و پاشنامێ ئەڏای تازێ (بێ نازنام)...', fSpouseNew: 'نامێ و پاشنامێ هاوسەری تازەی (بێ نازنام)...' },
+          jaf: { fEditorName: 'بۆ نموونە: فەرید شاهمرادی', tNewName: 'بۆ نموونە: وەڵەدبەگی، ئیبراهیمی...', tNewOrigin: 'بۆ نموونە: نەجاڕ، پاوە، دڵەمەرز...', tNewEditor: 'بۆ نموونە: فەرید شاهمرادی', fFatherNew: 'ناو و پاشناوی باوکی تازە (بێ نازناو)...', fMotherNew: 'ناو و پاشناوی دایکی تازە (بێ نازناو)...', fSpouseNew: 'ناو و پاشناوی هاوسەری تازە (بێ نازناو)...' },
+          en: { fEditorName: 'e.g. Farid Shahmoradi', tNewName: 'e.g. Valadbeigi, Ebrahimi...', tNewOrigin: 'e.g. Najjar, Paveh, Dalamarz...', tNewEditor: 'e.g. Farid Shahmoradi', fFatherNew: 'Full name of new father...', fMotherNew: 'Full name of new mother...', fSpouseNew: 'Full name of new spouse...' }
+        };
+        const phMap = _ph5[state.lang] || _ph5.fa;
         Object.entries(phMap).forEach(([pid, ph]) => { const el = document.getElementById(pid); if (el) el.placeholder = ph; });
         const csp = document.getElementById('cloudStatusPill');
         if (csp) {
@@ -14828,7 +14875,7 @@ ${summaryList}
                 </div>
                 <div class="nfp-sib-inline">
                   <span class="nfp-sib-lbl">${L.sibTitle}</span>
-                  ${siblings.map(s => `<button type="button" class="nfp-sib-chip" onclick="openNfPassport('${s.name.replace(/'/g, "\\'")}')">${nfpEsc(s.name)}</button>`).join('')}
+                  ${siblings.map(s => `<button type="button" class="nfp-sib-chip" onclick="openNfPassport('${escJsAttr(s.name)}')">${nfpEsc(s.name)}</button>`).join('')}
                 </div>
               </div>
               <div>${simContent}</div>
@@ -14871,13 +14918,25 @@ ${summaryList}
             <span style="font-size:11.5px;font-weight:700;color:#5C4E43;">${L.cmpPickLbl}</span>
             <input type="text" id="nfpCmpInput" style="background:#FCF9F3;border:1px solid #D5C8B5;border-radius:999px;padding:5px 11px;flex:1 1 150px;font-family:inherit;font-size:12px;font-weight:700;outline:none;" value="${nfpEsc(dataB.name)}" placeholder="${L.cmpPh}" onkeydown="if(event.key==='Enter')applyNfPassportCompare()" />
             <button type="button" class="nfp-issue-btn" onclick="applyNfPassportCompare()">${L.cmpGo}</button>
-            ${favQuick.length ? `<div style="width:100%;display:flex;gap:5px;flex-wrap:wrap;">${favQuick.map(fn => `<button type="button" class="nfp-sib-chip" onclick="setNfPassportCompareName('${fn.replace(/'/g, "\\'")}')">${nfpEsc(fn)}</button>`).join('')}</div>` : ''}
+            ${favQuick.length ? `<div style="width:100%;display:flex;gap:5px;flex-wrap:wrap;">${favQuick.map(fn => `<button type="button" class="nfp-sib-chip" onclick="setNfPassportCompareName('${escJsAttr(fn)}')">${nfpEsc(fn)}</button>`).join('')}</div>` : ''}
           </div>
           <div class="nfp-cmp-grid">${colHtml(dataA, aWins)}${colHtml(dataB, bWins)}</div>
           <div class="nfp-cmp-verdict">${nfpEsc(verdict)}</div>
         `;
       }
 
+      function escJsAttr(s) {
+        return esc(String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+      }
+      window.openCurrentNfPassport = function () {
+        if (typeof openNfPassport === 'function' && nfState && nfState.current) openNfPassport(nfState.current);
+      };
+      window.openMixNfPassport = function () {
+        if (typeof openNfPassport === 'function' && typeof nfGetCurrentMix === 'function') openNfPassport(nfGetCurrentMix());
+      };
+      window.openDuelChampionPassport = function () {
+        if (typeof openNfPassport === 'function' && nfState && nfState.duelTour && nfState.duelTour.champion) openNfPassport(nfState.duelTour.champion);
+      };
       window.openNfPassport = function (itemOrName, focusCustom) {
         const target = itemOrName ? (typeof itemOrName === 'string' ? nfpLookupCatalog(itemOrName) : itemOrName) : (nfState.current || NF_KURDISH_DB[0]);
         nfpState.item = target;
