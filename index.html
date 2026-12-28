@@ -3934,6 +3934,204 @@
       .kin-rel-pill .pill-sub { font-size:11px; opacity:.82; font-weight:600; }
       body.dark-mode .kin-rel-pill { background:#1F2327; border-color:#343A40; color:#D5CFC4; }
       body.dark-mode .kin-rel-pill.active { background:#9E2B3B; border-color:#9E2B3B; color:#FFFFFF; }
+
+      /* ==================== v76 PLAYFUL CHARM POLISH FOR TAB 7 (NAME STUDIO) ==================== */
+      @keyframes nfHeartPop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.26) rotate(-6deg); }
+        72% { transform: scale(0.92) rotate(4deg); }
+        100% { transform: scale(1) rotate(0); }
+      }
+      @keyframes nfVsPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(122, 28, 40, 0.14); }
+        50% { transform: scale(1.06); box-shadow: 0 6px 20px rgba(122, 28, 40, 0.22); }
+      }
+      @keyframes nfChampPop {
+        0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      #tab-names .nf-topbar {
+        background: linear-gradient(135deg, #FFFDF9 0%, #FDF4EC 58%, #FCF1F3 100%);
+        border: 1.5px solid #EBDCD1;
+        border-radius: 22px;
+        box-shadow: 0 8px 26px rgba(122, 28, 40, 0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+        position: relative;
+        overflow: hidden;
+      }
+      #tab-names .nf-topbar::before {
+        content: "";
+        position: absolute;
+        top: -26px;
+        inset-inline-end: -22px;
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(228,194,161,0.34) 0%, rgba(228,194,161,0) 70%);
+        pointer-events: none;
+      }
+      #tab-names .nf-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(122, 28, 40, 0.08);
+        color: #7A1C28;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      #tab-names .nf-studio-bar {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1.5px solid #E8DDD2;
+        border-radius: 16px;
+        padding: 5px;
+        gap: 6px;
+      }
+      #tab-names .nf-studio-tab {
+        border-radius: 12px;
+        transition: all 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-studio-tab:hover:not(.active) {
+        background: #FAF5EE;
+        transform: translateY(-1px);
+      }
+      #tab-names .nf-studio-tab.active {
+        background: linear-gradient(135deg, #8B2030 0%, #7A1C28 100%);
+        color: #FFFFFF;
+        box-shadow: 0 5px 14px rgba(122, 28, 40, 0.24);
+        transform: translateY(-1px);
+      }
+      #tab-names .nf-seg {
+        background: #FFFFFF;
+        border: 1.5px solid #E8DDD2;
+        border-radius: 999px;
+        padding: 3px;
+      }
+      #tab-names .nf-btn {
+        border-radius: 999px;
+        transition: all 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-btn[data-nf-gender="F"].active {
+        background: #A62436;
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(166, 36, 54, 0.26);
+      }
+      #tab-names .nf-btn[data-nf-gender="M"].active {
+        background: #1E5B6B;
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(30, 91, 107, 0.26);
+      }
+      #tab-names .nf-btn[data-nf-gender="all"].active {
+        background: #2B2D2F;
+        color: #FFFFFF;
+      }
+      #tab-names .nf-card {
+        border-radius: 24px;
+        border: 1.5px solid #EAE0D5;
+        background: radial-gradient(circle at 50% 0%, #FFFBF6 0%, #FFFFFF 55%);
+        box-shadow: 0 12px 32px rgba(43, 45, 47, 0.06);
+      }
+      #tab-names .nf-story {
+        background: #FAF6F0;
+        border: 1px dashed #DFD2C3;
+        border-radius: 16px;
+        padding: 12px 16px;
+      }
+      #tab-names .nf-fav-btn.saved {
+        animation: nfHeartPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-gen-fill {
+        border-radius: 999px 999px 4px 4px;
+        background: linear-gradient(180deg, #B83347 0%, #7A1C28 100%);
+      }
+      #tab-names .nf-browse-item {
+        border-radius: 16px;
+        border: 1.5px solid #EAE0D5;
+        transition: all 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-browse-item:hover {
+        transform: translateY(-2px);
+        border-color: #C98B94;
+        box-shadow: 0 6px 16px rgba(122, 28, 40, 0.09);
+      }
+      #tab-names .nf-duel-card {
+        border-radius: 24px;
+        border: 1.5px solid #EBDCD1;
+        background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+      }
+      #tab-names .nf-duel-fighter {
+        border-radius: 20px;
+        border: 2px solid #E8DFD5;
+        background: #FFFFFF;
+        box-shadow: 0 6px 18px rgba(43, 45, 47, 0.04);
+        transition: all 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-duel-arena .nf-duel-fighter:first-child:hover {
+        border-color: #A62436;
+        background: #FFF9FA;
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 0 12px 24px rgba(166, 36, 54, 0.14);
+      }
+      #tab-names .nf-duel-arena .nf-duel-fighter:last-child:hover {
+        border-color: #1E5B6B;
+        background: #F5FBFC;
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 0 12px 24px rgba(30, 91, 107, 0.14);
+      }
+      #tab-names .nf-duel-vs {
+        background: linear-gradient(135deg, #8B2030 0%, #6A1722 100%);
+        color: #FFFFFF;
+        border: 3px solid #FFF8F2;
+        border-radius: 999px;
+        padding: 9px 14px;
+        font-weight: 900;
+        animation: nfVsPulse 2.8s ease-in-out infinite;
+      }
+      #tab-names .nf-duel-winner {
+        border-radius: 24px;
+        background: linear-gradient(145deg, #FFFBF3 0%, #FDF2F4 60%, #F7EFE4 100%);
+        border: 2px solid #E4C2A1;
+        box-shadow: 0 14px 34px rgba(122, 28, 40, 0.10);
+        animation: nfChampPop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-duel-crown {
+        background: linear-gradient(135deg, #7A1C28 0%, #9E2B3B 100%);
+        color: #FFFFFF;
+        padding: 6px 16px;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(122, 28, 40, 0.22);
+      }
+      #tab-names .nf-mixer-card, #tab-names .nf-mix-result {
+        border-radius: 22px;
+        border: 1.5px solid #EAE0D5;
+      }
+      #tab-names .nf-mix-variant {
+        border-radius: 16px;
+        transition: all 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #tab-names .nf-mix-variant:hover {
+        transform: translateY(-2px);
+      }
+      body.dark-mode #tab-names .nf-topbar {
+        background: linear-gradient(135deg, #1E2125 0%, #241F21 100%);
+        border-color: #343940;
+      }
+      body.dark-mode #tab-names .nf-card,
+      body.dark-mode #tab-names .nf-duel-card,
+      body.dark-mode #tab-names .nf-duel-fighter,
+      body.dark-mode #tab-names .nf-mixer-card {
+        background: #1B1E22;
+        border-color: #32373E;
+      }
+      body.dark-mode #tab-names .nf-story {
+        background: #22262B;
+        border-color: #3A4048;
+      }
+      body.dark-mode #tab-names .nf-duel-winner {
+        background: linear-gradient(145deg, #241E20 0%, #1F2328 100%);
+        border-color: #5C4432;
+      }
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5717,7 +5915,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v75';
+      const STORAGE_KEY = 'baneche_db_v76';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -7871,7 +8069,7 @@
                 kind: 'person',
                 name: p.name,
                 sub: sp.length ? `${t.spouse}: ${sp.join(state.lang === 'en' ? ', ' : '، ')}` : (p.origin || tribeName(p.tribe)),
-                gen: T().genLabel(toFa(depth + 1)) + (p.status === 'deceased' ? (state.lang === 'en' ? ' · Deceased' : ' · درگذشته') : ''),
+                gen: T().genLabel(toFa(depth + 1)) + (p.status === 'deceased' ? (state.lang === 'en' ? ' · Deceased' : state.lang === 'hac' ? ' · کۆچکەردە' : (state.lang === 'ckb' || state.lang === 'jaf') ? ' · کۆچکردوو' : ' · درگذشته') : ''),
                 color: tribeColor(p.tribe),
                 children: kids
               };
@@ -9428,6 +9626,14 @@
           }
 
           // Case 3: Both sides have blood segments (A --R1--> X <-> Y --R2--> B)
+          if (L1 === 1 && L2 === 1 && leftInfo.isPureBlood && rightInfo.isPureBlood && leftInfo.up === 0 && leftInfo.down === 1 && rightInfo.up === 1 && rightInfo.down === 0 && !isFa) {
+            // Child's parent-in-law (پدر/مادر عروس و داماد) in EN / CKB / HAC / JAF
+            if (state.lang === 'en') return isM ? "Child's Father-in-Law" : "Child's Mother-in-Law";
+            const xIsBride = x.gender === 'F';
+            if (state.lang === 'hac') return (isM ? 'تاتەو ' : 'ئەڏاو ') + (xIsBride ? 'وەیوێ' : 'زاوای');
+            if (state.lang === 'jaf') return (isM ? 'باوکی ' : 'دایکی ') + (xIsBride ? 'وەوی' : 'زاوا');
+            return (isM ? 'باوکی ' : 'دایکی ') + (xIsBride ? 'بووک' : 'زاوا');
+          }
           if (L1 >= 1 && L2 >= 1 && leftInfo.isPureBlood && rightInfo.isPureBlood && isFa) {
             const u1 = leftInfo.up, d1 = leftInfo.down;
             const u2 = rightInfo.up, d2 = rightInfo.down;
@@ -9453,11 +9659,22 @@
           const sharedName = map.get(path[1].id)?.name || '';
           if (isFa) return (a.gender === 'F' && b.gender === 'F') ? `هم‌همسر (همسرانِ ${sharedName})` : `همسرانِ ${sharedName}`;
           if (state.lang === 'en') return `Co-Spouse (via ${sharedName})`;
+          if (state.lang === 'hac') return (a.gender === 'F' && b.gender === 'F') ? `هامهێوە (هاوسەرێ ${sharedName})` : `هاوسەرێ ${sharedName}`;
+          return (a.gender === 'F' && b.gender === 'F') ? `هاوهێو (هاوسەرانی ${sharedName})` : `هاوسەرانی ${sharedName}`;
         }
         if (edges.length === 4 && edges[0] === 'spouse' && isUp(edges[1]) && edges[2] === 'down-child' && edges[3] === 'spouse') {
           if (a.gender === 'M' && b.gender === 'M') return r.bajenagh;
-          if (a.gender === 'F' && b.gender === 'F' && isFa) return 'جاری';
+          if (a.gender === 'F' && b.gender === 'F') {
+            if (isFa) return 'جاری';
+            if (state.lang === 'en') return 'Co-Sister-in-Law';
+            if (state.lang === 'hac') return 'هامبراژەن';
+            if (state.lang === 'jaf') return 'بووکەهاو';
+            return 'هەووەڵبووک';
+          }
           if (isFa) return isM ? 'شوهرِ خواهرهمسر' : 'زنِ برادرهمسر';
+          if (state.lang === 'en') return 'Spouse of Sibling-in-Law';
+          if (state.lang === 'hac') return 'هاوسەرو برا یان واڵێ هاوسەری';
+          return 'هاوسەری خوشک یان برای هاوسەر';
         }
 
         if (isFa && info.spouseCount >= 2) {
@@ -9608,10 +9825,38 @@
         const titleAB = computeKinTitle(a, b, pAB, map);
         const titleBA = computeKinTitle(b, a, pBA, map);
 
-        const isFa = state.lang === 'fa';
-        const kindBadge = isFa
-          ? (kp.activeKind === 'blood' ? (info.isPureArch ? 'نسبت خونی' : 'نسبت خونی مستقیم') : kp.activeKind === 'spouse' ? 'پیوند همسری' : 'نسبت سببی')
-          : (kp.activeKind === 'blood' ? 'Blood Lineage' : kp.activeKind === 'spouse' ? 'Spouse' : 'In-Law');
+        const KIN_L = {
+          fa: {
+            blood: 'نسبت خونی', direct: 'نسبت خونی مستقیم', spouse: 'پیوند همسری', affinal: 'نسبت سببی',
+            tBlood: 'خونی', tSpouse: 'همسری', tAff: 'سببی',
+            hdr: (n) => `${n} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
+          },
+          en: {
+            blood: 'Blood Lineage', direct: 'Direct Lineage', spouse: 'Spouse', affinal: 'In-Law',
+            tBlood: 'Blood', tSpouse: 'Spouse', tAff: 'In-Law',
+            hdr: (n) => `${n} simultaneous connections found:`
+          },
+          ckb: {
+            blood: 'خزمایەتی خوێنی', direct: 'ڕەچەڵەکی ڕاستەوخۆ', spouse: 'پەیوەندی هاوسەری', affinal: 'خزمایەتی ژن و مێردایەتی',
+            tBlood: 'خوێنی', tSpouse: 'هاوسەری', tAff: 'ژن و مێردایەتی',
+            hdr: (n) => `${n} پەیوەندیی هاوکات لە نێوان ئەم دوو کەسەدا تۆمار کراوە:`
+          },
+          hac: {
+            blood: 'خزمایەتی وەنی', direct: 'ڕەچەڵەکو ڕاستەوخۆی', spouse: 'پەیوەندیی هاوسەری', affinal: 'خزمایەتی ژەن و شووکەردەی',
+            tBlood: 'وەنی', tSpouse: 'هاوسەری', tAff: 'ژەن و شوو',
+            hdr: (n) => `${n} پەیوەندیێ هامکاتیێ جە بەینەو ئی دوە کەسانە تۆمار کریێنێ:`
+          },
+          jaf: {
+            blood: 'خزمایەتی خوێنی', direct: 'ڕەچەڵەکی ڕاستەوخۆ', spouse: 'پەیوەندی هاوسەری', affinal: 'خزمایەتی ژن و شوویی',
+            tBlood: 'خوێنی', tSpouse: 'هاوسەری', tAff: 'ژن و شوویی',
+            hdr: (n) => `${n} پەیوەندی هاوکات لە نێوان ئەم دوو کەسەدا تۆمار کراوە:`
+          }
+        }[state.lang] || {
+          blood: 'نسبت خونی', direct: 'نسبت خونی مستقیم', spouse: 'پیوند همسری', affinal: 'نسبت سببی',
+          tBlood: 'خونی', tSpouse: 'همسری', tAff: 'سببی',
+          hdr: (n) => `${n} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
+        };
+        const kindBadge = kp.activeKind === 'blood' ? (info.isPureArch ? KIN_L.blood : KIN_L.direct) : kp.activeKind === 'spouse' ? KIN_L.spouse : KIN_L.affinal;
 
         // Multi-relationship pill switcher whenever 2+ real relationships exist between A and B!
         let pillsHtml = '';
@@ -9619,18 +9864,14 @@
           const pills = kp.all.map((item, idx) => {
             const pTitle = computeKinTitle(a, b, item.path, map);
             const shortTitle = pTitle.length > 30 ? pTitle.slice(0, 28).trim() + '…' : pTitle;
-            const tag = isFa
-              ? (item.kind === 'blood' ? 'خونی' : item.kind === 'spouse' ? 'همسری' : 'سببی')
-              : (item.kind === 'blood' ? 'Blood' : item.kind === 'spouse' ? 'Spouse' : 'In-Law');
+            const tag = item.kind === 'blood' ? KIN_L.tBlood : item.kind === 'spouse' ? KIN_L.tSpouse : KIN_L.tAff;
             const steps = toFa(item.path.length - 1);
             return `<button type="button" class="kin-rel-pill${idx === kp.activeIdx ? ' active' : ''}" onclick="selectKinPathIdx(${idx})">
               <span>${esc(shortTitle)}</span>
               <span class="pill-sub">(${esc(tag)} · ${steps})</span>
             </button>`;
           }).join('');
-          const hdr = isFa
-            ? `${toFa(kp.all.length)} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
-            : `${kp.all.length} simultaneous connections found:`;
+          const hdr = KIN_L.hdr(toFa(kp.all.length));
           pillsHtml = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(122,28,40,.12);">
             <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px;">${esc(hdr)}</div>
             <div class="kin-rel-pills" style="margin-top:0;">${pills}</div>
