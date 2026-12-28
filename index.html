@@ -968,6 +968,88 @@
       box-shadow:0 4px 14px rgba(30,32,34,.07); text-align:center;
     }
     .atlas-tribe-banner-title { font-size:16px; font-weight:900; color:var(--tc, var(--accent)); }
+    /* Vertical Collapsible Lineage Outliner (Default Atlas Mode) */
+    .atlas-mode-seg { display:inline-flex; background:#EFEAE1; border:1px solid var(--border); border-radius:999px; padding:3px; gap:3px; }
+    .atlas-mode-seg .seg-btn { padding:5px 12px; font-size:12px; border-radius:999px; min-height:32px; }
+    .atlas-search-status { margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); display:none; align-items:center; gap:6px; }
+    .atlas-search-status.show { display:flex; }
+    .atlas-outline-wrap { display:flex; flex-direction:column; gap:14px; }
+    .ao-tribe-block { background:#FFFFFF; border:1.5px solid var(--border-strong); border-radius:16px; overflow:hidden; box-shadow:0 3px 14px rgba(30,32,34,.04); }
+    .ao-tribe-head {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+      padding:12px 16px; background:linear-gradient(180deg, #FAF7F0 0%, #F4EFE5 100%);
+      border-bottom:1.5px solid var(--border); border-inline-start:5px solid var(--tc, var(--accent));
+    }
+    .ao-tribe-title { font-size:16px; font-weight:900; color:var(--tc, var(--accent)); display:flex; align-items:center; gap:8px; }
+    .ao-tribe-sub { font-size:12px; color:var(--muted); font-weight:600; }
+    .ao-body { padding:10px 12px 14px; }
+    .ao-list { list-style:none; margin:0; padding:0; }
+    .ao-list .ao-list {
+      margin-top:6px;
+      padding-inline-start:18px;
+      border-inline-start:2px solid rgba(122,28,40,.18);
+      margin-inline-start:10px;
+    }
+    .ao-list .ao-list .ao-list .ao-list .ao-list .ao-list {
+      padding-inline-start:10px;
+      margin-inline-start:4px;
+    }
+    .ao-item { margin-bottom:6px; position:relative; }
+    .ao-item:last-child { margin-bottom:0; }
+    .ao-item.is-collapsed > .ao-list { display:none; }
+    .ao-row {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:9px 12px; border-radius:12px; background:#FDFBF7;
+      border:1px solid var(--border); border-inline-start:3.5px solid var(--tc, var(--accent));
+      transition:background .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .ao-row:hover { background:#FFFFFF; border-color:var(--tc, var(--accent)); box-shadow:0 2px 8px rgba(30,32,34,.06); }
+    .ao-row.atlas-hit {
+      background:#FFF7E8; border-color:var(--accent);
+      box-shadow:0 0 0 2.5px rgba(122,28,40,.24);
+    }
+    .ao-main { min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+    .ao-top-line { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .ao-gen {
+      font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px;
+      background:rgba(122,28,40,.08); color:var(--tc, var(--accent)); white-space:nowrap;
+    }
+    .ao-name {
+      background:none; border:none; padding:0; margin:0; font-family:inherit;
+      font-size:14.5px; font-weight:800; color:var(--ink); cursor:pointer; text-align:start;
+    }
+    .ao-name:hover { color:var(--accent); text-decoration:underline; }
+    .ao-deceased { font-size:11px; color:var(--muted); font-weight:600; }
+    .ao-lineage { font-size:11.5px; color:var(--muted); line-height:1.45; }
+    .ao-lineage strong { color:var(--ink); font-weight:700; }
+    .ao-sp { font-size:11.5px; color:var(--muted); }
+    .ao-sp a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .ao-sp a:hover { text-decoration:underline; }
+    .ao-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .ao-shamsa-btn {
+      border:1px solid var(--border); background:#FFFFFF; color:var(--ink);
+      border-radius:999px; padding:4px 9px; font-family:inherit; font-size:11.5px;
+      font-weight:700; cursor:pointer; min-height:30px; white-space:nowrap;
+    }
+    .ao-shamsa-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .ao-toggle {
+      border:1px solid rgba(122,28,40,.25); background:#FFFFFF; color:var(--accent);
+      border-radius:999px; padding:4px 10px; font-family:inherit; font-size:11.5px;
+      font-weight:800; cursor:pointer; min-height:30px; white-space:nowrap;
+      display:inline-flex; align-items:center; gap:4px;
+    }
+    .ao-toggle:hover { background:var(--accent); color:#FFFFFF; }
+    .ao-item:not(.is-collapsed) > .ao-row .ao-toggle { background:rgba(122,28,40,.08); }
+    .ao-item:not(.is-collapsed) > .ao-row .ao-toggle:hover { background:var(--accent); color:#FFFFFF; }
+    .ao-item.ao-dimmed > .ao-row { opacity:.42; }
+    @media (max-width: 640px) {
+      .ao-body { padding:8px 8px 12px; }
+      .ao-list .ao-list { padding-inline-start:11px; margin-inline-start:6px; }
+      .ao-list .ao-list .ao-list .ao-list { padding-inline-start:8px; margin-inline-start:4px; }
+      .ao-row { flex-wrap:wrap; padding:8px 10px; gap:6px; }
+      .ao-actions { width:100%; justify-content:flex-end; padding-top:2px; }
+      .ao-name { font-size:14px; }
+    }
     .atlas-tribe-banner-sub { font-size:12px; color:var(--ink-2); margin-top:2px; font-weight:700; }
     .ftree-card.atlas-hit {
       border-color:#D97706 !important;
@@ -5602,18 +5684,27 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <div class="atlas-chips" id="atlasTribeChips"></div>
         <div class="atlas-controls">
           <div class="atlas-search-wrap">
-            <input id="atlasSearchInput" class="input" aria-label="جست‌وجو در شجره کل" type="search" placeholder="پیدا کردن و زوم روی نام در شجره کل..." oninput="spotlightAtlasPerson(this.value)" />
+            <input id="atlasSearchInput" class="input" aria-label="جست‌وجو در شجره کل" type="search" placeholder="جست‌وجوی نام و دیدن مسیر نسب تا ریشه..." oninput="spotlightAtlasPerson(this.value)" />
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
-            <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
-            <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
+            <div class="atlas-mode-seg" role="tablist">
+              <button type="button" class="seg-btn active" id="btnAtlasOutline" onclick="setAtlasMode('outline')">نمای عمودی</button>
+              <button type="button" class="seg-btn" id="btnAtlasTree" onclick="setAtlasMode('tree')">نمای افقی</button>
+            </div>
             <button type="button" class="btn btn-sm" id="btnAtlasAll" onclick="setAtlasDepthMode('all')">باز کردن همه</button>
             <button type="button" class="btn btn-sm" id="btnAtlasCompact" onclick="setAtlasDepthMode('compact')">نمای خلاصه</button>
-            <button type="button" class="btn btn-sm btn-dark" id="btnAtlasFs" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
+            <span id="atlasTreeTools" class="hidden" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
+              <button type="button" class="btn btn-sm" onclick="zoomAtlas(0.85)" aria-label="کوچک‌نمایی">−</button>
+              <button type="button" class="btn btn-sm" id="atlasZoomLbl" onclick="resetAtlasZoom()">۸۵٪</button>
+              <button type="button" class="btn btn-sm btn-dark" id="btnAtlasFs" onclick="toggleAtlasFullscreen()">تمام‌صفحه ⛶</button>
+            </span>
           </div>
         </div>
+        <div id="atlasSearchStatus" class="atlas-search-status"></div>
       </div>
+
+      <div id="atlasOutlineWrap" class="atlas-outline-wrap"></div>
 
       <div id="atlasFsBar" class="atlas-fs-bar">
         <strong id="atlasFsTitle" style="font-size:13px;color:var(--accent);">شجره کل بنه‌چه</strong>
@@ -5624,7 +5715,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <button type="button" class="btn btn-sm btn-primary" id="btnAtlasFsExit" onclick="toggleAtlasFullscreen()">خروج از تمام‌صفحه ✕</button>
       </div>
 
-      <div id="atlasViewport" class="atlas-viewport">
+      <div id="atlasViewport" class="atlas-viewport hidden">
         <div id="atlasScale" class="ftree-scale">
           <div id="atlasCanvas" class="ftree"></div>
         </div>
@@ -5657,8 +5748,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <div class="tb-group">
           <div class="seg" role="tablist">
             <button id="btnModeWheel" class="seg-btn active" onclick="setViewMode('wheel')">شمسه دایره‌ای</button>
-            <button id="btnModeSimple" class="seg-btn" onclick="setViewMode('simple')">نمای ساده پشت‌ها</button>
             <button id="btnModeTree" class="seg-btn" onclick="setViewMode('tree')">درختی</button>
+            <button id="btnModeSimple" class="seg-btn" onclick="setViewMode('simple')">نمای ساده پشت‌ها</button>
           </div>
           <div class="seg">
             <button class="seg-btn depth-btn" data-d="4" onclick="setDepth(4)" id="btnD4">۴ پشت</button>
@@ -6581,8 +6672,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'جست‌وجوی نام در میان همه اعضای شجره...',
           searchHint: n => `نام خود یا هر یک از ${toFa(n)} عضو شجره را اینجا جست‌وجو کنید`,
           atlasTitle: 'شجره جامع کل طوایف بنه‌چه',
-          atlasSub: 'نمای یکپارچه طوایف و نسل‌ها · روی هر نام بزنید.',
-          atlasSearchPh: 'پیدا کردن و زوم روی نام در شجره کل...',
+          atlasSub: 'فهرست عمودی و قابل‌بازشدن نسل‌ها با مسیر نسب؛ بدون جابه‌جایی افقی و گم‌کردن شاخه.',
+          atlasSearchPh: 'جست‌وجوی نام و دیدن مسیر نسب تا ریشه...',
+          atlasModeOutline: 'نمای عمودی',
+          atlasModeTree: 'نمای افقی',
+          atlasChildOf: 'فرزند',
+          atlasBranchOf: 'شاخه',
+          atlasShamsaBtn: 'شمسه',
+          atlasMatches: (n) => `${toFa(n)} نتیجه پیدا شد · مسیر نسب تا ریشه باز شد`,
+          atlasNoMatch: 'نامی با این عبارت در این طایفه پیدا نشد.',
           atlasExpandAll: 'باز کردن همه',
           atlasCompact: 'نمای خلاصه',
           atlasFs: 'تمام‌صفحه ⛶',
@@ -6747,8 +6845,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'Search across all recorded family members...',
           searchHint: n => `Search your name or any of the ${n} recorded family members`,
           atlasTitle: 'Complete Baneche Family Atlas',
-          atlasSub: 'Unified panoramic view of all tribes and generations. Drag to pan or tap any name.',
-          atlasSearchPh: 'Find and zoom to a name in the full tree...',
+          atlasSub: 'Collapsible vertical lineage outline with ancestor trails—no horizontal scrolling or losing your place.',
+          atlasSearchPh: 'Search a name to reveal its full lineage path...',
+          atlasModeOutline: 'Vertical',
+          atlasModeTree: 'Horizontal',
+          atlasChildOf: 'Child of',
+          atlasBranchOf: 'Branch',
+          atlasShamsaBtn: 'Shamsa',
+          atlasMatches: (n) => `${n} match${n===1?'':'es'} found · lineage path expanded`,
+          atlasNoMatch: 'No matching name found in this tribe.',
           atlasExpandAll: 'Expand All',
           atlasCompact: 'Compact View',
           atlasFs: 'Fullscreen ⛶',
@@ -6913,8 +7018,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'گەڕان بەدوای ناودا لە نێو هەموو ئەنداماندا...',
           searchHint: n => `ناوی خۆت یان هەر یەکێک لە ${toFa(n)} ئەندامی بنەچە لێرە بدۆزەرەوە`,
           atlasTitle: 'شەجەرەی گشتیی هەموو هۆزەکانی بنەچە',
-          atlasSub: 'پیشاندانی فراوان و یەکپارچەی هەموو هۆز و نەوەکان؛ پەڕەکە ڕابکێشە یان لەسەر هەر ناوێک کرتە بکە.',
-          atlasSearchPh: 'دۆزینەوە و زووم لەسەر ناو لە شەجەرەی گشتیدا...',
+          atlasSub: 'لیستی ستوونی نەوەکان لەگەڵ ڕێڕەوی ڕەچەڵەک؛ بێ جووڵاندنی ئاسۆیی و ونکردنی لق.',
+          atlasSearchPh: 'گەڕان بۆ ناو و بینینی ڕێڕەوی ڕەچەڵەک...',
+          atlasModeOutline: 'دیمەنی ستوونی',
+          atlasModeTree: 'دیمەنی ئاسۆیی',
+          atlasChildOf: 'منداڵی',
+          atlasBranchOf: 'لقی',
+          atlasShamsaBtn: 'شەمسە',
+          atlasMatches: (n) => `${toFa(n)} ئەنجام دۆزرایەوە · ڕێڕەوی ڕەچەڵەک کرایەوە`,
+          atlasNoMatch: 'هیچ ناوێک لەم هۆزەدا نەدۆزرایەوە.',
           atlasExpandAll: 'کردنەوەی هەموو',
           atlasCompact: 'دیمەنی پوخت',
           atlasFs: 'تەواوپەڕە ⛶',
@@ -7079,8 +7191,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'گێڵای پەی نامێ دڵێ گردوو ئەندامەکان...',
           searchHint: n => `نامێ وێت یا هەر کەسێ جە ${toFa(n)} ئەندامێ بنەچەی ئێگە گێڵە`,
           atlasTitle: 'شەجەرەو گشتیی گرڏ هۆزەکاو بنەچەی',
-          atlasSub: 'وێنەو گشتیی گرڏ هۆز و نەوەکای؛ پەڕەکەی بکێشە یان سەرو هەر نامێوە کرتە بکەرە.',
-          atlasSearchPh: 'ئیستەیۆ و زووم سەرو نامێ جە شەجەرەو گشتینە...',
+          atlasSub: 'لیستی ستوونیی نەوەکای چەنی ڕاو ڕەچەڵەکی؛ بێ جووڵنای و گومکەردەی لقی.',
+          atlasSearchPh: 'گێڵای پەی نامێ و دییەو ڕاو ڕەچەڵەکی...',
+          atlasModeOutline: 'دیمەنی ستوونی',
+          atlasModeTree: 'دیمەنی ئاسۆیی',
+          atlasChildOf: 'زاڕۆڵەو',
+          atlasBranchOf: 'لقوو',
+          atlasShamsaBtn: 'شەمسە',
+          atlasMatches: (n) => `${toFa(n)} ئاکامێ ئیزیێوە · ڕاو ڕەچەڵەکی کریاوە`,
+          atlasNoMatch: 'هیچ نامێوە جە ئی هۆزەنە نەئیزیاوە.',
           atlasExpandAll: 'کەردەیۆ گرڏی',
           atlasCompact: 'وێنەو کۆڵەی',
           atlasFs: 'تەمام‌پەڕە ⛶',
@@ -7245,8 +7364,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'گەڕیان لەدوای ناو لە ناو هەموو ئەندامەیل...',
           searchHint: n => `ناو خۆت یا هەر کەسێگ لە ${toFa(n)} کەس ناو شەجەرە لێرە بنویس`,
           atlasTitle: 'شەجەرەی گشتی هەموو تایفەکانی بنەچە',
-          atlasSub: 'پیشاندانی گشتی و یەکپارچەی هەموو تایفە و نەوەکان؛ پەڕەکە ڕابکێشە یان لەسەر هەر ناوێک کلێک بکە.',
-          atlasSearchPh: 'دۆزینەوە و زووم لەسەر ناو لە شەجەرەی گشتی...',
+          atlasSub: 'لیستی ستوونی نەوەکان لەگەڵ ڕێگەی بنەچە؛ بێ جووڵاندنی چەپ و ڕاست و ونکردنی شاخە.',
+          atlasSearchPh: 'گەڕیان بۆ ناو و بینینی ڕێگەی بنەچە...',
+          atlasModeOutline: 'دیمەنی ستوونی',
+          atlasModeTree: 'دیمەنی ئاسۆیی',
+          atlasChildOf: 'مناڵی',
+          atlasBranchOf: 'شاخەی',
+          atlasShamsaBtn: 'شەمسە',
+          atlasMatches: (n) => `${toFa(n)} ئەنجام دۆزرایەوە · ڕێگەی بنەچە کرایەوە`,
+          atlasNoMatch: 'هیچ ناوێگ لەم تایفەدا نەدۆزرایەوە.',
           atlasExpandAll: 'کردنەوەی هەموو',
           atlasCompact: 'پیشاندانی کورت',
           atlasFs: 'تەواوپەڕە ⛶',
@@ -7534,7 +7660,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         lang: (() => { try { return localStorage.getItem(LANG_KEY) || 'fa'; } catch (e) { return 'fa'; } })(),
         people: loadPeople(),
         tab: 'tribes',
-        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'shahmoradi', atlasZoom: 0.85, atlasCompact: true,
+        expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'shahmoradi', atlasMode: 'outline', atlasZoom: 0.85, atlasCompact: true,
         focusId: 'farshid_shahmoradi',
         viewMode: 'wheel',
         depth: 5,
@@ -7781,6 +7907,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (document.getElementById('atlasTitle')) _setT('atlasTitle', t.atlasTitle);
         if (document.getElementById('atlasSub')) _setT('atlasSub', t.atlasSub);
         if (document.getElementById('atlasSearchInput')) document.getElementById('atlasSearchInput').placeholder = t.atlasSearchPh;
+        if (document.getElementById('btnAtlasOutline')) _setT('btnAtlasOutline', t.atlasModeOutline);
+        if (document.getElementById('btnAtlasTree')) _setT('btnAtlasTree', t.atlasModeTree);
         if (document.getElementById('btnAtlasAll')) _setT('btnAtlasAll', t.atlasExpandAll);
         if (document.getElementById('btnAtlasCompact')) _setT('btnAtlasCompact', t.atlasCompact);
         if (document.getElementById('btnAtlasFs')) _setT('btnAtlasFs', t.atlasFs);
@@ -10190,6 +10318,19 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         renderAtlasTab();
       };
 
+      window.setAtlasMode = function (mode) {
+        state.atlasMode = (mode === 'tree') ? 'tree' : 'outline';
+        renderAtlasTab();
+      };
+
+      window.toggleAtlasOutlineBranch = function (btn, count) {
+        const li = btn && btn.closest('li.ao-item');
+        if (!li) return;
+        const collapsed = li.classList.toggle('is-collapsed');
+        const t = T();
+        btn.innerHTML = `${collapsed ? '▸' : '▾'} ${toFa(count)} ${t.childUnit}`;
+      };
+
       window.setAtlasDepthMode = function (mode) {
         state.atlasCompact = (mode === 'compact');
         renderAtlasTab();
@@ -10234,12 +10375,61 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
       window.spotlightAtlasPerson = function (raw) {
         const q = normFaName(raw);
+        const t = T();
+        const statusEl = document.getElementById('atlasSearchStatus');
+        const isOutline = (state.atlasMode !== 'tree');
+
+        if (isOutline) {
+          const wrap = document.getElementById('atlasOutlineWrap');
+          if (!wrap) return;
+          wrap.querySelectorAll('.ao-row.atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
+          wrap.querySelectorAll('.ao-item.ao-dimmed').forEach(el => el.classList.remove('ao-dimmed'));
+          if (!q || q.length < 2) {
+            if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
+            return;
+          }
+          const rows = Array.from(wrap.querySelectorAll('.ao-row'));
+          const hits = rows.filter(r => normFaName(r.dataset.pname || '').includes(q));
+          if (!hits.length) {
+            if (statusEl) { statusEl.textContent = t.atlasNoMatch || ''; statusEl.classList.add('show'); }
+            return;
+          }
+          const keepItems = new Set();
+          hits.forEach(row => {
+            row.classList.add('atlas-hit');
+            let li = row.closest('li.ao-item');
+            while (li) {
+              keepItems.add(li);
+              if (li.classList.contains('is-collapsed')) {
+                li.classList.remove('is-collapsed');
+                const btn = li.querySelector(':scope > .ao-row .ao-toggle');
+                if (btn) btn.textContent = btn.textContent.replace(/^▸/, '▾');
+              }
+              li = li.parentElement ? li.parentElement.closest('li.ao-item') : null;
+            }
+          });
+          wrap.querySelectorAll('li.ao-item').forEach(li => {
+            if (!keepItems.has(li)) li.classList.add('ao-dimmed');
+          });
+          if (statusEl) {
+            statusEl.textContent = typeof t.atlasMatches === 'function' ? t.atlasMatches(hits.length) : String(hits.length);
+            statusEl.classList.add('show');
+          }
+          hits[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
         document.querySelectorAll('#atlasCanvas .atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
-        if (!q || q.length < 2) return;
+        if (!q || q.length < 2) {
+          if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
+          return;
+        }
         const cards = Array.from(document.querySelectorAll('#atlasCanvas .ftree-card'));
         const hit = cards.find(c => normFaName(c.dataset.pname || '').includes(q));
-        if (!hit) return;
-        // Auto-expand any collapsed ancestor branches
+        if (!hit) {
+          if (statusEl) { statusEl.textContent = t.atlasNoMatch || ''; statusEl.classList.add('show'); }
+          return;
+        }
         let parentLi = hit.closest('li');
         while (parentLi) {
           if (parentLi.classList.contains('is-collapsed')) {
@@ -10250,14 +10440,35 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           parentLi = parentLi.parentElement ? parentLi.parentElement.closest('li') : null;
         }
         hit.classList.add('atlas-hit');
+        if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
         hit.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
       };
 
       function renderAtlasTab() {
-        bindAtlasPan();
         const map = byId(), t = T();
+        const isOutline = (state.atlasMode !== 'tree');
         const counts = {};
         state.people.forEach(p => { counts[p.tribe] = (counts[p.tribe] || 0) + 1; });
+
+        const btnOut = document.getElementById('btnAtlasOutline');
+        const btnTr = document.getElementById('btnAtlasTree');
+        if (btnOut) btnOut.classList.toggle('active', isOutline);
+        if (btnTr) btnTr.classList.toggle('active', !isOutline);
+
+        const btnAll = document.getElementById('btnAtlasAll');
+        const btnCmp = document.getElementById('btnAtlasCompact');
+        if (btnAll) btnAll.classList.toggle('btn-primary', !state.atlasCompact);
+        if (btnCmp) btnCmp.classList.toggle('btn-primary', !!state.atlasCompact);
+
+        const treeTools = document.getElementById('atlasTreeTools');
+        const outlineWrap = document.getElementById('atlasOutlineWrap');
+        const viewportEl = document.getElementById('atlasViewport');
+        if (treeTools) {
+          treeTools.classList.toggle('hidden', isOutline);
+          treeTools.style.display = isOutline ? 'none' : 'inline-flex';
+        }
+        if (outlineWrap) outlineWrap.classList.toggle('hidden', !isOutline);
+        if (viewportEl) viewportEl.classList.toggle('hidden', isOutline);
 
         const statsEl = document.getElementById('atlasStats');
         if (statsEl) {
@@ -10281,7 +10492,97 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         const selectedTribes = state.atlasTribe === 'all' ? TRIBES : TRIBES.filter(tr => tr.id === state.atlasTribe);
         const collapseDepth = state.atlasCompact ? (state.atlasTribe === 'all' ? 1 : 2) : 99;
+        const searchEl = document.getElementById('atlasSearchInput');
+        const activeQuery = searchEl ? searchEl.value : '';
 
+        if (isOutline) {
+          const arrowSep = state.lang === 'en' ? ' › ' : ' ← ';
+          function buildOutlineTribe(tr) {
+            const { connectedRoots: roots } = computeTribeRoots(tr.id, map);
+            const vis = new Set();
+
+            function renderNode(id, depth, ancestors) {
+              if (depth > 14 || vis.has(id)) return '';
+              vis.add(id);
+              const p = map.get(id);
+              if (!p) return '';
+              const sp = getSpouses(p, map);
+              const kids = getTribeChildren(p.id, tr.id).filter(k => !vis.has(k.id));
+              const col = tribeColor(p.tribe);
+              const safeName = esc(p.name || '');
+              const deceasedHtml = p.status === 'deceased' ? `<span class="ao-deceased">· ${esc(t.deceased)}</span>` : '';
+
+              let lineageHtml = '';
+              if (ancestors.length === 1) {
+                lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(ancestors[0])}</strong></div>`;
+              } else if (ancestors.length > 1) {
+                const trail = ancestors.length <= 3
+                  ? ancestors.slice().reverse().join(arrowSep)
+                  : `${ancestors[ancestors.length - 1]}${arrowSep}${ancestors[ancestors.length - 2]}${arrowSep}…${arrowSep}${ancestors[0]}`;
+                lineageHtml = `<div class="ao-lineage">${esc(t.atlasChildOf || 'فرزند')} <strong>${esc(trail)}</strong></div>`;
+              } else if (!isPreSurnameAncestor(p) && (p.origin || tribeName(p.tribe))) {
+                lineageHtml = `<div class="ao-lineage">${esc(p.origin || tribeName(p.tribe))}</div>`;
+              }
+
+              const spHtml = sp.length
+                ? `<div class="ao-sp">${esc(t.spouse)}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${escJsAttr(s.id)}')">${esc(s.name || '')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
+                : '';
+
+              const startCollapsed = kids.length > 0 && depth >= collapseDepth;
+              const toggleBtn = kids.length
+                ? `<button type="button" class="ao-toggle" onclick="toggleAtlasOutlineBranch(this, ${kids.length})">${startCollapsed ? '▸' : '▾'} ${toFa(kids.length)} ${esc(t.childUnit)}</button>`
+                : '';
+              const shamsaBtn = `<button type="button" class="ao-shamsa-btn" onclick="openShamsaFor('${escJsAttr(p.id)}')">${esc(t.atlasShamsaBtn || 'شمسه')}</button>`;
+              const nextAnc = ancestors.concat([p.name || '']);
+              const childrenHtml = kids.length
+                ? `<ul class="ao-list">${kids.map(k => renderNode(k.id, depth + 1, nextAnc)).join('')}</ul>`
+                : '';
+
+              return `<li class="ao-item ${startCollapsed ? 'is-collapsed' : ''}">
+                <div class="ao-row" data-pname="${safeName}" style="--tc:${esc(col)};">
+                  <div class="ao-main">
+                    <div class="ao-top-line">
+                      <span class="ao-gen">${esc(t.genLabel(toFa(depth + 1)))}</span>
+                      <button type="button" class="ao-name" onclick="openSheet('${escJsAttr(p.id)}')">${safeName}</button>
+                      ${deceasedHtml}
+                    </div>
+                    ${lineageHtml}
+                    ${spHtml}
+                  </div>
+                  <div class="ao-actions">
+                    ${toggleBtn}
+                    ${shamsaBtn}
+                  </div>
+                </div>
+                ${childrenHtml}
+              </li>`;
+            }
+
+            const rootsHtml = roots.map(r => renderNode(r.id, 0, [])).join('');
+            return `<div class="ao-tribe-block">
+              <div class="ao-tribe-head" style="--tc:${esc(tr.color)};">
+                <div class="ao-tribe-title"><span class="dot" style="background:${esc(tr.color)};"></span>${esc(tribeName(tr.id))}</div>
+                <div class="ao-tribe-sub">${esc(tribeOrigin(tr.id, tr.origin))} · ${toFa(counts[tr.id] || 0)} ${esc(t.memberShort)}</div>
+              </div>
+              <div class="ao-body">
+                <ul class="ao-list">${rootsHtml}</ul>
+              </div>
+            </div>`;
+          }
+
+          if (outlineWrap) {
+            outlineWrap.innerHTML = selectedTribes.map(buildOutlineTribe).join('');
+          }
+          if (activeQuery && normFaName(activeQuery).length >= 2) {
+            spotlightAtlasPerson(activeQuery);
+          } else {
+            const statusEl = document.getElementById('atlasSearchStatus');
+            if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
+          }
+          return;
+        }
+
+        bindAtlasPan();
         function buildTribeSubtree(tr) {
           const { connectedRoots: roots } = computeTribeRoots(tr.id, map);
 
@@ -10352,6 +10653,9 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const lbl = document.getElementById('atlasZoomLbl');
         if (lbl) lbl.textContent = toFa(Math.round((state.atlasZoom || 0.85) * 100)) + '٪';
         centerAtlasView();
+        if (activeQuery && normFaName(activeQuery).length >= 2) {
+          spotlightAtlasPerson(activeQuery);
+        }
       }
 
       window.toggleTribeTree = function (trId) {
