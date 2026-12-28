@@ -4991,6 +4991,284 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
   .nfp-telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+  
+/* ==================== BANECHE v84: 7-TEST INTERACTIVE NAMING WORKSHOP ==================== */
+.nfw-shell {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(140, 118, 92, 0.24);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 28px -18px rgba(24, 24, 27, 0.16);
+}
+.nfw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(140, 118, 92, 0.16);
+}
+.nfw-title-wrap { display: flex; flex-direction: column; gap: 3px; }
+.nfw-title { font-size: 18px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
+.nfw-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.nfw-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+.nfw-score-pill.pass { background: #EAF5EE; color: #1A5E35; border-color: rgba(26, 94, 53, 0.22); }
+.nfw-score-pill.good { background: #FDF6E7; color: #7C5214; border-color: rgba(138, 94, 30, 0.24); }
+.nfw-score-pill.warn { background: #FBECEF; color: #7D1E2E; border-color: rgba(125, 30, 46, 0.22); }
+
+.nfw-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+.nfw-field { display: flex; flex-direction: column; gap: 5px; }
+.nfw-field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.nfw-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.2px solid rgba(140, 118, 92, 0.28);
+  background: #FAF8F4;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nfw-input:focus { outline: none; border-color: #7D1E2E; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(125, 30, 46, 0.10); }
+.nfw-run-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: #7D1E2E;
+  color: #FFF9F2;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.nfw-run-btn:hover { background: #641724; }
+
+.nfw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.nfw-card {
+  background: #FBF9F5;
+  border: 1px solid rgba(140, 118, 92, 0.20);
+  border-radius: 15px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nfw-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nfw-step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.nfw-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #23252A;
+  color: #F7EFE2;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nfw-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nfw-badge.pass { background: #E6F4EB; color: #195B34; }
+.nfw-badge.good { background: #FBF2DE; color: #784E10; }
+.nfw-badge.warn { background: #FBE9ED; color: #7D1E2E; }
+.nfw-body { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+.nfw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.nfw-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(140, 118, 92, 0.24);
+  color: var(--ink);
+}
+.nfw-chip-btn {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  min-height: 32px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(125, 30, 46, 0.28);
+  color: #7D1E2E;
+  cursor: pointer;
+}
+.nfw-chip-btn:hover { background: #7D1E2E; color: #FFFFFF; }
+.nfw-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.nfw-stage {
+  background: #FFFFFF;
+  border: 1px solid rgba(140, 118, 92, 0.18);
+  border-radius: 10px;
+  padding: 7px 8px;
+  text-align: center;
+}
+.nfw-stage-k { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.nfw-stage-v { font-size: 12px; color: var(--ink); font-weight: 800; margin-top: 2px; }
+
+/* Card 7: Full-width Final Decision Card */
+.nfw-decision {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #25272C 0%, #322429 100%);
+  color: #F7F1E7;
+  border: 1px solid rgba(212, 174, 128, 0.34);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nfw-dec-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nfw-dec-name { font-size: 22px; font-weight: 900; color: #FFFDF8; }
+.nfw-dec-lat { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #E4C2A1; margin-top: 2px; }
+.nfw-dec-score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(228, 194, 161, 0.28);
+  padding: 8px 16px;
+  border-radius: 14px;
+}
+.nfw-dec-num { font-size: 26px; font-weight: 900; color: #F5D7A8; }
+.nfw-dec-of { font-size: 12px; color: #D7CFC4; }
+.nfw-dec-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.nfw-dec-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D4AE80, #5CC489); transition: width 0.3s ease; }
+.nfw-dec-verdict { font-size: 13.5px; color: #EFE8DD; line-height: 1.65; }
+.nfw-gate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nfw-gate-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  color: #F4EDE2;
+  cursor: pointer;
+  user-select: none;
+}
+.nfw-gate-item input { width: 16px; height: 16px; accent-color: #D4AE80; cursor: pointer; }
+.nfw-gate-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8BE0AE;
+}
+.nfw-dec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nfw-dec-btn {
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(228, 194, 161, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF9F0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.nfw-dec-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.nfw-dec-btn.primary { background: #C89B5B; border-color: #C89B5B; color: #1E1B18; }
+.nfw-dec-btn.primary:hover { background: #D7AD70; }
+
+.nfw-guide {
+  margin-top: 14px;
+  background: #FAF8F3;
+  border: 1px solid rgba(140, 118, 92, 0.22);
+  border-radius: 14px;
+  padding: 12px 15px;
+}
+.nfw-guide summary {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nfw-guide-list {
+  margin: 10px 0 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+@media (max-width: 720px) {
+  .nfw-shell { padding: 15px 13px; }
+  .nfw-inputs { grid-template-columns: 1fr; }
+  .nfw-grid { grid-template-columns: 1fr; }
+  .nfw-stages { grid-template-columns: 1fr; }
+  .nfw-gate-grid { grid-template-columns: 1fr; }
+}
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5325,6 +5603,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
               <span>دوئل اسم‌ها</span>
             </button>
+            <button type="button" class="nf-studio-tab" data-nf-studio="workshop" onclick="setNfStudio('workshop')" id="nfTabWorkshop">
+              <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>کارگاه ۷تست</span>
+            </button>
           </div>
 
           <div class="nf-controls-bar">
@@ -5568,6 +5850,38 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
             <!-- Duel Micro-Actions -->
             <div class="nf-actions" id="nfDuelActions"></div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 4: 7-TEST INTERACTIVE NAMING WORKSHOP (v84) ==================== -->
+        <div id="nfViewWorkshop" class="hidden">
+          <div class="nfw-shell">
+            <div class="nfw-head">
+              <div class="nfw-title-wrap">
+                <div class="nfw-title" id="nfwTitle">کارگاه گام‌به‌گام ۷تست انتخاب اسم</div>
+                <div class="nfw-sub" id="nfwSub">نام پیشنهادی را وارد کنید تا در ۷ آزمون علمی و شجره‌ای نمره قبولی بگیرد</div>
+              </div>
+              <div class="nfw-score-pill pass" id="nfwTopScore">—</div>
+            </div>
+
+            <div class="nfw-inputs">
+              <div class="nfw-field">
+                <label for="nfwNameInput" id="nfwNameLbl">نام پیشنهادی برای آزمون</label>
+                <input id="nfwNameInput" class="nfw-input" type="text" placeholder="مثلاً: ناظر، ژینا، آرتین..." autocomplete="off" oninput="nfwRender()" onkeydown="if(event.key==='Enter')nfwRender()" />
+              </div>
+              <div class="nfw-field">
+                <label for="nfwSiblingInput" id="nfwSibLbl">نام خواهر یا برادر (اختیاری برای تست ۵)</label>
+                <input id="nfwSiblingInput" class="nfw-input" type="text" placeholder="مثلاً: هانا یا کارزان" autocomplete="off" oninput="nfwRender()" onkeydown="if(event.key==='Enter')nfwRender()" />
+              </div>
+              <button type="button" class="nfw-run-btn" id="nfwRunBtn" onclick="nfwRender()">ارزیابی ۷تست</button>
+            </div>
+
+            <div class="nfw-grid" id="nfwGrid"></div>
+
+            <details class="nfw-guide" id="nfwGuideDetails">
+              <summary id="nfwGuideSummary">دیپلماسی خانوادگی و ۳ نکته طلایی ثبت‌احوال ▾</summary>
+              <ul class="nfw-guide-list" id="nfwGuideList"></ul>
+            </details>
           </div>
         </div>
 
@@ -6865,7 +7179,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v83';
+      const STORAGE_KEY = 'baneche_db_v84';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -8132,6 +8446,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           nfPaintBrowse();
         }
         if (nfState.studio === 'mixer') nfPaintMixer();
+        if (nfState.studio === 'workshop' && typeof nfwRender === 'function') nfwRender();
         if (nfState.studio === 'duel') nfRenderDuel();
         nfPaintFavs();
         if (typeof nfpSyncButtonsLang === 'function') nfpSyncButtonsLang();
@@ -8143,8 +8458,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('nfViewDiscover')?.classList.toggle('hidden', studio !== 'discover');
         document.getElementById('nfViewMixer')?.classList.toggle('hidden', studio !== 'mixer');
         document.getElementById('nfViewDuel')?.classList.toggle('hidden', studio !== 'duel');
+        document.getElementById('nfViewWorkshop')?.classList.toggle('hidden', studio !== 'workshop');
         if (studio === 'mixer') nfPaintMixer();
         if (studio === 'duel') nfEnsureDuelStarted();
+        if (studio === 'workshop' && typeof nfwRender === 'function') nfwRender(true);
       };
 
       window.setNfGender = function (g) {
@@ -14504,7 +14821,545 @@ ${summaryList}
         setSpan('nfOpenPassportBtn', L.passBtn);
         setSpan('nfMixPassportBtn', L.mixPassBtn);
         if (nfpState.open) nfpRenderModal();
+        if (typeof nfwSyncLang === 'function') nfwSyncLang();
       }
+
+      /* ==================== BANECHE v84: 7-TEST INTERACTIVE NAMING WORKSHOP ENGINE ==================== */
+      const NFW_I18N = {
+        fa: {
+          tab: 'کارگاه ۷تست',
+          title: 'کارگاه گام‌به‌گام ۷تست انتخاب اسم',
+          sub: 'نام پیشنهادی را وارد کنید تا در ۷ آزمون علمی و شجره‌ای نمره قبولی بگیرد',
+          nameLbl: 'نام پیشنهادی برای آزمون',
+          namePh: 'مثلاً: ناظر، ژینا، آرتین...',
+          sibLbl: 'نام خواهر یا برادر (اختیاری برای تست ۵)',
+          sibPh: 'مثلاً: هانا یا کارزان',
+          runBtn: 'ارزیابی ۷تست',
+          passHi: 'قبول با امتیاز عالی ✓',
+          passOk: 'قبول و مناسب ✓',
+          needFix: 'نیازمند بازنگری ⚠',
+          t1: 'برخورد آوایی با فامیلی',
+          t2: 'تکرار در ۳ نسل و ۹۴۸ عضو بنه‌چه',
+          t3: 'صدای خانه و لقب مدرسه',
+          t4: 'املای لاتین و پاسپورت',
+          t5: 'هم‌وزنی با خواهر و برادر',
+          t6: 'تست پیری در ۵۰ سالگی و ثبت‌احوال',
+          t7: 'جمع‌بندی نهایی و کارت تصمیم',
+          openPass: 'باز کردن پاسپورت اسم',
+          saveFav: 'ذخیره در برگزیده‌ها',
+          savedFav: 'ذخیره شد ✓',
+          copyDec: 'کپی کارنامه تصمیم',
+          copiedDec: 'کپی شد ✓',
+          stSchool: 'دبستان',
+          stWork: 'دانشگاه و کار',
+          st50: '۵۰ سالگی',
+          st50Prefix: 'استاد',
+          gateReady: 'آماده ثبت احوال ✓',
+          gates: [
+            'اسم و فامیلی را با صدای بلند کنار هم گفتیم',
+            'تداخل با ۳ نسل نزدیک فامیل بررسی شد',
+            'املای فارسی و لاتین پاسپورت تأیید شد',
+            'هر دو والد با آرامش روی این اسم توافق دارند'
+          ],
+          guideSummary: 'دیپلماسی خانوادگی و ۳ نکته طلایی ثبت‌احوال ▾',
+          guideTips: [
+            'پروتکل ۴۸ساعته: از فهرست بلند فقط ۳ نام برتر را نگه دارید و دو روز در خانه با صدای بلند تمرین کنید؛ نامی که روز دوم هنوز دلنشین است برنده است.',
+            'دیپلماسی با بزرگان فامیل: برای احترام به پیشنهاد اسم تکراری بدون دلخوری، از حرف اول یا هم‌ریشگی معنایی آن نام الهام بگیرید.',
+            'تله ثبت‌احوال و پاسپورت: از «ه» غیرملفوظ مبهم و نیم‌فاصله‌های دوگانه پرهیز کنید تا املای فارسی و لاتین شناسنامه و پاسپورت همیشه یکدست بماند.'
+          ],
+          sibSuggest: 'پیشنهاد هم‌وزن برای تست:',
+          noSur: 'بدون فامیلی',
+          rareBadge: 'نادر و طلایی',
+          balBadge: 'متعادل',
+          commonBadge: 'پرتکرار'
+        },
+        en: {
+          tab: '7-Test Lab',
+          title: '7-Test Step-by-Step Naming Workshop',
+          sub: 'Enter a candidate name to score it live across 7 linguistic, family-tree, and passport tests',
+          nameLbl: 'Candidate First Name',
+          namePh: 'e.g., Nazr, Zhina, Artin...',
+          sibLbl: 'Sibling Name (optional for Test 5)',
+          sibPh: 'e.g., Hana or Karzan',
+          runBtn: 'Run 7 Tests',
+          passHi: 'Passed with Distinction ✓',
+          passOk: 'Passed & Ready ✓',
+          needFix: 'Needs Review ⚠',
+          t1: 'Phonetic Seam with Surname',
+          t2: 'Baneche Tree Rarity (948 Members)',
+          t3: 'Home Call & School Nickname Check',
+          t4: 'Latin Spelling & Passport Readiness',
+          t5: 'Sibling Rhythm & Harmony',
+          t6: 'Age-50 Dignity & Registry Check',
+          t7: 'Final Verdict & Decision Card',
+          openPass: 'Open Name Passport',
+          saveFav: 'Save to Favorites',
+          savedFav: 'Saved ✓',
+          copyDec: 'Copy Decision Report',
+          copiedDec: 'Copied ✓',
+          stSchool: 'Childhood',
+          stWork: 'Career',
+          st50: 'Age 50+',
+          st50Prefix: 'Prof.',
+          gateReady: 'Ready for Civil Registry ✓',
+          gates: [
+            'Said full name aloud with surname',
+            'Checked 3-generation family overlap',
+            'Verified Latin & passport spelling',
+            'Both parents happily agree'
+          ],
+          guideSummary: 'Family Diplomacy & 3 Registry Tips ▾',
+          guideTips: [
+            '48-Hour Rule: Narrow your shortlist to 3 names and call them aloud at home for two days; the one that still feels natural wins.',
+            'Elders Diplomacy: Honor a beloved elder without repeating an exact name by borrowing the first initial or shared meaning.',
+            'Passport Spelling Trap: Avoid ambiguous silent letters or double-hyphen spellings so official IDs match worldwide.'
+          ],
+          sibSuggest: 'Tap a balanced sibling to test:',
+          noSur: 'No surname',
+          rareBadge: 'Rare & Gold',
+          balBadge: 'Balanced',
+          commonBadge: 'Frequent'
+        },
+        ckb: {
+          tab: 'کارگەی ٧ تاقیکردنەوە',
+          title: 'کارگەی هەنگاو بە هەنگاوی ٧ تاقیکردنەوەی ناو',
+          sub: 'ناوە پێشنیارکراوەکە بنووسە بۆ وەرگرتنی نمرەی کۆتایی لە ٧ پێوەری زانستی و بنەچەیی',
+          nameLbl: 'ناوی پێشنیارکراو',
+          namePh: 'بۆ نموونە: ناظر، ژینا، ئارتین...',
+          sibLbl: 'ناوی خوشک یان برا (بۆ تاقیکردنەوەی ٥)',
+          sibPh: 'بۆ نموونە: هانا یان کارزان',
+          runBtn: 'پشکنینی ٧ پێوەر',
+          passHi: 'دەرچوو بە نمرەی بەرز ✓',
+          passOk: 'دەرچوو و گونجاو ✓',
+          needFix: 'پێویستی بە پێداچوونەوەیە ⚠',
+          t1: 'گونجانی دەنگی لەگەڵ نازناو',
+          t2: 'دووبارەبوونەوە لە ٩٤٨ ئەندامی بنەچە',
+          t3: 'بانگی ماڵەوە و نازناوی قوتابخانە',
+          t4: 'ڕێنووسی لاتینی و پاسپۆرت',
+          t5: 'هاوسەنگی لەگەڵ خوشک و برا',
+          t6: 'شکۆی ناو لە ٥٠ ساڵیدا',
+          t7: 'ئەنجامی کۆتایی و کارتی بڕیار',
+          openPass: 'کردنەوەی پاسپۆرتی ناو',
+          saveFav: 'پاشەکەوتکردن',
+          savedFav: 'پاشەکەوت کرا ✓',
+          copyDec: 'کۆپیکردنی ڕاپۆرت',
+          copiedDec: 'کۆپی کرا ✓',
+          stSchool: 'منداڵی',
+          stWork: 'زانکۆ و کار',
+          st50: '٥٠ ساڵی',
+          st50Prefix: 'مامۆستا',
+          gateReady: 'ئامادەیە بۆ تۆمارکردن ✓',
+          gates: [
+            'ناو و نازناومان بە دەنگی بەرز خوێندەوە',
+            'دووبارەبوونەوە لە ٣ نەوەی نزیک پشکنرا',
+            'ڕێنووسی لاتینی و پاسپۆرت دڵنیا کرایەوە',
+            'هەردوو دایک و باوک ڕازین'
+          ],
+          guideSummary: 'دیپلۆماسی خێزانی و ٣ خاڵی گرنگی تۆمار ▾',
+          guideTips: [
+            'یاسای ٤٨ کاتژمێر: تەنها ٣ ناو هەڵبژێرە و دوو ڕۆژ لە ماڵەوە تاقیان بکەرەوە.',
+            'ڕێزگرتن لە گەورەکان: بۆ بەردەوامیی یادگاری گەورەکان بێ دووبارەکردنەوە، پیتی یەکەم یان مانای هاوبەش هەڵبژێرە.',
+            'ڕێنووسی پاسپۆرت: لە پیتی ئاڵۆز و دووشێوەیی دوور بکەوەرەوە بۆ ئەوەی لە بەڵگەنامەکاندا یەکگرتوو بێت.'
+          ],
+          sibSuggest: 'پێشنیاری هاوسەنگ:',
+          noSur: 'بێ نازناو',
+          rareBadge: 'دەگمەن',
+          balBadge: 'هاوسەنگ',
+          commonBadge: 'زۆر دووبارە'
+        },
+        hac: {
+          tab: 'کارگاو ٧ تاقیکەردەی',
+          title: 'کارگاو ٧ تاقیکەردەو هۆرچنییەو نامێ',
+          sub: 'نامێ پێشنیارکریێ بنویسە تا جە ٧ تاقیکەردە زانستیێ و بنەچەییانە نمرە بەرۆ',
+          nameLbl: 'نامێ پێشنیارکریێ',
+          namePh: 'پێسە: ناظر، ژینا، ئارتین...',
+          sibLbl: 'نامێ واڵێ یان برای (پەی تاقیکەردەو ٥)',
+          sibPh: 'پێسە: هانا یان کارزان',
+          runBtn: 'پشکنەو ٧ پێوەرا',
+          passHi: 'دەرچێ بە نمرەی بەرز ✓',
+          passOk: 'دەرچێ و گونجیا ✓',
+          needFix: 'پێویستش بە ویرکەردەیەن ⚠',
+          t1: 'گونجیای دەنگی چەنی نازنامی',
+          t2: 'دووبارەبیەی جە ٩٤٨ ئەندامێ بنەچەی',
+          t3: 'دەنگو یانەی و نازنامو مەدرەسەی',
+          t4: 'ڕێنووسی لاتینی و پاسپۆرت',
+          t5: 'هامسەنگی چەنی واڵ و برای',
+          t6: 'شکۆو نامێ جە ٥٠ ساڵینە',
+          t7: 'ئەنجامو کۆتایی و کارتو بڕیاری',
+          openPass: 'کەردەیۆ پاسپۆرتو نامێ',
+          saveFav: 'پاشەکەوت',
+          savedFav: 'پاشەکەوت کریا ✓',
+          copyDec: 'کۆپیکەردەو ڕاپۆرتی',
+          copiedDec: 'کۆپی کریا ✓',
+          stSchool: 'زاڕۆڵەیی',
+          stWork: 'زانکۆ و کار',
+          st50: '٥٠ ساڵی',
+          st50Prefix: 'مامۆستا',
+          gateReady: 'ئامادەن پەی تۆمارکەردەی ✓',
+          gates: [
+            'نامێ و نازنامما بە دەنگی بەرز وانێوە',
+            'دووبارەبیەی جە ٣ نەوێ نزیکێ پشکنیا',
+            'ڕێنووسی لاتینی و پاسپۆرت تەئید کریا',
+            'هەر دوێ ئەدا و تاتە ڕازیێنێ'
+          ],
+          guideSummary: 'دیپلۆماسی خێزانی و ٣ خاڵێ گرنگێ تۆماری ▾',
+          guideTips: [
+            'یاساو ٤٨ سەعاتا: تەنیا ٣ نامێ هۆرچنە و دوێ ڕۆێ جە یانەنە تاقێش کەردێ.',
+            'ڕێزو گەورەکا: پەی یادی گەورەکا بێ دووبارەبیەی، پیتو یەکەمی یان مانای هامبەش هۆرچنە.',
+            'ڕێنووسی پاسپۆرت: جە پیتە سەختەکا دوور بوزەوە تا جە شناسنامە و پاسپۆرتنە یەکجۆر بۆ.'
+          ],
+          sibSuggest: 'پێشنیاری هامسەنگ:',
+          noSur: 'بێ نازنام',
+          rareBadge: 'دەگمەن',
+          balBadge: 'هامسەنگ',
+          commonBadge: 'فرە دووبارە'
+        },
+        jaf: {
+          tab: 'کارگەی ٧ تاقیکردنەوە',
+          title: 'کارگەی ٧ تاقیکردنەوەی هەڵبژاردنی ناو',
+          sub: 'ناوە پێشنیارکراوەگە بنویسە تا لە ٧ پێوەری زانستی و شەجەرەیی نمرە بگرێ',
+          nameLbl: 'ناوی پێشنیارکراو',
+          namePh: 'بۆ نموونە: ناظر، ژینا، ئارتین...',
+          sibLbl: 'ناوی خوشک یان برا (ئارەزوومەندانە)',
+          sibPh: 'بۆ نموونە: هانا یان کارزان',
+          runBtn: 'پشکنینی ٧ پێوەر',
+          passHi: 'دەرچوو بە نمرەی بەرز ✓',
+          passOk: 'دەرچوو و گونجاو ✓',
+          needFix: 'پێویستی بە پێداچوونەوەیە ⚠',
+          t1: 'گونجانی دەنگی لەگەڵ فامیلی',
+          t2: 'دووبارەبوونەوە لە ٩٤٨ کەسی بنەچە',
+          t3: 'دەنگی ماڵەوە و لقب مەدرەسە',
+          t4: 'ڕێنووسی لاتینی و پاسپۆرت',
+          t5: 'هاوسەنگی لەگەڵ خوشک و برا',
+          t6: 'وەقاری ناو لە ٥٠ ساڵیدا',
+          t7: 'ئەنجامی کۆتایی و کارتی بڕیار',
+          openPass: 'کردنەوەی پاسپۆرتی ناو',
+          saveFav: 'پاشەکەوت',
+          savedFav: 'پاشەکەوت کرا ✓',
+          copyDec: 'کۆپیکردنی ڕاپۆرت',
+          copiedDec: 'کۆپی کرا ✓',
+          stSchool: 'منداڵی',
+          stWork: 'زانکۆ و کار',
+          st50: '٥٠ ساڵی',
+          st50Prefix: 'مامۆستا',
+          gateReady: 'ئامادەیە بۆ تۆمارکردن ✓',
+          gates: [
+            'ناو و فامیلیمان بە دەنگی بەرز وت',
+            'دووبارەبوونەوە لە ٣ نەوەی نزیک پشکنرا',
+            'ڕێنووسی لاتینی و پاسپۆرت دڵنیا کرا',
+            'هەردوو دایک و باوک ڕازین'
+          ],
+          guideSummary: 'دیپلۆماسی خێزانی و ٣ خاڵی تۆمار ▾',
+          guideTips: [
+            'یاسای ٤٨ سەعات: تەنها ٣ ناو هەڵبژێرە و دوو ڕۆژ لە ماڵەوە تاقیان بکەرەوە.',
+            'ڕێزی گەورەکان: بۆ یادی گەورەکان بێ دووبارەبوونەوە، پیتی یەکەم یان مانای هاوبەش هەڵبژێرە.',
+            'ڕێنووسی پاسپۆرت: لە پیتی ئاڵۆز دوور بکەوەرەوە تا لە شناسنامە و پاسپۆرتدا یەکجۆر بێت.'
+          ],
+          sibSuggest: 'پێشنیاری هاوسەنگ:',
+          noSur: 'بێ فامیلی',
+          rareBadge: 'دەگمەن',
+          balBadge: 'هاوسەنگ',
+          commonBadge: 'پڕتکرار'
+        }
+      };
+
+      const nfwGateState = [false, false, false, false];
+      function nfwL() { return NFW_I18N[state.lang] || NFW_I18N.fa; }
+      function nfwCls(s) { return s >= 85 ? 'pass' : (s >= 70 ? 'good' : 'warn'); }
+      function nfwSyllables(w) {
+        const clean = String(w || '').replace(/[^\u0600-\u06FFa-zA-Z]/g, '');
+        if (!clean) return 1;
+        const v = (clean.match(/[اویآێۆaeiuo]/gi) || []).length;
+        return Math.max(1, Math.min(5, Math.round((clean.length / 2.6 + v) / 2)));
+      }
+
+      window.nfwPickSibling = function (sName) {
+        const inp = document.getElementById('nfwSiblingInput');
+        if (inp) inp.value = sName;
+        nfwRender();
+      };
+
+      window.nfwToggleGate = function (idx) {
+        nfwGateState[idx] = !nfwGateState[idx];
+        const allOk = nfwGateState.every(Boolean);
+        const badge = document.getElementById('nfwGateReadyBadge');
+        if (badge) badge.style.display = allOk ? 'inline-flex' : 'none';
+      };
+
+      window.nfwSaveFav = function (fullLabel) {
+        if (!fullLabel) return;
+        let favs = nfLoadFavs();
+        if (!favs.includes(fullLabel)) {
+          favs.unshift(fullLabel);
+          nfSaveFavs(favs);
+          nfPaintFavs();
+        }
+        const btn = document.getElementById('nfwSaveBtn');
+        if (btn) btn.textContent = nfwL().savedFav;
+      };
+
+      window.nfwCopyReport = function (reportTxt) {
+        const done = () => {
+          const btn = document.getElementById('nfwCopyBtn');
+          if (btn) {
+            btn.textContent = nfwL().copiedDec;
+            clearTimeout(btn._t);
+            btn._t = setTimeout(() => { btn.textContent = nfwL().copyDec; }, 1400);
+          }
+        };
+        const fb = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = reportTxt;
+            ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+            document.body.appendChild(ta);
+            ta.select();
+            if (document.execCommand('copy')) done();
+            document.body.removeChild(ta);
+          } catch (e) {}
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(reportTxt).then(done).catch(fb);
+        } else fb();
+      };
+
+      function nfwSyncLang() {
+        const L = nfwL();
+        const tabSpan = document.querySelector('#nfTabWorkshop span');
+        if (tabSpan) tabSpan.textContent = L.tab;
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('nfwTitle', L.title);
+        setT('nfwSub', L.sub);
+        setT('nfwNameLbl', L.nameLbl);
+        setT('nfwSibLbl', L.sibLbl);
+        setT('nfwRunBtn', L.runBtn);
+        setT('nfwGuideSummary', L.guideSummary);
+        const ni = document.getElementById('nfwNameInput');
+        if (ni) ni.placeholder = L.namePh;
+        const si = document.getElementById('nfwSiblingInput');
+        if (si) si.placeholder = L.sibPh;
+        const gl = document.getElementById('nfwGuideList');
+        if (gl) gl.innerHTML = L.guideTips.map(x => `<li>${esc(x)}</li>`).join('');
+        if (nfState.studio === 'workshop') nfwRender();
+      }
+
+      window.nfwRender = function (seedIfEmpty) {
+        const L = nfwL();
+        const ni = document.getElementById('nfwNameInput');
+        if (ni && seedIfEmpty && !ni.value.trim()) {
+          ni.value = (nfState.current && nfState.current.name) ? nfState.current.name : 'ناظر';
+        }
+        const name = (ni ? ni.value : '').trim() || 'ناظر';
+        const sur = (nfState.surname || '').trim();
+        const sib = (document.getElementById('nfwSiblingInput')?.value || '').trim();
+        const full = sur ? `${name} ${sur}` : name;
+
+        // Test 1: Phonetic Seam & Syllable Weight
+        const lastCh = name.slice(-1);
+        const firstSur = sur ? sur.slice(0, 1) : '';
+        const nSyl = nfwSyllables(name);
+        const sSyl = sur ? nfwSyllables(sur) : 2;
+        let s1 = 94;
+        let m1 = state.lang === 'en'
+          ? `Smooth boundary between "${name}" (${nSyl} syl) and "${sur || L.noSur}" (${sSyl} syl).`
+          : `پیوند آوایی «${name}» (${toFa(nSyl)} هجا) با «${sur || L.noSur}» روان و بدون گره تلفظی است.`;
+        if (sur && lastCh === firstSur) {
+          s1 = 68;
+          m1 = state.lang === 'en'
+            ? `Caution: "${name}" ends with the same letter that starts "${sur}" (minor consonant clash).`
+            : `تداخل آوایی خفیف: حرف پایانی «${name}» با حرف اول «${sur}» یکی است و در تلفظ سریع کمی می‌چسبد.`;
+        } else if (sur && sSyl >= 4 && nSyl >= 3) {
+          s1 = 78;
+          m1 = state.lang === 'en'
+            ? `Both "${name}" and "${sur}" are long; a 1–2 syllable first name feels snappier with "${sur}".`
+            : `فامیلی «${sur}» کشیده است؛ ترکیب فعلی قابل قبول است اما نام ۱ تا ۲ هجایی با آن تیزتر می‌نشیند.`;
+        }
+
+        // Test 2: Live Baneche 948-Member Tree Rarity
+        const audit = typeof nfpTreeAudit === 'function' ? nfpTreeAudit(name) : { count: 0, total: state.people.length, tribes: [] };
+        const s2 = audit.count === 0 ? 98 : (audit.count === 1 ? 92 : (audit.count <= 3 ? 82 : (audit.count <= 6 ? 70 : 58)));
+        const rTag = audit.count <= 1 ? L.rareBadge : (audit.count <= 4 ? L.balBadge : L.commonBadge);
+        const m2 = state.lang === 'en'
+          ? `${audit.count} of ${audit.total} Baneche members share this name (${rTag})${audit.tribes.length ? ' · Tribes: ' + audit.tribes.join(', ') : ''}.`
+          : `در میان ${toFa(audit.total)} عضو بنه‌چه، ${toFa(audit.count)} نفر با این نام ثبت شده‌اند (${rTag})${audit.tribes.length ? ' · طوایف: ' + audit.tribes.join('، ') : ''}.`;
+
+        // Test 3: Home Call & School Nickname Safety
+        const shortCall = name.length > 4 ? name.slice(0, 3) + 'و' : name + 'و';
+        const hasAwkward = name.length >= 8 || /[قغع]{2}/.test(name);
+        const s3 = hasAwkward ? 72 : (name.length <= 5 ? 95 : 88);
+        const m3 = state.lang === 'en'
+          ? (hasAwkward ? 'Longer form may get shortened at school; test the short call aloud.' : 'Short, warm, and naturally resists awkward school nicknames.')
+          : (hasAwkward ? 'به‌دلیل کشیدگی ممکن است در مدرسه کوتاه یا مخفف شود؛ فرم کوتاه را بلند تست کنید.' : 'کوتاه، گرم و خوش‌صداست؛ در خانه و مدرسه مخفف ناخواسته نمی‌سازد.');
+
+        // Test 4: Latin & Passport Readiness
+        const latName = typeof nfpTranslit === 'function' ? nfpTranslit(name) : name;
+        const latSur = sur && typeof nfpTranslit === 'function' ? nfpTranslit(sur) : '';
+        const glob = typeof nfpScoreGlobal === 'function' ? nfpScoreGlobal(name, latName) : { score: 88 };
+        const tricky = (name.match(/[خقغعژ]/g) || []);
+        const s4 = glob.score || 88;
+        const m4 = state.lang === 'en'
+          ? `Recommended passport spelling: ${latName}${latSur ? ' ' + latSur : ''}${tricky.length ? ' (contains Kurdish/Persian-specific sounds).' : ' — globally effortless.'}`
+          : `املای پیشنهادی پاسپورت: ${latName}${latSur ? ' ' + latSur : ''}${tricky.length ? ' (دارای واج‌های خاص فارسی/کردی؛ املای لاتین را یکدست نگه دارید).' : ' · تلفظ بین‌المللی بسیار شفاف.'}`;
+
+        // Test 5: Sibling Harmony
+        let s5 = 88;
+        let m5 = '';
+        let sibSuggestions = ['هانا', 'کارزان', 'ژینا', 'آرتین'].filter(x => x !== name).slice(0, 2);
+        if (sib) {
+          const sibSyl = nfwSyllables(sib);
+          const diff = Math.abs(nSyl - sibSyl);
+          const sameStart = name[0] === sib[0];
+          const sameEnd = name.slice(-2) === sib.slice(-2) && name.length > 2;
+          if (sameEnd) {
+            s5 = 74;
+            m5 = state.lang === 'en'
+              ? `"${name}" and "${sib}" rhyme closely; nice rhythm, just ensure they don't blur when called from another room.`
+              : `«${name}» و «${sib}» هم‌قافیه‌اند؛ خوش‌آهنگ است اما مطمئن شوید هنگام صدا زدن از اتاق دیگر قاطی نشوند.`;
+          } else if (diff <= 1) {
+            s5 = sameStart ? 90 : 95;
+            m5 = state.lang === 'en'
+              ? `Balanced syllable pairing: "${name}" & "${sib}" flow naturally together.`
+              : `هم‌وزنی عالی: «${name}» و «${sib}» از نظر ریتم و هجا کاملاً کنار هم می‌نشینند.`;
+          } else {
+            s5 = 80;
+            m5 = state.lang === 'en'
+              ? `Noticeable length contrast between "${name}" and "${sib}" — still distinct and clear.`
+              : `اختلاف طول هجایی بین «${name}» و «${sib}» محسوس است اما تمایز شنیداری خوبی دارد.`;
+          }
+        } else {
+          m5 = state.lang === 'en'
+            ? 'Optional: enter a sibling name above to test rhythm, or tap a quick pair below.'
+            : 'اختیاری: نام خواهر یا برادر را بالا بنویسید یا یکی از جفت‌های زیر را لمس کنید.';
+        }
+
+        // Test 6: Age-50 Dignity & Civil Registry Check
+        const hasSilentH = /ه$/.test(name) && name.length >= 4;
+        const hasZwnj = /\u200c|\s/.test(name);
+        const s6 = (hasZwnj ? 78 : (hasSilentH ? 86 : 94));
+        const m6 = state.lang === 'en'
+          ? (hasZwnj ? 'Compound/spaced spelling: verify exact civil-registry spacing.' : 'Carries cleanly from childhood to age 50+ with clean single-word spelling.')
+          : (hasZwnj ? 'نام ترکیبی/دارای فاصله است؛ در ثبت احوال یکدستی نیم‌فاصله را دقیق چک کنید.' : (hasSilentH ? 'باوقار تا ۵۰ سالگی؛ فقط در ثبت لاتین «ه» پایانی (e/eh/a) را از ابتدا یکسان انتخاب کنید.' : 'هم در کودکی لطیف است و هم در ۵۰ سالگی باوقار؛ نگارش ثبت‌احوالی کاملاً شفاف و بی‌دردسر است.'));
+
+        // Test 7: Weighted Overall Score & Decision Card
+        const total = Math.round(s1 * 0.20 + s2 * 0.18 + s3 * 0.16 + s4 * 0.18 + s5 * 0.12 + s6 * 0.16);
+        const topCls = nfwCls(total);
+        const verdictTxt = total >= 85 ? L.passHi : (total >= 70 ? L.passOk : L.needFix);
+
+        const topPill = document.getElementById('nfwTopScore');
+        if (topPill) {
+          topPill.className = `nfw-score-pill ${topCls}`;
+          topPill.textContent = `${toFa(total)}/۱۰۰ · ${verdictTxt}`;
+          if (state.lang === 'en') topPill.textContent = `${total}/100 · ${verdictTxt}`;
+        }
+
+        const safeNameJs = esc(name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+        const safeFullJs = esc(full.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+        const reportPlain = [
+          `${L.title}: ${full} (${latName}${latSur ? ' ' + latSur : ''})`,
+          `${verdictTxt} — ${total}/100`,
+          `1. ${L.t1}: ${s1}/100`,
+          `2. ${L.t2}: ${s2}/100 (${audit.count}/${audit.total})`,
+          `3. ${L.t3}: ${s3}/100`,
+          `4. ${L.t4}: ${s4}/100 (${latName})`,
+          `5. ${L.t5}: ${s5}/100`,
+          `6. ${L.t6}: ${s6}/100`
+        ].join('\n');
+        const safeRepJs = esc(reportPlain.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n'));
+
+        const grid = document.getElementById('nfwGrid');
+        if (!grid) return;
+        const fmtS = v => state.lang === 'en' ? `${v}/100` : `${toFa(v)}/۱۰۰`;
+
+        grid.innerHTML = `
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(1)}</span>${esc(L.t1)}</span>
+              <span class="nfw-badge ${nfwCls(s1)}">${fmtS(s1)}</span>
+            </div>
+            <div class="nfw-body">${esc(m1)}</div>
+          </div>
+
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(2)}</span>${esc(L.t2)}</span>
+              <span class="nfw-badge ${nfwCls(s2)}">${fmtS(s2)}</span>
+            </div>
+            <div class="nfw-body">${esc(m2)}</div>
+          </div>
+
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(3)}</span>${esc(L.t3)}</span>
+              <span class="nfw-badge ${nfwCls(s3)}">${fmtS(s3)}</span>
+            </div>
+            <div class="nfw-body">${esc(m3)}</div>
+            <div class="nfw-chips">
+              <span class="nfw-chip">${esc(name)} جان</span>
+              <span class="nfw-chip">${esc(name)}ِ مامان</span>
+              <span class="nfw-chip">${esc(shortCall)}</span>
+            </div>
+          </div>
+
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(4)}</span>${esc(L.t4)}</span>
+              <span class="nfw-badge ${nfwCls(s4)}">${fmtS(s4)}</span>
+            </div>
+            <div class="nfw-body">${esc(m4)}</div>
+            <div class="nfw-chips">
+              <button type="button" class="nfw-chip-btn" onclick="openNfPassport('${safeNameJs}', true)">${esc(L.openPass)} ↗</button>
+            </div>
+          </div>
+
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(5)}</span>${esc(L.t5)}</span>
+              <span class="nfw-badge ${nfwCls(s5)}">${fmtS(s5)}</span>
+            </div>
+            <div class="nfw-body">${esc(m5)}</div>
+            ${!sib ? `<div class="nfw-chips"><span style="font-size:11.5px;color:var(--muted);align-self:center;">${esc(L.sibSuggest)}</span>${sibSuggestions.map(sg => `<button type="button" class="nfw-chip-btn" onclick="nfwPickSibling('${esc(sg)}')">${esc(sg)}</button>`).join('')}</div>` : ''}
+          </div>
+
+          <div class="nfw-card">
+            <div class="nfw-card-head">
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(6)}</span>${esc(L.t6)}</span>
+              <span class="nfw-badge ${nfwCls(s6)}">${fmtS(s6)}</span>
+            </div>
+            <div class="nfw-body">${esc(m6)}</div>
+            <div class="nfw-stages">
+              <div class="nfw-stage"><div class="nfw-stage-k">${esc(L.stSchool)}</div><div class="nfw-stage-v">${esc(name)}</div></div>
+              <div class="nfw-stage"><div class="nfw-stage-k">${esc(L.stWork)}</div><div class="nfw-stage-v">${esc(full)}</div></div>
+              <div class="nfw-stage"><div class="nfw-stage-k">${esc(L.st50)}</div><div class="nfw-stage-v">${esc(L.st50Prefix)} ${esc(full)}</div></div>
+            </div>
+          </div>
+
+          <div class="nfw-decision">
+            <div class="nfw-dec-top">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:#E4C2A1;margin-bottom:2px;">${toFa(7)}. ${esc(L.t7)}</div>
+                <div class="nfw-dec-name">${esc(full)}</div>
+                <div class="nfw-dec-lat">${esc(latName)}${latSur ? ' ' + esc(latSur) : ''}</div>
+              </div>
+              <div class="nfw-dec-score-box">
+                <span class="nfw-dec-num">${state.lang === 'en' ? total : toFa(total)}</span>
+                <span class="nfw-dec-of">/ ${state.lang === 'en' ? '100' : '۱۰۰'}</span>
+              </div>
+            </div>
+            <div class="nfw-dec-bar"><div class="nfw-dec-fill" style="width:${total}%;"></div></div>
+            <div class="nfw-dec-verdict">${esc(verdictTxt)}</div>
+            <div class="nfw-gate-grid">
+              ${L.gates.map((gTxt, gi) => `<label class="nfw-gate-item"><input type="checkbox" ${nfwGateState[gi] ? 'checked' : ''} onchange="nfwToggleGate(${gi})" /><span>${esc(gTxt)}</span></label>`).join('')}
+            </div>
+            <div id="nfwGateReadyBadge" class="nfw-gate-ready" style="display:${nfwGateState.every(Boolean) ? 'inline-flex' : 'none'};">${esc(L.gateReady)}</div>
+            <div class="nfw-dec-actions">
+              <button type="button" class="nfw-dec-btn primary" onclick="openNfPassport('${safeNameJs}', true)">${esc(L.openPass)}</button>
+              <button type="button" class="nfw-dec-btn" id="nfwSaveBtn" onclick="nfwSaveFav('${safeFullJs}')">${esc(L.saveFav)}</button>
+              <button type="button" class="nfw-dec-btn" id="nfwCopyBtn" onclick="nfwCopyReport('${safeRepJs}')">${esc(L.copyDec)}</button>
+            </div>
+          </div>
+        `;
+      };
+
 
       document.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape') {
