@@ -3926,7 +3926,15 @@
     @media (prefers-reduced-motion: reduce) {
       .nf-wrap * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
-  </style>
+  
+      .kin-rel-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+      .kin-rel-pill { appearance:none; border:1.5px solid #DFD8CC; background:#FFFFFF; color:#3E4246; border-radius:999px; padding:6px 14px; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; transition:all .16s ease; display:inline-flex; align-items:center; gap:6px; }
+      .kin-rel-pill:hover { border-color:#7A1C28; color:#7A1C28; background:#FDF6F7; }
+      .kin-rel-pill.active { background:#7A1C28; border-color:#7A1C28; color:#FFFFFF; box-shadow:0 2px 8px rgba(122,28,40,.18); }
+      .kin-rel-pill .pill-sub { font-size:11px; opacity:.82; font-weight:600; }
+      body.dark-mode .kin-rel-pill { background:#1F2327; border-color:#343A40; color:#D5CFC4; }
+      body.dark-mode .kin-rel-pill.active { background:#9E2B3B; border-color:#9E2B3B; color:#FFFFFF; }
+    </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5709,7 +5717,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v74';
+      const STORAGE_KEY = 'baneche_db_v75';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -8954,49 +8962,243 @@
         return { isPureBlood: pure, isPureArch, lcaIdx: isPureArch ? u : -1, up: u, down: d, spouseCount: sp };
       }
 
-      // 6. Resolve primary + optional alternative kinship path (4-Tier Universal Genealogy Hierarchy)
-      function resolveKinshipPaths(s, e, map) {
-        if (!s || !e || !map.has(s) || !map.has(e)) return { primary: null, primaryKind: null, alt: null, altKind: null };
-        if (s === e) return { primary: [{ id: s, via: null }], primaryKind: 'same', alt: null, altKind: null };
+      // 6. Multi-Relationship Discovery Engine: finds ALL distinct real blood & affinal ties between A and B
+      function findAllMinimalBloodPaths(s, e, map) {
+        if (!s || !e || !map.has(s) || !map.has(e)) return [];
+        if (s === e) return [[{ id: s, via: null }]];
+        const ancA = collectAncestorsUp(s, map);
+        const ancB = collectAncestorsUp(e, map);
+        const common = [];
+        for (const [id, infoA] of ancA) {
+          if (!ancB.has(id)) continue;
+          const infoB = ancB.get(id);
+          common.push({
+            id, infoA, infoB,
+            total: infoA.dist + infoB.dist,
+            isDirect: (infoA.dist === 0 || infoB.dist === 0) ? 0 : 1,
+            maxD: Math.max(infoA.dist, infoB.dist),
+            isMale: map.get(id)?.gender === 'M' ? 0 : 1
+          });
+        }
+        if (!common.length) return [];
+        common.sort((x, y) =>
+          (x.total - y.total) || (x.isDirect - y.isDirect) || (x.maxD - y.maxD) || (x.isMale - y.isMale)
+        );
 
-        const blood = findPureBloodPath(s, e, map);
-        // Tier 1: Direct Spouses (show shared blood lineage as toggleable alt if cousin marriage)
+        // Keep only minimal independent LCAs (skip ancestors of already-picked LCAs & duplicate mother/father of same branch)
+        const picked = [];
+        const pickedAncSets = [];
+        const usedBranchKeys = new Set();
+        for (const cand of common) {
+          // If cand is an ancestor of an already-picked LCA, skip it (it's just a redundant higher ancestor on the same line)
+          if (pickedAncSets.some(set => set.has(cand.id))) continue;
+          // If same child on both sides (e.g. both father and mother of exact same sibling pair), keep only the canonical one
+          const cA = cand.infoA.dist > 0 ? cand.infoA.path[cand.infoA.path.length - 2].id : cand.id;
+          const cB = cand.infoB.dist > 0 ? cand.infoB.path[cand.infoB.path.length - 2].id : cand.id;
+          const bKey = cA + '|' + cB;
+          if (usedBranchKeys.has(bKey)) continue;
+          usedBranchKeys.add(bKey);
+
+          const downPart = cand.infoB.path.slice(0, -1).reverse().map(st => ({ id: st.id, via: 'down-child' }));
+          const path = cand.infoA.path.concat(downPart);
+          picked.push(path);
+          pickedAncSets.push(new Set(collectAncestorsUp(cand.id, map).keys()));
+          if (picked.length >= 2) break; // at most 2 distinct blood lineages (e.g. paternal + maternal)
+        }
+        return picked;
+      }
+
+      function getAllSpousesOf(id, map) {
+        const res = new Set();
+        const p = map.get(id);
+        if (!p) return [];
+        (p.spouseIds || []).forEach(sid => { if (map.has(sid) && sid !== id) res.add(sid); });
+        for (const m of map.values()) {
+          if (m.fatherId === id && m.motherId && map.has(m.motherId)) res.add(m.motherId);
+          if (m.motherId === id && m.fatherId && map.has(m.fatherId)) res.add(m.fatherId);
+        }
+        return Array.from(res);
+      }
+
+      // Explicit fast detector for Bajenagh / Jari (spouses of siblings) & Co-Spouses & Immediate 1-Bridge In-Laws
+      function findNamedAffinalPaths(s, e, map) {
+        const found = [];
+        const spA = getAllSpousesOf(s, map);
+        const spB = getAllSpousesOf(e, map);
+
+        // 1. Co-spouse (A <-> X <-> B)
+        for (const x of spA) {
+          if (spB.includes(x)) {
+            found.push([{ id: s, via: null }, { id: x, via: 'spouse' }, { id: e, via: 'spouse' }]);
+            break;
+          }
+        }
+
+        // 2. Bajenagh / Jari (A <-> spA -> parent <- spB <-> B)
+        let gotBaj = false;
+        for (const x of spA) {
+          if (gotBaj) break;
+          const px = map.get(x);
+          if (!px) continue;
+          for (const y of spB) {
+            if (x === y) continue;
+            const py = map.get(y);
+            if (!py) continue;
+            let sharedParent = null, upType = null;
+            if (px.fatherId && px.fatherId === py.fatherId && map.has(px.fatherId)) {
+              sharedParent = px.fatherId; upType = 'up-father';
+            } else if (px.motherId && px.motherId === py.motherId && map.has(px.motherId)) {
+              sharedParent = px.motherId; upType = 'up-mother';
+            }
+            if (sharedParent) {
+              found.push([
+                { id: s, via: null },
+                { id: x, via: 'spouse' },
+                { id: sharedParent, via: upType },
+                { id: y, via: 'down-child' },
+                { id: e, via: 'spouse' }
+              ]);
+              gotBaj = true;
+              break;
+            }
+          }
+        }
+
+        // 3. Direct 1-spouse bridge via A's spouse (A <-> spA --blood(<=3)--> B): داماد/عروس، زن‌برادر/شوهرخواهر، زن‌عمو/شوهرعمه
+        for (const x of spA) {
+          if (x === e) continue;
+          const bp = findPureBloodPath(x, e, map);
+          if (bp && (bp.length - 1) <= 3) {
+            found.push([{ id: s, via: null }, { id: x, via: 'spouse' }].concat(bp.slice(1)));
+          }
+        }
+
+        // 4. Direct 1-spouse bridge via B's spouse (A --blood(<=3)--> spB <-> B): پدرزن/مادرزن، برادرزن/خواهرشوهر، عموی همسر
+        for (const y of spB) {
+          if (y === s) continue;
+          const bp = findPureBloodPath(s, y, map);
+          if (bp && (bp.length - 1) <= 3) {
+            found.push(bp.concat([{ id: e, via: 'spouse' }]));
+          }
+        }
+
+        // 5. Child-marriage bridge (پدرِ عروس / مادرِ عروس / پدرِ داماد / مادرِ داماد): A -> cA <-> cB <- B
+        for (const cA of map.values()) {
+          if (cA.fatherId !== s && cA.motherId !== s) continue;
+          const cASpouses = getAllSpousesOf(cA.id, map);
+          for (const cBId of cASpouses) {
+            const cB = map.get(cBId);
+            if (!cB) continue;
+            if (cB.fatherId === e || cB.motherId === e) {
+              const upType = cB.fatherId === e ? 'up-father' : 'up-mother';
+              found.push([
+                { id: s, via: null },
+                { id: cA.id, via: 'down-child' },
+                { id: cB.id, via: 'spouse' },
+                { id: e, via: upType }
+              ]);
+            }
+          }
+        }
+
+        return found;
+      }
+
+      // Cultural & genealogical priority rank (lower = shown first)
+      function rankKinshipCandidate(kind, path, a, b) {
+        const steps = path.length - 1;
+        const info = analyzeKinPath(path);
+        const edges = path.slice(1).map(st => st.via);
+        const isUp = (e) => e === 'up-father' || e === 'up-mother';
+        if (kind === 'same') return 0;
+        if (kind === 'spouse') return 10;
+        if (kind === 'blood') {
+          if (steps <= 2) return 20 + steps;       // والدین، فرزند، برادر/خواهر، پدربزرگ، نوه
+          if (steps <= 4) return 30 + steps;       // عمو/دایی/عمه/خاله، عموزاده/دایی‌زاده، نتیجه
+          return 70 + steps;                        // هم‌تبار خونی دورتر (همیشه بالاتر از سببی دور)
+        }
+        // Affinal ranking
+        if (info.spouseCount === 1 && steps === 2) return 40; // داماد / عروس / پدرزن / مادرزن / پدرشوهر / مادرشوهر
+        if (edges.length === 2 && edges[0] === 'spouse' && edges[1] === 'spouse') return 42; // هم‌همسر
+        if (info.spouseCount === 1 && steps === 3) {
+          // برادرزن / شوهرخواهر / زن‌برادر / برادرشوهر (rank 44) vs پدرِ عروس / پدرِ داماد (rank 48)
+          const isSibInLaw = (edges[0] === 'spouse' && isUp(edges[1]) && edges[2] === 'down-child') ||
+                             (isUp(edges[0]) && edges[1] === 'down-child' && edges[2] === 'spouse');
+          return isSibInLaw ? 44 : 48;
+        }
+        // باجناق / جاری (direct sibling-spouse bond — culturally closer than distant in-laws & right beside پدر عروس/داماد!)
+        if (edges.length === 4 && edges[0] === 'spouse' && isUp(edges[1]) && edges[2] === 'down-child' && edges[3] === 'spouse') {
+          return 46;
+        }
+        if (info.spouseCount === 1 && steps === 4) return 52; // زن‌عمو / زن‌دایی / شوهرعمه / شوهرخاله
+        return 100 + info.spouseCount * 10 + steps;           // سببی دورتر
+      }
+
+      function discoverAllKinshipPaths(s, e, map) {
+        if (!s || !e || !map.has(s) || !map.has(e)) return [];
+        const a = map.get(s), b = map.get(e);
+        if (s === e) return [{ kind: 'same', path: [{ id: s, via: null }], rank: 0 }];
+
+        const raw = [];
+        // 1. Direct Spouse
         if (areDirectSpouses(s, e, map)) {
-          const spPath = [{ id: s, via: null }, { id: e, via: 'spouse' }];
-          return { primary: spPath, primaryKind: 'spouse', alt: blood, altKind: blood ? 'blood' : null };
+          raw.push({ kind: 'spouse', path: [{ id: s, via: null }, { id: e, via: 'spouse' }] });
+        }
+        // 2. All independent minimal blood paths
+        const bloodPaths = findAllMinimalBloodPaths(s, e, map);
+        const shortestBloodLen = bloodPaths.length ? (bloodPaths[0].length - 1) : Infinity;
+        for (const bp of bloodPaths) {
+          raw.push({ kind: 'blood', path: bp });
+        }
+        // 3. Explicit named close affinal paths (باجناق/جاری، داماد/پدرزن، برادرزن/زن‌برادر، پدر عروس/داماد، زن‌عمو، هم‌همسر)
+        const namedAff = findNamedAffinalPaths(s, e, map);
+        for (const ap of namedAff) {
+          raw.push({ kind: 'affinal', path: ap });
+        }
+        // 4. General weighted Dijkstra affinal fallback (if no blood OR if shorter than blood)
+        const generalAff = findCleanAffinalPath(s, e, map, true);
+        if (generalAff) {
+          const genLen = generalAff.length - 1;
+          if (!bloodPaths.length || genLen < shortestBloodLen) {
+            raw.push({ kind: 'affinal', path: generalAff });
+          }
         }
 
-        const affinal = findCleanAffinalPath(s, e, map, true);
-        const affInfo = affinal ? analyzeKinPath(affinal) : null;
-        const isImmediateInLaw = Boolean(affinal && affInfo.spouseCount === 1 && (affinal.length - 1) <= 3);
-        const isCloseBlood = Boolean(blood && (blood.length - 1) <= 4);
+        // Compute rank, canonical symmetry key, and deduplicate
+        const scored = raw.map(item => ({
+          kind: item.kind,
+          path: item.path,
+          rank: rankKinshipCandidate(item.kind, item.path, a, b),
+          nodeSig: item.path.map(st => st.id).join('>'),
+          titleKey: item.kind + '|' + computeKinTitle(a, b, item.path, map) + '|' + computeKinTitle(b, a, reverseKinPath(item.path, map), map)
+        }));
+        scored.sort((x, y) => (x.rank - y.rank) || (x.path.length - y.path.length));
 
-        // Tier 2: Immediate In-Law (داماد/عروس/پدرزن/برادرزن/زن‌برادر) beats distant (>4 step) blood, with 1-tap blood toggle
-        if (isImmediateInLaw && !isCloseBlood) {
-          return {
-            primary: affinal,
-            primaryKind: 'affinal',
-            alt: blood,
-            altKind: blood ? 'blood' : null
-          };
+        const seenSig = new Set();
+        const seenTitle = new Set();
+        const unique = [];
+        for (const item of scored) {
+          if (seenSig.has(item.nodeSig) || seenTitle.has(item.titleKey)) continue;
+          // If we already have a close blood or immediate affinal tie, drop distant generic affinals (>4 steps & rank >= 100)
+          if (unique.length >= 1 && item.kind === 'affinal' && item.rank >= 100 && item.path.length - 1 >= shortestBloodLen) continue;
+          seenSig.add(item.nodeSig);
+          seenTitle.add(item.titleKey);
+          unique.push({ kind: item.kind, path: item.path, rank: item.rank });
+          if (unique.length >= 4) break;
         }
+        return unique;
+      }
 
-        // Tier 3: True Blood Lineage ALWAYS beats distant (>=4 step) affinal chains
-        if (blood) {
-          const hasShorterAffinal = Boolean(affinal && affinal.length < blood.length);
-          return {
-            primary: blood,
-            primaryKind: 'blood',
-            alt: hasShorterAffinal ? affinal : null,
-            altKind: hasShorterAffinal ? 'affinal' : null
-          };
-        }
-
-        // Tier 4: Clean Affinal Fallback (no shared blood ancestor)
-        if (affinal) {
-          return { primary: affinal, primaryKind: 'affinal', alt: null, altKind: null };
-        }
-        return { primary: null, primaryKind: null, alt: null, altKind: null };
+      function resolveKinshipPaths(s, e, map) {
+        const list = discoverAllKinshipPaths(s, e, map);
+        if (!list.length) return { primary: null, primaryKind: null, alt: null, altKind: null, all: [] };
+        return {
+          primary: list[0].path,
+          primaryKind: list[0].kind,
+          alt: list[1] ? list[1].path : null,
+          altKind: list[1] ? list[1].kind : null,
+          all: list
+        };
       }
 
       function findBestPath(s, e) {
@@ -9367,8 +9569,8 @@
         }
       }
 
-      window.toggleKinAltPath = function () {
-        state.kinUseAlt = !state.kinUseAlt;
+      window.selectKinPathIdx = function (idx) {
+        state.kinPathIdx = Number(idx) || 0;
         renderKinship();
       };
 
@@ -9377,13 +9579,14 @@
         const pairKey = aId + '::' + bId;
         if (state.kinLastPair !== pairKey) {
           state.kinLastPair = pairKey;
-          state.kinUseAlt = false;
+          state.kinPathIdx = 0;
         }
-        const useAlt = Boolean(state.kinUseAlt && res.alt);
-        const pAB = useAlt ? res.alt : res.primary;
-        const activeKind = useAlt ? res.altKind : res.primaryKind;
+        const all = res.all || [];
+        const activeIdx = (state.kinPathIdx >= 0 && state.kinPathIdx < all.length) ? state.kinPathIdx : 0;
+        const active = all[activeIdx] || null;
+        const pAB = active ? active.path : null;
         const pBA = pAB ? reverseKinPath(pAB, map) : null;
-        return { pAB, pBA, activeKind, hasAlt: Boolean(res.alt), alt: res.alt, altKind: res.altKind, primaryKind: res.primaryKind, useAlt };
+        return { pAB, pBA, activeKind: active ? active.kind : null, activeIdx, all };
       }
 
       function renderKinship() {
@@ -9410,21 +9613,28 @@
           ? (kp.activeKind === 'blood' ? (info.isPureArch ? 'نسبت خونی' : 'نسبت خونی مستقیم') : kp.activeKind === 'spouse' ? 'پیوند همسری' : 'نسبت سببی')
           : (kp.activeKind === 'blood' ? 'Blood Lineage' : kp.activeKind === 'spouse' ? 'Spouse' : 'In-Law');
 
-        let altBtnHtml = '';
-        if (kp.hasAlt) {
-          const altSteps = toFa(kp.alt.length - 1);
-          const isEn = state.lang === 'en';
-          let btnLabel = '';
-          if (kp.useAlt) {
-            btnLabel = isEn
-              ? (kp.primaryKind === 'spouse' ? 'Back to Spouse Link' : 'Back to Primary Blood Lineage')
-              : (kp.primaryKind === 'spouse' ? 'بازگشت به نسبت همسری' : kp.primaryKind === 'affinal' ? 'بازگشت به نسبت سببی مستقیم' : 'بازگشت به مسیر خونی اصلی');
-          } else {
-            btnLabel = isEn
-              ? (kp.altKind === 'blood' ? `View Shared Blood Lineage (${altSteps} steps)` : `View Shorter In-Law Link (${altSteps} steps)`)
-              : (kp.altKind === 'blood' ? `مشاهده نسبت خونی مشترک (${altSteps} واسطه)` : `مشاهده مسیر سببی جایگزین (${altSteps} واسطه)`);
-          }
-          altBtnHtml = `<div style="margin-top:12px;"><button class="btn btn-sm" onclick="toggleKinAltPath()">${esc(btnLabel)}</button></div>`;
+        // Multi-relationship pill switcher whenever 2+ real relationships exist between A and B!
+        let pillsHtml = '';
+        if (kp.all.length > 1) {
+          const pills = kp.all.map((item, idx) => {
+            const pTitle = computeKinTitle(a, b, item.path, map);
+            const shortTitle = pTitle.length > 30 ? pTitle.slice(0, 28).trim() + '…' : pTitle;
+            const tag = isFa
+              ? (item.kind === 'blood' ? 'خونی' : item.kind === 'spouse' ? 'همسری' : 'سببی')
+              : (item.kind === 'blood' ? 'Blood' : item.kind === 'spouse' ? 'Spouse' : 'In-Law');
+            const steps = toFa(item.path.length - 1);
+            return `<button type="button" class="kin-rel-pill${idx === kp.activeIdx ? ' active' : ''}" onclick="selectKinPathIdx(${idx})">
+              <span>${esc(shortTitle)}</span>
+              <span class="pill-sub">(${esc(tag)} · ${steps})</span>
+            </button>`;
+          }).join('');
+          const hdr = isFa
+            ? `${toFa(kp.all.length)} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
+            : `${kp.all.length} simultaneous connections found:`;
+          pillsHtml = `<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(122,28,40,.12);">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px;">${esc(hdr)}</div>
+            <div class="kin-rel-pills" style="margin-top:0;">${pills}</div>
+          </div>`;
         }
 
         out.innerHTML = `<div class="kin-hero">
@@ -9441,7 +9651,7 @@
               <div class="kin-big">${titleBA}</div>
             </div>
           </div>
-          ${altBtnHtml}
+          ${pillsHtml}
         </div>
         <div class="vector-card">
           <div class="vector-head">
