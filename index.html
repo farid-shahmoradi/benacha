@@ -703,7 +703,7 @@
       font-size: 14.5px;
     }
     .info-lbl { color: var(--ink-2); font-weight: 600; flex-shrink: 0; }
-    .info-val { color: var(--ink); font-weight: 700; text-align: left; }
+    .info-val { color: var(--ink); font-weight: 700; text-align: end; }
 
     .modal-box {
       position: fixed;
@@ -1170,7 +1170,7 @@
       box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.35);
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
-    .hero-search-wrap .input::placeholder { color: #7C818A; font-weight: 500; }
+    .hero-search-wrap .input::placeholder { color: #555961; font-weight: 500; }
     .hero-search-wrap .input:focus {
       background: #FFFFFF;
       border-color: rgba(228, 194, 161, 0.65);
@@ -2548,9 +2548,9 @@
       border-left: 4px solid var(--teal);
     }
     html[dir="ltr"] .tribe-card {
-      background: linear-gradient(to right, color-mix(in srgb, var(--tc, #7A1C28) 7%, #FFFFFF) 0%, #FFFFFF 58%);
-      border-right: 1.5px solid color-mix(in srgb, var(--tc, #7A1C28) 24%, #DDD5C7) !important;
-      border-left: 6px solid var(--tc, #7A1C28) !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(140, 118, 92, 0.22) !important;
+      border-inline-start: 3px solid var(--tc, var(--accent)) !important;
     }
     .v53-bar-num { white-space: nowrap; min-width: 72px; text-align: end; font-variant-numeric: tabular-nums; }
     .legal-footer {
@@ -4620,7 +4620,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #847261;
+  color: #645446;
 }
 .nfp-mf-v {
   font-size: 12px;
@@ -4660,7 +4660,7 @@
 }
 .nfp-bi-cell { display: flex; flex-direction: column; gap: 1px; }
 .nfp-bi-cell.full { grid-column: 1 / -1; }
-.nfp-bi-k { font-size: 9.5px; font-weight: 700; color: #847261; }
+.nfp-bi-k { font-size: 9.5px; font-weight: 700; color: #645446; }
 .nfp-bi-v { font-size: 12.5px; font-weight: 700; color: #261815; line-height: 1.4; }
 
 /* Crisp Inked Visa Stamps */
@@ -4834,6 +4834,7 @@
 .nfp-cup-body {
   width: 46px;
   height: 44px;
+  overflow: hidden;
   background: linear-gradient(180deg, #FFFDF9 0%, #EDE2D2 100%);
   border: 1.2px solid #C8B9A3;
   border-top: none;
@@ -4967,17 +4968,7 @@
 .najjar-tribe-tile { text-align: start; }
 html[dir="ltr"] .hero-search-wrap svg { right: unset !important; left: unset !important; }
 html[dir="ltr"] .hero-search-icon { right: auto !important; left: 14px !important; }
-html[dir="ltr"] .ftree li::before,
-html[dir="ltr"] .ftree li::after {
-  right: auto;
-  left: -14px;
-  border-right: none;
-  border-left: 1.5px solid var(--border);
-}
-html[dir="ltr"] .ftree li:last-child::before {
-  border-right: none;
-  border-left: 1.5px solid var(--border);
-}
+html[dir="ltr"] .ftree-card { direction: ltr; }
 html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
 /* iOS Safari Smooth Scroll + Mobile MRZ Fit */
@@ -4992,7 +4983,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
   }
 }
 
-</style>
+
+/* ==================== BANECHE v82: TRIPLE-CLEARANCE FINAL POLISH ==================== */
+.lang-seg { min-height: 36px; }
+.nf-gen-dot { min-height: 28px; padding-block: 4px; }
+@media (max-width: 680px) {
+  .nfp-telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5038,7 +5037,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <div class="hero-search-wrap">
           <div class="search-wrap hero-search-field">
             <svg class="hero-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-4.2-4.2"/></svg>
-            <input id="globalSearch" class="input" type="search" placeholder="جست‌وجوی نام در میان همه اعضای شجره..." autocomplete="off" oninput="onGlobalSearch(this.value)" />
+            <input id="globalSearch" class="input" type="search" aria-label="جست‌وجوی نام در شجره" placeholder="جست‌وجوی نام در میان همه اعضای شجره..." autocomplete="off" oninput="onGlobalSearch(this.value)" />
             <div id="globalSearchDD" class="search-dd hidden"></div>
           </div>
           <div id="heroSearchHint" class="hero-search-hint">نام خود یا هر یک از ۸۱۷ عضو شجره را اینجا جست‌وجو کنید</div>
@@ -5097,7 +5096,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <div class="atlas-chips" id="atlasTribeChips"></div>
         <div class="atlas-controls">
           <div class="atlas-search-wrap">
-            <input id="atlasSearchInput" class="input" type="search" placeholder="پیدا کردن و زوم روی نام در شجره کل..." oninput="spotlightAtlasPerson(this.value)" />
+            <input id="atlasSearchInput" class="input" aria-label="جست‌وجو در شجره کل" type="search" placeholder="پیدا کردن و زوم روی نام در شجره کل..." oninput="spotlightAtlasPerson(this.value)" />
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
             <button type="button" class="btn btn-sm" onclick="zoomAtlas(1.18)" aria-label="بزرگ‌نمایی">+</button>
@@ -5872,7 +5871,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
   <!-- ==================== PERSON PROFILE BOTTOM SHEET ==================== -->
   <div id="sheetBackdrop" class="backdrop hidden" onclick="closeSheet()"></div>
-  <aside id="personSheet" class="sheet hidden" aria-label="شناسنامه فرد">
+  <aside id="personSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="شناسنامه فرد">
     <div class="sheet-head">
       <strong id="sheetTitle" style="font-size:18px;"></strong>
       <button class="btn btn-sm" onclick="closeSheet()" id="btnCloseSheet">بستن</button>
@@ -5882,20 +5881,20 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
   <!-- ==================== PERSON PICKER MODAL ==================== -->
   <div id="pickerBackdrop" class="backdrop hidden" onclick="closePicker()"></div>
-  <div id="pickerModal" class="modal-box hidden">
+  <div id="pickerModal" class="modal-box hidden" role="dialog" aria-modal="true">
     <div class="sheet-head">
       <strong id="pickerTitle" style="font-size:16.5px;">انتخاب فرد</strong>
       <button class="btn btn-sm" onclick="closePicker()" id="btnClosePicker">بستن</button>
     </div>
     <div style="padding:12px 14px;border-bottom:1px solid var(--border);">
-      <input id="pickerInput" class="input" type="search" autocomplete="off" oninput="renderPickerList(this.value)" />
+      <input id="pickerInput" class="input" aria-label="جست‌وجوی فرد" type="search" autocomplete="off" oninput="renderPickerList(this.value)" />
     </div>
     <div id="pickerList" style="padding:10px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:7px;"></div>
   </div>
 
   <!-- ==================== BULLETPROOF JPG EXPORT MODAL ==================== -->
   <div id="exportBackdrop" class="backdrop hidden" onclick="closeExportModal()"></div>
-  <div id="exportModal" class="modal-box hidden">
+  <div id="exportModal" class="modal-box hidden" role="dialog" aria-modal="true">
     <div class="sheet-head">
       <strong id="exportModalTitle" style="font-size:16.5px;">پیش‌نمایش و ذخیره تصویر</strong>
       <button class="btn btn-sm" onclick="closeExportModal()" id="btnCloseExport">بستن</button>
@@ -5942,7 +5941,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
   </div>
 
   <!-- LEGAL CHARTER & PRIVACY / REMOVAL REQUEST MODAL (v55) -->
-  <div id="legalBackdrop" class="v53-backdrop hidden" onclick="if(event.target===this)closeLegalModal()">
+  <div id="legalBackdrop" class="v53-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeLegalModal()">
     <div class="v53-modal" style="max-width:600px;" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
       <div class="v53-modal-head">
         <h3 id="legalModalTitle" class="v53-modal-title">مرامنامه فرهنگی و حریم خصوصی بنه‌چه</h3>
@@ -5956,7 +5955,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
     </div>
   </div>
 
-  <div id="exploreBackdrop" class="v53-backdrop hidden" onclick="if(event.target===this)closeExploreHub()">
+  <div id="exploreBackdrop" class="v53-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeExploreHub()">
     <div class="v53-modal" role="dialog" aria-modal="true" aria-labelledby="exploreModalTitle">
       <div class="v53-modal-head">
         <h3 id="exploreModalTitle" class="v53-modal-title">کاوش و آمار بنه‌چه</h3>
@@ -6057,7 +6056,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           treeModeVisual: 'نمودار درختی', treeModeList: 'نمای فهرستی', collapseAll: 'بستن همه',
           treeParents: 'والدین', treeGp: 'پدربزرگ و مادربزرگ', treeAncGen: (n) => `اجداد نسل ${n}`, treeGenUp: (n) => `نسل ${n} بالا`,
           treeSelectedSpouse: 'فرد منتخب و همسر', treeGrandkids: 'نوادگان',
-          noAncNotice: '', editAddParents: 'ویرایش و افزودن والدین',
+          noAncNotice: 'جد پیشین ثبت نشده است؛ برای اتصال از دکمه ویرایش استفاده کنید.', editAddParents: 'ویرایش و افزودن والدین',
           viewTree: 'درخت طایفه',
           viewRepShamsa: (n) => `شمسه ${n}`,
           pendingSection: 'اعضای در انتظار تکمیل پیوند والدین',
@@ -6866,7 +6865,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v81';
+      const STORAGE_KEY = 'baneche_db_v82';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -6990,7 +6989,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       }
 
       const state = {
-        lang: localStorage.getItem(LANG_KEY) || 'fa',
+        lang: (() => { try { return localStorage.getItem(LANG_KEY) || 'fa'; } catch (e) { return 'fa'; } })(),
         people: loadPeople(),
         tab: 'tribes',
         expandedTribe: null, tribeTreeMode: 'visual', tribeTreeZoom: 1, atlasTribe: 'shahmoradi', atlasZoom: 0.85, atlasCompact: true,
@@ -8204,20 +8203,27 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const grid = document.getElementById('nfBrowseGrid');
         const cnt = document.getElementById('nfBrowseCount');
         const tog = document.getElementById('nfBrowseToggle');
-        if (tog) tog.textContent = nfState.browseOpen ? 'بستن فهرست' : `فهرست (${nfToFa(nfState.pool.length)})`;
+        const _bI18n = {
+          fa: { close: 'بستن فهرست', open: n => `فهرست (${n})`, cnt: n => `${n} نام مطابق فیلتر`, empty: 'نامی با این عبارت پیدا نشد.' },
+          en: { close: 'Close list', open: n => `List (${n})`, cnt: n => `${n} matching names`, empty: 'No names match this filter.' },
+          ckb: { close: 'داخستنی لیست', open: n => `لیست (${n})`, cnt: n => `${n} ناوی گونجاو`, empty: 'هیچ ناوێک بەم گەڕانە نەدۆزرایەوە.' },
+          hac: { close: 'بەستەی لیست', open: n => `لیست (${n})`, cnt: n => `${n} نامێ گونجیێ`, empty: 'هیچ نامێ بە ئی گێڵایە نەئێزیاوە.' },
+          jaf: { close: 'داخستنی لیست', open: n => `لیست (${n})`, cnt: n => `${n} ناو گونجاو`, empty: 'هیچ ناوێگ بە ئەم گەڕانە نەدۆزیاوە.' }
+        }[state.lang] || { close: 'بستن فهرست', open: n => `فهرست (${n})`, cnt: n => `${n} نام مطابق فیلتر`, empty: 'نامی با این عبارت پیدا نشد.' };
+        if (tog) tog.textContent = nfState.browseOpen ? _bI18n.close : _bI18n.open(nfToFa(nfState.pool.length));
         if (!panel || !grid || !nfState.browseOpen) return;
-        if (cnt) cnt.textContent = `${nfToFa(nfState.pool.length)} نام مطابق فیلتر`;
+        if (cnt) cnt.textContent = _bI18n.cnt(nfToFa(nfState.pool.length));
         if (!nfState.pool.length) {
-          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:13px;color:var(--ink-2);">نامی با این عبارت پیدا نشد.</div>';
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:13px;color:var(--ink-2);">${esc(_bI18n.empty)}</div>`;
           return;
         }
         grid.innerHTML = nfState.pool.slice(0, 120).map(it => {
           const dotCls = it.isBlend ? 'blend' : (it.count > 0 ? 'tree' : '');
-          const safe = it.name.replace(/'/g, "\'");
-          const sub = it.meaning || (it.count > 0 ? `${nfToFa(it.count)} نفر در شجره بنه‌چه` : 'نام کردی اصیل');
-          return `<button class="nf-browse-item" onclick="pickNfCustomName('${safe}')">
-            <div class="nf-browse-name"><span>${it.name}</span><span class="nf-browse-dot ${dotCls}"></span></div>
-            <div class="nf-browse-mean">${sub}</div>
+          const safeJs = esc(String(it.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+          const sub = it.meaning || (it.count > 0 ? (nfL().browseInTree ? nfL().browseInTree(nfToFa(it.count)) : `${nfToFa(it.count)} نفر در شجره بنه‌چه`) : (nfL().browseAuthentic || 'نام کردی اصیل'));
+          return `<button type="button" class="nf-browse-item" onclick="pickNfCustomName('${safeJs}')">
+            <div class="nf-browse-name"><span>${esc(it.name)}</span><span class="nf-browse-dot ${dotCls}"></span></div>
+            <div class="nf-browse-mean">${esc(sub)}</div>
           </button>`;
         }).join('');
       }
@@ -8325,8 +8331,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         card.classList.toggle('hidden', favs.length === 0);
         if (duelBtn) duelBtn.classList.toggle('hidden', favs.length < 4);
         list.innerHTML = favs.map(f => {
-          const safe = f.replace(/'/g, "\'");
-          return `<span class="nf-fav-chip"><button class="nf-fav-open" onclick="pickNfCustomName('${safe}')">${f}</button><button class="nf-fav-x" onclick="removeNfFav('${safe}')" aria-label="حذف">×</button></span>`;
+          const safeJs = esc(String(f || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+          return `<span class="nf-fav-chip"><button type="button" class="nf-fav-open" onclick="pickNfCustomName('${safeJs}')">${esc(f)}</button><button type="button" class="nf-fav-x" onclick="removeNfFav('${safeJs}')" aria-label="Remove">×</button></span>`;
         }).join('');
       }
 
@@ -9439,7 +9445,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       }
 
 
-      function escSvg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function escSvg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
       function renderTribesTab() {
         const map = byId(), t = T();
@@ -9451,17 +9457,18 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('tribesGrid').innerHTML = TRIBES.map(tr => {
           const rep = map.get(tr.repId);
           const isExp = state.expandedTribe === tr.id;
-          return `<div class="tribe-card" style="--tc:${tr.color};">
+          const safeTribeHtml = esc(tribeName(tr.id)).replace(/\s*(\([^)]+\))$/, ' <span class="tribe-branch-tag">$1</span>');
+          return `<div class="tribe-card" style="--tc:${esc(tr.color)};">
             <div class="tribe-card-head">
               <div>
-                <div class="tribe-card-name">${tribeName(tr.id).replace(/\s*(\([^)]+\))$/, ' <span class="tribe-branch-tag">$1</span>')}</div>
-                <div class="tribe-card-origin">${translateOrigin(tr.origin)}</div>
+                <div class="tribe-card-name">${safeTribeHtml}</div>
+                <div class="tribe-card-origin">${esc(translateOrigin(tr.origin))}</div>
               </div>
-              <span class="pill"><span class="dot" style="background:${tr.color};"></span>${toFa(counts[tr.id] || 0)} ${t.personUnit}</span>
+              <span class="pill"><span class="dot" style="background:${esc(tr.color)};"></span>${toFa(counts[tr.id] || 0)} ${esc(t.personUnit)}</span>
             </div>
             <div class="tribe-card-actions">
-              ${rep ? `<button class="btn btn-sm btn-primary" onclick="openShamsaFor('${rep.id}')">${t.viewRepShamsa(rep.name)}</button>` : ''}
-              <button class="btn btn-sm ${isExp ? 'btn-dark' : ''}" onclick="toggleTribeTree('${tr.id}')">${t.viewTree}</button>
+              ${rep ? `<button type="button" class="btn btn-sm btn-primary" onclick="openShamsaFor('${esc(rep.id)}')">${esc(t.viewRepShamsa(rep.name))}</button>` : ''}
+              <button type="button" class="btn btn-sm ${isExp ? 'btn-dark' : ''}" onclick="toggleTribeTree('${esc(tr.id)}')">${esc(t.viewTree)}</button>
             </div>
           </div>`;
         }).join('');
@@ -10035,14 +10042,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       function renderShamsaSection() {
         const map = byId(), t = T();
         const ego = map.get(state.focusId) || state.people[0];
+        if (!ego) return;
         state.focusId = ego.id;
 
         document.getElementById('repsRow').innerHTML = TRIBES.map(tr => {
           const rep = map.get(tr.repId);
           if (!rep) return '';
-          return `<button class="rep-chip ${rep.id === ego.id ? 'active' : ''}" onclick="setFocus('${rep.id}')">
-            <span class="dot" style="background:${tr.color};"></span>
-            <span>${rep.name}</span>
+          return `<button type="button" class="rep-chip ${rep.id === ego.id ? 'active' : ''}" onclick="setFocus('${esc(rep.id)}')">
+            <span class="dot" style="background:${esc(tr.color)};"></span>
+            <span>${esc(rep.name)}</span>
           </button>`;
         }).join('');
 
@@ -11086,7 +11094,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           tBlood: 'خونی', tSpouse: 'همسری', tAff: 'سببی',
           hdr: (n) => `${n} نسبت هم‌زمان میان این دو نفر ثبت شده است:`
         };
-        const kindBadge = kp.activeKind === 'blood' ? (info.isPureArch ? KIN_L.blood : KIN_L.direct) : kp.activeKind === 'spouse' ? KIN_L.spouse : KIN_L.affinal;
+        const _sameLbl = { fa: 'یک فرد واحد', en: 'Same Person', ckb: 'هەمان کەس', hac: 'هەمان کەس', jaf: 'هەمان کەس' }[state.lang] || 'یک فرد واحد';
+        const kindBadge = kp.activeKind === 'same' ? _sameLbl : kp.activeKind === 'blood' ? (info.isPureArch ? KIN_L.blood : KIN_L.direct) : kp.activeKind === 'spouse' ? KIN_L.spouse : KIN_L.affinal;
 
         // Multi-relationship pill switcher whenever 2+ real relationships exist between A and B!
         let pillsHtml = '';
@@ -11984,10 +11993,12 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           renderHistoryList([]);
           return false;
         }
+        const _syncSeq = (window._cloudSyncSeq = (window._cloudSyncSeq || 0) + 1);
         setCloudStatus(T().cloudSyncing, false);
         try {
           const res = await fetch(url, { method: 'GET' });
           const data = await res.json();
+          if (_syncSeq !== window._cloudSyncSeq) return false;
           if (!data || !data.ok || !Array.isArray(data.members)) {
             throw new Error((data && data.error) || 'پاسخ کلود نامعتبر است.');
           }
@@ -12031,7 +12042,9 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           setCloudStatus(T().cloudErrSave, false);
           throw new Error((data && data.error) || 'ثبت روی کلود ناموفق بود.');
         }
-        state.people = data.members;
+        if (Array.isArray(data.members)) {
+          state.people = sanitizePeopleList(mergeCloudWithBaseline(data.members));
+        }
         persistPeople();
         if (Array.isArray(data.history)) {
           try { localStorage.setItem(CLOUD_HISTORY_KEY, JSON.stringify(data.history)); } catch (e) {}
@@ -14129,7 +14142,8 @@ ${summaryList}
         if (btn) {
           btn.classList.add('issued');
           btn.textContent = nfpL().issuedBtn;
-          setTimeout(() => {
+          clearTimeout(btn._issTimer);
+          btn._issTimer = setTimeout(() => {
             btn.classList.remove('issued');
             btn.textContent = nfpL().goBtn;
           }, 1100);
@@ -14455,13 +14469,30 @@ ${summaryList}
           `${L.mRarity}: ${nfpFmtNum(d.rarityScore)}% · ${L.mHarmony}: ${nfpFmtNum(d.harm.score)}% · ${L.mGlobal}: ${nfpFmtNum(d.glob.score)}%`,
           d.stamps.length ? d.stamps.map(s => `[${s.txt}]`).join(' ') : ''
         ].filter(Boolean).join('\n');
+        const _showCopied = () => {
+          const btn = document.getElementById('nfpCopyBtn');
+          if (btn) {
+            btn.textContent = L.copiedBtn;
+            clearTimeout(btn._cpTimer);
+            btn._cpTimer = setTimeout(() => { if (nfpState.open) btn.textContent = nfpL().copyBtn; }, 1400);
+          }
+        };
+        const _fallbackCopy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) _showCopied();
+          } catch (e) {}
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        }
-        const btn = document.getElementById('nfpCopyBtn');
-        if (btn) {
-          btn.textContent = L.copiedBtn;
-          setTimeout(() => { if (nfpState.open) btn.textContent = nfpL().copyBtn; }, 1400);
+          navigator.clipboard.writeText(txt).then(_showCopied).catch(_fallbackCopy);
+        } else {
+          _fallbackCopy();
         }
       };
 
@@ -14484,6 +14515,7 @@ ${summaryList}
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
           else if (document.getElementById('atlasViewport')?.classList.contains('is-fullscreen')) toggleAtlasFullscreen();
+          else if (!document.getElementById('globalSearchDD')?.classList.contains('hidden')) document.getElementById('globalSearchDD').classList.add('hidden');
         }
       });
       document.addEventListener('click', function (ev) {
