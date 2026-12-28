@@ -6865,7 +6865,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v82';
+      const STORAGE_KEY = 'baneche_db_v83';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -7142,7 +7142,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         return { ok: true, count: arr.length };
       }
       function persistPeople() {
-        try { if (!isLivingPrivacyMode()) localStorage.setItem(STORAGE_KEY, JSON.stringify(state.people)); } catch (e) {}
+        try { if (!isLivingPrivacyMode()) localStorage.setItem(STORAGE_KEY, JSON.stringify(state.people)); } catch (e) { console.warn('[Baneche storage]', e); }
       }
       function persistLocalTribes(customTribe) {
         try {
@@ -7150,7 +7150,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const list = Array.isArray(cur) ? cur : [];
           if (customTribe && !list.some(x => x.id === customTribe.id)) list.push(customTribe);
           localStorage.setItem(TRIBES_STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {}
+        } catch (e) { console.warn('[Baneche tribes storage]', e); }
       }
       function loadLocalTribes() {
         try {
@@ -9170,12 +9170,12 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         }
         dd.innerHTML = matches.map(p => {
           const sub = personMetaLabel(p, map);
-          return `<button class="search-row" onclick="openSheet('${p.id}');document.getElementById('globalSearchDD').classList.add('hidden');">
+          return `<button type="button" class="search-row" onclick="openSheet('${esc(p.id)}');document.getElementById('globalSearchDD').classList.add('hidden');">
             <div>
-              <div style="font-weight:800;font-size:14.5px;color:var(--ink);">${p.name}</div>
-              ${sub ? `<div style="font-size:12px;color:var(--ink-2);">${sub}</div>` : ''}
+              <div style="font-weight:800;font-size:14.5px;color:var(--ink);">${esc(p.name)}</div>
+              ${sub ? `<div style="font-size:12px;color:var(--ink-2);">${esc(sub)}</div>` : ''}
             </div>
-            <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span>
+            <span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>
           </button>`;
         }).join('');
         dd.classList.remove('hidden');
@@ -9507,23 +9507,23 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const sp = getSpouses(p, map);
           const kids = getTribeChildren(p.id, trId).filter(k => !visG.has(k.id));
           const col = tribeColor(p.tribe);
-          const safeName = String(p.name || '').replace(/</g, '&lt;');
-          const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
+          const safeName = esc(p.name || '');
+          const status = p.status === 'deceased' ? ` · ${esc(T().deceased)}` : '';
           const spHtml = sp.length
-            ? `<div class="ftree-sp">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')">${String(s.name || '').replace(/</g, '&lt;')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
+            ? `<div class="ftree-sp">${esc(t.spouse)}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${esc(s.id)}')">${esc(s.name || '')}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</div>`
             : '';
           const toggleBtn = kids.length
-            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${toFa(kids.length)} ${t.childUnit}</button>`
+            ? `<button type="button" class="ftree-toggle" onclick="toggleFtreeBranch(this, ${kids.length})">${toFa(kids.length)} ${esc(t.childUnit)}</button>`
             : '';
           const childrenHtml = kids.length
             ? `<ul>${kids.map(k => renderVisualNode(k.id, depth + 1)).join('')}</ul>`
             : '';
           return `<li>
-            <div class="ftree-card" style="--tc:${col};">
-              <div class="ftree-gen">${t.genLabel(toFa(depth + 1))}${status}</div>
-              <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
+            <div class="ftree-card" style="--tc:${esc(col)};">
+              <div class="ftree-gen">${esc(t.genLabel(toFa(depth + 1)))}${status}</div>
+              <button type="button" class="ftree-name" onclick="openSheet('${esc(p.id)}')">${safeName}</button>
               ${spHtml}
-              <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
+              <div class="ftree-meta">${esc(translateOrigin(p.origin) || tribeName(p.tribe))}</div>
               ${toggleBtn}
             </div>
             ${childrenHtml}
@@ -9711,8 +9711,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const allActive = state.atlasTribe === 'all';
           chipsEl.innerHTML =
             TRIBES.map(tr => `
-              <button type="button" class="atlas-chip ${state.atlasTribe === tr.id ? 'active' : ''}" onclick="setAtlasTribe('${tr.id}')">
-                <span class="dot" style="background:${tr.color};"></span>${esc(tribeName(tr.id))} (${toFa(counts[tr.id] || 0)})
+              <button type="button" class="atlas-chip ${state.atlasTribe === tr.id ? 'active' : ''}" onclick="setAtlasTribe('${esc(tr.id)}')">
+                <span class="dot" style="background:${esc(tr.color)};"></span>${esc(tribeName(tr.id))} (${toFa(counts[tr.id] || 0)})
               </button>
             `).join('') +
             `<button type="button" class="atlas-chip ${allActive ? 'active' : ''}" onclick="setAtlasTribe('all')">${esc(t.atlasAllTribes)} (${toFa(state.people.length)})</button>`;
@@ -11119,16 +11119,16 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         out.innerHTML = `<div class="kin-hero">
           <div style="font-size:13.5px;font-weight:700;color:var(--accent);">
-            ${esc(kindBadge)} · ${lca ? `${t.meetPoint}: ${lca.name} · ` : ''}${t.distance}: ${toFa(pAB.length - 1)} ${t.links}
+            ${esc(kindBadge)} · ${lca ? `${esc(t.meetPoint)}: ${esc(lca.name)} · ` : ''}${esc(t.distance)}: ${toFa(pAB.length - 1)} ${esc(t.links)}
           </div>
           <div class="kin-mutual">
             <div class="kin-dir">
-              <div style="font-size:13px;color:var(--ink-2);">${t.forWord(a.name, b.name)}</div>
-              <div class="kin-big">${titleAB}</div>
+              <div style="font-size:13px;color:var(--ink-2);">${esc(t.forWord(a.name, b.name))}</div>
+              <div class="kin-big">${esc(titleAB)}</div>
             </div>
             <div class="kin-dir">
-              <div style="font-size:13px;color:var(--ink-2);">${t.forWord(b.name, a.name)}</div>
-              <div class="kin-big">${titleBA}</div>
+              <div style="font-size:13px;color:var(--ink-2);">${esc(t.forWord(b.name, a.name))}</div>
+              <div class="kin-big">${esc(titleBA)}</div>
             </div>
           </div>
           ${pillsHtml}
@@ -11648,11 +11648,12 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const f = p.fatherId && map.get(p.fatherId)?.name;
           const m = !f && p.motherId && map.get(p.motherId)?.name;
           const parTxt = f ? ` · ${t.childOf(f)}` : (m ? ` · ${t.childOf(m)}` : '');
-          return `<option value="${p.id}">${p.name}${parTxt} (${tribeName(p.tribe)})</option>`;
+          return `<option value="${esc(p.id)}">${esc(p.name)}${esc(parTxt)} (${esc(tribeName(p.tribe))})</option>`;
         }).join('');
-        const optsAll = `<option value="">${t.none}</option>` + optsPeople;
-        const optsRel = `<option value="">${t.none}</option><option value="__NEW__">${t.notInListOpt}</option>` + optsPeople;
-        document.getElementById('fTribe').innerHTML = TRIBES.map(tr => `<option value="${tr.id}">${tribeName(tr.id)}</option>`).join('');
+        const optsAll = `<option value="">${esc(t.none)}</option>` + optsPeople;
+        const optsRel = `<option value="">${esc(t.none)}</option><option value="__NEW__">${esc(t.notInListOpt)}</option>` + optsPeople;
+        const fTribeEl = document.getElementById('fTribe');
+        if (fTribeEl) fTribeEl.innerHTML = TRIBES.map(tr => `<option value="${esc(tr.id)}">${esc(tribeName(tr.id))}</option>`).join('');
         document.getElementById('fFather').innerHTML = optsRel;
         document.getElementById('fMother').innerHTML = optsRel;
         document.getElementById('fSpouse').innerHTML = optsRel;
@@ -11949,11 +11950,11 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         }
         const actionLabel = { add: t.actAdd, update: t.actUpdate, delete: t.actDelete, rollback: t.actRollback, add_tribe: t.actAddTribe };
         wrap.innerHTML = list.slice(0, 30).map(item => {
-          const badge = actionLabel[item.action] || item.action;
-          const who = item.editorName ? ` · ${t.histEditorPrefix}: ${item.editorName}` : '';
-          const ts = item.timestamp ? toFa(item.timestamp) : '';
-          const safeEntryId = String(item.entryId || '').replace(/'/g, '');
-          const safeName = String(item.personName || item.personId || '').replace(/</g, '&lt;');
+          const badge = esc(actionLabel[item.action] || item.action || '');
+          const who = item.editorName ? ` · ${esc(t.histEditorPrefix)}: ${esc(item.editorName)}` : '';
+          const ts = esc(item.timestamp ? toFa(item.timestamp) : '');
+          const safeEntryId = esc(String(item.entryId || '').replace(/['"\\]/g, ''));
+          const safeName = esc(String(item.personName || item.personId || ''));
           return `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);">
               <div style="min-width:0;flex:1;">
@@ -11962,7 +11963,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 </div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">${ts}${who}</div>
               </div>
-              <button type="button" class="btn btn-sm" onclick="rollbackHistoryEntry('${safeEntryId}')">${t.btnRollback}</button>
+              <button type="button" class="btn btn-sm" onclick="rollbackHistoryEntry('${safeEntryId}')">${esc(t.btnRollback)}</button>
             </div>
           `;
         }).join('');
@@ -12551,12 +12552,12 @@ ${summaryList}
         document.getElementById('pickerList').innerHTML = list.map(p => {
           const meta = personMetaLabel(p, map);
           return `
-          <button class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:right;" onclick="selectPicked('${p.id}')">
+          <button type="button" class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:start;" onclick="selectPicked('${esc(p.id)}')">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:14.5px;">${hlName(p.name, q)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${T().deceased})</span>` : ''}</strong>
-              ${meta ? `<span style="font-size:12px;color:var(--muted);">${meta}</span>` : ''}
+              <strong style="font-size:14.5px;">${hlName(p.name, q)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${esc(T().deceased)})</span>` : ''}</strong>
+              ${meta ? `<span style="font-size:12px;color:var(--muted);">${esc(meta)}</span>` : ''}
             </div>
-            <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${tribeName(p.tribe)}</span>
+            <span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>
           </button>`;
         }).join('') || `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">${T().noSearchMatch}</div>`;
       }
