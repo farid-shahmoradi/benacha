@@ -5284,6 +5284,177 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
   }
 }
 
+
+    /* ==========================================================================
+       v86 NATIVE MOBILE VIEWPORT FIT & ZERO-WOBBLE LOCK
+       ========================================================================== */
+    html {
+      overflow-x: clip !important;
+      max-width: 100% !important;
+      width: 100%;
+    }
+    body {
+      overflow-x: clip !important;
+      max-width: 100% !important;
+      width: 100%;
+      overscroll-behavior-x: none;
+    }
+    .top-header {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1120px;
+      min-width: 0;
+    }
+    .app-main {
+      width: 100%;
+      max-width: 1120px;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    .app-main > section {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    .panel, .tribe-card, .vector-card, .kin-card, .picker-card, .nf-card, .nfw-card, .nfw-decision, .nfp-card, .najjar-card, .explore-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .panel > *, .app-main > section > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .nfp-guilloche { overflow: hidden; max-width: 100%; }
+    .nfp-guilloche svg { max-width: 100%; height: auto; }
+    .nf-gen-dots { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+    .atlas-viewport, .ftree-viewport, .tree-stage {
+      max-width: 100% !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .wheel-stage {
+      max-width: 100% !important;
+      overflow: hidden !important;
+      touch-action: none;
+    }
+    .bottom-nav {
+      width: 100% !important;
+      max-width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .bnav-btn {
+      min-width: 0 !important;
+      width: 100%;
+      overflow: hidden;
+      padding: 6px 2px !important;
+      touch-action: manipulation;
+    }
+    .bnav-btn span {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 768px) {
+      .app-main {
+        padding: 10px 10px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 28px) !important;
+      }
+      .header-inner {
+        padding: 6px 10px !important;
+        gap: 6px !important;
+      }
+      .header-logo-mini {
+        width: 38px !important;
+        height: 38px !important;
+        flex-shrink: 0;
+      }
+      .lang-seg {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100% !important;
+        justify-content: flex-end;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .lang-seg::-webkit-scrollbar { display: none; }
+      .lang-btn {
+        flex-shrink: 0;
+        padding: 4px 7px !important;
+        font-size: 11px !important;
+      }
+      .panel {
+        padding: 14px 12px !important;
+        border-radius: 16px;
+      }
+      input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea {
+        font-size: 16px !important;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .atlas-search-wrap {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100%;
+      }
+      .kin-pickers {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+      }
+      .kin-mutual, .form-grid, .tribes-grid, .explore-cards, .najjar-grid,
+      .nfw-inputs, .nfw-grid, .nfw-gate-grid, .nfp-cmp-grid, .nfp-biodata-body {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .nfw-run-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .nfw-stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px;
+      }
+      .nfw-stage-v { font-size: 11px; overflow-wrap: anywhere; }
+      .nf-studio-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .nf-studio-btn {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        justify-content: center;
+      }
+      .nf-head, .toolbar, .tb-group, .nfw-dec-top, .nfw-card-head {
+        flex-wrap: wrap !important;
+        max-width: 100%;
+      }
+      .bnav-btn svg { width: 19px !important; height: 19px !important; }
+      .bnav-btn span { font-size: 9.5px !important; }
+      .modal-box, .fgate-card {
+        width: calc(100% - 20px) !important;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13028,7 +13199,7 @@ ${summaryList}
         if (tab === 'najjar') renderNajjarTab();
         if (tab === 'names') renderNamesTab();
         if (tab === 'manage') populateFormSelects();
-        window.scrollTo(0, 0);
+        try { document.documentElement.scrollLeft = 0; document.body.scrollLeft = 0; window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
       };
 
       window.setFocus = function (id) { state.focusId = id; renderShamsaSection(); };
