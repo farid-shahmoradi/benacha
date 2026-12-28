@@ -5709,7 +5709,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v73';
+      const STORAGE_KEY = 'baneche_db_v74';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -8898,7 +8898,7 @@
             if (last.via === 'down-child' && (edge.type === 'up-father' || edge.type === 'up-mother')) continue;
             if (cur.path.some(st => st.id === edge.to)) continue;
             const nextHasSp = cur.hasSp || edge.type === 'spouse';
-            const edgeCost = edge.type === 'spouse' ? 1001 : 1;
+            const edgeCost = edge.type === 'spouse' ? 3 : 1;
             const nextCost = cur.cost + edgeCost;
             const nextPhase = edge.type === 'down-child' ? 'D' : (edge.type === 'spouse' ? 'P' : 'U');
             const stateKey = edge.to + '|' + nextPhase + '|' + (nextHasSp ? '1' : '0');
@@ -9007,6 +9007,7 @@
       // Persian ezafe helper for natural compositional kinship phrases
       function faEzafe(noun) {
         if (!noun) return '';
+        if (noun.endsWith(')')) return noun;
         if (noun.endsWith('ه') || noun.endsWith('ا') || noun.endsWith('و') || noun.endsWith('ی')) {
           if (noun.endsWith('ه')) return noun + '‌ی';
           if (noun.endsWith('ی')) return noun + 'ِ';
@@ -9245,7 +9246,12 @@
           }
         }
 
-        // Exact 2-Spouse-Bridge cases (باجناق / جاری)
+        // Exact 2-Spouse-Bridge cases (هم‌همسر / باجناق / جاری)
+        if (edges.length === 2 && edges[0] === 'spouse' && edges[1] === 'spouse') {
+          const sharedName = map.get(path[1].id)?.name || '';
+          if (isFa) return (a.gender === 'F' && b.gender === 'F') ? `هم‌همسر (همسرانِ ${sharedName})` : `همسرانِ ${sharedName}`;
+          if (state.lang === 'en') return `Co-Spouse (via ${sharedName})`;
+        }
         if (edges.length === 4 && edges[0] === 'spouse' && isUp(edges[1]) && edges[2] === 'down-child' && edges[3] === 'spouse') {
           if (a.gender === 'M' && b.gender === 'M') return r.bajenagh;
           if (a.gender === 'F' && b.gender === 'F' && isFa) return 'جاری';
