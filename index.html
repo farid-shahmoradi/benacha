@@ -2674,7 +2674,9 @@
     .fgate-langs { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .fgate-lang-btn {
       border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-      border-radius: 999px; padding: 3px 10px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+      border-radius: 999px; padding: 6px 13px; min-height: 34px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; touch-action: manipulation;
+      transition: background .15s, color .15s, border-color .15s;
     }
     .fgate-lang-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .privacy-mode-btn {
@@ -7498,7 +7500,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
          ======================================================================== */
       window.setLang = function (lang) {
         const next = I18N[lang] ? lang : 'fa';
-        if (state.lang === next) return;
+        if (state.lang === next) {
+          if (typeof renderFamilyGate === 'function') renderFamilyGate();
+          return;
+        }
         state.lang = next;
         try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
         applyLanguage();
@@ -7512,6 +7517,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.documentElement.dir = state.lang === 'en' ? 'ltr' : 'rtl';
         document.documentElement.lang = state.lang;
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+        try { if (typeof renderFamilyGate === 'function') renderFamilyGate(); } catch (e) { console.error('[Baneche gate lang]', e); }
+        try { if (typeof updateLivingMaskBtn === 'function') updateLivingMaskBtn(); } catch (e) { console.error('[Baneche mask lang]', e); }
         try { if (typeof updateV53Labels === 'function') updateV53Labels(); } catch (e) { console.error('[Baneche v53 labels]', e); }
         ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => {
           _setT(`dtab-${k}`, t.tabs[k]);
@@ -12089,8 +12096,6 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('fStatus').value = p.status || 'alive';
         document.getElementById('fHonorific').value = p.honorific || '';
         document.getElementById('fNote').value = (p.status === 'deceased' ? (p.note || '') : ''); if (typeof syncNoteFieldByStatus === 'function') syncNoteFieldByStatus();
-        if (typeof renderFamilyGate === 'function') renderFamilyGate();
-        if (typeof updateLivingMaskBtn === 'function') updateLivingMaskBtn();
         window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
       };
