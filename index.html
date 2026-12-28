@@ -5318,7 +5318,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             <input id="globalSearch" class="input" type="search" aria-label="جست‌وجوی نام در شجره" placeholder="جست‌وجوی نام در میان همه اعضای شجره..." autocomplete="off" oninput="onGlobalSearch(this.value)" />
             <div id="globalSearchDD" class="search-dd hidden"></div>
           </div>
-          <div id="heroSearchHint" class="hero-search-hint">نام خود یا هر یک از ۸۱۷ عضو شجره را اینجا جست‌وجو کنید</div>
+          <div id="heroSearchHint" class="hero-search-hint">نام خود یا هر یک از ۹۴۸ عضو شجره را اینجا جست‌وجو کنید</div>
         </div>
       </div>
 
@@ -5367,7 +5367,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <div class="atlas-top">
           <div>
             <h2 id="atlasTitle" class="h-title" style="margin:0;">شجره جامع کل طوایف بنه‌چه</h2>
-            <p id="atlasSub" class="h-sub" style="margin:4px 0 0;">نمای گسترده و یکپارچه همه طوایف و نسل‌ها؛ با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.</p>
+            <p id="atlasSub" class="h-sub" style="margin:4px 0 0;">نمای یکپارچه طوایف و نسل‌ها · روی هر نام بزنید.</p>
           </div>
           <div class="atlas-stats" id="atlasStats"></div>
         </div>
@@ -5464,7 +5464,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
     <section id="tab-kinship" class="hidden">
       <div class="panel">
         <h2 id="kinTitle" class="h-title">نسبت‌یاب فامیلی</h2>
-        <p id="kinSub" class="h-sub">دو نفر را انتخاب کنید تا عنوان دقیق نسبت و نمودار برداری مسیر اتصال آن‌ها نمایش داده شود.</p>
+        <p id="kinSub" class="h-sub">دو نفر را انتخاب کنید تا نسبت دقیق و مسیر اتصال نمایش داده شود.</p>
         <div class="kin-pickers">
           <div class="picker-card">
             <div>
@@ -5579,15 +5579,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       </div>
     </section>
 
-    <!-- TAB 7: NAME STUDIO PRO (v71 — 950 Members + 320 Kurdish DB + 2-Mode Combiner + 3-Mode Duel) -->
+    <!-- TAB 7: NAME STUDIO PRO (v71 — 948 Members + 320 Kurdish DB + 2-Mode Combiner + 3-Mode Duel) -->
     <section id="tab-names" class="hidden">
       <div class="nf-wrap">
         <!-- Editorial Header + 3-Zone Studio Switcher + Shared Controls -->
         <div class="nf-head">
           <div>
-            <p class="nf-eyebrow" id="nfEyebrow">استودیوی نام‌گذاری بنه‌چه · ۹۴۱ عضو شجره + ۳۲۰ اسم اصیل و به‌روز کردی</p>
+            <p class="nf-eyebrow" id="nfEyebrow">۹۴۸ عضو شجره بنه‌چه · ۳۲۰ اسم کردی و هه‌ورامی</p>
             <h2 class="nf-title" id="nfTitle">اسم‌ساز نوزادِ نجاری</h2>
-            <p class="nf-sub" id="nfSub">جستجو و کشف میان بیش از ۹۰۰ اسم، ترکیب‌ساز هوشمند کردی و نجاری، آمار دقیق کمیابی و دوئل سه‌حالته اسم‌ها</p>
+            <p class="nf-sub hidden" id="nfSub"></p>
           </div>
 
           <div class="nf-studio-bar" role="tablist" aria-label="حالت‌های استودیو">
@@ -5610,7 +5610,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           </div>
 
           <div class="nf-controls-bar">
-            <div class="nf-seg" role="group" aria-label="جنسیت">
+            <div class="nf-seg" id="nfGenderSeg" role="group" aria-label="جنسیت">
               <button class="nf-btn active" data-nf-gender="all" onclick="setNfGender('all')" id="nfGAll">همه</button>
               <button class="nf-btn" data-nf-gender="F" onclick="setNfGender('F')" id="nfGF">دخترانه</button>
               <button class="nf-btn" data-nf-gender="M" onclick="setNfGender('M')" id="nfGM">پسرانه</button>
@@ -6353,7 +6353,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           searchPh: 'جست‌وجوی نام در میان همه اعضای شجره...',
           searchHint: n => `نام خود یا هر یک از ${toFa(n)} عضو شجره را اینجا جست‌وجو کنید`,
           atlasTitle: 'شجره جامع کل طوایف بنه‌چه',
-          atlasSub: 'نمای گسترده و یکپارچه همه طوایف و نسل‌ها؛ با کشیدن صفحه جابه‌جا شوید یا روی هر نام کلیک کنید.',
+          atlasSub: 'نمای یکپارچه طوایف و نسل‌ها · روی هر نام بزنید.',
           atlasSearchPh: 'پیدا کردن و زوم روی نام در شجره کل...',
           atlasExpandAll: 'باز کردن همه',
           atlasCompact: 'نمای خلاصه',
@@ -6394,7 +6394,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           countUnit: (c) => `${c} نفر`,
           personUnit: 'نفر',
           kinTitle: 'نسبت‌یاب فامیلی',
-          kinSub: 'دو نفر را انتخاب کنید تا عنوان دقیق نسبت و نمودار برداری مسیر اتصال آن‌ها نمایش داده شود.',
+          kinSub: 'دو نفر را انتخاب کنید تا نسبت دقیق و مسیر اتصال نمایش داده شود.',
           p1: 'فرد اول', p2: 'فرد دوم', choose: 'انتخاب', examples: 'نمونه‌ها:',
           noPath: 'مسیر مستقیمی میان این دو نفر ثبت نشده است.',
           meetPoint: 'نیا / نقطه اتصال مشترک', distance: 'فاصله', links: 'پیوند',
@@ -7179,7 +7179,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v84';
+      const STORAGE_KEY = 'baneche_db_v85';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -7500,7 +7500,6 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.documentElement.lang = state.lang;
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
         try { if (typeof updateV53Labels === 'function') updateV53Labels(); } catch (e) { console.error('[Baneche v53 labels]', e); }
-        if (document.getElementById('brandSub')) _setT('brandSub', t.brandSub);
         ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => {
           _setT(`dtab-${k}`, t.tabs[k]);
           _setT(`btab-${k}`, (t.tabsShort && t.tabsShort[k]) || t.tabs[k]);
@@ -7521,8 +7520,6 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         try { if (typeof nfApplyLang === 'function') nfApplyLang(); } catch (e) { console.error('[Baneche nf lang]', e); }
 
-        if (document.getElementById('homeTitle')) _setT('homeTitle', t.homeTitle);
-        if (document.getElementById('homeSub')) _setT('homeSub', t.homeSub);
         _setPh('globalSearch', t.searchPh);
         const hsh = document.getElementById('heroSearchHint');
         if (hsh && t.searchHint) hsh.textContent = t.searchHint(state.people.length);
@@ -8459,6 +8456,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('nfViewMixer')?.classList.toggle('hidden', studio !== 'mixer');
         document.getElementById('nfViewDuel')?.classList.toggle('hidden', studio !== 'duel');
         document.getElementById('nfViewWorkshop')?.classList.toggle('hidden', studio !== 'workshop');
+        document.getElementById('nfGenderSeg')?.classList.toggle('hidden', studio === 'workshop');
         if (studio === 'mixer') nfPaintMixer();
         if (studio === 'duel') nfEnsureDuelStarted();
         if (studio === 'workshop' && typeof nfwRender === 'function') nfwRender(true);
@@ -14333,7 +14331,7 @@ ${summaryList}
             if (p.tribe) tribeSet.add(nfpLocalizedTribe(p.tribe));
           }
         });
-        return { count, total: realTotal || 941, tribes: Array.from(tribeSet).slice(0, 2) };
+        return { count, total: realTotal || 948, tribes: Array.from(tribeSet).slice(0, 2) };
       }
 
       function nfpScoreHarmony(nameStr, surnameStr) {
