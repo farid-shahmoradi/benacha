@@ -4166,7 +4166,730 @@
         background: linear-gradient(145deg, #241E20 0%, #1F2328 100%);
         border-color: #5C4432;
       }
-    </style>
+    
+/* ==================== BANECHE v78: INTERNATIONAL NAME PASSPORT ==================== */
+.nf-pass-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 30, 46, 0.28);
+  background: linear-gradient(135deg, #32151C 0%, #571C2A 100%);
+  color: #F6E6D0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  white-space: nowrap;
+}
+.nf-pass-launch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(73, 22, 34, 0.22);
+  filter: brightness(1.06);
+}
+.nf-pass-launch-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: #E4C2A1;
+  fill: none;
+  stroke-width: 1.9;
+  flex-shrink: 0;
+}
+.nf-sec-btn.nf-pass-btn {
+  border-color: rgba(125, 30, 46, 0.34);
+  background: linear-gradient(135deg, #32151C 0%, #591C2A 100%);
+  color: #F8EBDC;
+}
+.nf-sec-btn.nf-pass-btn svg {
+  stroke: #E4C2A1;
+}
+.nf-sec-btn.nf-pass-btn:hover {
+  background: linear-gradient(135deg, #3E1A23 0%, #6A2132 100%);
+  color: #FFF6EA;
+  border-color: #7D1E2E;
+}
+
+/* Backdrop & Dialog */
+.nfp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(24, 15, 18, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.nfp-backdrop.hidden { display: none !important; }
+
+.nfp-shell {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #F6F1E7;
+  box-shadow: 0 28px 68px rgba(18, 10, 12, 0.42), 0 0 0 1px rgba(228, 194, 161, 0.35);
+  display: flex;
+  flex-direction: column;
+  animation: nfpReveal .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes nfpReveal {
+  from { opacity: 0; transform: translateY(14px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Diplomatic Top Cover Band */
+.nfp-cover-band {
+  background: linear-gradient(135deg, #271016 0%, #441621 55%, #2D1219 100%);
+  color: #F4E4CE;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #C9A46A;
+  position: relative;
+}
+.nfp-cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.nfp-chip-icon {
+  width: 34px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  border: 1.2px solid #D9B67E;
+  background: linear-gradient(135deg, rgba(228, 194, 161, 0.22), rgba(201, 164, 106, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfp-chip-icon svg { width: 26px; height: 18px; stroke: #E4C2A1; fill: none; stroke-width: 1.4; }
+.nfp-cover-titles { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.nfp-cover-kicker {
+  font-size: 9.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #E4C2A1;
+  font-weight: 700;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nfp-cover-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFF7EB;
+  line-height: 1.3;
+}
+.nfp-cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nfp-mode-toggle {
+  background: rgba(255, 245, 232, 0.1);
+  border: 1px solid rgba(228, 194, 161, 0.36);
+  color: #F7E8D4;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.nfp-mode-toggle:hover, .nfp-mode-toggle.active {
+  background: #E4C2A1;
+  color: #2B1318;
+  border-color: #E4C2A1;
+}
+.nfp-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 194, 161, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8EBDC;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease;
+}
+.nfp-close-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Live Interactive Tester Bar */
+.nfp-toolbar {
+  padding: 10px 18px;
+  background: #EFE7D9;
+  border-bottom: 1px solid #DFD4C2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nfp-tool-field {
+  flex: 1 1 175px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #FCF9F3;
+  border: 1px solid #D8CBB7;
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+.nfp-tool-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6B5C50;
+  white-space: nowrap;
+}
+.nfp-tool-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #1F1714;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  outline: none;
+}
+.nfp-tool-select {
+  border: none;
+  background: transparent;
+  color: #1F1714;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  max-width: 115px;
+}
+.nfp-tool-go {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: none;
+  background: #7D1E2E;
+  color: #FFF8F0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nfp-tool-go:hover { background: #641724; }
+
+/* Diplomatic Security Paper Sheet */
+.nfp-sheet {
+  position: relative;
+  margin: 14px 16px 12px;
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, #FDFBF6 0%, #F8F3E8 100%);
+  border-radius: 16px;
+  border: 1.5px solid #D9CEBE;
+  box-shadow: inset 0 0 0 5px #FDFBF6, inset 0 0 0 6px rgba(125, 30, 46, 0.14);
+  overflow: hidden;
+}
+.nfp-guilloche {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.nfp-guilloche svg {
+  width: 440px;
+  height: 440px;
+}
+.nfp-sheet-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Identity Header inside Passport */
+.nfp-id-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(125, 30, 46, 0.14);
+}
+.nfp-id-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.nfp-id-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: #231417;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.nfp-id-latin {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #7D1E2E;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  direction: ltr;
+  display: inline-block;
+  width: fit-content;
+}
+.nfp-id-fullname {
+  font-size: 13px;
+  color: #5C4E45;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.nfp-serial-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.nfp-serial-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7A6B5E;
+  font-weight: 700;
+}
+.nfp-serial-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #36171E;
+  background: rgba(201, 164, 106, 0.18);
+  border: 1px solid rgba(154, 107, 34, 0.34);
+  padding: 3px 8px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+/* Official Biodata 2x2 Hairline Grid */
+.nfp-bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+.nfp-bio-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(110, 92, 78, 0.22);
+}
+.nfp-bio-cell.span2 { grid-column: 1 / -1; }
+.nfp-bio-k {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7E6E60;
+  letter-spacing: 0.03em;
+}
+.nfp-bio-v {
+  font-size: 13px;
+  font-weight: 700;
+  color: #241916;
+  line-height: 1.45;
+}
+
+/* Inked Diplomatic Visa Stamps */
+.nfp-stamps-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nfp-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1.6px solid currentColor;
+  box-shadow: inset 0 0 0 1.5px rgba(253, 251, 246, 0.7), inset 0 0 0 2.4px currentColor;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: rgba(253, 251, 246, 0.78);
+  animation: nfpStampIn .34s cubic-bezier(.18, .89, .32, 1.24) both;
+}
+.nfp-stamp.st-unique { color: #195E4A; transform: rotate(-2.2deg); }
+.nfp-stamp.st-harmony { color: #8F611A; transform: rotate(1.8deg); }
+.nfp-stamp.st-global { color: #1B3F66; transform: rotate(-1.4deg); }
+.nfp-stamp.st-heritage { color: #7D1E2E; transform: rotate(1.5deg); }
+.nfp-stamp.st-custom { color: #464747; transform: rotate(-1.8deg); }
+.nfp-stamp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+@keyframes nfpStampIn {
+  0% { opacity: 0; transform: scale(1.28) rotate(-8deg); }
+  100% { opacity: 1; }
+}
+
+/* 4-Axis Telemetry Grid */
+.nfp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nfp-m-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #E4DAC9;
+  border-radius: 11px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nfp-m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.nfp-m-label { font-size: 11px; font-weight: 700; color: #5D4F44; }
+.nfp-m-score { font-size: 12.5px; font-weight: 900; color: #2B161B; }
+.nfp-m-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #E8DFCF;
+  overflow: hidden;
+}
+.nfp-m-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .42s cubic-bezier(.22, 1, .36, 1);
+}
+.nfp-m-fill.c-pome { background: linear-gradient(90deg, #7D1E2E, #A93247); }
+.nfp-m-fill.c-gold { background: linear-gradient(90deg, #9A6B22, #C99748); }
+.nfp-m-fill.c-navy { background: linear-gradient(90deg, #1E446B, #366A9E); }
+.nfp-m-fill.c-sage { background: linear-gradient(90deg, #1B5E4A, #2E856B); }
+.nfp-m-note { font-size: 11px; color: #6B5D51; line-height: 1.45; }
+
+/* Interactive 3-Mode Real-Life Simulator */
+.nfp-sim-box {
+  border-top: 1px solid rgba(125, 30, 46, 0.14);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nfp-sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nfp-sim-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #4A3A31;
+}
+.nfp-sim-tabs {
+  display: inline-flex;
+  background: #ECE4D5;
+  padding: 3px;
+  border-radius: 999px;
+  gap: 3px;
+}
+.nfp-sim-tab {
+  border: none;
+  background: transparent;
+  color: #57493E;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.nfp-sim-tab.active {
+  background: #2E141B;
+  color: #F7E8D4;
+}
+.nfp-sim-stage {
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #F4EDE0;
+  border: 1px solid #E1D5C1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Executive Nameplate Preview (Farid Charcoal #464747 + Champagne Sand #E4C2A1) */
+.nfp-plate {
+  width: 100%;
+  background: linear-gradient(135deg, #3A3B3B 0%, #464747 60%, #343535 100%);
+  border: 1.5px solid #E4C2A1;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #E4C2A1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(34, 34, 34, 0.18);
+}
+.nfp-plate-fa { font-size: 17px; font-weight: 900; color: #F7E4CE; }
+.nfp-plate-en {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E4C2A1;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  direction: ltr;
+}
+.nfp-plate-note { font-size: 11.5px; color: #4A3D34; margin-top: 6px; width: 100%; line-height: 1.5; }
+
+/* Café Cup Preview */
+.nfp-cup-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.nfp-cup-visual {
+  width: 68px;
+  height: 76px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nfp-cup-lid {
+  width: 62px;
+  height: 10px;
+  border-radius: 4px 4px 2px 2px;
+  background: #3B2822;
+}
+.nfp-cup-body {
+  width: 56px;
+  height: 62px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #EDE2D2 100%);
+  border: 1.4px solid #C8B9A3;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.nfp-cup-sleeve {
+  width: 100%;
+  background: #C7A47B;
+  padding: 5px 2px;
+  text-align: center;
+  font-family: 'Comic Sans MS', 'Bradley Hand', cursive, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #261812;
+  direction: ltr;
+  transform: rotate(-3deg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nfp-cup-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.nfp-cup-headline { font-size: 13px; font-weight: 800; color: #2B171B; }
+.nfp-cup-sub { font-size: 12px; color: #5C4E43; line-height: 1.5; }
+
+/* Home Call Preview */
+.nfp-home-wrap { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.nfp-home-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.nfp-home-pill {
+  background: #FFFDF8;
+  border: 1px solid #D9CAB4;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #6E1C2B;
+}
+
+/* Sibling Harmony Row */
+.nfp-sib-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(110, 92, 78, 0.24);
+}
+.nfp-sib-label { font-size: 11.5px; font-weight: 700; color: #5C4E43; }
+.nfp-sib-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nfp-sib-chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #D5C5AE;
+  background: #FFFDF8;
+  color: #32181E;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.nfp-sib-chip:hover {
+  border-color: #7D1E2E;
+  background: #7D1E2E;
+  color: #FFF8F0;
+}
+
+/* Dynamic ICAO 9303 MRZ Strip */
+.nfp-mrz {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #EFE8DA;
+  border: 1px solid #DDD1BE;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.55;
+  letter-spacing: 0.11em;
+  color: #4B4038;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  white-space: pre;
+  user-select: all;
+}
+
+/* Compare 2-Passport Mode */
+.nfp-cmp-wrap {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nfp-cmp-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #EFE7D9;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #DDD1BE;
+}
+.nfp-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nfp-cmp-col {
+  background: #FDFBF6;
+  border: 1.5px solid #D9CEBE;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nfp-cmp-col.winner {
+  border-color: #9A6B22;
+  box-shadow: 0 0 0 2px rgba(201, 164, 106, 0.28);
+}
+.nfp-cmp-name { font-size: 20px; font-weight: 900; color: #261418; }
+.nfp-cmp-lat { font-size: 11px; color: #7D1E2E; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; direction: ltr; display: inline-block; }
+.nfp-cmp-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(120, 100, 84, 0.2);
+}
+.nfp-cmp-verdict {
+  background: linear-gradient(135deg, #2D1219 0%, #4A1824 100%);
+  color: #F7E8D4;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  border: 1px solid #C9A46A;
+}
+
+/* Footer Actions */
+.nfp-footer {
+  padding: 10px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nfp-footer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nfp-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid #D5C8B5;
+  background: #FCF9F3;
+  color: #2D181D;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.nfp-act-btn:hover { border-color: #7D1E2E; color: #7D1E2E; }
+.nfp-act-btn.primary {
+  background: #7D1E2E;
+  border-color: #7D1E2E;
+  color: #FFF8F0;
+}
+.nfp-act-btn.primary:hover { background: #641724; color: #FFFFFF; }
+.nfp-act-btn.saved {
+  background: #F7E8EB;
+  border-color: #7D1E2E;
+  color: #7D1E2E;
+}
+
+@media (max-width: 560px) {
+  .nfp-sheet { margin: 10px; padding: 14px; }
+  .nfp-id-name { font-size: 26px; }
+  .nfp-metrics-grid, .nfp-bio-grid, .nfp-cmp-grid { grid-template-columns: 1fr; }
+  .nfp-cover-band { padding: 12px 14px; }
+  .nfp-toolbar { padding: 8px 12px; }
+}
+
+</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4524,6 +5247,10 @@
                 <option value="">بدون فامیلی</option>
               </select>
             </label>
+            <button type="button" class="nf-pass-launch-btn" id="nfCustomPassportBtn" onclick="openNfPassport(null, true)">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16.5" x2="16" y2="16.5"/></svg>
+              <span>پاسپورت اسم دلخواه</span>
+            </button>
           </div>
         </div>
 
@@ -4625,6 +5352,10 @@
                 <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>
                 <span>بفرست به ترکیب‌ساز</span>
               </button>
+              <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfState.current)" id="nfOpenPassportBtn">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16.5" x2="16" y2="16.5"/></svg>
+                <span>پاسپورت اسم</span>
+              </button>
               <button class="nf-sec-btn" onclick="copyNfName()" id="nfCopyBtn">
                 <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>کپی</span>
@@ -4695,6 +5426,10 @@
                   <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                   <span>پسندیدم</span>
                 </button>
+                <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfGetCurrentMix())" id="nfMixPassportBtn">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16.5" x2="16" y2="16.5"/></svg>
+                  <span>پاسپورت ترکیب</span>
+                </button>
                 <button class="nf-sec-btn" onclick="copyNfMix()" id="nfMixCopyBtn">
                   <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span>کپی</span>
@@ -4747,6 +5482,92 @@
         </div>
       </div>
     </section>
+    <!-- ==================== BANECHE v78: INTERNATIONAL NAME PASSPORT MODAL ==================== -->
+    <div id="nfPassportBackdrop" class="nfp-backdrop hidden" onclick="if(event.target===this)closeNfPassport()">
+      <div class="nfp-shell" role="dialog" aria-modal="true" aria-labelledby="nfpModalTitle">
+        <div class="nfp-cover-band">
+          <div class="nfp-cover-brand">
+            <div class="nfp-chip-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 20">
+                <rect x="2" y="2" width="24" height="16" rx="3"/>
+                <circle cx="14" cy="10" r="3.4"/>
+                <line x1="2" y1="10" x2="10.6" y2="10"/>
+                <line x1="17.4" y1="10" x2="26" y2="10"/>
+                <line x1="14" y1="2" x2="14" y2="6.6"/>
+                <line x1="14" y1="13.4" x2="14" y2="18"/>
+              </svg>
+            </div>
+            <div class="nfp-cover-titles">
+              <span class="nfp-cover-kicker" id="nfpKicker">BANECHE HERITAGE PASSPORT · ICAO EDITION</span>
+              <span class="nfp-cover-title" id="nfpModalTitle">گذرنامه اصالت نام · بنه‌چه</span>
+            </div>
+          </div>
+          <div class="nfp-cover-actions">
+            <button type="button" class="nfp-mode-toggle" id="nfpCompareToggle" onclick="toggleNfPassportCompare()">مقایسه دو پاسپورت</button>
+            <button type="button" class="nfp-close-btn" onclick="closeNfPassport()" aria-label="بستن">×</button>
+          </div>
+        </div>
+
+        <!-- Live Custom Name & Surname Bar -->
+        <div class="nfp-toolbar">
+          <div class="nfp-tool-field">
+            <label for="nfpCustomName" id="nfpLblName">تست نام:</label>
+            <input type="text" id="nfpCustomName" class="nfp-tool-input" placeholder="نام دلخواه..." onkeydown="if(event.key==='Enter')applyNfPassportCustom()" />
+          </div>
+          <div class="nfp-tool-field">
+            <label for="nfpCustomSurname" id="nfpLblSurname">فامیلی:</label>
+            <input type="text" id="nfpCustomSurname" class="nfp-tool-input" placeholder="شاهمرادی..." oninput="onNfPassportSurnameInput(this.value)" />
+            <select id="nfpSurnamePreset" class="nfp-tool-select" onchange="onNfPassportSurnamePreset(this.value)" aria-label="فامیلی آماده">
+              <option value="شاهمرادی">شاهمرادی</option>
+              <option value="مرادی">مرادی</option>
+              <option value="قادری">قادری</option>
+              <option value="معاذی">معاذی</option>
+              <option value="حسامی">حسامی</option>
+              <option value="محمدمرادی">محمدمرادی</option>
+              <option value="احمدی">احمدی</option>
+              <option value="رستمی">رستمی</option>
+              <option value="">—</option>
+            </select>
+          </div>
+          <button type="button" class="nfp-tool-go" id="nfpGoBtn" onclick="applyNfPassportCustom()">صدور پاسپورت</button>
+        </div>
+
+        <!-- Single Diplomatic Passport Body -->
+        <div id="nfpSingleView">
+          <div class="nfp-sheet">
+            <div class="nfp-guilloche" aria-hidden="true">
+              <svg viewBox="0 0 300 300" fill="none">
+                <circle cx="150" cy="150" r="134" stroke="#7D1E2E" stroke-width="0.9" stroke-dasharray="3 3"/>
+                <circle cx="150" cy="150" r="118" stroke="#9A6B22" stroke-width="0.7"/>
+                <circle cx="150" cy="150" r="96" stroke="#7D1E2E" stroke-width="0.7"/>
+                <circle cx="150" cy="150" r="68" stroke="#9A6B22" stroke-width="0.6"/>
+                <circle cx="150" cy="150" r="38" stroke="#7D1E2E" stroke-width="0.8"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(0 150 150)"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(30 150 150)"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(60 150 150)"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(90 150 150)"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(120 150 150)"/>
+                <ellipse cx="150" cy="150" rx="130" ry="44" stroke="#7D1E2E" stroke-width="0.65" transform="rotate(150 150 150)"/>
+              </svg>
+            </div>
+            <div class="nfp-sheet-inner" id="nfpSheetBody"></div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side 2-Passport Compare View -->
+        <div id="nfpCompareView" class="nfp-cmp-wrap hidden"></div>
+
+        <!-- Footer Actions -->
+        <div class="nfp-footer">
+          <div class="nfp-footer-group">
+            <button type="button" class="nfp-act-btn primary" id="nfpCopyBtn" onclick="copyNfPassportText()">کپی خلاصه پاسپورت</button>
+            <button type="button" class="nfp-act-btn" id="nfpLikeBtn" onclick="toggleNfPassportLike()">پسندیدم</button>
+          </div>
+          <button type="button" class="nfp-act-btn" id="nfpCloseFootBtn" onclick="closeNfPassport()">بستن</button>
+        </div>
+      </div>
+    </div>
+
 
     <!-- TAB 6: MANAGE / LIVE CLOUD SYNC / BACKUP -->
     <section id="tab-manage" class="hidden">
@@ -5949,7 +6770,7 @@
       /* ========================================================================
          4. STATE, STORAGE & UTILITIES
          ======================================================================== */
-      const STORAGE_KEY = 'baneche_db_v77';
+      const STORAGE_KEY = 'baneche_db_v78';
       const TRIBES_STORAGE_KEY = 'baneche_tribes_v56';
       const BACKUP_PREV_KEY = 'baneche_backup_prev_v56';
       const MASKED_IDS_KEY = 'baneche_local_masked_v56';
@@ -7185,6 +8006,7 @@
         if (nfState.studio === 'mixer') nfPaintMixer();
         if (nfState.studio === 'duel') nfRenderDuel();
         nfPaintFavs();
+        if (typeof nfpSyncButtonsLang === 'function') nfpSyncButtonsLang();
       };
 
       window.setNfStudio = function (studio) {
@@ -8038,6 +8860,7 @@
             </div>`;
             actEl.innerHTML = `
               <button class="nf-next-btn" onclick="nfStartActiveDuel()">${L.newTour}</button>
+              <button class="nf-sec-btn nf-pass-btn" onclick="openNfPassport(nfState.duelTour.champion)">${nfpL().passBtn}</button>
               <button class="nf-sec-btn" onclick="toggleDuelFav('${safe}')">${nfLoadFavs().includes(lbl) ? L.likedBtn : L.saveChamp}</button>
               <button class="nf-sec-btn" onclick="undoTourStep()" ${t.history.length ? '' : 'disabled'}>${L.undo}</button>`;
           } else {
@@ -12631,11 +13454,994 @@ ${summaryList}
         if (!document.getElementById('legalBackdrop')?.classList.contains('hidden')) renderLegalBody();
       };
 
+
+      /* ==================== BANECHE v78: INTERNATIONAL NAME PASSPORT ENGINE ==================== */
+      const NFP_I18N = {
+        fa: {
+          kicker: 'BANECHE HERITAGE PASSPORT · ICAO EDITION',
+          title: 'گذرنامه اصالت نام · بنه‌چه',
+          passBtn: 'پاسپورت اسم',
+          customLaunch: 'پاسپورت اسم دلخواه',
+          mixPassBtn: 'پاسپورت ترکیب',
+          compareBtn: 'مقایسه دو پاسپورت',
+          singleBtn: 'بازگشت به پاسپورت',
+          lblName: 'تست نام:',
+          phName: 'نام دلخواه را بنویسید...',
+          lblSurname: 'فامیلی:',
+          phSurname: 'شاهمرادی...',
+          goBtn: 'صدور پاسپورت',
+          serialLbl: 'شماره شناسنامه',
+          originK: 'خاستگاه و گویش',
+          genderK: 'جنسیت',
+          meaningK: 'معنی و بار معنایی',
+          treeK: 'وضعیت در شجره بنه‌چه',
+          gF: 'دخترانه',
+          gM: 'پسرانه',
+          gU: 'دوگانه / انتخابی',
+          customOrigin: 'نام دلخواه / آزاد',
+          customMeaning: 'نام پیشنهادی کاربر (تست زنده آوایی، لاتین و شجره‌ای)',
+          blendOrigin: 'ترکیب ابداعی بنه‌چه',
+          stUnique: 'تک‌نسخه در نجار',
+          stHarmony: 'خوش‌آهنگِ طلایی',
+          stGlobal: 'ویزای جهانی',
+          stHeritage: 'میراث اورامان',
+          stCustom: 'ابداع اختصاصی',
+          mRarity: 'کمیابی در شجره بنه‌چه',
+          mHarmony: 'هم‌آوایی با فامیلی',
+          mGlobal: 'خوانایی بین‌المللی (لاتین)',
+          mHeritage: 'عمق میراث و اصالت',
+          uniqueNote: (n) => `۰ نفر از ${n} عضو واقعی شجره · کاملاً یکتا و بی‌سابقه`,
+          dupNote: (c, n, tribes) => `${c} نفر از ${n} عضو شجره${tribes ? ' · طوایف: ' + tribes : ''}`,
+          harmNoSur: 'فامیلی انتخاب کنید تا هماهنگی آوایی دقیق محاسبه شود.',
+          harmClash: (ch) => `تداخل خفیفِ حرف «${ch}» در مرز اسم و فامیلی؛ تلفظ کمی مکث می‌خواهد.`,
+          harmGreat: 'ریتم هجایی و پیوند آوایی با فامیلی بسیار روان و خوش‌زنگ است.',
+          harmGood: 'ترکیبِ متعادل و شیک با فامیلی، بدون سنگینی در تلفظ.',
+          harmLong: 'ترکیبِ نسبتاً بلند با فامیلی؛ در بیان رسمی باابهت‌تر است.',
+          globGreat: (lat) => `املای «${lat}» شفاف و جهانی است؛ بدون نیاز به هجی کردن.`,
+          globMid: (lat) => `املای «${lat}» قابل‌خواندن است؛ در خارج یک‌بار تلفظش را می‌پرسند.`,
+          globHard: (lat) => `املای «${lat}» صامت خاص دارد؛ برای خارج از کشور کمی توضیح می‌خواهد.`,
+          herNoteKu: 'برگرفته از گنجینه اصیل کردی و اورامی با هویت فرهنگی روشن.',
+          herNoteTree: 'دارای سابقه و ریشه واقعی در شجره تاریخی نجار.',
+          herNoteCustom: 'سنجش بر اساس ساختار آوایی و سازگاری با گنجینه بنه‌چه.',
+          simTitle: 'آزمون زندگی واقعی',
+          simHome: 'صدای خانه',
+          simPlate: 'کارت ویزیت',
+          simCafe: 'لیوان کافه',
+          homeNote: (n) => `وقتی از آن سر خانه «${n}» را صدا می‌زنند، کوتاه، گرم و بی‌گره در گوش می‌نشیند.`,
+          plateGreat: 'روی تابلوی رسمی، پاسپورت واقعی و کارت ویزیت وزن و وقار عالی دارد.',
+          plateCompact: 'کوتاه، تیز و به‌یادماندنی؛ روی کارت ویزیت سریع در ذهن می‌ماند.',
+          cafeHeadlineGood: 'باریستا بدون غلط املایی روی لیوان می‌نویسد',
+          cafeSubGood: (lat) => `در هر کافه‌ای از لندن تا تورنتو، «${lat}» را همان بار اول درست می‌شنوند و درست می‌نویسند.`,
+          cafeHeadlineMid: 'یک‌بار می‌پرسد «با چه حرفی شروع می‌شه؟»',
+          cafeSubMid: (guess) => `احتمالاً روی لیوان بنویسد «${guess}»؛ ولی بعد از یک لبخند و اصلاح، عاشق تلفظش می‌شوند.`,
+          cafeHeadlineHard: 'آماده هجی کردن باش! یک اسم جدید روی لیوان در راه است',
+          cafeSubHard: (guess) => `باریستای خارجی احتمالاً با اعتمادبه‌نفس روی لیوان می‌نویسد «${guess}» و با افتخار صدایت می‌زند!`,
+          sibTitle: 'هم‌وزن پیشنهادی خواهر/برادر:',
+          copyBtn: 'کپی خلاصه پاسپورت',
+          copiedBtn: 'کپی شد ✓',
+          likeBtn: 'پسندیدم',
+          likedBtn: 'در برگزیده‌ها ♥',
+          closeBtn: 'بستن',
+          cmpPickLbl: 'نام دوم برای مقایسه:',
+          cmpPh: 'نام دوم را بنویسید یا انتخاب کنید...',
+          cmpGo: 'مقایسه',
+          cmpWin: (w, diff) => `برنده امتیازی این دوئلِ گذرنامه‌ای: «${w}» (برتری ${diff} امتیازی در مجموع هم‌آوایی، خوانایی جهانی و کمیابی).`,
+          cmpTie: 'هر دو نام در ترازِ بسیار نزدیک و ارزشمندی قرار دارند؛ اینجا سلیقه قلبی شما تعیین‌کننده است.',
+          cmpTotal: 'امتیاز کل',
+          cmpStamps: 'تعداد مُهر',
+          cmpBadgeWin: 'برتر'
+        },
+        en: {
+          kicker: 'BANECHE HERITAGE PASSPORT · ICAO EDITION',
+          title: 'Baneche Name Passport',
+          passBtn: 'Name Passport',
+          customLaunch: 'Custom Name Passport',
+          mixPassBtn: 'Blend Passport',
+          compareBtn: 'Compare 2 Passports',
+          singleBtn: 'Back to Passport',
+          lblName: 'Test Name:',
+          phName: 'Type any name...',
+          lblSurname: 'Surname:',
+          phSurname: 'Shahmoradi...',
+          goBtn: 'Issue Passport',
+          serialLbl: 'Passport No.',
+          originK: 'Origin & Dialect',
+          genderK: 'Gender',
+          meaningK: 'Meaning',
+          treeK: 'Baneche Tree Audit',
+          gF: 'Feminine',
+          gM: 'Masculine',
+          gU: 'Unisex / Custom',
+          customOrigin: 'Custom Entry',
+          customMeaning: 'User-entered name tested live for harmony, Latin clarity & tree uniqueness',
+          blendOrigin: 'Baneche Original Blend',
+          stUnique: 'UNIQUE IN NAJAR',
+          stHarmony: 'GOLDEN HARMONY',
+          stGlobal: 'GLOBAL VISA',
+          stHeritage: 'HAWRAMAN HERITAGE',
+          stCustom: 'CUSTOM MINT',
+          mRarity: 'Uniqueness in Baneche',
+          mHarmony: 'Surname Phonetic Harmony',
+          mGlobal: 'International Readability',
+          mHeritage: 'Heritage Depth',
+          uniqueNote: (n) => `0 of ${n} real tree members · 100% unique in Najar`,
+          dupNote: (c, n, tribes) => `${c} of ${n} tree members${tribes ? ' · Tribes: ' + tribes : ''}`,
+          harmNoSur: 'Select or type a surname to score live phonetic harmony.',
+          harmClash: (ch) => `Slight consonant clash on "${ch}" between first and last name.`,
+          harmGreat: 'Silky syllable rhythm and effortless phonetic flow with this surname.',
+          harmGood: 'Balanced, refined cadence with this surname.',
+          harmLong: 'Longer formal cadence; carries strong ceremonial presence.',
+          globGreat: (lat) => `"${lat}" is crisp and intuitive worldwide with zero spelling friction.`,
+          globMid: (lat) => `"${lat}" is readable abroad with at most one quick pronunciation cue.`,
+          globHard: (lat) => `"${lat}" has distinctive sounds; expect occasional spelling requests abroad.`,
+          herNoteKu: 'Rooted in authentic Kurdish & Hawrami linguistic heritage.',
+          herNoteTree: 'Carries verified generational roots in the Najar lineage.',
+          herNoteCustom: 'Evaluated live against Baneche phonetic & lineage benchmarks.',
+          simTitle: 'Real-Life Simulator',
+          simHome: 'Home Call',
+          simPlate: 'Nameplate',
+          simCafe: 'Café Cup',
+          homeNote: (n) => `Called across the living room, "${n}" sounds warm, affectionate, and effortless.`,
+          plateGreat: 'Commands poise and executive presence on a nameplate or real passport.',
+          plateCompact: 'Short, sharp, and immediately memorable on a business card.',
+          cafeHeadlineGood: 'Barista nails the spelling on the first try',
+          cafeSubGood: (lat) => `From London to Toronto, "${lat}" lands cleanly on the cup without spelling it out.`,
+          cafeHeadlineMid: 'One quick "How do you spell that?"',
+          cafeSubMid: (guess) => `Cup might read "${guess}", followed by an instant compliment once they hear it.`,
+          cafeHeadlineHard: 'Brace for a creative new identity on your latte',
+          cafeSubHard: (guess) => `A barista abroad will confidently write "${guess}" and call it out with pride!`,
+          sibTitle: 'Matching Sibling Set:',
+          copyBtn: 'Copy Passport Summary',
+          copiedBtn: 'Copied ✓',
+          likeBtn: 'Save',
+          likedBtn: 'Saved ♥',
+          closeBtn: 'Close',
+          cmpPickLbl: 'Second name to compare:',
+          cmpPh: 'Type or pick second name...',
+          cmpGo: 'Compare',
+          cmpWin: (w, diff) => `Passport Verdict: "${w}" leads by +${diff} pts across surname harmony, global clarity & uniqueness.`,
+          cmpTie: 'A near-photo finish — both names score neck and neck; follow your heart.',
+          cmpTotal: 'Total Score',
+          cmpStamps: 'Stamps',
+          cmpBadgeWin: 'Lead'
+        },
+        ckb: {
+          kicker: 'پاسپۆرتی ڕەسەنایەتیی ناو · بنەچە',
+          title: 'پاسپۆرتی ناو · بنەچە',
+          passBtn: 'پاسپۆرتی ناو',
+          customLaunch: 'پاسپۆرتی ناوی دڵخواز',
+          mixPassBtn: 'پاسپۆرتی تێکەڵە',
+          compareBtn: 'بەراوردی دوو پاسپۆرت',
+          singleBtn: 'گەڕانەوە بۆ پاسپۆرت',
+          lblName: 'تاقیکردنەوەی ناو:',
+          phName: 'ناوێک بنووسە...',
+          lblSurname: 'نازناو:',
+          phSurname: 'شاهمرادی...',
+          goBtn: 'دەرکردنی پاسپۆرت',
+          serialLbl: 'ژمارەی ناسنامە',
+          originK: 'سەرچاوە و شێوەزار',
+          genderK: 'ڕەگەز',
+          meaningK: 'واتا',
+          treeK: 'دۆخ لە ڕەچەڵەکی بنەچە',
+          gF: 'کچانە',
+          gM: 'کوڕانە',
+          gU: 'دووڕەگەز / دڵخواز',
+          customOrigin: 'ناوی دڵخوازی بەکارهێنەر',
+          customMeaning: 'تاقیکردنەوەی زیندووی دەنگی، لاتینی و ڕەچەڵەکی ناوی هەڵبژێردراو',
+          blendOrigin: 'تێکەڵەی داهێنراوی بنەچە',
+          stUnique: 'تاک و بێوێنە لە نەجاڕ',
+          stHarmony: 'هاودەنگی زێڕین',
+          stGlobal: 'ڤیزای جیهانی',
+          stHeritage: 'میراتی هەورامان',
+          stCustom: 'داهێنانی تایبەت',
+          mRarity: 'دەگمەنی لە بنەچەدا',
+          mHarmony: 'هاودەنگی لەگەڵ نازناو',
+          mGlobal: 'خوێندنەوەی جیهانی (لاتینی)',
+          mHeritage: 'قووڵایی میرات',
+          uniqueNote: (n) => `٠ کەس لە ${n} ئەندامی ڕەچەڵەک · تەواو تاک و بێپێشینە`,
+          dupNote: (c, n, tribes) => `${c} کەس لە ${n} ئەندام${tribes ? ' · هۆزەکان: ' + tribes : ''}`,
+          harmNoSur: 'نازناوێک هەڵبژێرە بۆ هەژمارکردنی هاودەنگی.',
+          harmClash: (ch) => `پێکدادانی کەم لە پیتی «${ch}» لە نێوان ناو و نازناودا.`,
+          harmGreat: 'ڕیتم و هاودەنگی لەگەڵ ئەم نازناوە زۆر نەرم و خۆشە.',
+          harmGood: 'تێکەڵەیەکی هاوسەنگ و شیکە لەگەڵ نازناوەکە.',
+          harmLong: 'کەمێک درێژە بەڵام شکۆدار و فەرمییە.',
+          globGreat: (lat) => `نووسینی «${lat}» ڕوون و جیهانییە؛ بەبێ هەڵە دەخوێندرێتەوە.`,
+          globMid: (lat) => `نووسینی «${lat}» باش دەخوێندرێتەوە؛ لە دەرەوە جارێک دەپرسن.`,
+          globHard: (lat) => `نووسینی «${lat}» پیتی تایبەتی تێدایە و کەمێک ڕوونکردنەوەی دەوێت.`,
+          herNoteKu: 'لە گەنجینەی ڕەسەنی کوردی و هەورامی وەرگیراوە.',
+          herNoteTree: 'ڕەگ و پێشینەی ڕاستەقینەی لە ڕەچەڵەکی نەجاڕدا هەیە.',
+          herNoteCustom: 'هەڵسەنگاندنی زیندوو بە پێوەری دەنگی و ڕەچەڵەکی بنەچە.',
+          simTitle: 'تاقیکردنەوەی ژیانی ڕاستەقینە',
+          simHome: 'بانگی ماڵەوە',
+          simPlate: 'تابلۆی فەرمی',
+          simCafe: 'پەرداخی کافێ',
+          homeNote: (n) => `کاتێک لە ماڵەوە بانگی «${n}» دەکەن، زۆر گەرم و خۆش دەنگ دەداتەوە.`,
+          plateGreat: 'لەسەر تابلۆی فەرمی و کارتی کەسی شکۆ و جوانییەکی تایبەتی هەیە.',
+          plateCompact: 'کورت، ڕوون و زوو لە یاددا دەمێنێتەوە.',
+          cafeHeadlineGood: 'باریستا بەبێ هەڵە لەسەر پەرداخەکە دەینووسێت',
+          cafeSubGood: (lat) => `لە هەر کافێیەکی جیهاندا «${lat}» یەکەم جار بە دروستی دەنووسرێت.`,
+          cafeHeadlineMid: 'جارێک دەپرسێت «چۆن دەنووسرێت؟»',
+          cafeSubMid: (guess) => `لەوانەیە بنووسێت «${guess}» بەڵام دواتر حەزیان لە دەنگەکەی دەبێت.`,
+          cafeHeadlineHard: 'ئامادەبە بۆ ناوێکی تازە لەسەر پەرداخی قاوەکەت!',
+          cafeSubHard: (guess) => `باریستای بیانی بە متمانەوە دەنووسێت «${guess}» و بانگت دەکات!`,
+          sibTitle: 'هاوئاوازی خوشک و برا:',
+          copyBtn: 'کۆپیکردنی پوختە',
+          copiedBtn: 'کۆپی کرا ✓',
+          likeBtn: 'دڵخواز',
+          likedBtn: 'لە دڵخوازەکاندا ♥',
+          closeBtn: 'داخستن',
+          cmpPickLbl: 'ناوی دووەم بۆ بەراورد:',
+          cmpPh: 'ناوی دووەم بنووسە...',
+          cmpGo: 'بەراورد',
+          cmpWin: (w, diff) => `براوەی ئەم بەراوردە: «${w}» (بە جیاوازی ${diff} خاڵ لە هاودەنگی، جیهانیبوون و دەگمەنی).`,
+          cmpTie: 'هەردوو ناوەکە زۆر نزیکن؛ ئێرە حەزی دڵی خۆت بڕیار دەدات.',
+          cmpTotal: 'کۆی خاڵ',
+          cmpStamps: 'ژمارەی مۆر',
+          cmpBadgeWin: 'براوە'
+        },
+        hac: {
+          kicker: 'پاسپۆرتو ڕەسەنایەتی نامێ · بنەچە',
+          title: 'پاسپۆرتو نامێ · بنەچە',
+          passBtn: 'پاسپۆرتو نامێ',
+          customLaunch: 'پاسپۆرتو نامێ وێشا',
+          mixPassBtn: 'پاسپۆرتو تێکەڵەی',
+          compareBtn: 'هەڵسەنگنای دوو پاسپۆرتا',
+          singleBtn: 'گێڵایوە پەی پاسپۆرتی',
+          lblName: 'تاقیکەردەی نامێ:',
+          phName: 'نامێوە بنویسە...',
+          lblSurname: 'نازناو:',
+          phSurname: 'شاهمرادی...',
+          goBtn: 'وەش کەردەی پاسپۆرتی',
+          serialLbl: 'ژمارەو شناسنامەی',
+          originK: 'سەرچەمە و زوان',
+          genderK: 'ڕەگەز',
+          meaningK: 'مانا',
+          treeK: 'وەزع جە ڕەچەڵەکو بنەچەینە',
+          gF: 'کناچانە',
+          gM: 'کوڕانە',
+          gU: 'دووڕەگەز / وێشا',
+          customOrigin: 'نامێ دڵوازەو بەکارهێنەری',
+          customMeaning: 'تاقیکەردەی زیندەو دەنگی، لاتینی و ڕەچەڵەکو نامێ',
+          blendOrigin: 'تێکەڵەو وەشکریاو بنەچەی',
+          stUnique: 'تاک و بێوێنە جە نەجاڕنە',
+          stHarmony: 'هاودەنگی زێڕین',
+          stGlobal: 'ڤیزای جیهانی',
+          stHeritage: 'میراتو هەورامانی',
+          stCustom: 'داهێنانی تایبەت',
+          mRarity: 'دەگمەنی جە بنەچەینە',
+          mHarmony: 'هاودەنگی چەنی نازناوی',
+          mGlobal: 'وانایۆ جیهانی (لاتینی)',
+          mHeritage: 'قووڵی میراتی',
+          uniqueNote: (n) => `٠ کەس جە ${n} ئەنداما · تەمام تاک و بێپێشینە`,
+          dupNote: (c, n, tribes) => `${c} کەس جە ${n} ئەنداما${tribes ? ' · هۆزێ: ' + tribes : ''}`,
+          harmNoSur: 'نازناوێوە هۆرچنە پەی هەژمارکەردەی هاودەنگی.',
+          harmClash: (ch) => `پێکدای کەم جە پیتو «${ch}» بەینو نامێ و نازناوینە.`,
+          harmGreat: 'ڕیتم و هاودەنگی چەنی ئی نازناویە فرە نەرم و وەشەن.',
+          harmGood: 'تێکەڵێوە هاوسەنگ و شیک چەنی نازناوەکەی.',
+          harmLong: 'کەمێک درێژەن بەڵام فەرمی و شکۆدارەن.',
+          globGreat: (lat) => `نویستەی «${lat}» ڕۆشن و جیهانییەن؛ بێ هەڵە مەوانۆوە.`,
+          globMid: (lat) => `نویستەی «${lat}» خاس مەوانۆوە؛ جە بەرنە جارێوە مەپەرسان.`,
+          globHard: (lat) => `نویستەی «${lat}» پیتو تایبەتیش هەن؛ کەمێک ڕۆشنکەردەیش گەرەکەن.`,
+          herNoteKu: 'جە گەنجینەو ڕەسەنو هەورامی و کوردی هۆرگیریا.',
+          herNoteTree: 'ڕەگ و پێشینەو ڕاستەقینەش جە ڕەچەڵەکو نەجاڕینە هەن.',
+          herNoteCustom: 'هەڵسەنگنای زیندە بە پێوەرو دەنگی و ڕەچەڵەکو بنەچەی.',
+          simTitle: 'تاقیکەردەی ژیوای ڕاستەقینەی',
+          simHome: 'دەنگو یانەی',
+          simPlate: 'تابلۆی فەرمی',
+          simCafe: 'پەرداخو کافێ',
+          homeNote: (n) => `وەختێ جە یانەنە چڕان «${n}»، فرە گەرم و وەش دەنگ مەدۆوە.`,
+          plateGreat: 'سەرو تابلۆی فەرمی و کارتی کەسینە شکۆ و جوانییە تایبەتەش هەن.',
+          plateCompact: 'کورت، ڕۆشن و زوو جە یادنە مەمەنۆوە.',
+          cafeHeadlineGood: 'باریستا بێ هەڵە سەرو پەرداخەکەی مەنویسۆش',
+          cafeSubGood: (lat) => `جە هەر کافێیە جیهانینە «${lat}» یەکەم جار بە دروستی مەنویسیۆ.`,
+          cafeHeadlineMid: 'جارێوە مەپەرسۆ «چەنی مەنویسیۆ؟»',
+          cafeSubMid: (guess) => `لەوانەن بنویسۆ «${guess}»، بەڵام دماو ئانەی حەزشا جە دەنگەکەیش مەبۆ.`,
+          cafeHeadlineHard: 'ئامادەبە پەی نامێوە تازێ سەرو قاوەکەیت!',
+          cafeSubHard: (guess) => `باریستای بیانی بە متمانەوە مەنویسۆ «${guess}» و مەچڕۆت!`,
+          sibTitle: 'هاوئاوازو واڵە و برای:',
+          copyBtn: 'کۆپیکەردەی پوختەی',
+          copiedBtn: 'کۆپی کریا ✓',
+          likeBtn: 'دڵواز',
+          likedBtn: 'جە دڵوازەکانە ♥',
+          closeBtn: 'بەستەی',
+          cmpPickLbl: 'نامێ دووەمی پەی بەراوردی:',
+          cmpPh: 'نامێ دووەمی بنویسە...',
+          cmpGo: 'بەراورد',
+          cmpWin: (w, diff) => `براوەو ئی بەراوردەیە: «${w}» (بە جیاوازی ${diff} خاڵا).`,
+          cmpTie: 'هەردوو نامێکێ فرە نزیکێنێ؛ ئێگە دڵو وێت بڕیار مەدۆ.',
+          cmpTotal: 'کۆو خاڵا',
+          cmpStamps: 'ژمارەو مۆرا',
+          cmpBadgeWin: 'براوە'
+        },
+        jaf: {
+          kicker: 'پاسپۆرتی ڕەسەنایەتی ناو · بنەچە',
+          title: 'پاسپۆرتی ناو · بنەچە',
+          passBtn: 'پاسپۆرتی ناو',
+          customLaunch: 'پاسپۆرتی ناوی دڵخواز',
+          mixPassBtn: 'پاسپۆرتی تێکەڵە',
+          compareBtn: 'بەراوردی دوو پاسپۆرت',
+          singleBtn: 'گەڕانەوە بۆ پاسپۆرت',
+          lblName: 'تاقیکردنەوەی ناو:',
+          phName: 'ناوێک بنووسە...',
+          lblSurname: 'نازناو:',
+          phSurname: 'شاهمرادی...',
+          goBtn: 'دەرکردنی پاسپۆرت',
+          serialLbl: 'ژمارەی ناسنامە',
+          originK: 'سەرچاوە و شێوەزار',
+          genderK: 'ڕەگەز',
+          meaningK: 'مانا',
+          treeK: 'دۆخ لە ڕەچەڵەکی بنەچە',
+          gF: 'کچانە',
+          gM: 'کوڕانە',
+          gU: 'دووڕەگەز / دڵخواز',
+          customOrigin: 'ناوی دڵخوازی بەکارهێنەر',
+          customMeaning: 'تاقیکردنەوەی زیندووی دەنگی، لاتینی و ڕەچەڵەکی ناوەکە',
+          blendOrigin: 'تێکەڵەی داهێنراوی بنەچە',
+          stUnique: 'تاک و بێوێنە لە نەجاڕ',
+          stHarmony: 'هاودەنگی زێڕین',
+          stGlobal: 'ڤیزای جیهانی',
+          stHeritage: 'میراتی هەورامان',
+          stCustom: 'داهێنانی تایبەت',
+          mRarity: 'دەگمەنی لە بنەچەدا',
+          mHarmony: 'هاودەنگی لەگەڵ نازناو',
+          mGlobal: 'خوێندنەوەی جیهانی (لاتینی)',
+          mHeritage: 'قووڵی میرات',
+          uniqueNote: (n) => `٠ کەس لە ${n} ئەندامی ڕەچەڵەک · تەواو تاک و بێپێشینە`,
+          dupNote: (c, n, tribes) => `${c} کەس لە ${n} ئەندام${tribes ? ' · هۆزەکان: ' + tribes : ''}`,
+          harmNoSur: 'نازناوێک هەڵبژێرە بۆ هەژمارکردنی هاودەنگی.',
+          harmClash: (ch) => `پێکدادانی کەم لە پیتی «${ch}» لە نێوان ناو و نازناودا.`,
+          harmGreat: 'ڕیتم و هاودەنگی لەگەڵ ئەم نازناوە زۆر خۆش و نەرمە.',
+          harmGood: 'تێکەڵەیەکی هاوسەنگ و شیکە لەگەڵ نازناوەکە.',
+          harmLong: 'کەمێک درێژە بەڵام شکۆدار و فەرمییە.',
+          globGreat: (lat) => `نووسینی «${lat}» ڕوون و جیهانییە؛ بەبێ هەڵە دەخوێندرێتەوە.`,
+          globMid: (lat) => `نووسینی «${lat}» باش دەخوێندرێتەوە؛ لە دەرەوە جارێک دەپرسن.`,
+          globHard: (lat) => `نووسینی «${lat}» پیتی تایبەتی تێدایە و کەمێک ڕوونکردنەوەی دەوێت.`,
+          herNoteKu: 'لە گەنجینەی ڕەسەنی کوردی و هەورامی وەرگیراوە.',
+          herNoteTree: 'ڕەگ و پێشینەی ڕاستەقینەی لە ڕەچەڵەکی نەجاڕدا هەیە.',
+          herNoteCustom: 'هەڵسەنگاندنی زیندوو بە پێوەری دەنگی و ڕەچەڵەکی بنەچە.',
+          simTitle: 'تاقیکردنەوەی ژیانی ڕاستەقینە',
+          simHome: 'بانگی ماڵەوە',
+          simPlate: 'تابلۆی فەرمی',
+          simCafe: 'پەرداخی کافێ',
+          homeNote: (n) => `کاتێک لە ماڵەوە بانگی «${n}» ئەکەن، زۆر گەرم و خۆش دەنگ ئەیاتەوە.`,
+          plateGreat: 'لەسەر تابلۆی فەرمی و کارتی کەسی شکۆ و جوانییەکی تایبەتی هەیە.',
+          plateCompact: 'کورت، ڕوون و زوو لە یاددا دەمێنێتەوە.',
+          cafeHeadlineGood: 'باریستا بەبێ هەڵە لەسەر پەرداخەکە ئەینووسێت',
+          cafeSubGood: (lat) => `لە هەر کافێیەکی جیهاندا «${lat}» یەکەم جار بە دروستی ئەنووسرێت.`,
+          cafeHeadlineMid: 'جارێک ئەپرسێت «چۆن ئەنووسرێت؟»',
+          cafeSubMid: (guess) => `لەوانەیە بنووسێت «${guess}» بەڵام دواتر حەزیان لە دەنگەکەی ئەبێت.`,
+          cafeHeadlineHard: 'ئامادەبە بۆ ناوێکی تازە لەسەر پەرداخی قاوەکەت!',
+          cafeSubHard: (guess) => `باریستای بیانی بە متمانەوە ئەنووسێت «${guess}» و بانگت ئەکات!`,
+          sibTitle: 'هاوئاوازی خوشک و برا:',
+          copyBtn: 'کۆپیکردنی پوختە',
+          copiedBtn: 'کۆپی کرا ✓',
+          likeBtn: 'دڵخواز',
+          likedBtn: 'لە دڵخوازەکاندا ♥',
+          closeBtn: 'داخستن',
+          cmpPickLbl: 'ناوی دووەم بۆ بەراورد:',
+          cmpPh: 'ناوی دووەم بنووسە...',
+          cmpGo: 'بەراورد',
+          cmpWin: (w, diff) => `براوەی ئەم بەراوردە: «${w}» (بە جیاوازی ${diff} خاڵ).`,
+          cmpTie: 'هەردوو ناوەکە زۆر نزیکن؛ ئێرە دڵی خۆت بڕیار ئەدات.',
+          cmpTotal: 'کۆی خاڵ',
+          cmpStamps: 'ژمارەی مۆر',
+          cmpBadgeWin: 'براوە'
+        }
+      };
+
+      function nfpL() {
+        return NFP_I18N[state.lang] || NFP_I18N.fa;
+      }
+
+      const nfpState = {
+        open: false,
+        item: null,
+        surname: '',
+        simMode: 'cafe', // 'home' | 'plate' | 'cafe'
+        compareMode: false,
+        compareItem: null
+      };
+
+      // Curated Latin spellings for signature Kurdish/Persian names + smart transliterator
+      const NFP_LATIN_OVERRIDES = {
+        'هه‌نار': 'Hênar', 'کانی': 'Kanî', 'کانیا': 'Kanya', 'کردیا': 'Kurdya', 'لانیا': 'Lanya',
+        'هیدیکا': 'Hîdîka', 'ڤین': 'Vîn', 'ئاڤین': 'Avîn', 'آوین': 'Avin', 'ئارین': 'Arîn',
+        'آرین': 'Arin', 'تریفه': 'Trîfe', 'تریفە': 'Trîfe', 'تارا': 'Tara', 'ژیان': 'Jiyan',
+        'ژینا': 'Jîna', 'ئاراس': 'Aras', 'آراس': 'Aras', 'کاردۆ': 'Kardo', 'کاردو': 'Kardo',
+        'دیار': 'Diyar', 'ئالان': 'Alan', 'آلان': 'Alan', 'شایان': 'Shayan', 'سۆران': 'Soran',
+        'سوران': 'Soran', 'هه‌ژار': 'Hejar', 'هه‌وار': 'Hewar', 'چیا': 'Chiya', 'چنار': 'Chinar',
+        'ئه‌ستێره': 'Estêre', 'تیشک': 'Tîshk', 'تیرێژ': 'Tîrêj', 'خۆشناو': 'Xoshnaw',
+        'به‌هار': 'Behar', 'نیشتمان': 'Nîshtiman', 'ڕۆژین': 'Rojîn', 'روژین': 'Rojin',
+        'ڕۆژان': 'Rojan', 'شیلان': 'Shîlan', 'بێریڤان': 'Bêrîvan', 'دڵنیا': 'Dilniya',
+        'ئارام': 'Aram', 'آرام': 'Aram', 'کاوه': 'Kawa', 'کاوە': 'Kawa', 'فرید': 'Farid',
+        'فرشید': 'Farshid', 'فایق': 'Fayegh', 'آرتین': 'Artin', 'کیومرث': 'Kiomars',
+        'شاهمرادی': 'Shahmoradi', 'مرادی': 'Moradi', 'قادری': 'Ghaderi', 'معاذی': 'Moazi',
+        'حسامی': 'Hesami', 'محمدمرادی': 'Mohammadmoradi', 'احمدی': 'Ahmadi',
+        'رستمی': 'Rostami', 'سلیمانی': 'Soleimani', 'شریفی': 'Sharifi', 'فتاحی': 'Fattahi'
+      };
+
+      function nfpToLatin(raw) {
+        const s = (raw || '').trim();
+        if (!s) return '';
+        if (/^[A-Za-z\s'-]+$/.test(s)) return s;
+        if (NFP_LATIN_OVERRIDES[s]) return NFP_LATIN_OVERRIDES[s];
+        const clean = s.replace(/\u200c/g, '').replace(/[ًٌٍَُِّْ]/g, '');
+        if (NFP_LATIN_OVERRIDES[clean]) return NFP_LATIN_OVERRIDES[clean];
+        const map = {
+          'آ': 'A', 'أ': 'A', 'إ': 'E', 'ئ': 'A', 'ا': 'a',
+          'ب': 'b', 'پ': 'p', 'ت': 't', 'ث': 's', 'ج': 'j', 'چ': 'ch',
+          'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ڕ': 'r',
+          'ز': 'z', 'ژ': 'zh', 'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'z',
+          'ط': 't', 'ظ': 'z', 'ع': 'a', 'غ': 'gh', 'ف': 'f', 'ڤ': 'v',
+          'ق': 'gh', 'ک': 'k', 'ك': 'k', 'گ': 'g', 'ل': 'l', 'ڵ': 'l',
+          'م': 'm', 'ن': 'n', 'و': 'o', 'ۆ': 'o', 'وو': 'u', 'ه': 'h',
+          'ە': 'e', 'ی': 'i', 'ي': 'i', 'ێ': 'e', 'ى': 'a', ' ': ' '
+        };
+        let out = '';
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const prev = i > 0 ? clean[i - 1] : '';
+          const next = i + 1 < clean.length ? clean[i + 1] : '';
+          if (ch === 'ا' && i === 0) { out += 'A'; continue; }
+          if (ch === 'و' && next === 'و') { out += 'u'; i++; continue; }
+          if (ch === 'و' && i === 0) { out += 'V'; continue; }
+          if (ch === 'ی' && i === 0) { out += 'Y'; continue; }
+          if (ch === 'ی' && (prev === 'ا' || prev === 'و' || prev === 'ە' || prev === 'ه')) { out += 'y'; continue; }
+          if (ch === 'ه' && i === clean.length - 1) { out += 'e'; continue; }
+          if (ch === 'ه' && next === '‌') { out += 'e'; continue; }
+          out += (map[ch] !== undefined ? map[ch] : '');
+        }
+        // Insert light vocalization if long consonant cluster
+        out = out.replace(/([bcdfghjklmnpqrstvwxyz]{3})/gi, (m) => m[0] + 'a' + m.slice(1));
+        return out.split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      }
+
+      function nfpLookupCatalog(nameStr) {
+        const clean = (nameStr || '').trim();
+        if (!clean) return null;
+        const norm = nfNorm(clean);
+        if (typeof nfCatalog !== 'undefined' && Array.isArray(nfCatalog)) {
+          const hit = nfCatalog.find(x => nfNorm(x.name) === norm);
+          if (hit) return hit;
+        }
+        const kHit = NF_KURDISH_DB.find(x => nfNorm(x.name) === norm);
+        if (kHit) return Object.assign({ source: 'kurdish', count: 0, tribes: [], gens: [] }, kHit);
+        return {
+          name: clean,
+          gender: 'U',
+          region: '',
+          theme: '',
+          meaning: '',
+          source: 'custom',
+          count: 0,
+          tribes: [],
+          gens: []
+        };
+      }
+
+      function nfpTreeAudit(nameStr) {
+        const norm = nfNorm(nameStr);
+        const matches = [];
+        const tribeSet = new Set();
+        let realTotal = 0;
+        (state.people || []).forEach(p => {
+          const fn = nfExtractFirst(p.name || '');
+          if (!fn || fn === 'نامشخص' || fn === 'فرزند') return;
+          realTotal++;
+          if (nfNorm(fn) === norm) {
+            matches.push(p);
+            if (p.tribe) tribeSet.add(p.tribe);
+          }
+        });
+        return {
+          count: matches.length,
+          total: realTotal || 941,
+          tribes: Array.from(tribeSet).slice(0, 3)
+        };
+      }
+
+      function nfpScoreHarmony(nameStr, surnameStr) {
+        const L = nfpL();
+        const n = (nameStr || '').trim();
+        const s = (surnameStr || '').trim();
+        if (!s) return { score: 78, note: L.harmNoSur, clash: false };
+        const nClean = n.replace(/[\u200c\s]/g, '');
+        const sClean = s.replace(/[\u200c\s]/g, '');
+        const lastN = nClean.slice(-1);
+        const firstS = sClean.slice(0, 1);
+        let score = 88;
+        let note = L.harmGood;
+        let clash = false;
+        const vowels = new Set(['ا', 'آ', 'و', 'ۆ', 'ی', 'ێ', 'ە', 'ه']);
+        if (lastN && firstS && nfPhonChar(lastN) === nfPhonChar(firstS)) {
+          score -= 18;
+          clash = true;
+          note = L.harmClash(lastN);
+        } else if (vowels.has(lastN) && !vowels.has(firstS)) {
+          score += 7;
+          note = L.harmGreat;
+        } else if (!vowels.has(lastN) && vowels.has(firstS)) {
+          score += 5;
+          note = L.harmGreat;
+        }
+        const totalLen = nClean.length + sClean.length;
+        if (totalLen >= 8 && totalLen <= 14) {
+          score += 4;
+          if (!clash) note = L.harmGreat;
+        } else if (totalLen > 17) {
+          score -= 7;
+          if (!clash) note = L.harmLong;
+        }
+        // Rhythmic bonus for 3-6 char first names
+        if (nClean.length >= 3 && nClean.length <= 6) score += 2;
+        score = Math.max(54, Math.min(99, score));
+        return { score, note, clash };
+      }
+
+      function nfpScoreGlobal(nameStr, latin) {
+        const L = nfpL();
+        const hardRe = /[خقغعح]/;
+        const clean = (nameStr || '').trim();
+        let score = 92;
+        let level = 'great';
+        if (hardRe.test(clean)) { score -= 22; level = 'hard'; }
+        if (/zh|kh|gh/i.test(latin)) { score -= 10; if (level === 'great') level = 'mid'; }
+        if (latin.length > 8) { score -= 8; if (level === 'great') level = 'mid'; }
+        if (latin.length >= 3 && latin.length <= 6 && !hardRe.test(clean)) score += 5;
+        score = Math.max(52, Math.min(99, score));
+        const note = level === 'great' ? L.globGreat(latin) : (level === 'mid' ? L.globMid(latin) : L.globHard(latin));
+        // Fun barista cup guess
+        let cupGuess = latin;
+        if (level === 'mid') {
+          cupGuess = latin.replace(/ê/gi, 'e').replace(/î/gi, 'i').replace(/zh/gi, 'j').replace(/sh/gi, 'ch');
+        } else if (level === 'hard') {
+          cupGuess = latin.replace(/kh/gi, 'K').replace(/gh/gi, 'G').replace(/x/gi, 'K').replace(/ê/gi, 'a').slice(0, 7) + '?';
+        }
+        return { score, level, note, cupGuess };
+      }
+
+      function nfpHomeCalls(nameStr) {
+        const n = (nameStr || '').trim();
+        const isEn = state.lang === 'en';
+        if (isEn) {
+          const lat = nfpToLatin(n);
+          const short = lat.length > 4 ? lat.slice(0, 3) + 'i' : lat + 'y';
+          return [`${lat} jan`, short, `${lat} dear`];
+        }
+        const shortBase = n.length >= 4 ? n.slice(0, 3) : n;
+        const kuMode = state.lang === 'ckb' || state.lang === 'hac' || state.lang === 'jaf';
+        if (kuMode) {
+          return [`${n} گیان`, `${shortBase}ۆ`, `${n} نازدار`];
+        }
+        return [`${n} جان`, `${n}ِ مامان`, `${shortBase}و`];
+      }
+
+      function nfpSiblingMatches(item) {
+        const norm = nfNorm(item.name);
+        const len = item.name.length;
+        const pool = NF_KURDISH_DB.filter(x => nfNorm(x.name) !== norm);
+        // Prefer same region or similar length
+        const scored = pool.map(x => {
+          let s = 0;
+          if (item.region && x.region === item.region) s += 4;
+          if (item.theme && x.theme === item.theme) s += 3;
+          if (Math.abs(x.name.length - len) <= 1) s += 3;
+          if (x.gender !== item.gender) s += 2;
+          s += (nfStableHash(item.name + x.name) % 3);
+          return { x, s };
+        }).sort((a, b) => b.s - a.s);
+        const picks = [];
+        const opp = scored.find(o => o.x.gender !== item.gender);
+        if (opp) picks.push(opp.x);
+        const same = scored.find(o => o.x.gender === item.gender && (!opp || o.x.name !== opp.x.name));
+        if (same) picks.push(same.x);
+        if (picks.length < 2 && scored[1]) picks.push(scored[1].x);
+        return picks.slice(0, 2);
+      }
+
+      function nfpBuildPassportData(rawItem, surname) {
+        const L = nfpL();
+        const item = typeof rawItem === 'string' ? nfpLookupCatalog(rawItem) : (rawItem || nfpLookupCatalog('ڤین'));
+        const name = (item.name || 'ڤین').trim();
+        const sur = (surname || '').trim();
+        const latName = nfpToLatin(name);
+        const latSur = sur ? nfpToLatin(sur) : 'BANECHE';
+        const audit = nfpTreeAudit(name);
+        const rarityScore = audit.count === 0 ? 100 : Math.max(24, Math.round(100 - Math.log2(audit.count + 1) * 18));
+        const harm = nfpScoreHarmony(name, sur);
+        const glob = nfpScoreGlobal(name, latName);
+        const isKurdish = item.source === 'kurdish' || Boolean(item.region && /کرد|هورامی|اورامی|سورانی|کرمانجی/.test(item.region));
+        const isBlend = item.source === 'blend' || item.isMix;
+        const isCustom = item.source === 'custom';
+        const heritageScore = isKurdish ? 94 : (audit.count > 0 ? 86 : (isBlend ? 84 : 76));
+        const serialNum = String((nfStableHash(name) % 899) + 100);
+        const dialCode = item.region && item.region.includes('هورامی') ? 'HAC' : (isKurdish ? 'KRD' : (isBlend ? 'BLD' : (isCustom ? 'CST' : 'NJR')));
+        const serial = `BN-${dialCode}-${serialNum}`;
+
+        const stamps = [];
+        if (audit.count === 0) stamps.push({ cls: 'st-unique', txt: L.stUnique });
+        if (sur && harm.score >= 82) stamps.push({ cls: 'st-harmony', txt: L.stHarmony });
+        if (glob.score >= 80) stamps.push({ cls: 'st-global', txt: L.stGlobal });
+        if (isKurdish) stamps.push({ cls: 'st-heritage', txt: L.stHeritage });
+        if (isBlend || isCustom) stamps.push({ cls: 'st-custom', txt: L.stCustom });
+
+        // Dynamic ICAO 9303 2-line MRZ (44 chars each)
+        const mrzClean = (t) => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
+        const pad44 = (t) => (t + '<'.repeat(44)).slice(0, 44);
+        const line1 = pad44(`P<BNCA<<${mrzClean(latSur)}<<${mrzClean(latName)}`);
+        const line2 = pad44(`BN${serialNum}${dialCode}7<${audit.total}U${String(audit.count).padStart(2, '0')}<HRM${harm.score}<<GLB${glob.score}<${String((harm.score + glob.score) % 97).padStart(2, '0')}`);
+
+        const totalScore = Math.round((rarityScore * 0.30) + (harm.score * 0.35) + (glob.score * 0.25) + (heritageScore * 0.10));
+
+        return {
+          item, name, sur, latName, latSur, audit, rarityScore, harm, glob,
+          heritageScore, serial, dialCode, stamps, mrz: `${line1}\n${line2}`,
+          totalScore, isKurdish, isBlend, isCustom
+        };
+      }
+
+      function nfpFmtNum(v) {
+        return state.lang === 'en' ? String(v) : nfToFa(v);
+      }
+
+      function nfpRenderModal() {
+        if (!nfpState.open) return;
+        const L = nfpL();
+        const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        set('nfpKicker', L.kicker);
+        set('nfpModalTitle', L.title);
+        set('nfpLblName', L.lblName);
+        set('nfpLblSurname', L.lblSurname);
+        set('nfpGoBtn', L.goBtn);
+        set('nfpCopyBtn', L.copyBtn);
+        set('nfpCloseFootBtn', L.closeBtn);
+
+        const nameInp = document.getElementById('nfpCustomName');
+        const surInp = document.getElementById('nfpCustomSurname');
+        if (nameInp) nameInp.placeholder = L.phName;
+        if (surInp) surInp.placeholder = L.phSurname;
+
+        const cmpToggle = document.getElementById('nfpCompareToggle');
+        if (cmpToggle) {
+          cmpToggle.textContent = nfpState.compareMode ? L.singleBtn : L.compareBtn;
+          cmpToggle.classList.toggle('active', nfpState.compareMode);
+        }
+
+        const data = nfpBuildPassportData(nfpState.item, nfpState.surname);
+        const fullDisplay = data.sur ? `${data.name} ${data.sur}` : data.name;
+        const fullLatin = data.sur ? `${data.latName} ${data.latSur}` : data.latName;
+
+        // Sync like button
+        const likeBtn = document.getElementById('nfpLikeBtn');
+        if (likeBtn) {
+          const isSaved = nfLoadFavs().includes(fullDisplay);
+          likeBtn.textContent = isSaved ? L.likedBtn : L.likeBtn;
+          likeBtn.classList.toggle('saved', isSaved);
+        }
+
+        const singleEl = document.getElementById('nfpSingleView');
+        const cmpEl = document.getElementById('nfpCompareView');
+        if (singleEl) singleEl.classList.toggle('hidden', nfpState.compareMode);
+        if (cmpEl) cmpEl.classList.toggle('hidden', !nfpState.compareMode);
+
+        if (nfpState.compareMode) {
+          nfpRenderCompare(data);
+          return;
+        }
+
+        const originText = data.item.region || (data.isBlend ? L.blendOrigin : (data.isCustom ? L.customOrigin : L.herNoteTree));
+        const genderText = data.item.gender === 'F' ? L.gF : (data.item.gender === 'M' ? L.gM : L.gU);
+        const meaningText = data.item.meaning || L.customMeaning;
+        const auditText = data.audit.count === 0
+          ? L.uniqueNote(nfpFmtNum(data.audit.total))
+          : L.dupNote(nfpFmtNum(data.audit.count), nfpFmtNum(data.audit.total), data.audit.tribes.join('، '));
+        const herNote = data.isKurdish ? L.herNoteKu : (data.audit.count > 0 ? L.herNoteTree : L.herNoteCustom);
+
+        // Build simulator content
+        let simHtml = '';
+        if (nfpState.simMode === 'home') {
+          const calls = nfpHomeCalls(data.name);
+          simHtml = `<div class="nfp-home-wrap">
+            <div class="nfp-home-pills">${calls.map(c => `<span class="nfp-home-pill">${c}</span>`).join('')}</div>
+            <div class="nfp-m-note">${L.homeNote(data.name)}</div>
+          </div>`;
+        } else if (nfpState.simMode === 'plate') {
+          const pNote = fullDisplay.length <= 12 ? L.plateCompact : L.plateGreat;
+          simHtml = `<div style="width:100%;">
+            <div class="nfp-plate">
+              <div>
+                <div class="nfp-plate-fa">${fullDisplay}</div>
+                <div class="nfp-plate-en">${fullLatin}</div>
+              </div>
+              <span style="font-size:10px;letter-spacing:1.4px;opacity:.72;direction:ltr;">${data.serial}</span>
+            </div>
+            <div class="nfp-plate-note">${pNote}</div>
+          </div>`;
+        } else {
+          const cHead = data.glob.level === 'great' ? L.cafeHeadlineGood : (data.glob.level === 'mid' ? L.cafeHeadlineMid : L.cafeHeadlineHard);
+          const cSub = data.glob.level === 'great' ? L.cafeSubGood(data.latName) : (data.glob.level === 'mid' ? L.cafeSubMid(data.glob.cupGuess) : L.cafeSubHard(data.glob.cupGuess));
+          simHtml = `<div class="nfp-cup-wrap">
+            <div class="nfp-cup-visual" aria-hidden="true">
+              <div class="nfp-cup-lid"></div>
+              <div class="nfp-cup-body">
+                <div class="nfp-cup-sleeve">${data.glob.cupGuess}</div>
+              </div>
+            </div>
+            <div class="nfp-cup-text">
+              <div class="nfp-cup-headline">${cHead}</div>
+              <div class="nfp-cup-sub">${cSub}</div>
+            </div>
+          </div>`;
+        }
+
+        const siblings = nfpSiblingMatches(data.item);
+        const bodyEl = document.getElementById('nfpSheetBody');
+        if (!bodyEl) return;
+        bodyEl.innerHTML = `
+          <div class="nfp-id-row">
+            <div class="nfp-id-main">
+              <div class="nfp-id-name">${data.name}</div>
+              <div class="nfp-id-latin">${fullLatin}</div>
+              ${data.sur ? `<div class="nfp-id-fullname">${fullDisplay}</div>` : ''}
+            </div>
+            <div class="nfp-serial-box">
+              <span class="nfp-serial-label">${L.serialLbl}</span>
+              <span class="nfp-serial-code">${data.serial}</span>
+            </div>
+          </div>
+
+          <div class="nfp-bio-grid">
+            <div class="nfp-bio-cell">
+              <span class="nfp-bio-k">${L.originK}</span>
+              <span class="nfp-bio-v">${originText}</span>
+            </div>
+            <div class="nfp-bio-cell">
+              <span class="nfp-bio-k">${L.genderK}</span>
+              <span class="nfp-bio-v">${genderText}</span>
+            </div>
+            <div class="nfp-bio-cell span2">
+              <span class="nfp-bio-k">${L.meaningK}</span>
+              <span class="nfp-bio-v">${meaningText}</span>
+            </div>
+          </div>
+
+          <div class="nfp-stamps-wrap">
+            ${data.stamps.map((st, idx) => `<span class="nfp-stamp ${st.cls}" style="animation-delay:${idx * 70}ms"><span class="nfp-stamp-dot"></span>${st.txt}</span>`).join('')}
+          </div>
+
+          <div class="nfp-metrics-grid">
+            <div class="nfp-m-card">
+              <div class="nfp-m-top">
+                <span class="nfp-m-label">${L.mRarity}</span>
+                <span class="nfp-m-score">${nfpFmtNum(data.rarityScore)}/۱۰۰</span>
+              </div>
+              <div class="nfp-m-bar"><div class="nfp-m-fill c-sage" style="width:${data.rarityScore}%"></div></div>
+              <div class="nfp-m-note">${auditText}</div>
+            </div>
+            <div class="nfp-m-card">
+              <div class="nfp-m-top">
+                <span class="nfp-m-label">${L.mHarmony}</span>
+                <span class="nfp-m-score">${nfpFmtNum(data.harm.score)}/۱۰۰</span>
+              </div>
+              <div class="nfp-m-bar"><div class="nfp-m-fill c-gold" style="width:${data.harm.score}%"></div></div>
+              <div class="nfp-m-note">${data.harm.note}</div>
+            </div>
+            <div class="nfp-m-card">
+              <div class="nfp-m-top">
+                <span class="nfp-m-label">${L.mGlobal}</span>
+                <span class="nfp-m-score">${nfpFmtNum(data.glob.score)}/۱۰۰</span>
+              </div>
+              <div class="nfp-m-bar"><div class="nfp-m-fill c-navy" style="width:${data.glob.score}%"></div></div>
+              <div class="nfp-m-note">${data.glob.note}</div>
+            </div>
+            <div class="nfp-m-card">
+              <div class="nfp-m-top">
+                <span class="nfp-m-label">${L.mHeritage}</span>
+                <span class="nfp-m-score">${nfpFmtNum(data.heritageScore)}/۱۰۰</span>
+              </div>
+              <div class="nfp-m-bar"><div class="nfp-m-fill c-pome" style="width:${data.heritageScore}%"></div></div>
+              <div class="nfp-m-note">${herNote}</div>
+            </div>
+          </div>
+
+          <div class="nfp-sim-box">
+            <div class="nfp-sim-head">
+              <span class="nfp-sim-title">${L.simTitle}</span>
+              <div class="nfp-sim-tabs">
+                <button type="button" class="nfp-sim-tab${nfpState.simMode === 'cafe' ? ' active' : ''}" onclick="setNfPassportSim('cafe')">${L.simCafe}</button>
+                <button type="button" class="nfp-sim-tab${nfpState.simMode === 'plate' ? ' active' : ''}" onclick="setNfPassportSim('plate')">${L.simPlate}</button>
+                <button type="button" class="nfp-sim-tab${nfpState.simMode === 'home' ? ' active' : ''}" onclick="setNfPassportSim('home')">${L.simHome}</button>
+              </div>
+            </div>
+            <div class="nfp-sim-stage">${simHtml}</div>
+          </div>
+
+          <div class="nfp-sib-row">
+            <span class="nfp-sib-label">${L.sibTitle}</span>
+            <div class="nfp-sib-chips">
+              ${siblings.map(s => `<button type="button" class="nfp-sib-chip" onclick="openNfPassport('${s.name.replace(/'/g, "\\'")}')">${s.name} · ${nfpToLatin(s.name)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="nfp-mrz" aria-label="Machine Readable Zone">${data.mrz}</div>
+        `;
+        // Fix /100 digits in English mode
+        if (state.lang === 'en') {
+          bodyEl.querySelectorAll('.nfp-m-score').forEach(el => {
+            el.textContent = el.textContent.replace('۱۰۰', '100');
+          });
+        }
+      }
+
+      function nfpRenderCompare(dataA) {
+        const L = nfpL();
+        const cmpEl = document.getElementById('nfpCompareView');
+        if (!cmpEl) return;
+        if (!nfpState.compareItem) {
+          const sibs = nfpSiblingMatches(dataA.item);
+          nfpState.compareItem = sibs[0] || NF_KURDISH_DB[0];
+        }
+        const dataB = nfpBuildPassportData(nfpState.compareItem, nfpState.surname);
+        const diff = Math.abs(dataA.totalScore - dataB.totalScore);
+        const aWins = dataA.totalScore > dataB.totalScore + 1;
+        const bWins = dataB.totalScore > dataA.totalScore + 1;
+        const verdict = aWins ? L.cmpWin(dataA.name, nfpFmtNum(diff)) : (bWins ? L.cmpWin(dataB.name, nfpFmtNum(diff)) : L.cmpTie);
+
+        const favQuick = nfLoadFavs().slice(0, 4).map(f => nfExtractFirst(f)).filter(x => x && nfNorm(x) !== nfNorm(dataA.name));
+        const colHtml = (d, isWin) => `
+          <div class="nfp-cmp-col${isWin ? ' winner' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div>
+                <div class="nfp-cmp-name">${d.name}</div>
+                <div class="nfp-cmp-lat">${d.latName}</div>
+              </div>
+              ${isWin ? `<span class="nfp-serial-code">${L.cmpBadgeWin}</span>` : ''}
+            </div>
+            <div class="nfp-cmp-stat"><span>${L.mRarity}</span><strong>${nfpFmtNum(d.rarityScore)}</strong></div>
+            <div class="nfp-cmp-stat"><span>${L.mHarmony}</span><strong>${nfpFmtNum(d.harm.score)}</strong></div>
+            <div class="nfp-cmp-stat"><span>${L.mGlobal}</span><strong>${nfpFmtNum(d.glob.score)}</strong></div>
+            <div class="nfp-cmp-stat"><span>${L.mHeritage}</span><strong>${nfpFmtNum(d.heritageScore)}</strong></div>
+            <div class="nfp-cmp-stat"><span>${L.cmpStamps}</span><strong>${nfpFmtNum(d.stamps.length)}</strong></div>
+            <div class="nfp-cmp-stat" style="border-bottom:none;padding-top:6px;"><span>${L.cmpTotal}</span><strong style="color:#7D1E2E;font-size:14px;">${nfpFmtNum(d.totalScore)}</strong></div>
+          </div>`;
+
+        cmpEl.innerHTML = `
+          <div class="nfp-cmp-pick">
+            <span style="font-size:11.5px;font-weight:700;color:#5C4E43;">${L.cmpPickLbl}</span>
+            <input type="text" id="nfpCmpInput" class="nfp-tool-input" style="background:#FCF9F3;border:1px solid #D5C8B5;border-radius:8px;padding:5px 9px;flex:1 1 150px;" value="${dataB.name}" placeholder="${L.cmpPh}" onkeydown="if(event.key==='Enter')applyNfPassportCompare()" />
+            <button type="button" class="nfp-tool-go" onclick="applyNfPassportCompare()">${L.cmpGo}</button>
+            ${favQuick.length ? `<div style="width:100%;display:flex;gap:5px;flex-wrap:wrap;">${favQuick.map(fn => `<button type="button" class="nfp-sib-chip" onclick="setNfPassportCompareName('${fn.replace(/'/g, "\\'")}')">${fn}</button>`).join('')}</div>` : ''}
+          </div>
+          <div class="nfp-cmp-grid">
+            ${colHtml(dataA, aWins)}
+            ${colHtml(dataB, bWins)}
+          </div>
+          <div class="nfp-cmp-verdict">${verdict}</div>
+        `;
+      }
+
+      window.openNfPassport = function (itemOrName, focusCustom) {
+        const target = itemOrName ? (typeof itemOrName === 'string' ? nfpLookupCatalog(itemOrName) : itemOrName) : (nfState.current || NF_KURDISH_DB[0]);
+        nfpState.item = target;
+        nfpState.surname = nfState.surname || 'شاهمرادی';
+        nfpState.compareMode = false;
+        nfpState.open = true;
+        const bd = document.getElementById('nfPassportBackdrop');
+        if (bd) bd.classList.remove('hidden');
+        const nameInp = document.getElementById('nfpCustomName');
+        const surInp = document.getElementById('nfpCustomSurname');
+        const surSel = document.getElementById('nfpSurnamePreset');
+        if (nameInp) nameInp.value = target.name || '';
+        if (surInp) surInp.value = nfpState.surname;
+        if (surSel) {
+          const hasOpt = Array.from(surSel.options).some(o => o.value === nfpState.surname);
+          surSel.value = hasOpt ? nfpState.surname : '';
+        }
+        nfpRenderModal();
+        if (focusCustom && nameInp) {
+          setTimeout(() => { nameInp.focus(); nameInp.select(); }, 60);
+        }
+      };
+
+      window.closeNfPassport = function () {
+        nfpState.open = false;
+        const bd = document.getElementById('nfPassportBackdrop');
+        if (bd) bd.classList.add('hidden');
+      };
+
+      window.applyNfPassportCustom = function () {
+        const inp = document.getElementById('nfpCustomName');
+        const val = (inp ? inp.value : '').trim();
+        if (!val) return;
+        nfpState.item = nfpLookupCatalog(val);
+        nfpRenderModal();
+      };
+
+      window.onNfPassportSurnameInput = function (val) {
+        nfpState.surname = (val || '').trim();
+        nfpRenderModal();
+      };
+
+      window.onNfPassportSurnamePreset = function (val) {
+        nfpState.surname = val || '';
+        const surInp = document.getElementById('nfpCustomSurname');
+        if (surInp) surInp.value = nfpState.surname;
+        nfpRenderModal();
+      };
+
+      window.setNfPassportSim = function (mode) {
+        nfpState.simMode = mode;
+        nfpRenderModal();
+      };
+
+      window.toggleNfPassportCompare = function () {
+        nfpState.compareMode = !nfpState.compareMode;
+        nfpRenderModal();
+      };
+
+      window.applyNfPassportCompare = function () {
+        const inp = document.getElementById('nfpCmpInput');
+        const val = (inp ? inp.value : '').trim();
+        if (!val) return;
+        nfpState.compareItem = nfpLookupCatalog(val);
+        nfpRenderModal();
+      };
+
+      window.setNfPassportCompareName = function (nameStr) {
+        nfpState.compareItem = nfpLookupCatalog(nameStr);
+        nfpRenderModal();
+      };
+
+      window.toggleNfPassportLike = function () {
+        if (!nfpState.item) return;
+        const lbl = nfpState.surname ? `${nfpState.item.name} ${nfpState.surname}` : nfpState.item.name;
+        let favs = nfLoadFavs();
+        if (favs.includes(lbl)) favs = favs.filter(x => x !== lbl);
+        else favs.unshift(lbl);
+        nfSaveFavs(favs);
+        nfPaintFavs();
+        if (typeof nfToggleFavLabel === 'function') nfToggleFavLabel();
+        nfpRenderModal();
+      };
+
+      window.copyNfPassportText = function () {
+        if (!nfpState.item) return;
+        const L = nfpL();
+        const d = nfpBuildPassportData(nfpState.item, nfpState.surname);
+        const full = d.sur ? `${d.name} ${d.sur}` : d.name;
+        const latFull = d.sur ? `${d.latName} ${d.latSur}` : d.latName;
+        const txt = [
+          `🛂 ${L.title} · ${d.serial}`,
+          `${full} (${latFull})`,
+          d.item.meaning ? `${L.meaningK}: ${d.item.meaning}` : '',
+          `${L.mRarity}: ${nfpFmtNum(d.rarityScore)}/100 · ${L.mHarmony}: ${nfpFmtNum(d.harm.score)}/100 · ${L.mGlobal}: ${nfpFmtNum(d.glob.score)}/100`,
+          d.stamps.length ? d.stamps.map(s => `[${s.txt}]`).join(' ') : ''
+        ].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        const btn = document.getElementById('nfpCopyBtn');
+        if (btn) {
+          btn.textContent = L.copiedBtn;
+          setTimeout(() => { if (nfpState.open) btn.textContent = nfpL().copyBtn; }, 1400);
+        }
+      };
+
+      function nfpSyncButtonsLang() {
+        const L = nfpL();
+        const setSpan = (id, txt) => { const el = document.querySelector(`#${id} span`); if (el) el.textContent = txt; };
+        setSpan('nfCustomPassportBtn', L.customLaunch);
+        setSpan('nfOpenPassportBtn', L.passBtn);
+        setSpan('nfMixPassportBtn', L.mixPassBtn);
+        if (nfpState.open) nfpRenderModal();
+      }
+
       document.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape') {
           
           if (!document.getElementById('legalBackdrop')?.classList.contains('hidden')) closeLegalModal();
           else if (!document.getElementById('exploreBackdrop')?.classList.contains('hidden')) closeExploreHub();
+          else if (!document.getElementById('nfPassportBackdrop')?.classList.contains('hidden')) closeNfPassport();
           else if (!document.getElementById('exportModal')?.classList.contains('hidden')) closeExportModal();
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
