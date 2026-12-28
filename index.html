@@ -1005,12 +1005,14 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Hawraman Dry-Stone Terraced Masonry Canvas (تکسچر سنگ‌چین پلکانی هورامان) */
+    /* Archival Fine-Paper & Ambient Light Canvas (Farid Design Master v2.3 — zero tile seams) */
     body {
-      background-color: #F6F2EB;
+      background-color: #F6F3ED;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='84' viewBox='0 0 168 84'%3E%3Cg fill='none' stroke='%237D6B56' stroke-opacity='0.072' stroke-width='0.9'%3E%3Cpath d='M0 0 H168 M0 21 H168 M0 42 H168 M0 63 H168'/%3E%3Cpath d='M0 0 V21 M52 0 V21 M96 0 V21 M144 0 V21'/%3E%3Cpath d='M24 21 V42 M74 21 V42 M122 21 V42 M162 21 V42'/%3E%3Cpath d='M10 42 V63 M60 42 V63 M108 42 V63 M150 42 V63'/%3E%3Cpath d='M36 63 V84 M88 63 V84 M134 63 V84'/%3E%3C/g%3E%3Cg fill='%238C7458' fill-opacity='0.022'%3E%3Crect x='1' y='1' width='50' height='19' rx='1'/%3E%3Crect x='75' y='22' width='46' height='19' rx='1'/%3E%3Crect x='109' y='43' width='40' height='19' rx='1'/%3E%3Crect x='37' y='64' width='50' height='19' rx='1'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 168px 84px;
+        radial-gradient(ellipse 72% 48% at 88% -6%, rgba(228, 194, 161, 0.28) 0%, rgba(228, 194, 161, 0) 68%),
+        radial-gradient(ellipse 60% 45% at 8% 102%, rgba(125, 30, 46, 0.048) 0%, rgba(125, 30, 46, 0) 66%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.028'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 220px 220px;
       background-attachment: fixed;
       color: var(--ink);
       letter-spacing: 0;
