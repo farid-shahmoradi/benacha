@@ -5269,6 +5269,19 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
   .nfw-gate-grid { grid-template-columns: 1fr; }
 }
 
+  
+/* v85.1: Symmetric 4-col desktop / 2x2 mobile studio bar (zero orphan tab) */
+.nf-studio-bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+@media (max-width: 640px) {
+  .nf-studio-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
