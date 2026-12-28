@@ -7517,6 +7517,19 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       };
       const tribeOrigin = (tid, fallback) => (TRIBE_ORIGINS_I18N[state.lang] && TRIBE_ORIGINS_I18N[state.lang][tid]) || fallback || '';
 
+      const PRE_SURNAME_ANCESTOR_IDS = new Set([
+        'ebrahim_gharadaghi',
+        'ahmad_agha_sangtarash',
+        'taher_agha_delmarz',
+        'mohammad_naim',
+        'mohammad_morad',
+        'mohammad_aziz_najjari',
+        'soleiman',
+        'yahya_moazi'
+      ]);
+      function isPreSurnameAncestor(p) {
+        return Boolean(p && PRE_SURNAME_ANCESTOR_IDS.has(p.id));
+      }
       const tribeColor = (tid) => (TRIBE_MAP[tid] && TRIBE_MAP[tid].color) || '#1E2022';
       const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       const toFa = (v) => (typeof state !== 'undefined' && state.lang === 'en') ? String(v) : String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
@@ -9681,7 +9694,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <div style="font-weight:800;font-size:14.5px;color:var(--ink);">${esc(p.name)}</div>
               ${sub ? `<div style="font-size:12px;color:var(--ink-2);">${esc(sub)}</div>` : ''}
             </div>
-            <span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>
+            ${isPreSurnameAncestor(p) ? '' : `<span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>`}
           </button>`;
         }).join('');
         dd.classList.remove('hidden');
@@ -9997,7 +10010,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const spHtml = sp.length ? `<span style="font-size:12.5px;color:var(--ink-2);">${t.spouse}: ${sp.map(s => `<a href="javascript:void(0)" onclick="openSheet('${s.id}')" style="color:var(--accent);font-weight:700;text-decoration:none;">${s.name}</a>`).join(state.lang === 'en' ? ', ' : '، ')}</span>` : '';
           let h = `<div class="tree-row">
             <button style="border:none;background:transparent;padding:0;font-weight:800;font-size:15px;color:var(--ink);" onclick="openSheet('${p.id}')">${p.name}</button>
-            <span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${p.origin || tribeName(p.tribe)}</span>
+            ${isPreSurnameAncestor(p) ? '' : `<span class="pill"><span class="dot" style="background:${tribeColor(p.tribe)};"></span>${p.origin || tribeName(p.tribe)}</span>`}
             ${spHtml}
           </div>`;
           if (kids.length) h += `<div class="tree-kids">${kids.map(k => renderTreeListNode(k.id, depth + 1)).join('')}</div>`;
@@ -10029,7 +10042,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <div class="ftree-gen">${esc(t.genLabel(toFa(depth + 1)))}${status}</div>
               <button type="button" class="ftree-name" onclick="openSheet('${esc(p.id)}')">${safeName}</button>
               ${spHtml}
-              <div class="ftree-meta">${esc(translateOrigin(p.origin) || tribeName(p.tribe))}</div>
+              ${isPreSurnameAncestor(p) ? '' : `<div class="ftree-meta">${esc(translateOrigin(p.origin) || tribeName(p.tribe))}</div>`}
               ${toggleBtn}
             </div>
             ${childrenHtml}
@@ -10256,7 +10269,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 <div class="ftree-gen">${t.genLabel(toFa(depth + 1))}${status}</div>
                 <button type="button" class="ftree-name" onclick="openSheet('${p.id}')">${safeName}</button>
                 ${spHtml}
-                <div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>
+                ${isPreSurnameAncestor(p) ? '' : `<div class="ftree-meta">${p.origin || tribeName(p.tribe)}</div>`}
                 ${toggleBtn}
               </div>
               ${childrenHtml}
@@ -10506,7 +10519,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           <circle cx="0" cy="0" r="${ringRadii[1]}" fill="#FFFFFF" stroke="${egoCol}" stroke-width="4" />
           <text x="0" y="-16" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="21" font-weight="900" fill="#16181B">${eFirst}</text>
           ${eLast ? `<text x="0" y="11" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="16" font-weight="700" fill="#4B4F55">${eLast}</text>` : ''}
-          <text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? T().tribeUnit + ' ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>
+          ${isPreSurnameAncestor(root) ? '' : `<text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? T().tribeUnit + ' ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>`}
         </g>`;
 
         svg.innerHTML = out;
@@ -10621,7 +10634,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           return `<button type="button" class="tree-card ${isEgo ? 'is-ego' : ''}" style="--tc:${col};" onclick="setFocus('${p.id}')">
             <div class="tree-card-role">${role}</div>
             <div class="tree-card-name">${safeName}</div>
-            <div class="tree-card-sub">${tribeName(p.tribe)}${status}</div>
+            <div class="tree-card-sub">${isPreSurnameAncestor(p) ? (p.status === 'deceased' ? T().deceased : '') : `${tribeName(p.tribe)}${status}`}</div>
           </button>`;
         };
         const layers = [];
@@ -10696,7 +10709,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <button class="p-card" onclick="openSheet('${it.p.id}')">
                 <div class="p-card-name">${it.p.name}</div>
                 <div class="p-card-meta">${slotPathLabel(it.n)}</div>
-                <div><span class="pill"><span class="dot" style="background:${tribeColor(it.p.tribe)};"></span>${tribeName(it.p.tribe)}</span></div>
+                ${isPreSurnameAncestor(it.p) ? '' : `<div><span class="pill"><span class="dot" style="background:${tribeColor(it.p.tribe)};"></span>${tribeName(it.p.tribe)}</span></div>`}
               </button>`).join('')}
             </div>
           </div>`;
@@ -11484,7 +11497,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 <rect class="v-box" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${isEnd ? '#FDF2F4' : '#FFFFFF'}" stroke="${isEnd ? '#7A1C28' : '#CEC7BC'}" stroke-width="${isEnd ? '2.4' : '1.5'}" />
                 <circle cx="${cx + boxW / 2 - 14}" cy="${y + boxH / 2}" r="5" fill="${col}" />
                 <text x="${cx - 4}" y="${y + 23}" text-anchor="middle" dy="0.35em" font-size="${nameFs}" font-weight="800" fill="#16181B">${escSvg(dispName)}</text>
-                <text x="${cx - 4}" y="${y + 45}" text-anchor="middle" dy="0.35em" font-size="11.5" font-weight="700" fill="${isEnd ? '#7A1C28' : '#5A5E63'}">${escSvg(isEnd ? endBadge : tribeName(p.tribe))}</text>
+                <text x="${cx - 4}" y="${y + 45}" text-anchor="middle" dy="0.35em" font-size="11.5" font-weight="700" fill="${isEnd ? '#7A1C28' : '#5A5E63'}">${escSvg(isEnd ? endBadge : (isPreSurnameAncestor(p) ? '' : tribeName(p.tribe)))}</text>
               </g>`;
             });
           }
@@ -11507,7 +11520,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             const y = startY + idx * rowGap;
             const isFirst = idx === 0, isLast = idx === dispPath.length - 1;
             const col = tribeColor(p.tribe);
-            const badge = isFirst ? (flipLineal ? t.p2 : t.p1) : isLast ? (flipLineal ? t.p1 : t.p2) : tribeName(p.tribe);
+            const badge = isFirst ? (flipLineal ? t.p2 : t.p1) : isLast ? (flipLineal ? t.p1 : t.p2) : (isPreSurnameAncestor(p) ? '' : tribeName(p.tribe));
 
             if (idx > 0) {
               const eLbl = st.via === 'up-father' ? t.edges.father : st.via === 'up-mother' ? t.edges.mother : st.via === 'down-child' ? t.edges.child : t.edges.spouse;
@@ -11907,7 +11920,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 ctx.fillText(nm, x + CW / 2, y + 72);
 
                 // Tribe + status
-                const sub = tribeName(it.p.tribe) + (it.p.status === 'deceased' ? ` · ${t.deceased}` : '');
+                const sub = isPreSurnameAncestor(it.p) ? (it.p.status === 'deceased' ? t.deceased : '') : (tribeName(it.p.tribe) + (it.p.status === 'deceased' ? ` · ${t.deceased}` : ''));
                 ctx.fillStyle = col;
                 ctx.font = '700 19px Vazirmatn, Tahoma, sans-serif';
                 ctx.fillText(sub, x + CW / 2, y + 108);
@@ -12043,7 +12056,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             ctx.fillText(e2, 0, 12 * sc);
           }
           ctx.fillStyle = egoCol; ctx.font = `800 ${Math.round(11.5 * sc)}px Vazirmatn, Tahoma, sans-serif`;
-          ctx.fillText(tribeName(root.tribe), 0, 36 * sc);
+          if (!isPreSurnameAncestor(root)) ctx.fillText(tribeName(root.tribe), 0, 36 * sc);
           ctx.restore();
 
 
@@ -12978,7 +12991,7 @@ ${summaryList}
         document.getElementById('sheetTitle').textContent = p.name;
         document.getElementById('sheetBody').innerHTML = `
           <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
-            <span class="pill"><span class="dot" style="background:${esc(col)};"></span>${esc(tribeName(p.tribe))}</span>
+            ${isPreSurnameAncestor(p) ? '' : `<span class="pill"><span class="dot" style="background:${esc(col)};"></span>${esc(tribeName(p.tribe))}</span>`}
             ${p.honorific ? `<span class="pill">${esc(t.honorific)}: ${esc(p.honorific)}</span>` : ''}
             <span class="pill">${esc(p.status === 'deceased' ? t.deceased : t.alive)}</span>
             ${(p.origin && !(p.status !== 'deceased' && p.origin.includes('ساکن'))) ? `<span class="pill">${esc(t.origin)}: ${esc(translateOrigin(p.origin))}</span>` : ''}
@@ -13061,7 +13074,7 @@ ${summaryList}
               <strong style="font-size:14.5px;">${hlName(p.name, q)}${p.status === 'deceased' ? ` <span style="font-size:11px;font-weight:600;color:var(--muted);">(${esc(T().deceased)})</span>` : ''}</strong>
               ${meta ? `<span style="font-size:12px;color:var(--muted);">${esc(meta)}</span>` : ''}
             </div>
-            <span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>
+            ${isPreSurnameAncestor(p) ? '' : `<span class="pill"><span class="dot" style="background:${esc(tribeColor(p.tribe))};"></span>${esc(tribeName(p.tribe))}</span>`}
           </button>`;
         }).join('') || `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">${T().noSearchMatch}</div>`;
       }
