@@ -8785,9 +8785,30 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       NF_I18N.jaf = { ...NF_I18N.ckb, eyebrow: (n, k) => `ستۆدیۆی ناوسازی بنەچە · ${n} ئەندام + ${k} ناوی کوردی` };
       function nfL() { return NF_I18N[state.lang] || NF_I18N.fa; }
 
+      window.syncAllLiveCounts = function (invalidateNameCache) {
+        if (invalidateNameCache) {
+          nfCatalogCache = null;
+          nfStatsCache = null;
+          nfCatalogLen = -1;
+        }
+        try {
+          const t = typeof T === 'function' ? T() : null;
+          const hsh = document.getElementById('heroSearchHint');
+          if (hsh && t && typeof t.searchHint === 'function') {
+            hsh.textContent = t.searchHint(state.people.length);
+          }
+        } catch (_) {}
+        try { if (typeof nfApplyLang === 'function') nfApplyLang(); } catch (_) {}
+        try {
+          if (state.tab === 'names' && typeof nfPaintDiscover === 'function' && nfState && nfState.current) {
+            nfPaintDiscover();
+          }
+        } catch (_) {}
+      };
+
       window.nfApplyLang = function () {
         const L = nfL();
-        const realN = nfStatsCache ? nfStatsCache.totalPeople : state.people.length;
+        const realN = state.people.length;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         const setSpan = (id, txt) => { const el = document.querySelector(`#${id} span`); if (el) el.textContent = txt; };
 
@@ -10221,6 +10242,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         state.people.forEach(p => { counts[p.tribe] = (counts[p.tribe] || 0) + 1; });
         const hsh = document.getElementById('heroSearchHint');
         if (hsh && t.searchHint) hsh.textContent = t.searchHint(state.people.length);
+        try { if (typeof nfApplyLang === 'function') nfApplyLang(); } catch (_) {}
 
         document.getElementById('tribesGrid').innerHTML = TRIBES.map(tr => {
           const rep = map.get(tr.repId);
@@ -13048,6 +13070,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           if (state.tab === 'najjar') renderNajjarTab();
           renderShamsaSection();
           renderKinship();
+          if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
           setCloudStatus(T().cloudSynced(toFa(state.people.length), data.pendingCount ? toFa(data.pendingCount) : ''), true);
           const meta = document.getElementById('cloudSyncMeta');
           if (meta && data.updatedAt) meta.textContent = T().cloudUpdatedMeta(toFa(data.updatedAt));
@@ -13087,8 +13110,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         populateFormSelects();
         renderTribesTab();
         if (state.tab === 'atlas') renderAtlasTab();
+        if (state.tab === 'najjar') renderNajjarTab();
         renderShamsaSection();
         renderKinship();
+        if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
         return data;
       }
 
@@ -13123,6 +13148,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (state.tab === 'atlas') renderAtlasTab();
         renderShamsaSection();
         renderKinship();
+        if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
         resetForm();
         showToast('عضو به‌صورت محلی حذف شد (کلود متصل نیست).');
       };
@@ -13417,6 +13443,7 @@ ${summaryList}
         if (state.tab === 'atlas') renderAtlasTab();
         renderShamsaSection();
         renderKinship();
+        if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
         resetForm();
         showToast(T().toastSaved);
       };
@@ -13447,6 +13474,7 @@ ${summaryList}
             try { localStorage.setItem(BACKUP_PREV_KEY, prevBackup); } catch (bkErr) {}
             state.people = sanitizePeopleList(arr);
             persistPeople();
+            if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
             applyLanguage();
             showToast(T().toastSaved);
           } catch (err) {
@@ -13544,6 +13572,7 @@ ${summaryList}
         state.expandedTribe = null;
         if (typeof closeSheet === 'function') closeSheet();
         persistPeople();
+        if (typeof syncAllLiveCounts === 'function') syncAllLiveCounts(true);
         applyLanguage();
         showToast(T().toastReset);
       };
@@ -15134,7 +15163,7 @@ ${summaryList}
             if (p.tribe) tribeSet.add(nfpLocalizedTribe(p.tribe));
           }
         });
-        return { count, total: realTotal || 951, tribes: Array.from(tribeSet).slice(0, 2) };
+        return { count, total: (state.people && state.people.length) || realTotal, tribes: Array.from(tribeSet).slice(0, 2) };
       }
 
       function nfpScoreHarmony(nameStr, surnameStr) {
@@ -15652,7 +15681,7 @@ ${summaryList}
           passOk: 'قبول و مناسب ✓',
           needFix: 'نیازمند بازنگری ⚠',
           t1: 'برخورد آوایی با فامیلی',
-          t2: 'تکرار در ۳ نسل و ۹۵۱ عضو بنه‌چه',
+          t2: (n) => `تکرار در ۳ نسل و ${toFa(n)} عضو بنه‌چه`,
           t3: 'صدای خانه و لقب مدرسه',
           t4: 'املای لاتین و پاسپورت',
           t5: 'هم‌وزنی با خواهر و برادر',
@@ -15699,7 +15728,7 @@ ${summaryList}
           passOk: 'Passed & Ready ✓',
           needFix: 'Needs Review ⚠',
           t1: 'Phonetic Seam with Surname',
-          t2: 'Baneche Tree Rarity (951 Members)',
+          t2: (n) => `Baneche Tree Rarity (${n} Members)`,
           t3: 'Home Call & School Nickname Check',
           t4: 'Latin Spelling & Passport Readiness',
           t5: 'Sibling Rhythm & Harmony',
@@ -16071,7 +16100,7 @@ ${summaryList}
           `${L.title}: ${full} (${latName}${latSur ? ' ' + latSur : ''})`,
           `${verdictTxt} — ${total}/100`,
           `1. ${L.t1}: ${s1}/100`,
-          `2. ${L.t2}: ${s2}/100 (${audit.count}/${audit.total})`,
+          `2. ${typeof L.t2 === 'function' ? L.t2(audit.total) : L.t2}: ${s2}/100 (${audit.count}/${audit.total})`,
           `3. ${L.t3}: ${s3}/100`,
           `4. ${L.t4}: ${s4}/100 (${latName})`,
           `5. ${L.t5}: ${s5}/100`,
@@ -16094,7 +16123,7 @@ ${summaryList}
 
           <div class="nfw-card">
             <div class="nfw-card-head">
-              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(2)}</span>${esc(L.t2)}</span>
+              <span class="nfw-step-tag"><span class="nfw-step-num">${toFa(2)}</span>${esc(typeof L.t2 === 'function' ? L.t2(audit.total) : L.t2)}</span>
               <span class="nfw-badge ${nfwCls(s2)}">${fmtS(s2)}</span>
             </div>
             <div class="nfw-body">${esc(m2)}</div>
