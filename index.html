@@ -5411,13 +5411,54 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
     .hero-logo-wrap {
       position: relative;
       z-index: 2;
-      padding: 5px;
-      border-radius: 9999px;
-      background: linear-gradient(145deg, rgba(228, 194, 161, 0.52) 0%, rgba(200, 162, 106, 0.2) 50%, rgba(228, 194, 161, 0.4) 100%);
+      width: fit-content !important;
+      margin-inline: auto !important;
+      padding: 5px !important;
+      border-radius: 9999px !important;
+      background: linear-gradient(145deg, rgba(228, 194, 161, 0.56) 0%, rgba(200, 162, 106, 0.22) 50%, rgba(228, 194, 161, 0.44) 100%) !important;
       box-shadow:
-        0 0 0 1px rgba(228, 194, 161, 0.16),
+        0 0 0 1px rgba(228, 194, 161, 0.18),
         0 14px 36px -8px rgba(0, 0, 0, 0.54),
-        0 0 48px -12px rgba(228, 194, 161, 0.24);
+        0 0 48px -12px rgba(228, 194, 161, 0.24) !important;
+    }
+
+    /* Unified Modern Obsidian-Gold Segmented Controls & Elder-Friendly Shamsa Polish */
+    .seg {
+      background: rgba(255, 253, 249, 0.92) !important;
+      border: 1px solid rgba(31, 26, 23, 0.10) !important;
+      box-shadow: inset 0 1px 2px rgba(31, 26, 23, 0.04);
+    }
+    .seg-btn {
+      font-weight: 700 !important;
+      color: #3A322C !important;
+    }
+    .seg-btn.active {
+      background: linear-gradient(160deg, #27201C 0%, #161311 100%) !important;
+      color: #F7F2E8 !important;
+      box-shadow: 0 3px 10px -2px rgba(22, 19, 17, 0.34), inset 0 1px 0 rgba(228, 194, 161, 0.24) !important;
+    }
+    .shamsa-canvas, .wheel-stage {
+      background-color: #FFFDF9 !important;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(228, 194, 161, 0.14) 0%, rgba(255, 253, 249, 0) 64%),
+        radial-gradient(rgba(31, 26, 23, 0.06) 0.85px, transparent 0.85px) !important;
+      background-size: 100% 100%, 24px 24px !important;
+      border: 1px solid rgba(200, 162, 106, 0.26) !important;
+      box-shadow: 0 2px 6px rgba(31, 26, 23, 0.04), 0 14px 36px -14px rgba(31, 26, 23, 0.11) !important;
+    }
+    #shamsaSvg:has(g[onclick]:hover) g[onclick]:not(:hover) { opacity: 0.68 !important; }
+    #shamsaSvg g[onclick]:hover { filter: drop-shadow(0 4px 12px rgba(22, 19, 17, 0.24)) saturate(1.18) !important; }
+    .shamsa-lbl-main {
+      paint-order: stroke;
+      stroke: rgba(255, 253, 249, 0.94);
+      stroke-width: 3.2px;
+      stroke-linejoin: round;
+    }
+    .shamsa-lbl-sub {
+      paint-order: stroke;
+      stroke: rgba(255, 253, 249, 0.90);
+      stroke-width: 2.4px;
+      stroke-linejoin: round;
     }
 
     .hero-logo-img {
@@ -7534,16 +7575,16 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
          2. SEVEN TRIBES CONFIG (ZERO GREEN — DISTINCT ACCESSIBLE ACCENTS)
          ======================================================================== */
       const TRIBES = [
-        { id: 'shahmoradi', color: '#7A1C28', origin: 'نجار', repId: 'farshid_shahmoradi' },
-        { id: 'moazi', color: '#6B4423', origin: 'نجار', repId: 'hares_moazi' },
-        { id: 'ghaderi', color: '#24456B', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
-        { id: 'moradi_najjar', color: '#4B3F72', origin: 'نجار', repId: 'arman_jaza_moradi' },
-        { id: 'moradi_paveh', color: '#9A4B28', origin: 'پاوه', repId: 'peyman_kaboli' },
-        { id: 'mohammadmoradi', color: '#264653', origin: 'نجار', repId: 'hizha_kamran_mm' },
-        { id: 'ahmadi', color: '#8A3324', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
-        { id: 'rostami', color: '#1E6068', origin: 'نجار', repId: 'heiman_gholam_rostami' },
-        { id: 'soleimani', color: '#3D5A36', origin: 'نجار', repId: 'osameh_soleimani' },
-        { id: 'sharifi', color: '#632B4A', origin: 'نجار', repId: 'diyar_mostafa_sharifi' }
+        { id: 'shahmoradi', color: '#8E1B30', origin: 'نجار', repId: 'farshid_shahmoradi' },
+        { id: 'moazi', color: '#9A5B13', origin: 'نجار', repId: 'hares_moazi' },
+        { id: 'ghaderi', color: '#1B4F8A', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
+        { id: 'moradi_najjar', color: '#5B3D99', origin: 'نجار', repId: 'arman_jaza_moradi' },
+        { id: 'moradi_paveh', color: '#B84B24', origin: 'پاوه', repId: 'peyman_kaboli' },
+        { id: 'mohammadmoradi', color: '#0F6A6B', origin: 'نجار', repId: 'hizha_kamran_mm' },
+        { id: 'ahmadi', color: '#A82E3A', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
+        { id: 'rostami', color: '#0E7490', origin: 'نجار', repId: 'heiman_gholam_rostami' },
+        { id: 'soleimani', color: '#1F6E43', origin: 'نجار', repId: 'osameh_soleimani' },
+        { id: 'sharifi', color: '#7E2260', origin: 'نجار', repId: 'diyar_mostafa_sharifi' }
       ];
       const TRIBE_MAP = Object.fromEntries(TRIBES.map(t => [t.id, t]));
 
@@ -10695,8 +10736,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           }
         }
 
-        const ringRadii = [0, 108];
-        const ringWidths = [0, 0, 108, 118, 146, 152, 152, 148];
+        const ringRadii = [0, 120];
+        const ringWidths = [0, 0, 124, 134, 158, 164, 164, 158];
         for (let g = 2; g <= Math.max(maxRing, 2); g++) {
           ringRadii[g] = ringRadii[g - 1] + (ringWidths[g] || 128);
         }
@@ -10729,12 +10770,25 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const { root, slices, maxRing, ringRadii } = buildFanSlices(state.focusId, state.depth, state.compact);
         if (!root) return;
 
-        let out = '';
+        let out = `<defs>
+          <filter id="shamsaCenterShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#161311" flood-opacity="0.16" />
+          </filter>
+          <radialGradient id="shamsaCenterGrad" cx="42%" cy="32%" r="72%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#FAF6EE" />
+          </radialGradient>
+        </defs>`;
+
+        // Subtle architectural compass guide rings behind the Shamsa
+        const outerCompassR = ringRadii[Math.max(maxRing, 2)] + 14;
+        out += `<circle cx="0" cy="0" r="${outerCompassR}" fill="none" stroke="#C8A26A" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6" />`;
+
         slices.forEach(sl => {
           const rIn = ringRadii[sl.ring - 1];
           const rOut = ringRadii[sl.ring];
           const col = tribeColor(sl.p.tribe);
-          const fill = hexToTint(col, sl.ring === 2 ? 0.14 : sl.ring === 3 ? 0.11 : 0.08);
+          const fill = hexToTint(col, sl.ring === 2 ? 0.22 : sl.ring === 3 ? 0.17 : sl.ring === 4 ? 0.13 : 0.10);
           const d = arcPath(rIn, rOut, sl.a0, sl.a1);
           const midA = (sl.a0 + sl.a1) / 2;
           const midR = (rIn + rOut) / 2;
@@ -10745,54 +10799,59 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const [first, last] = splitName(sl.p.name);
           const tx = midR * Math.cos(midA);
           const ty = midR * Math.sin(midA);
-          const radialSpace = (rOut - rIn) - 18;
-          const arcSpace = Math.max(24, span * midR - 10);
+          const radialSpace = (rOut - rIn) - 16;
+          const arcSpace = Math.max(28, span * midR - 10);
           const maxLineChars = Math.max(first.length, last ? last.length : 0, 4);
           const rtlAttr = 'direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em"';
-          if (span >= 0.40 && arcSpace >= 92) {
-            const fs = Math.max(10.5, Math.min(sl.ring <= 2 ? 19 : sl.ring === 3 ? 16.5 : 14.5, (arcSpace * 0.84) / (maxLineChars * 0.60)));
-            const dy = fs * 0.72;
-            textSvg = `<text x="${tx.toFixed(1)}" y="${(ty - (last ? dy : 0)).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${first}</text>` +
-              (last ? `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${Math.max(9.5, fs - 1.8).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` : '');
+          if (span >= 0.36 && arcSpace >= 88) {
+            const maxFs = sl.ring <= 2 ? 25.5 : sl.ring === 3 ? 22 : sl.ring === 4 ? 19 : 16.5;
+            const fs = Math.max(14.5, Math.min(maxFs, (arcSpace * 0.90) / (maxLineChars * 0.54), radialSpace * 0.36));
+            const subFs = Math.max(12.5, fs * 0.78);
+            const dy = fs * 0.68;
+            textSvg = `<text class="shamsa-lbl-main" x="${tx.toFixed(1)}" y="${(ty - (last ? dy : 0)).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="900" fill="#11100E">${esc(first)}</text>` +
+              (last ? `<text class="shamsa-lbl-sub" x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${subFs.toFixed(1)}" font-weight="800" fill="${col}">${esc(last)}</text>` : '');
           } else {
             const normDeg = ((deg % 360) + 360) % 360;
             const flip = normDeg > 90 && normDeg < 270;
             const rot = flip ? deg + 180 : deg;
-            if (last && arcSpace >= 32) {
-              const fs = Math.max(8.5, Math.min(14.5, (radialSpace * 0.88) / (maxLineChars * 0.62), (arcSpace - 8) / 2.45));
-              const dy = fs * 0.70;
+            if (last && arcSpace >= 36) {
+              const fs = Math.max(11.5, Math.min(18.5, (radialSpace * 0.92) / (maxLineChars * 0.56), (arcSpace - 6) / 2.25));
+              const subFs = Math.max(10, fs * 0.80);
+              const dy = fs * 0.66;
               textSvg = `<g transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})">` +
-                `<text x="${tx.toFixed(1)}" y="${(ty - dy).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${first}</text>` +
-                `<text x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${Math.max(8, fs - 1.4).toFixed(1)}" font-weight="700" fill="${col}">${last}</text>` +
+                `<text class="shamsa-lbl-main" x="${tx.toFixed(1)}" y="${(ty - dy).toFixed(1)}" ${rtlAttr} font-size="${fs.toFixed(1)}" font-weight="900" fill="#11100E">${esc(first)}</text>` +
+                `<text class="shamsa-lbl-sub" x="${tx.toFixed(1)}" y="${(ty + dy).toFixed(1)}" ${rtlAttr} font-size="${subFs.toFixed(1)}" font-weight="800" fill="${col}">${esc(last)}</text>` +
               `</g>`;
             } else {
               const charCount = Math.max(4, sl.p.name.length);
-              const fs = Math.max(8, Math.min(13.5, (radialSpace * 0.88) / (charCount * 0.62), arcSpace * 0.58));
-              textSvg = `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" ${rtlAttr} transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="${fs.toFixed(1)}" font-weight="800" fill="#16181B">${sl.p.name}</text>`;
+              const fs = Math.max(11, Math.min(17.5, (radialSpace * 0.92) / (charCount * 0.56), arcSpace * 0.64));
+              textSvg = `<text class="shamsa-lbl-main" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" ${rtlAttr} transform="rotate(${rot.toFixed(2)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="${fs.toFixed(1)}" font-weight="900" fill="#11100E">${esc(sl.p.name)}</text>`;
             }
           }
 
           out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(sl.p.id)}')">
-            <path d="${d}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2" />
-            <path d="${arcPath(rOut - 4, rOut, sl.a0, sl.a1)}" fill="${col}" fill-opacity="0.88" />
+            <path d="${d}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.6" />
+            <path d="${arcPath(rOut - 5.5, rOut, sl.a0, sl.a1)}" fill="${col}" fill-opacity="0.94" />
             ${textSvg}
           </g>`;
         });
 
         const egoCol = tribeColor(root.tribe);
         const [eFirst, eLast] = splitName(root.name);
+        const egoTribeLbl = isPreSurnameAncestor(root) ? '' : (eLast && tribeName(root.tribe) === eLast ? T().tribeUnit + ' ' + tribeName(root.tribe) : tribeName(root.tribe));
         if (slices.length === 0) {
-          out += `<circle cx="0" cy="0" r="${ringRadii[1] + 38}" fill="none" stroke="#CEC7BC" stroke-width="2" stroke-dasharray="8 7" />`;
+          out += `<circle cx="0" cy="0" r="${ringRadii[1] + 40}" fill="none" stroke="#C8A26A" stroke-width="2" stroke-dasharray="8 7" />`;
         }
-        out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(root.id)}')">
-          <circle cx="0" cy="0" r="${ringRadii[1]}" fill="#FFFFFF" stroke="${egoCol}" stroke-width="4" />
-          <text x="0" y="-16" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="21" font-weight="900" fill="#16181B">${eFirst}</text>
-          ${eLast ? `<text x="0" y="11" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="16" font-weight="700" fill="#4B4F55">${eLast}</text>` : ''}
-          ${isPreSurnameAncestor(root) ? '' : `<text x="0" y="38" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="12" font-weight="800" fill="${egoCol}">${eLast && tribeName(root.tribe) === eLast ? T().tribeUnit + ' ' + tribeName(root.tribe) : tribeName(root.tribe)}</text>`}
+        out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(root.id)}')" filter="url(#shamsaCenterShadow)">
+          <circle cx="0" cy="0" r="${ringRadii[1]}" fill="url(#shamsaCenterGrad)" stroke="${egoCol}" stroke-width="5.2" />
+          <circle cx="0" cy="0" r="${ringRadii[1] - 7}" fill="none" stroke="#C8A26A" stroke-opacity="0.55" stroke-width="1.3" />
+          <text x="0" y="${eLast ? '-24' : '-4'}" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="27" font-weight="900" fill="#11100E">${esc(eFirst)}</text>
+          ${eLast ? `<text x="0" y="9" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="19.5" font-weight="800" fill="#3E352E">${esc(eLast)}</text>` : ''}
+          ${egoTribeLbl ? `<rect x="-66" y="29" width="132" height="27" rx="13.5" fill="${hexToTint(egoCol, 0.14)}" stroke="${egoCol}" stroke-opacity="0.32" stroke-width="1" /><text x="0" y="42.5" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="13.5" font-weight="800" fill="${egoCol}">${esc(egoTribeLbl)}</text>` : ''}
         </g>`;
 
         svg.innerHTML = out;
-        const maxR = slices.length === 0 ? (ringRadii[1] + 74) : (ringRadii[Math.max(maxRing, 2)] + 52);
+        const maxR = slices.length === 0 ? (ringRadii[1] + 70) : (ringRadii[Math.max(maxRing, 2)] + 28);
         state.baseVb = { x: -maxR, y: -maxR, w: maxR * 2, h: maxR * 2 };
         state.vb = { ...state.baseVb };
         applyViewBox();
