@@ -1042,6 +1042,43 @@
     .ao-item:not(.is-collapsed) > .ao-row .ao-toggle { background:rgba(122,28,40,.08); }
     .ao-item:not(.is-collapsed) > .ao-row .ao-toggle:hover { background:var(--accent); color:#FFFFFF; }
     .ao-item.ao-dimmed > .ao-row { opacity:.42; }
+    /* Searchable Combobox for Manage/Registration Form */
+    .rel-combo { position:relative; width:100%; }
+    .rel-combo-box { position:relative; display:flex; align-items:center; }
+    .rel-combo-input { padding-inline-end:34px !important; width:100%; }
+    .rel-combo-clear {
+      position:absolute; inset-inline-end:8px; top:50%; transform:translateY(-50%);
+      border:none; background:rgba(122,28,40,.1); color:var(--accent);
+      width:24px; height:24px; border-radius:999px; font-size:14px; font-weight:900;
+      cursor:pointer; display:none; align-items:center; justify-content:center; line-height:1;
+    }
+    .rel-combo-clear.show { display:inline-flex; }
+    .rel-combo-tag {
+      margin-top:4px; font-size:11.5px; font-weight:700; display:none; align-items:center; gap:5px;
+      padding:3px 9px; border-radius:999px; width:fit-content;
+    }
+    .rel-combo-tag.is-existing { display:inline-flex; background:rgba(46,111,64,.1); color:#2E6F40; }
+    .rel-combo-tag.is-new { display:inline-flex; background:rgba(180,83,9,.1); color:#9A3412; }
+    .rel-combo-menu {
+      position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:420;
+      background:#FFFFFF; border:1.5px solid var(--border-strong); border-radius:12px;
+      box-shadow:0 12px 30px rgba(30,32,34,.14); max-height:240px; overflow-y:auto;
+      display:none; padding:4px;
+    }
+    .rel-combo-menu.open { display:block; }
+    .rel-combo-opt {
+      width:100%; text-align:start; border:none; background:transparent; font-family:inherit;
+      padding:8px 10px; border-radius:8px; cursor:pointer; display:flex; flex-direction:column; gap:2px;
+      color:var(--ink); transition:background .12s ease;
+    }
+    .rel-combo-opt:hover, .rel-combo-opt:focus { background:#FAF6EE; outline:none; }
+    .rel-combo-opt-name { font-size:13.5px; font-weight:800; color:var(--ink); }
+    .rel-combo-opt-sub { font-size:11.5px; color:var(--muted); }
+    .rel-combo-opt-new {
+      background:#FFF8EC; border:1px dashed #D9A05B; margin-bottom:4px;
+    }
+    .rel-combo-opt-new .rel-combo-opt-name { color:#9A3412; }
+    .rel-combo-empty { padding:10px; font-size:12.5px; color:var(--muted); text-align:center; }
     @media (max-width: 640px) {
       .ao-body { padding:8px 8px 12px; }
       .ao-list .ao-list { padding-inline-start:11px; margin-inline-start:6px; }
@@ -5628,7 +5665,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             <input id="globalSearch" class="input" type="search" aria-label="جست‌وجوی نام در شجره" placeholder="جست‌وجوی نام در میان همه اعضای شجره..." autocomplete="off" oninput="onGlobalSearch(this.value)" />
             <div id="globalSearchDD" class="search-dd hidden"></div>
           </div>
-          <div id="heroSearchHint" class="hero-search-hint">نام خود یا هر یک از ۹۴۸ عضو شجره را اینجا جست‌وجو کنید</div>
+          <div id="heroSearchHint" class="hero-search-hint">نام خود یا هر یک از ۹۵۱ عضو شجره را اینجا جست‌وجو کنید</div>
         </div>
       </div>
 
@@ -5873,13 +5910,13 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       </div>
     </section>
 
-    <!-- TAB 7: NAME STUDIO PRO (v71 — 948 Members + 320 Kurdish DB + 2-Mode Combiner + 3-Mode Duel) -->
+    <!-- TAB 7: NAME STUDIO PRO (v94 — 951 Members + 322 Kurdish DB + 2-Mode Combiner + 3-Mode Duel) -->
     <section id="tab-names" class="hidden">
       <div class="nf-wrap">
         <!-- Editorial Header + 3-Zone Studio Switcher + Shared Controls -->
         <div class="nf-head">
           <div>
-            <p class="nf-eyebrow" id="nfEyebrow">۹۴۸ عضو شجره بنه‌چه · ۳۲۰ اسم کردی و هه‌ورامی</p>
+            <p class="nf-eyebrow" id="nfEyebrow">۹۵۱ عضو شجره بنه‌چه · ۳۲۲ اسم کردی و هه‌ورامی</p>
             <h2 class="nf-title" id="nfTitle">اسم‌ساز نوزادِ نجاری</h2>
             <p class="nf-sub hidden" id="nfSub"></p>
           </div>
@@ -6338,8 +6375,16 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
         <form id="personForm" onsubmit="savePersonForm(event)">
           <div id="editSelectWrap" class="field hidden" style="margin-bottom:12px;">
-            <label for="fEditId" id="lblEditTarget">انتخاب عضو برای ویرایش</label>
-            <select id="fEditId" class="input" onchange="loadPersonIntoForm(this.value)"></select>
+            <label for="fEditSearch" id="lblEditTarget">انتخاب عضو برای ویرایش</label>
+            <div class="rel-combo" data-combo="EditId">
+              <div class="rel-combo-box">
+                <input id="fEditSearch" class="input rel-combo-input" type="text" autocomplete="off" placeholder="جست‌وجوی نام عضو برای ویرایش..." oninput="onRelComboInput('EditId')" onfocus="openRelCombo('EditId')" />
+                <button type="button" id="fEditClear" class="rel-combo-clear" onclick="clearRelCombo('EditId')" aria-label="پاک کردن">×</button>
+              </div>
+              <div id="fEditTag" class="rel-combo-tag"></div>
+              <div id="fEditMenu" class="rel-combo-menu"></div>
+            </div>
+            <select id="fEditId" class="input hidden" onchange="loadPersonIntoForm(this.value)"></select>
           </div>
           <div class="form-grid">
             <div class="field">
@@ -6363,23 +6408,48 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <input id="fOrigin" class="input" type="text" />
             </div>
             <div class="field">
-              <label for="fFather" id="lblFFather">پدر</label>
-              <select id="fFather" class="input" onchange="toggleCustomRel('Father')"></select>
+              <label for="fFatherSearch" id="lblFFather">پدر</label>
+              <div class="rel-combo" data-combo="Father">
+                <div class="rel-combo-box">
+                  <input id="fFatherSearch" class="input rel-combo-input" type="text" autocomplete="off" placeholder="جست‌وجو یا تایپ نام پدر..." oninput="onRelComboInput('Father')" onfocus="openRelCombo('Father')" />
+                  <button type="button" id="fFatherClear" class="rel-combo-clear" onclick="clearRelCombo('Father')" aria-label="پاک کردن">×</button>
+                </div>
+                <div id="fFatherTag" class="rel-combo-tag"></div>
+                <div id="fFatherMenu" class="rel-combo-menu"></div>
+              </div>
+              <select id="fFather" class="input hidden" onchange="toggleCustomRel('Father')"></select>
               <input id="fFatherNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی پدر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
-              <label for="fMother" id="lblFMother">مادر</label>
-              <select id="fMother" class="input" onchange="toggleCustomRel('Mother')"></select>
+              <label for="fMotherSearch" id="lblFMother">مادر</label>
+              <div class="rel-combo" data-combo="Mother">
+                <div class="rel-combo-box">
+                  <input id="fMotherSearch" class="input rel-combo-input" type="text" autocomplete="off" placeholder="جست‌وجو یا تایپ نام مادر (حتی اگر ثبت نباشد)..." oninput="onRelComboInput('Mother')" onfocus="openRelCombo('Mother')" />
+                  <button type="button" id="fMotherClear" class="rel-combo-clear" onclick="clearRelCombo('Mother')" aria-label="پاک کردن">×</button>
+                </div>
+                <div id="fMotherTag" class="rel-combo-tag"></div>
+                <div id="fMotherMenu" class="rel-combo-menu"></div>
+              </div>
+              <select id="fMother" class="input hidden" onchange="toggleCustomRel('Mother')"></select>
               <input id="fMotherNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی مادر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
-              <label for="fSpouse" id="lblFSpouse">همسر</label>
-              <select id="fSpouse" class="input" onchange="toggleCustomRel('Spouse')"></select>
+              <label for="fSpouseSearch" id="lblFSpouse">همسر</label>
+              <div class="rel-combo" data-combo="Spouse">
+                <div class="rel-combo-box">
+                  <input id="fSpouseSearch" class="input rel-combo-input" type="text" autocomplete="off" placeholder="جست‌وجو یا تایپ نام همسر..." oninput="onRelComboInput('Spouse')" onfocus="openRelCombo('Spouse')" />
+                  <button type="button" id="fSpouseClear" class="rel-combo-clear" onclick="clearRelCombo('Spouse')" aria-label="پاک کردن">×</button>
+                </div>
+                <div id="fSpouseTag" class="rel-combo-tag"></div>
+                <div id="fSpouseMenu" class="rel-combo-menu"></div>
+              </div>
+              <div id="fSpousesChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+              <select id="fSpouse" class="input hidden" onchange="toggleCustomRel('Spouse')"></select>
               <input id="fSpouseNew" class="input hidden" type="text" placeholder="نام و نام خانوادگی همسر جدید (بدون لقب)..." style="margin-top:6px;" />
             </div>
             <div class="field">
               <label for="fStatus" id="lblFStatus">وضعیت حیات</label>
-              <select id="fStatus" class="input">
+              <select id="fStatus" class="input" onchange="syncNoteFieldByStatus()">
                 <option value="alive" id="optAlive">در قید حیات</option>
                 <option value="deceased" id="optDeceased">درگذشته</option>
               </select>
@@ -7882,14 +7952,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (document.getElementById('atlasTitle')) _setT('atlasTitle', t.atlasTitle);
         if (document.getElementById('atlasSub')) _setT('atlasSub', t.atlasSub);
         if (document.getElementById('atlasSearchInput')) document.getElementById('atlasSearchInput').placeholder = t.atlasSearchPh;
-        if (document.getElementById('btnAtlasOutline')) _setT('btnAtlasOutline', t.atlasModeOutline);
-        if (document.getElementById('btnAtlasTree')) _setT('btnAtlasTree', t.atlasModeTree);
         if (document.getElementById('btnAtlasAll')) _setT('btnAtlasAll', t.atlasExpandAll);
         if (document.getElementById('btnAtlasCompact')) _setT('btnAtlasCompact', t.atlasCompact);
-        if (document.getElementById('btnAtlasFs')) _setT('btnAtlasFs', t.atlasFs);
-        if (document.getElementById('atlasFsTitle')) _setT('atlasFsTitle', t.atlasFsTitle);
-        if (document.getElementById('btnAtlasFsAll')) _setT('btnAtlasFsAll', t.atlasExpandAll);
-        if (document.getElementById('btnAtlasFsExit')) _setT('btnAtlasFsExit', t.atlasFsExit);
         _setT('btnD4', t.d4);
         _setT('btnD5', t.d5);
         _setT('btnD7', t.d7);
@@ -7906,6 +7970,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         _setT('kinExLbl', t.examples);
 
         _setT('manageTitle', t.manageTitle);
+        if (typeof syncRelComboPlaceholders === 'function') syncRelComboPlaceholders();
         _setT('manageSub', t.manageSub);
         _setT('btnFormAdd', t.formAdd);
         _setT('btnFormEdit', t.formEdit);
@@ -7960,7 +8025,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         else if (state.tab === 'kinship') renderKinship();
         else if (state.tab === 'najjar') renderNajjarTab();
         else if (state.tab === 'names') renderNamesTab();
-        else if (state.tab === 'manage') { populateFormSelects(); renderHistoryList(loadCachedHistory()); }
+        else if (state.tab === 'manage') { populateFormSelects(); if (typeof syncRelComboPlaceholders === 'function') syncRelComboPlaceholders(); renderHistoryList(loadCachedHistory()); }
       }
 
 
@@ -8966,20 +9031,49 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         nfPaintFavs();
       };
 
+      function copyTextSafe(txt, onDone) {
+        const fallback = () => {
+          let ok = false;
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            if (ta.setSelectionRange) ta.setSelectionRange(0, txt.length);
+            ok = !!(document.execCommand && document.execCommand('copy'));
+            document.body.removeChild(ta);
+          } catch (_) { ok = false; }
+          if (ok && typeof onDone === 'function') onDone();
+        };
+        if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(txt).then(() => {
+            if (typeof onDone === 'function') onDone();
+          }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
       window.copyNfName = function () {
         if (!nfState.current) return;
         const txt = nfState.surname ? `${nfState.current.name} ${nfState.surname}` : nfState.current.name;
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-        const span = document.querySelector('#nfCopyBtn span');
-        if (span) { const old = span.textContent; span.textContent = 'کپی شد'; setTimeout(() => { span.textContent = old; }, 1200); }
+        copyTextSafe(txt, () => {
+          const span = document.querySelector('#nfCopyBtn span');
+          if (span) { const old = span.textContent; span.textContent = 'کپی شد'; setTimeout(() => { span.textContent = old; }, 1200); }
+        });
       };
 
       window.copyAllNfFavs = function () {
         const favs = nfLoadFavs();
         if (!favs.length) return;
-        if (navigator.clipboard) navigator.clipboard.writeText(favs.join(' · ')).catch(() => {});
-        const btn = document.getElementById('nfFavCopyAll');
-        if (btn) { const old = btn.textContent; btn.textContent = 'کپی شد'; setTimeout(() => { btn.textContent = old; }, 1200); }
+        copyTextSafe(favs.join(' · '), () => {
+          const btn = document.getElementById('nfFavCopyAll');
+          if (btn) { const old = btn.textContent; btn.textContent = 'کپی شد'; setTimeout(() => { btn.textContent = old; }, 1200); }
+        });
       };
 
       window.nextNfPair = function () {
@@ -9316,9 +9410,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       window.copyNfMix = function () {
         const mix = nfGetCurrentMix();
         const txt = nfState.surname ? `${mix.name} ${nfState.surname}` : mix.name;
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-        const sp = document.querySelector('#nfMixCopyBtn span');
-        if (sp) { const old = sp.textContent; sp.textContent = 'کپی شد'; setTimeout(() => { sp.textContent = old; }, 1200); }
+        copyTextSafe(txt, () => {
+          const sp = document.querySelector('#nfMixCopyBtn span');
+          if (sp) { const old = sp.textContent; sp.textContent = 'کپی شد'; setTimeout(() => { sp.textContent = old; }, 1200); }
+        });
       };
 
       /* ==================== STUDIO 3: 3-MODE UPGRADED DUEL ARENA ==================== */
@@ -10268,14 +10363,16 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const statusEl = document.getElementById('atlasSearchStatus');
         const wrap = document.getElementById('atlasOutlineWrap');
         if (!wrap) return;
-        wrap.querySelectorAll('.ao-row.atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
+        wrap.querySelectorAll('.atlas-hit').forEach(el => el.classList.remove('atlas-hit'));
         wrap.querySelectorAll('.ao-item.ao-dimmed').forEach(el => el.classList.remove('ao-dimmed'));
         if (!q || q.length < 2) {
           if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('show'); }
           return;
         }
         const rows = Array.from(wrap.querySelectorAll('.ao-row'));
-        const hits = rows.filter(r => normFaName(r.dataset.pname || '').includes(q));
+        const rowHits = rows.filter(r => normFaName(r.dataset.pname || '').includes(q));
+        const pendHits = Array.from(wrap.querySelectorAll('.pending-box button')).filter(b => normFaName(b.textContent || '').includes(q));
+        const hits = rowHits.concat(pendHits);
         if (!hits.length) {
           if (statusEl) { statusEl.textContent = t.atlasNoMatch || ''; statusEl.classList.add('show'); }
           return;
@@ -10627,7 +10724,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             }
           }
 
-          out += `<g class="fan-slice" onclick="openSheet('${sl.p.id}')">
+          out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(sl.p.id)}')">
             <path d="${d}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2" />
             <path d="${arcPath(rOut - 4, rOut, sl.a0, sl.a1)}" fill="${col}" fill-opacity="0.88" />
             ${textSvg}
@@ -10639,7 +10736,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (slices.length === 0) {
           out += `<circle cx="0" cy="0" r="${ringRadii[1] + 38}" fill="none" stroke="#CEC7BC" stroke-width="2" stroke-dasharray="8 7" />`;
         }
-        out += `<g class="fan-slice" onclick="openSheet('${root.id}')">
+        out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(root.id)}')">
           <circle cx="0" cy="0" r="${ringRadii[1]}" fill="#FFFFFF" stroke="${egoCol}" stroke-width="4" />
           <text x="0" y="-16" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="21" font-weight="900" fill="#16181B">${eFirst}</text>
           ${eLast ? `<text x="0" y="11" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="16" font-weight="700" fill="#4B4F55">${eLast}</text>` : ''}
@@ -10661,11 +10758,11 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             let relHtml = '';
             if (sp.length) {
               relHtml += `<div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().spouse}:</span>` +
-                sp.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
+                sp.map(x => `<button class="btn btn-sm" onclick="openSheet('${escJsAttr(x.id)}')">${esc(x.name)}</button>`).join('') + `</div>`;
             }
             if (kids.length) {
               relHtml += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${T().children}:</span>` +
-                kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${x.id}')">${x.name}</button>`).join('') + `</div>`;
+                kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${escJsAttr(x.id)}')">${esc(x.name)}</button>`).join('') + `</div>`;
             }
             notice.innerHTML = `${relHtml}
               <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">${T().editAddParents}</button></div>`;
@@ -10830,7 +10927,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               <span class="pill">${t.countUnit(toFa(items.length))}</span>
             </div>
             <div class="gen-grid">${items.map(it => `
-              <button class="p-card" onclick="openSheet('${it.p.id}')">
+              <button class="p-card" onclick="openSheet('${escJsAttr(it.p.id)}')">
                 <div class="p-card-name">${it.p.name}</div>
                 <div class="p-card-meta">${slotPathLabel(it.n)}</div>
                 ${isPreSurnameAncestor(it.p) ? '' : `<div><span class="pill"><span class="dot" style="background:${tribeColor(it.p.tribe)};"></span>${tribeName(it.p.tribe)}</span></div>`}
@@ -11629,7 +11726,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 402 ${startY + 18} L 402 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
           svg += `<path d="M 270 ${startY} L 270 ${startY + 18} L 138 ${startY + 18} L 138 ${firstRowY - 4}" fill="none" stroke="#8C857B" stroke-width="2.2" marker-end="url(#vArrow)" />`;
 
-          svg += `<g class="v-node" onclick="openSheet('${lcaP.id}')">
+          svg += `<g class="v-node" onclick="openSheet('${escJsAttr(lcaP.id)}')">
             <rect class="v-box" x="110" y="${apexY}" width="320" height="${apexH}" rx="14" fill="#7A1C28" stroke="#5A131D" stroke-width="2" />
             <text x="270" y="${apexY + 21}" text-anchor="middle" dy="0.35em" font-size="12" font-weight="700" fill="#FDE8EB">${escSvg(t.meetPoint)}</text>
             <text x="270" y="${apexY + 46}" text-anchor="middle" dy="0.35em" font-size="17" font-weight="900" fill="#FFFFFF">${escSvg(fitSvgName(lcaP.name, 26))}</text>
@@ -11649,7 +11746,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
               }
               const dispName = fitSvgName(p.name, 21);
               const nameFs = dispName.length > 17 ? 14 : 15.5;
-              svg += `<g class="v-node" onclick="openSheet('${p.id}')">
+              svg += `<g class="v-node" onclick="openSheet('${escJsAttr(p.id)}')">
                 <rect class="v-box" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${isEnd ? '#FDF2F4' : '#FFFFFF'}" stroke="${isEnd ? '#7A1C28' : '#CEC7BC'}" stroke-width="${isEnd ? '2.4' : '1.5'}" />
                 <circle cx="${cx + boxW / 2 - 14}" cy="${y + boxH / 2}" r="5" fill="${col}" />
                 <text x="${cx - 4}" y="${y + 23}" text-anchor="middle" dy="0.35em" font-size="${nameFs}" font-weight="800" fill="#16181B">${escSvg(dispName)}</text>
@@ -11687,7 +11784,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             }
 
             const dispName = fitSvgName(p.name, 28);
-            svg += `<g class="v-node" onclick="openSheet('${p.id}')">
+            svg += `<g class="v-node" onclick="openSheet('${escJsAttr(p.id)}')">
               <rect class="v-box" x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${(isFirst || isLast) ? '#FDF2F4' : '#FFFFFF'}" stroke="${(isFirst || isLast) ? '#7A1C28' : '#CEC7BC'}" stroke-width="${(isFirst || isLast) ? '2.4' : '1.5'}" />
               <circle cx="${cx + boxW / 2 - 18}" cy="${y + boxH / 2}" r="5.5" fill="${col}" />
               <text x="${cx - 4}" y="${y + 23}" text-anchor="middle" dy="0.35em" font-size="16" font-weight="800" fill="#16181B">${escSvg(dispName)}</text>
@@ -12369,12 +12466,17 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         }
         const url = getCloudApiUrl();
         if (url) {
+          const saveBtn = document.getElementById('btnSubmitTribe');
+          const origBtnTxt = saveBtn ? saveBtn.textContent : '';
+          if (saveBtn) { saveBtn.disabled = true; saveBtn.style.opacity = '0.68'; saveBtn.textContent = T().cloudSaving || 'در حال ارسال...'; }
           try {
             const res = await sendCloudMutation({ action: 'add_tribe', tribe: { name, origin, color }, editorName });
             document.getElementById('tribeForm').reset();
             showToast((res && res.message) ? res.message : 'پیشنهاد طایفه جدید برای تأیید مدیر ثبت شد.');
           } catch (err) {
             showToast(err.message || 'خطا در ثبت پیشنهاد طایفه.');
+          } finally {
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.style.opacity = ''; saveBtn.textContent = origBtnTxt; }
           }
           return;
         }
@@ -12422,9 +12524,252 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         if (sel && sel.value === sid) sel.value = '';
         renderEditSpousesChips();
       };
+      function relComboIds(kind) {
+        const pfx = kind === 'EditId' ? 'fEdit' : ('f' + kind);
+        return {
+          sel: document.getElementById(kind === 'EditId' ? 'fEditId' : ('f' + kind)),
+          inp: document.getElementById(pfx + 'Search'),
+          clr: document.getElementById(pfx + 'Clear'),
+          tag: document.getElementById(pfx + 'Tag'),
+          menu: document.getElementById(pfx + 'Menu'),
+          newInp: kind === 'EditId' ? null : document.getElementById('f' + kind + 'New')
+        };
+      }
+
+      function relComboStrings() {
+        const L = state.lang || 'fa';
+        const dict = {
+          fa: {
+            editPh: 'جست‌وجوی نام عضو برای ویرایش...',
+            fatherPh: 'جست‌وجو یا تایپ نام پدر...',
+            motherPh: 'جست‌وجو یا تایپ نام مادر (حتی اگر ثبت نباشد)...',
+            spousePh: 'جست‌وجو یا تایپ نام همسر...',
+            tagExisting: '✓ انتخاب‌شده از شجره',
+            tagNew: '＋ ثبت به عنوان فرد جدید (نیاز به ثبت قبلی ندارد)',
+            optNew: (nm) => `＋ ثبت «${nm}» به عنوان فرد جدید`,
+            optNewSub: 'حتی اگر در لیست نباشد، به‌همراه درخواست شما برای تأیید مدیر ثبت می‌شود',
+            noMatchEdit: 'عضوی با این نام پیدا نشد.'
+          },
+          en: {
+            editPh: 'Search member name to edit...',
+            fatherPh: 'Search or type father’s name...',
+            motherPh: 'Search or type mother’s name (even if unregistered)...',
+            spousePh: 'Search or type spouse’s name...',
+            tagExisting: '✓ Selected from tree',
+            tagNew: '＋ Will register as new person (no prior entry needed)',
+            optNew: (nm) => `＋ Add “${nm}” as a new person`,
+            optNewSub: 'Will be submitted alongside your request for admin review',
+            noMatchEdit: 'No member found with this name.'
+          },
+          ckb: {
+            editPh: 'گەڕان بۆ ناوی ئەندام بۆ دەستکاری...',
+            fatherPh: 'گەڕان یان نووسینی ناوی باوک...',
+            motherPh: 'گەڕان یان نووسینی ناوی دایک (تەنانەت ئەگەر تۆمار نەکرابێت)...',
+            spousePh: 'گەڕان یان نووسینی ناوی هاوسەر...',
+            tagExisting: '✓ لە شەجەرەدا هەڵبژێردرا',
+            tagNew: '＋ وەک کەسی نوێ تۆمار دەکرێت',
+            optNew: (nm) => `＋ تۆمارکردنی «${nm}» وەک کەسی نوێ`,
+            optNewSub: 'لەگەڵ داواکارییەکەت بۆ پەسەندکردنی بەڕێوەبەر دەنێردرێت',
+            noMatchEdit: 'هیچ ئەندامێک بەم ناوە نەدۆزرایەوە.'
+          },
+          hac: {
+            editPh: 'گێڵای پەی نامێ ئەندامی پەی دەسکاری...',
+            fatherPh: 'گێڵای یان نویستەی نامێ تاتەی...',
+            motherPh: 'گێڵای یان نویستەی نامێ ئەڏای (تەنانەت ئەگەر تۆمار نەکریا)...',
+            spousePh: 'گێڵای یان نویستەی نامێ هامسەری...',
+            tagExisting: '✓ جە شەجەرەنە هۆرچنیا',
+            tagNew: '＋ پێسە کەسێ تازەی تۆمار کریۆ',
+            optNew: (nm) => `＋ تۆمارکەردەی «${nm}» پێسە کەسێ تازەی`,
+            optNewSub: 'چەنی داواکارییەکەیت پەی پەسەندکەردەی بەرێوەبەری منێریۆ',
+            noMatchEdit: 'هیچ ئەندامێ بە ئی نامێ نەئیزیاوە.'
+          },
+          jaf: {
+            editPh: 'گەڕیان بۆ ناوی ئەندام بۆ دەستکاری...',
+            fatherPh: 'گەڕیان یا نووسینی ناوی باوگ...',
+            motherPh: 'گەڕیان یا نووسینی ناوی داڵگ (تەنانەت ئەگەر تۆمار نەکریاگ)...',
+            spousePh: 'گەڕیان یا نووسینی ناوی هاوسەر...',
+            tagExisting: '✓ لە شەجەرە هەڵبژێریا',
+            tagNew: '＋ وەک کەسی تازە تۆمار ئەکرێت',
+            optNew: (nm) => `＋ تۆمارکردنی «${nm}» وەک کەسی تازە`,
+            optNewSub: 'لەگەڵ داواکارییەکەت بۆ پەسەندکردنی بەڕێوەبەر ئەنێردرێت',
+            noMatchEdit: 'هیچ ئەندامێگ بەم ناوە نەدۆزرایەوە.'
+          }
+        };
+        return dict[L] || dict.fa;
+      }
+
+      window.syncRelComboPlaceholders = function () {
+        const s = relComboStrings();
+        const mapPh = { EditId: s.editPh, Father: s.fatherPh, Mother: s.motherPh, Spouse: s.spousePh };
+        Object.keys(mapPh).forEach(k => {
+          const c = relComboIds(k);
+          if (c.inp) c.inp.placeholder = mapPh[k];
+        });
+      };
+
+      function syncRelComboFromSelect(kind) {
+        const c = relComboIds(kind);
+        if (!c.sel || !c.inp) return;
+        const val = c.sel.value || '';
+        const s = relComboStrings();
+        if (val && val !== '__NEW__') {
+          const p = byId().get(val);
+          c.inp.value = p ? p.name : '';
+          if (c.clr) c.clr.classList.toggle('show', !!c.inp.value);
+          if (c.tag) { c.tag.textContent = s.tagExisting; c.tag.className = 'rel-combo-tag is-existing'; }
+        } else if (val === '__NEW__' && c.newInp && c.newInp.value.trim()) {
+          c.inp.value = c.newInp.value.trim();
+          if (c.clr) c.clr.classList.add('show');
+          if (c.tag) { c.tag.textContent = s.tagNew; c.tag.className = 'rel-combo-tag is-new'; }
+        } else {
+          c.inp.value = '';
+          if (c.clr) c.clr.classList.remove('show');
+          if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+        }
+      }
+
+      function closeAllRelCombos() {
+        ['EditId', 'Father', 'Mother', 'Spouse'].forEach(k => {
+          const c = relComboIds(k);
+          if (c.menu) c.menu.classList.remove('open');
+        });
+      }
+
+      window.openRelCombo = function (kind) {
+        closeAllRelCombos();
+        renderRelComboMenu(kind);
+      };
+
+      window.onRelComboInput = function (kind) {
+        const c = relComboIds(kind);
+        if (!c.inp || !c.sel) return;
+        const raw = c.inp.value.trim();
+        if (c.clr) c.clr.classList.toggle('show', raw.length > 0);
+        const s = relComboStrings();
+        if (!raw) {
+          c.sel.value = '';
+          if (c.newInp) c.newInp.value = '';
+          if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+        } else if (kind !== 'EditId') {
+          c.sel.value = '__NEW__';
+          if (c.newInp) c.newInp.value = raw;
+          if (c.tag) { c.tag.textContent = s.tagNew; c.tag.className = 'rel-combo-tag is-new'; }
+        } else {
+          c.sel.value = '';
+          if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+        }
+        renderRelComboMenu(kind);
+      };
+
+      function renderRelComboMenu(kind) {
+        const c = relComboIds(kind);
+        if (!c.menu || !c.inp) return;
+        const raw = c.inp.value.trim();
+        const q = normFaName(raw);
+        const map = byId(), t = T(), s = relComboStrings();
+
+        let pool = state.people;
+        if (kind === 'Father') pool = pool.filter(p => p.gender !== 'F');
+        else if (kind === 'Mother') pool = pool.filter(p => p.gender !== 'M');
+
+        let matches;
+        if (!q) {
+          matches = pool.slice().sort((a, b) => a.name.localeCompare(b.name, 'fa')).slice(0, 12);
+        } else {
+          const starts = [], contains = [];
+          pool.forEach(p => {
+            const pn = normFaName(p.name);
+            if (pn.startsWith(q)) starts.push(p);
+            else if (pn.includes(q)) contains.push(p);
+          });
+          matches = starts.concat(contains).slice(0, 12);
+        }
+
+        const hasExact = q && matches.some(p => normFaName(p.name) === q);
+        let html = '';
+        if (kind !== 'EditId' && raw.length >= 2 && !hasExact) {
+          html += `<button type="button" class="rel-combo-opt rel-combo-opt-new" onclick="selectRelComboNew('${kind}')">
+            <span class="rel-combo-opt-name">${esc(s.optNew(raw))}</span>
+            <span class="rel-combo-opt-sub">${esc(s.optNewSub)}</span>
+          </button>`;
+        }
+        if (matches.length) {
+          html += matches.map(p => {
+            const f = p.fatherId && map.get(p.fatherId)?.name;
+            const m = !f && p.motherId && map.get(p.motherId)?.name;
+            const parTxt = f ? t.childOf(f) : (m ? t.childOf(m) : '');
+            const trTxt = isPreSurnameAncestor(p) ? '' : tribeName(p.tribe);
+            const sub = [parTxt, trTxt].filter(Boolean).join(' · ');
+            return `<button type="button" class="rel-combo-opt" onclick="selectRelComboExisting('${kind}','${escJsAttr(p.id)}')">
+              <span class="rel-combo-opt-name">${esc(p.name)}</span>
+              ${sub ? `<span class="rel-combo-opt-sub">${esc(sub)}</span>` : ''}
+            </button>`;
+          }).join('');
+        } else if (kind === 'EditId') {
+          html = `<div class="rel-combo-empty">${esc(s.noMatchEdit)}</div>`;
+        }
+        c.menu.innerHTML = html;
+        c.menu.classList.toggle('open', html.length > 0);
+      }
+
+      window.selectRelComboExisting = function (kind, id) {
+        const c = relComboIds(kind);
+        if (!c.sel || !c.inp) return;
+        const p = byId().get(id);
+        if (!p) return;
+        if (kind === 'Spouse') {
+          if (!Array.isArray(window._editSpouses)) window._editSpouses = [];
+          if (!window._editSpouses.includes(id)) window._editSpouses.push(id);
+          if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
+          c.sel.value = '';
+          if (c.newInp) c.newInp.value = '';
+          c.inp.value = '';
+          if (c.clr) c.clr.classList.remove('show');
+          if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+          if (c.menu) c.menu.classList.remove('open');
+          return;
+        }
+        c.sel.value = id;
+        if (c.newInp) c.newInp.value = '';
+        c.inp.value = p.name;
+        if (c.clr) c.clr.classList.add('show');
+        const s = relComboStrings();
+        if (c.tag) { c.tag.textContent = s.tagExisting; c.tag.className = 'rel-combo-tag is-existing'; }
+        if (c.menu) c.menu.classList.remove('open');
+        if (kind === 'EditId') loadPersonIntoForm(id);
+      };
+
+      window.selectRelComboNew = function (kind) {
+        const c = relComboIds(kind);
+        if (!c.sel || !c.inp) return;
+        const raw = c.inp.value.trim();
+        if (!raw) return;
+        c.sel.value = '__NEW__';
+        if (c.newInp) c.newInp.value = raw;
+        const s = relComboStrings();
+        if (c.tag) { c.tag.textContent = s.tagNew; c.tag.className = 'rel-combo-tag is-new'; }
+        if (c.menu) c.menu.classList.remove('open');
+      };
+
+      window.clearRelCombo = function (kind) {
+        const c = relComboIds(kind);
+        if (c.sel) c.sel.value = '';
+        if (c.newInp) c.newInp.value = '';
+        if (c.inp) { c.inp.value = ''; c.inp.focus(); }
+        if (c.clr) c.clr.classList.remove('show');
+        if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+        if (c.menu) c.menu.classList.remove('open');
+      };
+
+      document.addEventListener('click', (ev) => {
+        if (!ev.target || !ev.target.closest || !ev.target.closest('.rel-combo')) closeAllRelCombos();
+      });
+
       window.loadPersonIntoForm = function (id) {
         const p = byId().get(id);
         if (!p) return;
+        const editSel = document.getElementById('fEditId');
+        if (editSel) editSel.value = id;
         document.getElementById('fName').value = p.name || '';
         document.getElementById('fGender').value = p.gender || 'M';
         document.getElementById('fTribe').value = p.tribe || 'shahmoradi';
@@ -12437,8 +12782,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('fStatus').value = p.status || 'alive';
         document.getElementById('fHonorific').value = p.honorific || '';
         document.getElementById('fNote').value = (p.status === 'deceased' ? (p.note || '') : ''); if (typeof syncNoteFieldByStatus === 'function') syncNoteFieldByStatus();
-        window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
+        ['EditId', 'Father', 'Mother', 'Spouse'].forEach(syncRelComboFromSelect);
       };
 
       window.toggleCustomRel = function (kind) {
@@ -12453,10 +12798,14 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
       function normFaName(s) {
         return String(s || '')
-          .replace(/[ي]/g, 'ی')
+          .replace(/[يئێى]/g, 'ی')
           .replace(/[ك]/g, 'ک')
           .replace(/[أإآ]/g, 'ا')
-          .replace(/[ۀة]/g, 'ه')
+          .replace(/[ۀةە]/g, 'ه')
+          .replace(/[ۆڤؤ]/g, 'و')
+          .replace(/[ڕ]/g, 'ر')
+          .replace(/[ڵ]/g, 'ل')
+          .replace(/[ڎڏ]/g, 'د')
           .replace(/[‌ً-ٟ]/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
@@ -12513,7 +12862,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const tag = m.isExact ? '<strong style="color:#7A1C28;">(هم‌نام دقیق)</strong> ' : '';
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:4px;border-top:1px dashed #E9D2A3;">
             <span>${tag}<b>${safeName}</b>${isPreSurnameAncestor(m.p) ? '' : ` · ${tribeName(m.p.tribe)}`}${safeFather}</span>
-            <button type="button" class="btn btn-sm" style="padding:6px 10px;min-height:34px;font-size:11.5px;white-space:nowrap;" onclick="switchToEditDuplicate('${m.p.id}')">ویرایش همین فرد</button>
+            <button type="button" class="btn btn-sm" style="padding:6px 10px;min-height:34px;font-size:11.5px;white-space:nowrap;" onclick="switchToEditDuplicate('${escJsAttr(m.p.id)}')">ویرایش همین فرد</button>
           </div>`;
         }).join('');
         box.innerHTML = `<div style="font-weight:800;color:#7A1C28;">⚠️ عضو مشابه در بنه‌چه وجود دارد (قبل از ثبت جدید چک کنید):</div>${rows}`;
@@ -12533,6 +12882,15 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         document.getElementById('personForm').reset();
         window._editSpouses = []; if (typeof renderEditSpousesChips === 'function') renderEditSpousesChips();
         clearCustomRels();
+        ['EditId', 'Father', 'Mother', 'Spouse'].forEach(k => {
+          const c = relComboIds(k);
+          if (c.sel) c.sel.value = '';
+          if (c.inp) c.inp.value = '';
+          if (c.clr) c.clr.classList.remove('show');
+          if (c.tag) { c.tag.textContent = ''; c.tag.className = 'rel-combo-tag'; }
+          if (c.menu) c.menu.classList.remove('open');
+        });
+        if (typeof syncNoteFieldByStatus === 'function') syncNoteFieldByStatus();
       };
 
       const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxwCfvgNZsZgB3Ho9alHXypAYnhjvP-0221LOlI_9d3y0UI0cUqeyzcHYRWOla-diat/exec';
@@ -12725,7 +13083,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           try { localStorage.setItem(CLOUD_HISTORY_KEY, JSON.stringify(data.history)); } catch (e) {}
           renderHistoryList(data.history);
         }
-        setCloudStatus(T().cloudSynced(toFa(data.members.length), ''), true);
+        setCloudStatus(T().cloudSynced(toFa(Array.isArray(data.members) ? data.members.length : state.people.length), ''), true);
         populateFormSelects();
         renderTribesTab();
         if (state.tab === 'atlas') renderAtlasTab();
@@ -12844,15 +13202,32 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const gender = document.getElementById('fGender').value;
         const tribe = document.getElementById('fTribe').value;
         const origin = document.getElementById('fOrigin').value.trim();
-        const rawFather = document.getElementById('fFather').value;
-        const rawMother = document.getElementById('fMother').value;
-        const rawSpouse = document.getElementById('fSpouse').value;
-        const fatherNew = rawFather === '__NEW__' ? (document.getElementById('fFatherNew')?.value || '').trim() : '';
-        const motherNew = rawMother === '__NEW__' ? (document.getElementById('fMotherNew')?.value || '').trim() : '';
-        const spouseNew = rawSpouse === '__NEW__' ? (document.getElementById('fSpouseNew')?.value || '').trim() : '';
-        const fatherId = (rawFather && rawFather !== '__NEW__') ? rawFather : null;
-        const motherId = (rawMother && rawMother !== '__NEW__') ? rawMother : null;
-        const spouseId = (rawSpouse && rawSpouse !== '__NEW__') ? rawSpouse : null;
+        const _mapPre = byId();
+        function resolveRelField(kind, expectedGender) {
+          const selVal = (document.getElementById('f' + kind)?.value || '').trim();
+          const newVal = (document.getElementById('f' + kind + 'New')?.value || '').trim();
+          const searchVal = (document.getElementById('f' + kind + 'Search')?.value || '').trim();
+          if (selVal && selVal !== '__NEW__' && _mapPre.get(selVal)) {
+            return { id: selVal, newName: '' };
+          }
+          const typed = newVal || searchVal;
+          if (!typed) return { id: null, newName: '' };
+          const qn = normFaName(typed);
+          const exactMatches = state.people.filter(p => normFaName(p.name) === qn && (!expectedGender || p.gender === expectedGender));
+          if (exactMatches.length === 1) {
+            return { id: exactMatches[0].id, newName: '' };
+          }
+          return { id: null, newName: typed };
+        }
+        const _fRes = resolveRelField('Father', 'M');
+        const _mRes = resolveRelField('Mother', 'F');
+        const _sRes = resolveRelField('Spouse', null);
+        const fatherId = _fRes.id, fatherNew = _fRes.newName;
+        const motherId = _mRes.id, motherNew = _mRes.newName;
+        const spouseId = _sRes.id, spouseNew = _sRes.newName;
+        const rawFather = fatherId || (fatherNew ? '__NEW__' : '');
+        const rawMother = motherId || (motherNew ? '__NEW__' : '');
+        const rawSpouse = spouseId || (spouseNew ? '__NEW__' : '');
         const status = document.getElementById('fStatus').value;
         const honorific = document.getElementById('fHonorific').value.trim();
         let note = document.getElementById('fNote').value.trim();
@@ -12888,8 +13263,20 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         }
         const map = byId();
         const isEdit = state.formMode === 'edit';
-        const targetId = isEdit ? document.getElementById('fEditId').value : makeUniqueId(tribe);
-        if (isEdit && !map.get(targetId)) return;
+        let targetId = isEdit ? document.getElementById('fEditId').value : makeUniqueId(tribe);
+        if (isEdit && !map.get(targetId)) {
+          const editTyped = (document.getElementById('fEditSearch')?.value || '').trim();
+          if (editTyped) {
+            const qn = normFaName(editTyped);
+            const em = state.people.filter(p => normFaName(p.name) === qn);
+            if (em.length === 1) targetId = em[0].id;
+          }
+        }
+        if (isEdit && !map.get(targetId)) {
+          showToast('ابتدا عضو مورد نظر برای ویرایش را از کادر جست‌وجو انتخاب کنید.');
+          const es = document.getElementById('fEditSearch'); if (es) es.focus();
+          return;
+        }
 
         let finalFatherId = fatherId;
         let finalMotherId = motherId;
@@ -12952,21 +13339,50 @@ ${summaryList}
           }
         }
 
-        const baseSpouses = isEdit ? [...(window._editSpouses || [])] : [];
+        const baseSpouses = [...(window._editSpouses || [])];
         const spouseIds = finalSpouseId ? Array.from(new Set([...baseSpouses, finalSpouseId])) : baseSpouses;
         const personObj = { id: targetId, name, gender, tribe, origin, fatherId: finalFatherId, motherId: finalMotherId, spouseIds, status, honorific, note };
 
         const url = getCloudApiUrl();
         if (url) {
           try {
+            // استاندارد کلود: شناسه‌های ثبت‌نشده (پدر/مادر/همسر جدید) تا پیش از تأیید مدیر در شیت اصلی نیستند؛
+            // بنابراین خود فرد جدید جداگانه به صف تأیید ارسال می‌شود و در رکورد اصلی فقط شناسه‌های موجود ارسال می‌گردند تا هرگز خطای «ثبت نیست» رخ ندهد.
+            const pendingHints = [];
+            if (fatherNew) pendingHints.push(`پدر جدید: ${fatherNew}`);
+            if (motherNew) pendingHints.push(`مادر جدید: ${motherNew}`);
+            if (spouseNew) pendingHints.push(`همسر جدید: ${spouseNew}`);
+            const cloudEditorName = [editorName, pendingHints.join(' · ')].filter(Boolean).join(' | ');
+
+            const cloudPersonObj = {
+              ...personObj,
+              fatherId: (finalFatherId && map.get(finalFatherId)) ? finalFatherId : null,
+              motherId: (finalMotherId && map.get(finalMotherId)) ? finalMotherId : null,
+              spouseIds: (spouseIds || []).filter(sid => !!map.get(sid))
+            };
+
             for (const relRec of newRelRecords) {
-              await sendCloudMutation({ action: 'add', person: relRec, editorName });
+              const safeRelRec = {
+                ...relRec,
+                fatherId: null,
+                motherId: null,
+                spouseIds: (relRec.spouseIds || []).filter(sid => !!map.get(sid))
+              };
+              const relRole = relRec.name === fatherNew ? `پدر ${name}` : (relRec.name === motherNew ? `مادر ${name}` : `همسر ${name}`);
+              const relEditor = [editorName, relRole].filter(Boolean).join(' | ');
+              try {
+                await sendCloudMutation({ action: 'add', person: safeRelRec, editorName: relEditor });
+              } catch (relErr) {
+                console.warn('Pending relative notice:', relErr);
+              }
             }
-            const res = await sendCloudMutation({ action: isEdit ? 'update' : 'add', person: personObj, editorName });
+            const res = await sendCloudMutation({ action: isEdit ? 'update' : 'add', person: cloudPersonObj, editorName: cloudEditorName });
             resetForm();
             showToast((res && res.message) ? res.message : (isEdit ? 'پیشنهاد ویرایش برای تأیید مدیر ثبت شد.' : 'پیشنهاد عضو جدید برای تأیید مدیر ثبت شد.'));
           } catch (err) {
             showToast(err.message || 'خطا در ثبت روی کلود.');
+          } finally {
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.style.opacity = ''; saveBtn.textContent = origBtnTxt; }
           }
           return;
         }
@@ -13193,10 +13609,14 @@ ${summaryList}
         return String(s || '')
           .replace(/[\u200c\u0640]/g, ' ')
           .replace(/[\u064b-\u065f\u0670]/g, '')
-          .replace(/[يئ]/g, 'ی')
+          .replace(/[يئێى]/g, 'ی')
           .replace(/ك/g, 'ک')
           .replace(/[أإآ]/g, 'ا')
-          .replace(/[ۀة]/g, 'ه')
+          .replace(/[ۀةە]/g, 'ه')
+          .replace(/[ۆڤؤ]/g, 'و')
+          .replace(/[ڕ]/g, 'ر')
+          .replace(/[ڵ]/g, 'ل')
+          .replace(/[ڎڏ]/g, 'د')
           .replace(/\s+/g, ' ')
           .trim()
           .toLowerCase();
@@ -13217,13 +13637,30 @@ ${summaryList}
       window.renderPickerList = function renderPickerList(q) {
         const map = byId();
         const s = normSearchFa(q);
-        const list = state.people.filter(p => {
-          if (!s) return true;
-          const meta = personMetaLabel(p, map);
-          const hay = normSearchFa(`${p.name} ${meta} ${p.origin || ''} ${tribeName(p.tribe)}`);
-          return hay.includes(s);
-        }).slice(0, 80);
-        document.getElementById('pickerList').innerHTML = list.map(p => {
+        let list;
+        if (!s) {
+          list = state.people.slice(0, 80);
+        } else {
+          const scored = [];
+          for (const p of state.people) {
+            const np = normSearchFa(p.name);
+            let rank = -1;
+            if (np === s) rank = 0;
+            else if (np.startsWith(s)) rank = 1;
+            else if (np.includes(s)) rank = 2;
+            else {
+              const meta = personMetaLabel(p, map);
+              const hay = normSearchFa(`${meta} ${p.origin || ''} ${tribeName(p.tribe)}`);
+              if (hay.includes(s)) rank = 3;
+            }
+            if (rank >= 0) scored.push({ p, rank });
+          }
+          scored.sort((a, b) => a.rank - b.rank);
+          list = scored.slice(0, 80).map(x => x.p);
+        }
+        const pickerEl = document.getElementById('pickerList');
+        if (pickerEl) pickerEl.scrollTop = 0;
+        pickerEl.innerHTML = list.map(p => {
           const meta = personMetaLabel(p, map);
           return `
           <button type="button" class="tree-row" style="width:100%;justify-content:space-between;align-items:center;text-align:start;" onclick="selectPicked('${esc(p.id)}')">
@@ -14697,7 +15134,7 @@ ${summaryList}
             if (p.tribe) tribeSet.add(nfpLocalizedTribe(p.tribe));
           }
         });
-        return { count, total: realTotal || 948, tribes: Array.from(tribeSet).slice(0, 2) };
+        return { count, total: realTotal || 951, tribes: Array.from(tribeSet).slice(0, 2) };
       }
 
       function nfpScoreHarmony(nameStr, surnameStr) {
@@ -15215,7 +15652,7 @@ ${summaryList}
           passOk: 'قبول و مناسب ✓',
           needFix: 'نیازمند بازنگری ⚠',
           t1: 'برخورد آوایی با فامیلی',
-          t2: 'تکرار در ۳ نسل و ۹۴۸ عضو بنه‌چه',
+          t2: 'تکرار در ۳ نسل و ۹۵۱ عضو بنه‌چه',
           t3: 'صدای خانه و لقب مدرسه',
           t4: 'املای لاتین و پاسپورت',
           t5: 'هم‌وزنی با خواهر و برادر',
@@ -15262,7 +15699,7 @@ ${summaryList}
           passOk: 'Passed & Ready ✓',
           needFix: 'Needs Review ⚠',
           t1: 'Phonetic Seam with Surname',
-          t2: 'Baneche Tree Rarity (948 Members)',
+          t2: 'Baneche Tree Rarity (951 Members)',
           t3: 'Home Call & School Nickname Check',
           t4: 'Latin Spelling & Passport Readiness',
           t5: 'Sibling Rhythm & Harmony',
@@ -15551,7 +15988,7 @@ ${summaryList}
             : `فامیلی «${sur}» کشیده است؛ ترکیب فعلی قابل قبول است اما نام ۱ تا ۲ هجایی با آن تیزتر می‌نشیند.`;
         }
 
-        // Test 2: Live Baneche 948-Member Tree Rarity
+        // Test 2: Live Baneche 951-Member Tree Rarity
         const audit = typeof nfpTreeAudit === 'function' ? nfpTreeAudit(name) : { count: 0, total: state.people.length, tribes: [] };
         const s2 = audit.count === 0 ? 98 : (audit.count === 1 ? 92 : (audit.count <= 3 ? 82 : (audit.count <= 6 ? 70 : 58)));
         const rTag = audit.count <= 1 ? L.rareBadge : (audit.count <= 4 ? L.balBadge : L.commonBadge);
@@ -15746,7 +16183,7 @@ ${summaryList}
           else if (!document.getElementById('exportModal')?.classList.contains('hidden')) closeExportModal();
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
-          else if (document.getElementById('atlasViewport')?.classList.contains('is-fullscreen')) toggleAtlasFullscreen();
+          
           else if (!document.getElementById('globalSearchDD')?.classList.contains('hidden')) document.getElementById('globalSearchDD').classList.add('hidden');
         }
       });
