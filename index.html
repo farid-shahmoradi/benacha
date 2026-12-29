@@ -3101,7 +3101,7 @@
       .v53-item-actions .btn { flex: 1; justify-content: center; }
     }
   
-    /* ==================== TAB 7: NAME STUDIO PRO v71 (Farid Design Master v2.3) ==================== */
+    /* ==================== TAB 7: NAME STUDIO PRO (Platinum Final v95) ==================== */
     .nf-wrap {
       max-width: 840px;
       margin: 0 auto;
@@ -7600,7 +7600,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         } catch (e) {}
       }
       function getPrivateMemberLabel() {
-        const lg = (typeof state !== 'undefined' && state && state.lang) ? state.lang : (localStorage.getItem(LANG_KEY) || 'fa');
+        let _lsLang = 'fa'; try { _lsLang = localStorage.getItem(LANG_KEY) || 'fa'; } catch (_) {} const lg = (typeof state !== 'undefined' && state && state.lang) ? state.lang : _lsLang;
         if (lg === 'en') return 'Private Member';
         if (lg === 'ckb' || lg === 'hac' || lg === 'jaf') return 'ئەندامی پارێزراو';
         return 'عضو محفوظ';
@@ -7875,7 +7875,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const cur = JSON.parse(localStorage.getItem(TRIBES_STORAGE_KEY) || '[]');
           const list = Array.isArray(cur) ? cur : [];
           if (customTribe && !list.some(x => x.id === customTribe.id)) list.push(customTribe);
-          localStorage.setItem(TRIBES_STORAGE_KEY, JSON.stringify(list));
+          try { localStorage.setItem(TRIBES_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
         } catch (e) { console.warn('[Baneche tribes storage]', e); }
       }
       function loadLocalTribes() {
@@ -8030,7 +8030,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
 
       /* ========================================================================
-         5B. TAB 7: BANECHE NAME STUDIO PRO (v71 — 320 Kurdish DB + Calibrated Rarity + 2-Mode Combiner + 3-Mode Duel)
+         5B. TAB 7: BANECHE NAME STUDIO PRO (Platinum Final v95 — 322 Kurdish DB + Calibrated Rarity + 2-Mode Combiner + 3-Mode Duel)
          ======================================================================== */
       const NF_FAV_KEY = 'baneche_nf_favs_v1';
       const NF_ZWNJ = '\u200c';
@@ -9185,7 +9185,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const meanPrefix = item.meaning ? `معنی کردی: ${item.meaning} · ` : '';
           storyEl.textContent = `${meanPrefix}${rMeta.badge}${tribeNames ? ' (طوایف ' + tribeNames + ')' : ''}${genText ? '؛ ' + genText : ''}.`;
           chipsEl.innerHTML = item.members.slice(0, 4).map(m =>
-            `<button class="nf-meta-chip" onclick="switchTab('shamsa');setFocus('${m.id}');">${m.name}</button>`
+            `<button class="nf-meta-chip" onclick="switchTab('shamsa');setFocus('${escJsAttr(m.id)}');">${esc(m.name)}</button>`
           ).join('');
         }
 
@@ -10765,7 +10765,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
                 kids.map(x => `<button class="btn btn-sm" onclick="openSheet('${escJsAttr(x.id)}')">${esc(x.name)}</button>`).join('') + `</div>`;
             }
             notice.innerHTML = `${relHtml}
-              <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${root.id}')">${T().editAddParents}</button></div>`;
+              <div style="margin-top:12px;"><button class="btn btn-sm btn-primary" onclick="openEditFor('${escJsAttr(root.id)}')">${T().editAddParents}</button></div>`;
             notice.classList.remove('hidden');
           } else {
             notice.classList.add('hidden');
@@ -10852,7 +10852,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const col = tribeColor(p.tribe);
           const status = p.status === 'deceased' ? ` · ${T().deceased}` : '';
           const safeName = String(p.name || '').replace(/</g, '&lt;');
-          return `<button type="button" class="tree-card ${isEgo ? 'is-ego' : ''}" style="--tc:${col};" onclick="setFocus('${p.id}')">
+          return `<button type="button" class="tree-card ${isEgo ? 'is-ego' : ''}" style="--tc:${col};" onclick="setFocus('${escJsAttr(p.id)}')">
             <div class="tree-card-role">${role}</div>
             <div class="tree-card-name">${safeName}</div>
             <div class="tree-card-sub">${isPreSurnameAncestor(p) ? (p.status === 'deceased' ? T().deceased : '') : `${tribeName(p.tribe)}${status}`}</div>
@@ -10937,7 +10937,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         }
         if (Object.keys(slots).length <= 1) {
           html += `<div style="margin-top:12px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:center;">
-            <div><button class="btn btn-sm btn-primary" onclick="openEditFor('${ego.id}')">${T().editAddParents}</button></div>
+            <div><button class="btn btn-sm btn-primary" onclick="openEditFor('${escJsAttr(ego.id)}')">${T().editAddParents}</button></div>
           </div>`;
         }
         document.getElementById('simpleWrap').innerHTML = html;
@@ -12899,7 +12899,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       const BANNED_HONORIFICS_CLIENT = ['مرحوم','مرحومه','شهید','شیخ','درویش','حاج','حاجیه','حاجی','خاتون','خاتو','دکتر','مهندس','استاد','ماموستا','کاک','سید','خالو','جناب','حضرت','آقای','خانم'];
 
       function getCloudApiUrl() {
-        const stored = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+        let stored = ''; try { stored = (localStorage.getItem(CLOUD_URL_KEY) || '').trim(); } catch (_) {}
         if (stored === '__OFFLINE__') return '';
         return stored || DEFAULT_CLOUD_API_URL;
       }
@@ -13761,7 +13761,7 @@ ${summaryList}
           tribesGrid.innerHTML = TRIBES.map(tr => {
             const cnt = activePeople.filter(p => p.tribe === tr.id).length;
             const trName = tribeName(tr.id);
-            return `<button type="button" class="najjar-tribe-tile" onclick="openTribeFromNajjar('${tr.id}')">
+            return `<button type="button" class="najjar-tribe-tile" onclick="openTribeFromNajjar('${escJsAttr(tr.id)}')">
               <span class="najjar-tribe-main">
                 <span class="najjar-tribe-dot" style="background:${tr.color};"></span>
                 <span class="najjar-tribe-name">${escSvg(trName)}</span>
@@ -16176,15 +16176,14 @@ ${summaryList}
 
       document.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape') {
-          
           if (!document.getElementById('legalBackdrop')?.classList.contains('hidden')) closeLegalModal();
           else if (!document.getElementById('exploreBackdrop')?.classList.contains('hidden')) closeExploreHub();
           else if (!document.getElementById('nfPassportBackdrop')?.classList.contains('hidden')) closeNfPassport();
           else if (!document.getElementById('exportModal')?.classList.contains('hidden')) closeExportModal();
           else if (!document.getElementById('pickerModal')?.classList.contains('hidden')) closePicker();
           else if (!document.getElementById('personSheet')?.classList.contains('hidden')) closeSheet();
-          
           else if (!document.getElementById('globalSearchDD')?.classList.contains('hidden')) document.getElementById('globalSearchDD').classList.add('hidden');
+          else document.querySelectorAll('.rel-combo-menu.open').forEach(m => m.classList.remove('open'));
         }
       });
       document.addEventListener('click', function (ev) {
