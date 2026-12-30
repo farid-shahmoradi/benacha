@@ -170,7 +170,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       padding-top: 4px;
       padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     }
@@ -2669,7 +2669,7 @@
       left: 14px !important;
     }
     html[dir="ltr"] #globalSearch {
-      padding-right: 14px !important;
+      padding-right: 46px !important;
       padding-left: 42px !important;
     }
     /* Keep 5-language pill bar crisp & zero-overflow on narrow mobile screens */
@@ -4802,7 +4802,7 @@
 
 /* RTL/LTR Parity Fixes */
 .najjar-tribe-tile { text-align: start; }
-html[dir="ltr"] .hero-search-wrap svg { right: unset !important; left: unset !important; }
+html[dir="ltr"] .hero-search-wrap svg:not(.hero-search-icon) { right: unset !important; left: unset !important; }
 html[dir="ltr"] .hero-search-icon { right: auto !important; left: 14px !important; }
 html[dir="ltr"] .ftree-card { direction: ltr; }
 html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
@@ -5165,7 +5165,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
     }
     .nfp-guilloche { overflow: hidden; max-width: 100%; }
     .nfp-guilloche svg { max-width: 100%; height: auto; }
-    .nf-gen-dots { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+    .nf-gen-dots { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
     .atlas-viewport, .ftree-viewport, .tree-stage {
       max-width: 100% !important;
       overflow-x: auto;
@@ -5182,7 +5182,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       max-width: 100% !important;
       left: 0 !important;
       right: 0 !important;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+      grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
       overflow: hidden;
       box-sizing: border-box;
     }
@@ -5539,6 +5539,14 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
     .hero-minimal-panel {
       z-index: 40 !important;
     }
+    .hero-minimal-panel:focus-within {
+      z-index: 70 !important;
+    }
+    html:has(#personSheet:not(.hidden)),
+    body:has(#personSheet:not(.hidden)) {
+      overflow: hidden !important;
+      overscroll-behavior: contain;
+    }
     .hero-search-wrap {
       position: relative;
       z-index: 42 !important;
@@ -5681,10 +5689,368 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       .member-card, .nf-browse-item { content-visibility: visible !important; break-inside: avoid; }
       body { background: #fff !important; color: #000 !important; }
     }
-</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    /* ==================== TAB: ORIGINS (ریشه‌ها) — EDITORIAL MUSEUM LAYOUT ==================== */
+    .orig-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 4px 52px;
+      color: var(--ink);
+    }
+    .orig-head {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .orig-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .orig-kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .orig-title {
+      font-size: clamp(24px, 4.2vw, 32px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 0 0 10px;
+    }
+    .orig-lead {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Interactive 3-Stop Geographic Route Strip */
+    .orig-route-block {
+      margin-bottom: 34px;
+    }
+    .orig-route-rail {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px 0 16px;
+    }
+    .orig-route-rail::before {
+      content: '';
+      position: absolute;
+      top: 23px;
+      right: 16%;
+      left: 16%;
+      height: 1px;
+      background: var(--border-strong);
+      z-index: 0;
+    }
+    .orig-stop-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 0;
+      padding: 0 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink-2);
+      transition: color 0.18s ease;
+    }
+    .orig-stop-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+    .orig-stop-btn.active .orig-stop-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    .orig-stop-btn:hover .orig-stop-dot {
+      border-color: var(--accent);
+    }
+    .orig-stop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+    }
+    .orig-stop-btn.active .orig-stop-name {
+      color: var(--accent);
+    }
+    .orig-stop-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      text-align: center;
+    }
+    .orig-route-brief {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .orig-route-brief-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .orig-route-brief-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .orig-route-brief-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .orig-route-brief-text {
+      font-size: 14px;
+      line-height: 1.88;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Section Headings */
+    .orig-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .orig-sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .orig-sec-note {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    /* Two Founding Ancestors — Clean Editorial Dossiers */
+    .orig-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+    .orig-dossier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .orig-dossier-era {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .orig-dossier-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+    .orig-lineage-line {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+    .orig-dossier-body {
+      font-size: 14px;
+      line-height: 1.92;
+      color: var(--ink);
+      margin: 0;
+    }
+    .orig-dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .orig-btn-primary {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .orig-btn-primary:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .orig-btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .orig-btn-ghost:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+    }
+
+    /* Archival Timeline (1582 - 1926) — Pure Museum Spine */
+    .orig-timeline {
+      position: relative;
+      margin: 6px 0 30px;
+      padding-right: 26px;
+    }
+    html[dir="ltr"] .orig-timeline {
+      padding-right: 0;
+      padding-left: 26px;
+    }
+    .orig-timeline::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      right: 7px;
+      width: 1px;
+      background: var(--border-strong);
+    }
+    html[dir="ltr"] .orig-timeline::before {
+      right: auto;
+      left: 7px;
+    }
+    .orig-tl-item {
+      position: relative;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .orig-tl-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+    .orig-tl-dot {
+      position: absolute;
+      top: 6px;
+      right: -23px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    html[dir="ltr"] .orig-tl-dot {
+      right: auto;
+      left: -23px;
+    }
+    .orig-tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .orig-tl-year {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .orig-tl-ref {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, 'Vazirmatn', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .orig-tl-text {
+      font-size: 14px;
+      line-height: 1.88;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Compact Archival Sources Footer */
+    .orig-sources {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
+    }
+    .orig-sources strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .orig-wrap { padding: 14px 2px 36px; }
+      .orig-pillars { grid-template-columns: 1fr; gap: 14px; }
+      .orig-dossier { padding: 18px 16px 16px; }
+      .orig-route-brief { padding: 14px 15px; }
+      .orig-stop-name { font-size: 12.5px; }
+      .orig-stop-sub { font-size: 11px; }
+      .bottom-nav { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+      .bnav-btn { padding: 4px 1px !important; min-width: 0 !important; }
+      .bnav-btn svg { width: 19px !important; height: 19px !important; }
+      .bnav-btn span { font-size: 9px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    }
+    @media (max-width: 400px) {
+      .bottom-nav { padding-inline: 2px !important; gap: 1px !important; }
+    }
+
+  </style>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <script>(function(){try{if(!localStorage.getItem('baneche_gate_v57_accepted'))document.documentElement.classList.add('needs-gate');}catch(e){document.documentElement.classList.add('needs-gate');}})();</script>
 </head>
 <body>
@@ -5701,6 +6067,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         <button class="dtab-btn" data-tab="shamsa" onclick="switchTab('shamsa')" id="dtab-shamsa">شمسه</button>
         <button class="dtab-btn" data-tab="kinship" onclick="switchTab('kinship')" id="dtab-kinship">نسبت‌یاب</button>
         <button class="dtab-btn" data-tab="atlas" onclick="switchTab('atlas')" id="dtab-atlas">شجره کل</button>
+        <button class="dtab-btn" data-tab="origins" onclick="switchTab('origins')" id="dtab-origins">ریشه‌ها</button>
         <button class="dtab-btn" data-tab="najjar" onclick="switchTab('najjar')" id="dtab-najjar">نجار</button>
         <button class="dtab-btn" data-tab="names" onclick="switchTab('names')" id="dtab-names">اسم‌ساز</button>
         <button class="dtab-btn" data-tab="manage" onclick="switchTab('manage')" id="dtab-manage">ثبت</button>
@@ -5870,7 +6237,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             </div>
             <button class="btn btn-sm" onclick="openPicker('kinA')" id="kinABtn">انتخاب</button>
           </div>
-          <button class="btn btn-sm" onclick="swapKinPair()" title="جایگزینی دو نفر">⇄</button>
+          <button id="btnSwapKin" class="btn btn-sm" onclick="swapKinPair()" title="جایگزینی دو نفر" aria-label="جایگزینی دو نفر">⇄</button>
           <div class="picker-card">
             <div>
               <div id="kinBLbl" style="font-size:12.5px;color:var(--ink-2);font-weight:700;">فرد دوم</div>
@@ -5893,6 +6260,11 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
 
     <!-- TAB 4: ADD / EDIT PERSON & BACKUPS -->
         <!-- TAB 5: NAJJAR VILLAGE HERITAGE & SURNAMES -->
+    <!-- TAB: ORIGINS (ریشه‌ها — از قره‌داغ تا نجار) -->
+    <section id="tab-origins" class="hidden">
+      <div class="orig-wrap" id="origContainer"></div>
+    </section>
+
     <section id="tab-najjar" class="hidden">
       <div class="najjar-wrap">
         <article class="najjar-hero">
@@ -6599,6 +6971,10 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       <svg viewBox="0 0 24 24"><path d="M12 3v5M12 8H6v4M12 8h6v4M6 12v4M18 12v4"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
       <span id="btab-atlas">شجره کل</span>
     </button>
+    <button class="bnav-btn" data-tab="origins" onclick="switchTab('origins')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+      <span id="btab-origins">ریشه‌ها</span>
+    </button>
     <button class="bnav-btn" data-tab="najjar" onclick="switchTab('najjar')">
       <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20L10.5 9l4 6 2.5-3.5L20 20"/><circle cx="16.5" cy="6.5" r="2"/></svg>
       <span id="btab-najjar">نجار</span>
@@ -6747,8 +7123,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       const I18N = {
         fa: {
           brandSub: 'بنه‌چه',
-          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت و پشتیبان' },
-          tabsShort: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت' },
+          tabs: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', origins: 'ریشه‌ها', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت و پشتیبان' },
+          tabsShort: { tribes: 'طوایف', atlas: 'شجره کل', shamsa: 'شمسه', kinship: 'نسبت‌یاب', origins: 'ریشه‌ها', najjar: 'نجار', names: 'اسم‌ساز', manage: 'ثبت' },
           najjar: {
             eyebrow: 'میراث جهانی یونسکو · منظر فرهنگی اورامانات',
             title: 'روستای نجار (نه‌جار)',
@@ -6920,8 +7296,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         },
         en: {
           brandSub: 'Baneche',
-          tabs: { tribes: 'Tribes', atlas: 'Full Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', names: 'Names', manage: 'Contribute' },
-          tabsShort: { tribes: 'Tribes', atlas: 'Tree', shamsa: 'Shamsa', kinship: 'Kinship', najjar: 'Najjar', names: 'Names', manage: 'Add' },
+          tabs: { tribes: 'Tribes', atlas: 'Full Tree', shamsa: 'Shamsa', kinship: 'Kinship', origins: 'Roots', najjar: 'Najjar', names: 'Names', manage: 'Contribute' },
+          tabsShort: { tribes: 'Tribes', atlas: 'Tree', shamsa: 'Shamsa', kinship: 'Kinship', origins: 'Roots', najjar: 'Najjar', names: 'Names', manage: 'Add' },
           najjar: {
             eyebrow: 'UNESCO World Heritage · Hawraman Cultural Landscape',
             title: 'Najjar Village (Najar)',
@@ -7093,8 +7469,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         },
         ckb: {
           brandSub: 'شەجەرەنامەی دە هۆزی هەورامان',
-          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'هۆزەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
+          tabs: { tribes: 'هۆزەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکان', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکان', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراتی جیهانیی یوونسکۆ · دیمەنی کولتووریی هەورامان',
             title: 'گوندی نەجار (نجار)',
@@ -7266,8 +7642,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         },
         hac: {
           brandSub: 'شەجەرەنامەو دە هۆزاو هۆرامانی',
-          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'هۆزێ', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
+          tabs: { tribes: 'هۆزێ', atlas: 'شەجەرەو گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکێ', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'هۆزێ', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکێ', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراثوو جیهانیی یوونسکۆی · دیمەنوو فەرهەنگیی هەورامانی',
             title: 'دەگاو نەجاری (نجار)',
@@ -7439,8 +7815,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         },
         jaf: {
           brandSub: 'شەجەرەنامەی دە تایفەی نەجار و هەورامان',
-          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
-          tabsShort: { tribes: 'تایفەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
+          tabs: { tribes: 'تایفەکان', atlas: 'شەجەرەی گشتی', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکان', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار و پاڵپشت' },
+          tabsShort: { tribes: 'تایفەکان', atlas: 'شەجەرە', shamsa: 'شەمسە', kinship: 'خزمایەتی', origins: 'ڕیشەکان', najjar: 'نەجار', names: 'ناوساز', manage: 'تۆمار' },
           najjar: {
             eyebrow: 'میراتی جیهانیی یوونسکۆ · مەنزەری فەرهەنگیی هەورامانات',
             title: 'ئاوایی نەجار (نجار)',
@@ -7617,19 +7993,19 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
          ======================================================================== */
       const TRIBES = [
         { id: 'shahmoradi', color: '#8E1B30', origin: 'نجار', repId: 'farshid_shahmoradi' },
-        { id: 'moazi', color: '#9A5B13', origin: 'نجار', repId: 'hares_moazi' },
+        { id: 'moazi', color: '#7E470D', origin: 'نجار', repId: 'hares_moazi' },
         { id: 'ghaderi', color: '#1B4F8A', origin: 'نجار و دله‌مرز', repId: 'mosleh_ghaderi' },
         { id: 'moradi_najjar', color: '#5B3D99', origin: 'نجار', repId: 'arman_jaza_moradi' },
-        { id: 'moradi_paveh', color: '#B84B24', origin: 'پاوه', repId: 'peyman_kaboli' },
+        { id: 'moradi_paveh', color: '#9A3A18', origin: 'پاوه', repId: 'peyman_kaboli' },
         { id: 'mohammadmoradi', color: '#0F6A6B', origin: 'نجار', repId: 'hizha_kamran_mm' },
         { id: 'ahmadi', color: '#A82E3A', origin: 'نجار / هورامان', repId: 'diyar_shahpour_ahmadi' },
-        { id: 'rostami', color: '#0E7490', origin: 'نجار', repId: 'heiman_gholam_rostami' },
+        { id: 'rostami', color: '#0C5E74', origin: 'نجار', repId: 'heiman_gholam_rostami' },
         { id: 'soleimani', color: '#1F6E43', origin: 'نجار', repId: 'osameh_soleimani' },
         { id: 'sharifi', color: '#7E2260', origin: 'نجار', repId: 'diyar_mostafa_sharifi' },
         { id: 'mohammadi', color: '#3F6212', origin: 'نجار', repId: 'shahrokh_mohammadi' },
         { id: 'fattahi', color: '#9F1239', origin: 'نجار', repId: 'zekria_fattahi' },
         { id: 'rahimi', color: '#1D4ED8', origin: 'نجار', repId: 'amanj_rahimi' },
-        { id: 'lotfi', color: '#B45309', origin: 'نجار', repId: 'fardin_asad_lotfi' }
+        { id: 'lotfi', color: '#92400E', origin: 'نجار', repId: 'fardin_asad_lotfi' }
       ];
       const TRIBE_MAP = Object.fromEntries(TRIBES.map(t => [t.id, t]));
 
@@ -8040,7 +8416,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         try { if (typeof renderFamilyGate === 'function') renderFamilyGate(); } catch (e) { console.error('[Baneche gate lang]', e); }
         try { if (typeof updateLivingMaskBtn === 'function') updateLivingMaskBtn(); } catch (e) { console.error('[Baneche mask lang]', e); }
         try { if (typeof updateV53Labels === 'function') updateV53Labels(); } catch (e) { console.error('[Baneche v53 labels]', e); }
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => {
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'origins', 'najjar', 'names', 'manage'].forEach(k => {
           _setT(`dtab-${k}`, t.tabs[k]);
           _setT(`btab-${k}`, (t.tabsShort && t.tabsShort[k]) || t.tabs[k]);
         });
@@ -8146,7 +8522,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         else if (state.tab === 'atlas') renderAtlasTab();
         else if (state.tab === 'shamsa') renderShamsaSection();
         else if (state.tab === 'kinship') renderKinship();
-        else if (state.tab === 'najjar') renderNajjarTab();
+        else if (state.tab === 'origins') renderOriginsTab();
+        if (state.tab === 'najjar') renderNajjarTab();
         else if (state.tab === 'names') renderNamesTab();
         else if (state.tab === 'manage') { populateFormSelects(); if (typeof syncRelComboPlaceholders === 'function') syncRelComboPlaceholders(); renderHistoryList(loadCachedHistory()); }
       }
@@ -10900,7 +11277,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           const radialSpace = (rOut - rIn) - 16;
           const arcSpace = Math.max(28, span * midR - 10);
           const maxLineChars = Math.max(first.length, last ? last.length : 0, 4);
-          const rtlAttr = 'direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em"';
+          const svgDir = state.lang === 'en' ? 'ltr' : 'rtl';
+          const rtlAttr = `direction="${svgDir}" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em"`;
           if (span >= 0.36 && arcSpace >= 88) {
             const maxFs = sl.ring <= 2 ? 25.5 : sl.ring === 3 ? 22 : sl.ring === 4 ? 19 : 16.5;
             const fs = Math.max(14.5, Math.min(maxFs, (arcSpace * 0.90) / (maxLineChars * 0.54), radialSpace * 0.36));
@@ -10943,9 +11321,9 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         out += `<g class="fan-slice" onclick="openSheet('${escJsAttr(root.id)}')" filter="url(#shamsaCenterShadow)">
           <circle cx="0" cy="0" r="${ringRadii[1]}" fill="url(#shamsaCenterGrad)" stroke="${egoCol}" stroke-width="5.2" />
           <circle cx="0" cy="0" r="${ringRadii[1] - 7}" fill="none" stroke="#C8A26A" stroke-opacity="0.55" stroke-width="1.3" />
-          <text x="0" y="${eLast ? '-24' : '-4'}" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="27" font-weight="900" fill="#11100E">${esc(eFirst)}</text>
-          ${eLast ? `<text x="0" y="9" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="19.5" font-weight="800" fill="#3E352E">${esc(eLast)}</text>` : ''}
-          ${egoTribeLbl ? `<rect x="-66" y="29" width="132" height="27" rx="13.5" fill="${hexToTint(egoCol, 0.14)}" stroke="${egoCol}" stroke-opacity="0.32" stroke-width="1" /><text x="0" y="42.5" direction="rtl" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="13.5" font-weight="800" fill="${egoCol}">${esc(egoTribeLbl)}</text>` : ''}
+          <text x="0" y="${eLast ? '-24' : '-4'}" direction="${state.lang === 'en' ? 'ltr' : 'rtl'}" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="27" font-weight="900" fill="#11100E">${esc(eFirst)}</text>
+          ${eLast ? `<text x="0" y="9" direction="${state.lang === 'en' ? 'ltr' : 'rtl'}" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="19.5" font-weight="800" fill="#3E352E">${esc(eLast)}</text>` : ''}
+          ${egoTribeLbl ? (() => { const pillW = Math.max(118, Math.min(204, egoTribeLbl.length * 8.2 + 28)); return `<rect x="${(-pillW/2).toFixed(1)}" y="29" width="${pillW.toFixed(1)}" height="27" rx="13.5" fill="${hexToTint(egoCol, 0.14)}" stroke="${egoCol}" stroke-opacity="0.32" stroke-width="1" /><text x="0" y="42.5" direction="${state.lang === 'en' ? 'ltr' : 'rtl'}" unicode-bidi="plaintext" text-anchor="middle" dy="0.35em" font-size="13.5" font-weight="800" fill="${egoCol}">${esc(egoTribeLbl)}</text>`; })() : ''}
         </g>`;
 
         svg.innerHTML = out;
@@ -11770,7 +12148,7 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
             const u2 = rightInfo.up, d2 = rightInfo.down;
             if (u2 === 1 && d2 === 0) return isM ? r.sonInLaw : r.daughterInLaw; // داماد / عروس
             if (u2 === 0 && d2 === 1) {
-              const _sp = { fa: y.gender === 'M' ? 'همسرِ پدر' : 'همسرِ مادر', en: y.gender === 'M' ? 'Stepmother' : 'Stepfather', ckb: y.gender === 'M' ? 'باوەژن' : 'باوەپیارە', hac: y.gender === 'M' ? 'ئەداژنە' : 'تاتەپیارە', jaf: y.gender === 'M' ? 'باوەژن' : 'باوەپیارە' };
+              const _sp = { fa: y.gender === 'M' ? 'همسرِ پدر' : 'همسرِ مادر', en: isM ? 'Stepfather' : 'Stepmother', ckb: isM ? 'باوەپیارە' : 'باوەژن', hac: isM ? 'تاتەپیارە' : 'ئەداژنە', jaf: isM ? 'باوەپیارە' : 'باوەژن' };
               return _sp[state.lang] || _sp.fa;
             }
             if (u2 === 1 && d2 === 1) {
@@ -13307,7 +13685,6 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
         const _timer = _ctrl ? setTimeout(() => _ctrl.abort(), 11000) : null;
         try {
           const res = await fetch(url, { method: 'GET', cache: 'no-store', signal: _ctrl ? _ctrl.signal : undefined });
-          if (_timer) clearTimeout(_timer);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (_syncSeq !== window._cloudSyncSeq) return false;
@@ -13342,6 +13719,8 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
           renderHistoryList(loadCachedHistory());
           if (showMessage) showToast('اتصال به کلود برقرار نشد؛ نسخه محلی فعال است.');
           return false;
+        } finally {
+          if (_timer) clearTimeout(_timer);
         }
       };
 
@@ -14105,14 +14484,508 @@ ${summaryList}
         }
       };
 
-      window.switchTab = function (tab) {
+      
+      /* ==================== ORIGINS TAB (ریشه‌ها — 5 LANGUAGES) ==================== */
+      let _origStopIdx = 0;
+      const ORIGINS_CONTENT = {
+        fa: {
+          kicker: '۱۵۸۲ تا ۱۹۲۶ میلادی · اسناد آرشیو عثمانی و حافظه هورامان',
+          title: 'ریشه‌ها: از قره‌داغ تا نجار',
+          lead: 'داستان بنه‌چه حدود دو قرن پیش از دامنه‌های پوشیده از بلوط و گردوی قره‌داغ در جنوب سلیمانیه آغاز شد، از روستای سنگ‌چین دله‌مرز در هورامان گذشت و در باغستان‌ها و تکیه نجار پاوه ماندگار شد.',
+          stops: [
+            {
+              name: '۱. قره‌داغ (زردآباد)',
+              sub: 'سرزمین مبدأ · جنوب سلیمانیه',
+              meta: '۳۹۲٬۵۷۷ قروش مالیات · ۱۷۳ روستا',
+              text: 'در سده نوزدهم میلادی، قزای قره‌داغ پس از خود شهر سلیمانیه دومین منطقه ثروتمند کل سنجاق بود. جنگل‌های بلوط، باغ‌های گردو با صادرات به کرکوک و موصل، حوزه علمیه پررونق و پیوند سه‌سده‌ای با والیان اردلان، قره‌داغ را به یکی از کانون‌های زنده شهرزور تبدیل کرده بود.'
+            },
+            {
+              name: '۲. دله‌مرز (هورامان)',
+              sub: 'ایستگاه مشترک · کوهستان هورامان',
+              meta: 'معماری سنگ‌چین خشکه‌چین',
+              text: 'نخستین پناهگاه مشترک هر دو خاندان پس از عبور از رود سیروان در میانه ناآرامی‌های عصر بابان. ریش‌سفیدان دله‌مرز، مستقل از شجره‌نامه‌های نجار، بنیان‌گذاری اولیه روستای سنگ‌چین خود را به «ابراهیم قره‌داغی» نسبت می‌دهند و خاندان احمدآقا سنگ‌تراش نیز در همین روستا ساکن شدند.'
+            },
+            {
+              name: '۳. نجار (پاوه)',
+              sub: 'خانه ماندگار · کانون بنه‌چه',
+              meta: 'باغ‌های گردو و انار · تکیه طالبانی',
+              text: 'در دره پرچشمه نجار بود که تبار ابراهیم آقا قره‌داغی و خاندان علمی و عرفانی احمدآقا سنگ‌تراش و شیخ محمدعزیز نجاری در کنار هم ریشه دواندند، با وصلت‌های پی‌درپی در هم تنیدند و شبکه خویشاوندی امروز بنه‌چه را ساختند.'
+            }
+          ],
+          pillarsTitle: 'دو ستون آغازین بنه‌چه',
+          pillarsNote: 'برای دیدن موقعیت هر نیا روی درخت کلیک کنید',
+          pillars: [
+            {
+              id: 'ebrahim_gharadaghi',
+              era: 'حدود ۱۷۸۰ تا ۱۸۴۰ میلادی',
+              name: 'ابراهیم آقا قره‌داغی',
+              lineage: 'ابراهیم آقا ← محمدنعیم ← محمدمراد ← شاهمراد، باباخان، عالیخان، محمدخان',
+              body: 'سرسلسله شاخه گسترده‌ای از خانواده‌های نجار. در بحبوحه جنگ‌های داخلی شاهزادگان بابان و ناآرامی‌های مرزی اوایل سده نوزدهم، از دامنه‌های قره‌داغ به دره‌های امن هورامان کوچ کرد. روایت مستقل ریش‌سفیدان دله‌مرز از بنیان‌گذاری روستا به دست «ابراهیم قره‌داغی» و نام روستای «ابراهیم‌آوا» در قره‌داغ امروز، دو نشانه روشن از این مسیر است. فرزندان او همان تجربه باغداری گردو و انار را به نجار آوردند و ستون اصلی این تبار را استوار کردند.',
+              btnTree: 'مشاهده روی شمسه',
+              btnCard: 'شناسنامه فرد'
+            },
+            {
+              id: 'ahmad_agha_sangtarash',
+              era: 'اوایل سده نوزدهم میلادی',
+              name: 'احمدآقا سنگ‌تراش',
+              lineage: 'احمدآقا سنگ‌تراش ← طاهرآقا (دله‌مرز) ← شمس‌العارفین شیخ محمدعزیز نجاری (۱۲۳۲ تا ۱۳۲۲ ق)',
+              body: 'از طایفه سنگ‌تراشان قره‌داغ و جد پدری عارف و عالم بزرگ هورامان، شیخ محمدعزیز نجاری. در روایت مکتوب کردستان به قلم ابراهیم شمس، احمدآقا استادکاری است که سنگ‌بنای مسجد دارالاحسان سنندج را به دستور امان‌الله‌خان اردلان تراشید. ساخت دارالاحسان در ۱۲۲۷ تا ۱۲۲۸ قمری با ۲۴ ستون سنگی طنابی به دست حجاران کرد، در کنار پیوند سه‌سده‌ای قره‌داغ و اردلان، این روایت را از نظر زمانی و تاریخی کاملاً هم‌خوان نشان می‌دهد.',
+              btnTree: 'مشاهده روی شمسه',
+              btnCard: 'شناسنامه فرد'
+            }
+          ],
+          timelineTitle: 'خط زمانی اسناد اصلی (۱۵۸۲ تا ۱۹۲۶)',
+          timelineNote: 'برگرفته از آرشیو عثمانی و منابع کلاسیک کردستان',
+          timeline: [
+            {
+              year: '۱۵۸۲ میلادی',
+              ref: 'BOA, A.DVNS.MHM, 47/1',
+              text: 'سلطان مراد سوم عثمانی سنجاق قره‌داغ را به بوداق بگ، فرزند تیمورخان اردلان واگذار کرد و پیوند اداری و تاریخی قره‌داغ با دارالایاله سنندج برقرار شد.'
+            },
+            {
+              year: '۱۲۲۷ تا ۱۲۲۸ قمری (۱۸۱۲ م)',
+              ref: 'دانشنامه جهان اسلام، ج ۱، ص ۵۰۶۹',
+              text: 'مسجد و مدرسه دارالاحسان سنندج به دستور امان‌الله‌خان اردلان با ۲۴ ستون سنگی طنابی کار حجاران کرد ساخته شد، هم‌زمان با روایت محلی سنگ‌بنای احمدآقا و پنج سال پیش از تولد نوه‌اش شیخ محمدعزیز.'
+            },
+            {
+              year: '۱۸۲۰ میلادی',
+              ref: 'سفرنامه کلودیوس ریچ · تاریخ السلیمانية',
+              text: 'توصیف عینی مرکز قره‌داغ با حدود ۲۰۰ خانوار در میان جنگل‌های بلوط و باغ‌های گردو، صادرات گردو به کرکوک و موصل و رونق حوزه علمیه‌ای که شاعر نامدار، نالی، در جوانی راهی آن شد.'
+            },
+            {
+              year: '۱۸۵۵ میلادی',
+              ref: 'BOA. ML. VRD, nr. 2538 · سالنامه موصل',
+              text: 'ثبت قزای قره‌داغ به عنوان دومین منطقه ثروتمند سنجاق سلیمانیه با ۳۹۲٬۵۷۷ قروش مالیات سالانه، ۱۷۳ روستا در سالنامه موصل و پیوند مستقیم اداری با زنگنه و سنگاو.'
+            },
+            {
+              year: '۱۸۷۹ و ۱۹۲۶ میلادی',
+              ref: 'سالنامه موصل ص ۲۰۶ · گوڵچنی گیو ج ۲',
+              text: 'قحطی بزرگ سال ۱۲۹۶ قمری شهر آباد قره‌داغ را خالی و خانواده‌هایش را در منطقه پراکنده کرد و آتش‌سوزی سال ۱۹۲۶ بخش بزرگی از کتابخانه‌های محلی آن دیار را از میان برد.'
+            }
+          ],
+          sourcesLabel: 'مآخذ و اسناد اصلی:',
+          sourcesText: 'آرشیو نخست‌وزیری عثمانی (BOA: اسناد ML. VRD, nr. 2538 و A.DVNS.MHM, 47/1)، سالنامه‌های ولایت موصل و بغداد (ORSAM، ۲۰۱۲)، تاریخ السلیمانية محمدامین زکی بگ، گوڵچنی گیو گیو موکریانی، دانشنامه جهان اسلام (جلد ۱، صفحه ۵۰۶۹) و پژوهش‌های ابراهیم شمس (۱۳۷۷).'
+        },
+        ckb: {
+          kicker: '١٥٨٢ تا ١٩٢٦ی زایینی · بەڵگەنامەکانی ئەرشیڤی عوسمانی و یادەوەریی هەورامان',
+          title: 'ڕیشەکان: لە قەرەداغەوە بۆ نەجار',
+          lead: 'چیرۆکی بنەچە نزیکەی دوو سەدە لەمەوبەر لە بنارە بەڕوو و گوێزەکانى قەرەداغ لە باشووری سلێمانییەوە دەستی پێکرد، بە گوندی وشکەچنی دڵەمەرزدا لە هەورامان تێپەڕی و لە باخستان و تەکیەی نەجاری پاوەدا جێگیر بوو.',
+          stops: [
+            {
+              name: '١. قەرەداغ (زەردیاوا)',
+              sub: 'زێدی بنەڕەتی · باشووری سلێمانی',
+              meta: '٣٩٢٬٥٧٧ قرۆش باج · ١٧٣ گوند',
+              text: 'لە سەدەی نۆزدەیەمدا، قەزای قەرەداغ لە دوای شاری سلێمانی دووەم ناوچەی دەوڵەمەندی تەواوی سەنجەقەکە بوو. دارستانەکانی بەڕوو، هەناردەکردنی گوێز بۆ کەرکووک و مووسڵ، حوجرەی زانستی و پەیوەندیی سێ سەدەیی لەگەڵ میرنشینی ئەردەڵان، قەرەداغی کردبووە ناوەندێکی گرنگی شارەزوور.'
+            },
+            {
+              name: '٢. دڵەمەرز (هەورامان)',
+              sub: 'وێستگەی هاوبەش · کوێستانی هەورامان',
+              meta: 'تەلارسازیی بەردینی وشکەچن',
+              text: 'یەکەم پەناگەی هاوبەشی هەردوو بنەماڵەکە دوای پەڕینەوە لە ڕووباری سیروان لە کاتی ئاڵۆزییەکانی سەردەمی بابان. ڕیشسپییانی دڵەمەرز، سەربەخۆ لە شەجەرەکانی نەجار، بنیاتنانی گوندەکەیان دەدەنە پاڵ «ئیبراهیم قەرەداغی» و بنەماڵەی ئەحمەدئاغای سەنگتەراشیش هەر لەم گوندەدا نیشتەجێ بوون.'
+            },
+            {
+              name: '٣. نەجار (پاوە)',
+              sub: 'ماڵی هەمیشەیی · ناوەندی بنەچە',
+              meta: 'باخەکانی گوێز و هەنار · تەکیەی تاڵەبانی',
+              text: 'لە دۆڵی پڕکانیاوی نەجاردا، نەوەکانی ئیبراهیم ئاغای قەرەداغی و بنەماڵەی زانستی و عیرفانیی ئەحمەدئاغای سەنگتەراش و شێخ محەممەدعەزیز نەجاری پێکەوە ڕەگیان داکوتا و تۆڕی خزمایەتیی ئەمڕۆی بنەچەیان پێکهێنا.'
+            }
+          ],
+          pillarsTitle: 'دوو کۆڵەکەی سەرەتایی بنەچە',
+          pillarsNote: 'بۆ بینینی شوێنی هەر باپیرەیەک لەسەر شەجەرە کلیک بکە',
+          pillars: [
+            {
+              id: 'ebrahim_gharadaghi',
+              era: 'نزیکەی ١٧٨٠ تا ١٨٤٠ی زایینی',
+              name: 'ئیبراهیم ئاغای قەرەداغی',
+              lineage: 'ئیبراهیم ئاغا ← محەممەدنەعیم ← محەممەدموراد ← شاموراد، باباخان، عەلیخان، محەممەدخان',
+              body: 'باپیرە گەورەی لقێکی بەرفراوانی خێزانەکانی نەجار. لە گەرمەی شەڕە ناوخۆییەکانی میرانی بابان لە سەرەتای سەدەی نۆزدەیەمدا، لە قەرەداغەوە کۆچی کرد بۆ دۆڵە ئارامەکانی هەورامان. گێڕانەوەی سەربەخۆی ڕیشسپییانی دڵەمەرز لەسەر بنیاتنانی گوندەکە بە دەستی «ئیبراهیم قەرەداغی» و ناوی گوندی «ئیبراهیم ئاوا» لە قەرەداغی ئەمڕۆدا، دوو بەڵگەی ڕوونی ئەم ڕێڕەوەن.',
+              btnTree: 'بینین لە شەمسە',
+              btnCard: 'پەڕەی کەسی'
+            },
+            {
+              id: 'ahmad_agha_sangtarash',
+              era: 'سەرەتای سەدەی نۆزدەیەمی زایینی',
+              name: 'ئەحمەدئاغای سەنگتەراش',
+              lineage: 'ئەحمەدئاغای سەنگتەراش ← تاهیرئاغا (دڵەمەرز) ← شێخ محەممەدعەزیز نەجاری (١٢٣٢ تا ١٣٢٢ ک)',
+              body: 'لە هۆزی سەنگتەراشانی قەرەداغ و باپیری باوکی عارف و زانای گەورەی هەورامان، شێخ محەممەدعەزیز نەجاری. لە نووسراوەکانی ئیبراهیم شەمسدا، ئەحمەدئاغا ئەو وەستا بەردتاشەیە کە بەردی بناغەی مزگەوتی دارولئیحسانی سنەی بە فەرمانی ئەمانوڵڵاخانی ئەردەڵان تاشیوە. بنیاتنانی دارولئیحسان لە ١٢٢٧ تا ١٢٢٨ ک بە ٢٤ کۆڵەکەی بەردینی دەستی وەستایانی کورد و پەیوەندیی سێ سەدەیی قەرەداغ و ئەردەڵان، ئەم گێڕانەوەیە لە ڕووی مێژووییەوە تەواو ڕێک دەخات.',
+              btnTree: 'بینین لە شەمسە',
+              btnCard: 'پەڕەی کەسی'
+            }
+          ],
+          timelineTitle: 'هێڵی کاتیی بەڵگەنامە سەرەکییەکان (١٥٨٢ تا ١٩٢٦)',
+          timelineNote: 'وەرگیراو لە ئەرشیڤی عوسمانی و سەرچاوە کلاسیکەکانی کوردستان',
+          timeline: [
+            {
+              year: '١٥٨٢ی زایینی',
+              ref: 'BOA, A.DVNS.MHM, 47/1',
+              text: 'سوڵتان مورادی سێیەمی عوسمانی سەنجەقی قەرەداغی سپارد بە بوداق بەگی کوڕی تەیموورخانی ئەردەڵان و پەیوەندیی کارگێڕی و مێژوویی قەرەداغ لەگەڵ سنەدا چەسپا.'
+            },
+            {
+              year: '١٢٢٧ تا ١٢٢٨ کۆچی (١٨١٢ ز)',
+              ref: 'دانشنامەی جیهانی ئیسلام، ب ١، ل ٥٠٦٩',
+              text: 'مزگەوت و قوتابخانەی دارولئیحسانی سنە بە فەرمانی ئەمانوڵڵاخانی ئەردەڵان و بە ٢٤ کۆڵەکەی بەردینی دەستی وەستایانی کورد دروست کرا، هاوکات لەگەڵ گێڕانەوەی ئەحمەدئاغا و پێنج ساڵ پێش لەدایکبوونی شێخ محەممەدعەزیز.'
+            },
+            {
+              year: '١٨٢٠ی زایینی',
+              ref: 'گەشتنامەی کڵۆدیۆس ڕیچ · تاریخ السلیمانية',
+              text: 'وەسفی مەیدانیی قەرەداغ بە نزیکەی ٢٠٠ خێزان لە ناو دارستانەکانی بەڕوو و باخی گوێزدا، هەناردەکردنی گوێز بۆ کەرکووک و مووسڵ و ئاوەدانیی حوجرەکەی کە نالی شاعیر لە گەنجیدا ڕووی تێکرد.'
+            },
+            {
+              year: '١٨٥٥ی زایینی',
+              ref: 'BOA. ML. VRD, nr. 2538 · ساڵنامەی مووسڵ',
+              text: 'تۆمارکردنی قەزای قەرەداغ وەک دووەم ناوچەی دەوڵەمەندی سەنجەقی سلێمانی بە ٣٩٢٬٥٧٧ قرۆش باجی ساڵانە، ١٧٣ گوند لە ساڵنامەی مووسڵدا و پەیوەندیی ڕاستەوخۆ لەگەڵ زەنگەنە و سەنگاو.'
+            },
+            {
+              year: '١٨٧٩ و ١٩٢٦ی زایینی',
+              ref: 'ساڵنامەی مووسڵ ل ٢٠٦ · گوڵچنی گیو ب ٢',
+              text: 'گرانى و قاتوقڕیی ساڵی ١٢٩٦ کۆچی شاری قەرەداغی چۆڵ کرد و خێزانەکانی بڵاوکردەوە و ئاگرکەوتنەوەی ساڵی ١٩٢٦ بەشێکی گەورەی کتێبخانە ناوخۆییەکانی لەناوبرد.'
+            }
+          ],
+          sourcesLabel: 'سەرچاوە و بەڵگەنامە سەرەکییەکان:',
+          sourcesText: 'ئەرشیڤی سەرۆکوەزیرانی عوسمانی (BOA: بەڵگەنامەکانی ML. VRD, nr. 2538 و A.DVNS.MHM, 47/1)، ساڵنامەکانی ویلایەتی مووسڵ و بەغدا (ORSAM، ٢٠١٢)، تاریخ السلیمانيةی محەممەدئەمین زەکی بەگ، گوڵچنی گیوی گیو موکریانی، دانشنامەی جیهانی ئیسلام (ب ١، ل ٥٠٦٩) و لێکۆڵینەوەکانی ئیبراهیم شەمس.'
+        },
+        hac: {
+          kicker: '١٥٨٢ تا ١٩٢٦و زایینی · بەڵگەنامێ ئەرشیڤوو عوسمانی و یادەوەریی هەورامانی',
+          title: 'ڕیشەکێ: جە قەرەداغۆ پەی نەجاری',
+          lead: 'داستانوو بنەچەی نزیکەو دووێ سەدێ چێوەڵتەر جە داوێنە بەڕوو و وەزدارەکاو قەرەداغی جە باشووروو سلێمانیۆ دەسش پەنە کەرد، جە دەگاو وشکەچنوو دڵەمەرزی جە هەورامان ویەرد و جە باخەکا و تەکیەو نەجاروو پاوەینە جێگیر بی.',
+          stops: [
+            {
+              name: '١. قەرەداغ (زەردیاوا)',
+              sub: 'زێدوو یەکەمی · باشووروو سلێمانی',
+              meta: '٣٩٢٬٥٧٧ قرۆشێ باج · ١٧٣ دەگێ',
+              text: 'جە سەدەو نۆزدەینە، قەزاو قەرەداغی دماو شاروو سلێمانی دووەم ناوچەو دەوڵەمەنوو سەنجەقەکەی بێ. دارستانێ بەڕووی، هەناردەوو وەزی پەی کەرکووکی و مووسڵی، حوجرەو زانستی و پەیوەندیی یەرێ سەدەیی چەنی میرنشینوو ئەردەڵانی، قەرەداغش کەردەبێ ناوەندێو گرنگوو شارەزووری.'
+            },
+            {
+              name: '٢. دڵەمەرز (هەورامان)',
+              sub: 'وێستگەو هاوبەشی · کوێستانوو هەورامانی',
+              meta: 'تەلارسازیی بەردینوو وشکەچنی',
+              text: 'یەکەم پەناگاو هاوبەشوو هەردووە بنەماڵەکا دماو ویەردەی جە ڕووباروو سیروانی جە کاتوو ئاڵۆزییەکاو سەردەموو بابانی. ڕیشسپییێ دڵەمەرزی، سەربەخۆ جە شەجەرەکاو نەجاری، بنیاتنیای دەگاکەیشا مدانە پاڵوو «ئیبراهیم قەرەداغی» و بنەماڵەو ئەحمەدئاغای سەنگتەراشیچ هەر جە ئی دەگانە نیشتەجێ بیێ.'
+            },
+            {
+              name: '٣. نەجار (پاوە)',
+              sub: 'یانەو هەمیشەیی · ناوەندوو بنەچەی',
+              meta: 'باخێ وەزی و هەناری · تەکیەو تاڵەبانی',
+              text: 'جە دۆڵە پڕهانەکەو نەجارینە بێ کە نەوێ ئیبراهیم ئاغای قەرەداغی و بنەماڵەو زانستی و عیرفانیی ئەحمەدئاغای سەنگتەراشی و شێخ محەممەدعەزیز نەجاری پێوەرە ڕیشەشا داکوتا و تۆڕەو خزمایەتیی ئارۆو بنەچەیشا سازا.'
+            }
+          ],
+          pillarsTitle: 'دووێ ستوونێ سەرەتاییێ بنەچەی',
+          pillarsNote: 'پەی دیەی یاگێ هەر باپیرەیێ سەروو شەجەرەی کلیک کەردێ',
+          pillars: [
+            {
+              id: 'ebrahim_gharadaghi',
+              era: 'نزیکەو ١٧٨٠ تا ١٨٤٠و زایینی',
+              name: 'ئیبراهیم ئاغای قەرەداغی',
+              lineage: 'ئیبراهیم ئاغا ← محەممەدنەعیم ← محەممەدموراد ← شاموراد، باباخان، عەلیخان، محەممەدخان',
+              body: 'باپیرە گەورەو لقێو بەرفراوانوو خێزانەکاو نەجاری. جە گەرمەو جەنگە ناوخۆییەکاو میراو بابانی جە سەرەتاو سەدەو نۆزدەینە، جە قەرەداغۆ کۆچش کەرد پەی دۆڵە ئارامەکاو هەورامانی. گێڕایۆ سەربەخۆو ڕیشسپییەکاو دڵەمەرزی سەروو بنیاتنیای دەگاکێ بە دەسوو «ئیبراهیم قەرەداغی» و نامێ دەگاو «ئیبراهیم ئاوا» جە قەرەداغوو ئارۆینە، دووێ نیشانێ ڕۆشنێ ئی ڕێڕەوەینێ.',
+              btnTree: 'دیەی جە شەمسە',
+              btnCard: 'پەڕەو کەسی'
+            },
+            {
+              id: 'ahmad_agha_sangtarash',
+              era: 'سەرەتاو سەدەو نۆزدەیەموو زایینی',
+              name: 'ئەحمەدئاغای سەنگتەراش',
+              lineage: 'ئەحمەدئاغای سەنگتەراش ← تاهیرئاغا (دڵەمەرز) ← شێخ محەممەدعەزیز نەجاری (١٢٣٢ تا ١٣٢٢ ک)',
+              body: 'جە هۆزوو سەنگتەراشاو قەرەداغی و باپیروو تاتەو عارف و زانای گەورەو هەورامانی، شێخ محەممەدعەزیز نەجاری. جە نوویستەکاو ئیبراهیم شەمسینە، ئەحمەدئاغا ئا وەستا بەردتاشەنە کە بەردوو بنچینەو مزگەوتوو دارولئیحسانوو سنەیش بە فەرمانوو ئەمانوڵڵاخانوو ئەردەڵانی تاشان. سازیای دارولئیحسانی جە ١٢٢٧ تا ١٢٢٨ ک بە ٢٤ ستوونێ بەردینێ دەسوو وەستا کوردەکا و پەیوەندیی یەرێ سەدەیی قەرەداغی و ئەردەڵانی، ئی گێڕایۆیە جە ڕووەو مێژووییۆ تەمام ڕێک نیشانە مدۆ.',
+              btnTree: 'دیەی جە شەمسە',
+              btnCard: 'پەڕەو کەسی'
+            }
+          ],
+          timelineTitle: 'هێڵەو کاتیی بەڵگەنامە سەرەکییەکا (١٥٨٢ تا ١٩٢٦)',
+          timelineNote: 'وەرگیریان جە ئەرشیڤوو عوسمانی و سەرچەمە کلاسیکەکاو کوردستانی',
+          timeline: [
+            {
+              year: '١٥٨٢و زایینی',
+              ref: 'BOA, A.DVNS.MHM, 47/1',
+              text: 'سوڵتان مورادوو یەرەموو عوسمانی سەنجەقوو قەرەداغیش سپارد بە بوداق بەگوو کوڕوو تەیموورخانوو ئەردەڵانی و پەیوەندیی مێژوویی قەرەداغی چەنی سنەینە چەسپا.'
+            },
+            {
+              year: '١٢٢٧ تا ١٢٢٨ کۆچی (١٨١٢ ز)',
+              ref: 'دانشنامەو جیهانوو ئیسلامی، ب ١، ل ٥٠٦٩',
+              text: 'مزگەوت و مەدرەسەو دارولئیحسانوو سنەی بە فەرمانوو ئەمانوڵڵاخانوو ئەردەڵانی و بە ٢٤ ستوونێ بەردینێ دەسوو وەستا کوردەکا سازیا، هاوکات چەنی گێڕایۆو ئەحمەدئاغای و پەنج ساڵێ چێوەڵتەر جە لەدایکبیەی شێخ محەممەدعەزیزی.'
+            },
+            {
+              year: '١٨٢٠و زایینی',
+              ref: 'سەفەرنامەو کڵۆدیۆس ڕیچی · تاریخ السلیمانية',
+              text: 'وەسفوو مەیدانیی قەرەداغی بە نزیکەو ٢٠٠ خێزانێ جە میانوو دارستانەکاو بەڕووی و باخوو وەزینە، هەناردەوو وەزی پەی کەرکووکی و مووسڵی و ئاوەدانیی حوجرەکێش کە نالی شاعیر جە گەنجینە ڕووش پەنە کەرد.'
+            },
+            {
+              year: '١٨٥٥و زایینی',
+              ref: 'BOA. ML. VRD, nr. 2538 · ساڵنامەو مووسڵی',
+              text: 'تۆمارکەردەی قەزاو قەرەداغی پێسەو دووەم ناوچەو دەوڵەمەنوو سەنجەقوو سلێمانی بە ٣٩٢٬٥٧٧ قرۆشێ باجوو ساڵانەی، ١٧٣ دەگێ جە ساڵنامەو مووسڵینە و پەیوەندیی ڕاستەوخۆ چەنی زەنگەنەی و سەنگاوی.'
+            },
+            {
+              year: '١٨٧٩ و ١٩٢٦و زایینی',
+              ref: 'ساڵنامەو مووسڵی ل ٢٠٦ · گوڵچنی گیو ب ٢',
+              text: 'قەحتیی گەورەو ساڵەو ١٢٩٦ کۆچی شاروو قەرەداغیش چۆڵ کەرد و خێزانەکێش وەڵێ کەردێۆ و ئایرکەوتەیۆو ساڵەو ١٩٢٦ی بەشێو گەورەو کتێبخانە ناوخۆییەکاش جە بەین بەرد.'
+            }
+          ],
+          sourcesLabel: 'سەرچەمێ و بەڵگەنامە سەرەکییێ:',
+          sourcesText: 'ئەرشیڤوو سەرۆکوەزیرانوو عوسمانی (BOA: بەڵگەنامێ ML. VRD, nr. 2538 و A.DVNS.MHM, 47/1)، ساڵنامێ ویلایەتوو مووسڵی و بەغدای (ORSAM، ٢٠١٢)، تاریخ السلیمانيةی محەممەدئەمین زەکی بەگ، گوڵچنی گیوی گیو موکریانی، دانشنامەو جیهانوو ئیسلامی (ب ١، ل ٥٠٦٩) و لێکۆڵینەوێ ئیبراهیم شەمسی.'
+        },
+        jaf: {
+          kicker: '١٥٨٢ تا ١٩٢٦ی زایینی · بەڵگەنامەیل ئەرشیڤ عوسمانی و یادەوەری هەورامان',
+          title: 'ڕیشەکان: لە قەرەداغۆ تا نەجار',
+          lead: 'داستان بنەچە نزیک دوو سەدە وەپێش لە داوێنە بەڕوو و وەزدارەیل قەرەداغ لە باشوور سلێمانییۆ دەس پێکرد، لە ئاوایی وشکەچن دڵەمەرز لە هەورامان تێپەڕی و لە باخەیل و تەکیەی نەجار پاوە مەندگار بوو.',
+          stops: [
+            {
+              name: '١. قەرەداغ (زەردیاوا)',
+              sub: 'شوێن بنەڕەت · باشوور سلێمانی',
+              meta: '٣٩٢٬٥٧٧ قرۆش باج · ١٧٣ ئاوایی',
+              text: 'لە سەدەی نۆزدەیەم، قەزای قەرەداغ دویای شار سلێمانی دووەم ناوچەی دەوڵەمەن تەواو سەنجەقەکە بوو. دارستانەیل بەڕوو، ناردنی وەز ئەڕا کەرکووک و مووسڵ، حوجرەی زانستی و پەیوەندی سێ سەدەیی وەگەرد ئەردەڵان، قەرەداغ کردبووە مەرکەزێک گرنگ لە شارەزوور.'
+            },
+            {
+              name: '٢. دڵەمەرز (هەورامان)',
+              sub: 'وێستگەی هاوبەش · کوێستان هەورامان',
+              meta: 'مێعماری بەردین وشکەچن',
+              text: 'یەکەم پەناگای هاوبەش هەردوو بنەماڵەکە دویای پەڕینۆ لە سیروان لە وەخت ئاڵۆزییەیل دەورەی بابان. ڕیشسپییەیل دڵەمەرز، جیا لە شەجەرەیل نەجار، بنیاتنانی ئاواییەکەیان وە «ئیبراهیم قەرەداغی» دەزانن و بنەماڵەی ئەحمەدئاغای سەنگتەراشیش هەر لێرە نیشتەجێ بوون.'
+            },
+            {
+              name: '٣. نەجار (پاوە)',
+              sub: 'ماڵ هەمیشەیی · مەرکەز بنەچە',
+              meta: 'باخەیل وەز و هەنار · تەکیەی تاڵەبانی',
+              text: 'لە دۆڵ پڕکانیاو نەجار بوو کە نەوەیل ئیبراهیم ئاغای قەرەداغی و بنەماڵەی زانستی و عیرفانی ئەحمەدئاغای سەنگتەراش و شێخ محەممەدعەزیز نەجاری پێکەوە ڕیشەیان داکوتا و تۆڕ خزمایەتی ئیمڕۆی بنەچەیان دروس کرد.'
+            }
+          ],
+          pillarsTitle: 'دوو ستوون سەرەکی بنەچە',
+          pillarsNote: 'ئەڕا بینینی شوێن هەر باپیرەیەک لەبان شەجەرە کلیک بکە',
+          pillars: [
+            {
+              id: 'ebrahim_gharadaghi',
+              era: 'نزیک ١٧٨٠ تا ١٨٤٠ی زایینی',
+              name: 'ئیبراهیم ئاغای قەرەداغی',
+              lineage: 'ئیبراهیم ئاغا ← محەممەدنەعیم ← محەممەدموراد ← شاموراد، باباخان، عەلیخان، محەممەدخان',
+              body: 'باپیرە گەورەی بەش فرەیەک لە تایفەیل نەجار. لە گەرمەی شەڕەیل ناوخۆیی میرەیل بابان لە سەرەتای سەدەی نۆزدەیەم، لە قەرەداغۆ کۆچ کرد ئەڕا دۆڵەیل ئارام هەورامان. قسەی سەربەخۆی ڕیشسپییەیل دڵەمەرز لەبان بنیاتنانی ئاوایی بە دەس «ئیبراهیم قەرەداغی» و ناو ئاوایی «ئیبراهیم ئاوا» لە قەرەداغ ئیمڕۆ، دوو نیشانەی ڕوون لەم ڕێگایەن.',
+              btnTree: 'بینین لە شەمسە',
+              btnCard: 'پەڕەی کەسی'
+            },
+            {
+              id: 'ahmad_agha_sangtarash',
+              era: 'سەرەتای سەدەی نۆزدەیەم زایینی',
+              name: 'ئەحمەدئاغای سەنگتەراش',
+              lineage: 'ئەحمەدئاغای سەنگتەراش ← تاهیرئاغا (دڵەمەرز) ← شێخ محەممەدعەزیز نەجاری (١٢٣٢ تا ١٣٢٢ ک)',
+              body: 'لە تایفەی سەنگتەراشەیل قەرەداغ و باپیر باوکی عارف و زانای گەورەی هەورامان، شێخ محەممەدعەزیز نەجاری. لە نووسینەیل ئیبراهیم شەمس، ئەحمەدئاغا ئەو وەستا بەردتاشەسە کە بەرد بنچینەی مزگەوت دارولئیحسان سنە بە فەرمان ئەمانوڵڵاخان ئەردەڵان تاشی. دروس کردنی دارولئیحسان لە ١٢٢٧ تا ١٢٢٨ ک بە ٢٤ ستوون بەردین دەس وەستایل کورد و پەیوەندی سێ سەدەیی قەرەداغ و ئەردەڵان، ئەم ڕیوایەتە لە ڕووی مێژووییۆ تەواو ڕێک پیشان دەدات.',
+              btnTree: 'بینین لە شەمسە',
+              btnCard: 'پەڕەی کەسی'
+            }
+          ],
+          timelineTitle: 'هێڵ کاتی بەڵگەنامە سەرەکییەیل (١٥٨٢ تا ١٩٢٦)',
+          timelineNote: 'وەرگیراو لە ئەرشیڤ عوسمانی و سەرچاوەیل کلاسیک کوردستان',
+          timeline: [
+            {
+              year: '١٥٨٢ی زایینی',
+              ref: 'BOA, A.DVNS.MHM, 47/1',
+              text: 'سوڵتان موراد سێیەم عوسمانی سەنجەق قەرەداغ سپارد وە بوداق بەگ کوڕ تەیموورخان ئەردەڵان و پەیوەندی مێژوویی قەرەداغ وەگەرد سنە چەسپا.'
+            },
+            {
+              year: '١٢٢٧ تا ١٢٢٨ کۆچی (١٨١٢ ز)',
+              ref: 'دانشنامەی جیهان ئیسلام، ب ١، ل ٥٠٦٩',
+              text: 'مزگەوت و مەدرەسەی دارولئیحسان سنە بە فەرمان ئەمانوڵڵاخان ئەردەڵان و بە ٢٤ ستوون بەردین دەس وەستایل کورد دروس کریا، هاوکات وەگەرد ڕیوایەت ئەحمەدئاغا و پەنج ساڵ وەپێش لەدایکبوون شێخ محەممەدعەزیز.'
+            },
+            {
+              year: '١٨٢٠ی زایینی',
+              ref: 'سەفەرنامەی کڵۆدیۆس ڕیچ · تاریخ السلیمانية',
+              text: 'وەسف مەیدانی قەرەداغ بە نزیک ٢٠٠ خێزان لە ناو دارستانەیل بەڕوو و باخ وەز، ناردنی وەز ئەڕا کەرکووک و مووسڵ و ئاوەدانی حوجرەکەی کە نالی شاعیر لە گەنجی چووگە ئەوێ.'
+            },
+            {
+              year: '١٨٥٥ی زایینی',
+              ref: 'BOA. ML. VRD, nr. 2538 · ساڵنامەی مووسڵ',
+              text: 'تۆمارکردنی قەزای قەرەداغ وەک دووەم ناوچەی دەوڵەمەن سەنجەق سلێمانی بە ٣٩٢٬٥٧٧ قرۆش باج ساڵانە، ١٧٣ ئاوایی لە ساڵنامەی مووسڵ و پەیوەندی ڕاستەوخۆ وەگەرد زەنگەنە و سەنگاو.'
+            },
+            {
+              year: '١٨٧٩ و ١٩٢٦ی زایینی',
+              ref: 'ساڵنامەی مووسڵ ل ٢٠٦ · گوڵچنی گیو ب ٢',
+              text: 'قەحتی گەورەی ساڵ ١٢٩٦ کۆچی شار قەرەداغ چۆڵ کرد و خێزانەیل بڵاوکردۆ و ئاگرکەوتنەوەی ساڵ ١٩٢٦ بەش گەورەیەک لە کتێبخانەیل ناوخۆیی لەناوبرد.'
+            }
+          ],
+          sourcesLabel: 'سەرچاوە و بەڵگەنامە سەرەکییەیل:',
+          sourcesText: 'ئەرشیڤ سەرۆکوەزیران عوسمانی (BOA: بەڵگەنامەیل ML. VRD, nr. 2538 و A.DVNS.MHM, 47/1)، ساڵنامەیل ویلایەت مووسڵ و بەغدا (ORSAM، ٢٠١٢)، تاریخ السلیمانيةی محەممەدئەمین زەکی بەگ، گوڵچنی گیوی گیو موکریانی، دانشنامەی جیهان ئیسلام (ب ١، ل ٥٠٦٩) و لێکۆڵینەوەیل ئیبراهیم شەمس.'
+        },
+        en: {
+          kicker: '1582 to 1926 CE · Ottoman Archives & Hawraman Memory',
+          title: 'Roots: From Qaradagh to Najjar',
+          lead: 'The Baneche story begins roughly two centuries ago on the oak and walnut slopes of Qaradagh south of Sulaymaniyah, crosses the dry-stone village of Dalamarz in Hawraman, and takes lasting root in the orchards and Tekke of Najjar, Paveh.',
+          stops: [
+            {
+              name: '1. Qaradagh (Zerdabad)',
+              sub: 'Origin · South Sulaymaniyah',
+              meta: '392,577 Qorush Tax · 173 Villages',
+              text: 'In the nineteenth century, Qaradagh was the second wealthiest kaza in the entire Sulaymaniyah sanjak. Its walnut exports to Kirkuk and Mosul, active religious seminary, and three-century tie with the Ardalan rulers made it a major hub of Shahrizor.'
+            },
+            {
+              name: '2. Dalamarz (Hawraman)',
+              sub: 'Shared Crossing · Hawraman',
+              meta: 'Dry-Stone Masonry Heritage',
+              text: 'The first shared refuge of both Qaradaghi families across the Sirwan during the Baban border wars. Independent elders of Dalamarz still credit Ibrahim Qaradaghi with laying the village foundations, where Ahmad Agha Sangtarash also settled.'
+            },
+            {
+              name: '3. Najjar (Paveh)',
+              sub: 'Lasting Home · Heart of Baneche',
+              meta: 'Walnut Orchards · Talabani Tekke',
+              text: 'In the spring-fed valley of Najjar, the line of Ibrahim Agha Qaradaghi and the scholarly house of Ahmad Agha Sangtarash and Sheikh Mohammad Aziz Najjari grew side by side and wove together the Baneche network seen today.'
+            }
+          ],
+          pillarsTitle: 'Two Founding Pillars of Baneche',
+          pillarsNote: 'Jump directly to either ancestor on the family tree',
+          pillars: [
+            {
+              id: 'ebrahim_gharadaghi',
+              era: 'c. 1780 to 1840 CE',
+              name: 'Ibrahim Agha Qaradaghi',
+              lineage: 'Ibrahim Agha -> Mohammad Naim -> Mohammad Morad -> Shahmorad, Babakhan, Alikhan, Mohammadkhan',
+              body: 'Progenitor of the largest founding line in Najjar. Amid the Baban civil wars of the early nineteenth century, he crossed from Qaradagh into the high valleys of Hawraman. Independent Dalamarz oral history names Ibrahim Qaradaghi as founder of Dalamarz, and the village of Ibrahim Awa still stands in Qaradagh today.',
+              btnTree: 'View on Shamsa',
+              btnCard: 'Profile Card'
+            },
+            {
+              id: 'ahmad_agha_sangtarash',
+              era: 'Early 19th Century CE',
+              name: 'Ahmad Agha Sangtarash',
+              lineage: 'Ahmad Agha Sangtarash -> Taher Agha (Dalamarz) -> Sheikh Mohammad Aziz Najjari (1232–1322 AH)',
+              body: 'From the Sangtarashan stonecutters of Qaradagh and paternal grandfather of the renowned scholar Sheikh Mohammad Aziz Najjari. Kurdish written tradition (Ebrahim Shams, 1998) credits him with carving the foundation stone of Dar al-Ihsan Mosque in Sanandaj (built 1227–1228 AH with 24 Kurdish rope-twist stone columns under Amanollah Khan Ardalan).',
+              btnTree: 'View on Shamsa',
+              btnCard: 'Profile Card'
+            }
+          ],
+          timelineTitle: 'Primary Archival Timeline (1582–1926)',
+          timelineNote: 'Ottoman state records & classical Kurdish chronicles',
+          timeline: [
+            {
+              year: '1582 CE',
+              ref: 'BOA, A.DVNS.MHM, 47/1',
+              text: 'Ottoman Sultan Murad III granted Qaradagh sanjak to Budak Beg, son of Teymur Khan Ardalan, establishing the long administrative link between Qaradagh and Sanandaj.'
+            },
+            {
+              year: '1227–1228 AH (1812 CE)',
+              ref: 'Encyclopaedia of the World of Islam, Vol. 1, p. 5069',
+              text: 'Dar al-Ihsan Mosque in Sanandaj was built by Amanollah Khan Ardalan with 24 rope-twist stone columns carved by local Kurdish masons, aligning tightly with the Ahmad Agha tradition.'
+            },
+            {
+              year: '1820 CE',
+              ref: 'Claudius J. Rich · Tarikh al-Sulaymaniyah',
+              text: 'Eyewitness portrait of Qaradagh with roughly 200 households amid oak and walnut mountains exporting walnuts to Kirkuk and Mosul, where the poet Nali studied in his youth.'
+            },
+            {
+              year: '1855 CE',
+              ref: 'BOA. ML. VRD, nr. 2538 · Mosul Salname',
+              text: 'Ottoman fiscal register ranking Qaradagh second richest kaza in Sulaymaniyah at 392,577 qorush, encompassing 173 villages and administering Zangana and Sangaw.'
+            },
+            {
+              year: '1879 & 1926 CE',
+              ref: 'Mosul Salname p. 206 · Gulchini Giw Vol. 2',
+              text: 'The severe famine of 1296 AH (1879) dispersed Qaradagh residents across the region, and the 1926 fire destroyed local private libraries and manuscripts.'
+            }
+          ],
+          sourcesLabel: 'Primary Sources:',
+          sourcesText: 'Ottoman Prime Ministry Archives (BOA: ML. VRD, nr. 2538; A.DVNS.MHM, 47/1), Mosul & Baghdad Vilayet Salnames (ORSAM, 2012), Muhammad Amin Zaki Beg (Tarikh al-Sulaymaniyah), Giw Mukriyani (Gulchini Giw Vol. 2), Encyclopaedia of the World of Islam (Vol. 1, p. 5069), and Ebrahim Shams (1998).'
+        }
+      };
+
+      window.selectOrigStop = function (idx) {
+        _origStopIdx = idx;
+        renderOriginsTab();
+      };
+
+      window.jumpOriginAncestor = function (pid, mode) {
+        if (!pid) return;
+        if (mode === 'sheet' && typeof openSheet === 'function') {
+          openSheet(pid);
+          return;
+        }
+        state.focusId = pid;
+        state.viewMode = 'tree';
+        if (typeof switchTab === 'function') switchTab('shamsa');
+        else if (typeof setFocus === 'function') setFocus(pid);
+      };
+
+      function renderOriginsTab() {
+        const root = document.getElementById('origContainer');
+        if (!root) return;
+        const c = ORIGINS_CONTENT[state.lang] || ORIGINS_CONTENT.fa;
+        const activeStop = c.stops[_origStopIdx] || c.stops[0];
+
+        const stopsHtml = c.stops.map((s, i) => `
+          <button type="button" class="orig-stop-btn ${i === _origStopIdx ? 'active' : ''}" onclick="selectOrigStop(${i})" aria-pressed="${i === _origStopIdx ? 'true' : 'false'}">
+            <span class="orig-stop-dot"></span>
+            <span class="orig-stop-name">${esc(s.name)}</span>
+            <span class="orig-stop-sub">${esc(s.sub)}</span>
+          </button>
+        `).join('');
+
+        const pillarsHtml = c.pillars.map(p => `
+          <article class="orig-dossier">
+            <div>
+              <div class="orig-dossier-era">${esc(p.era)}</div>
+              <h3 class="orig-dossier-name">${esc(p.name)}</h3>
+              <div class="orig-lineage-line">${esc(p.lineage)}</div>
+              <p class="orig-dossier-body">${esc(p.body)}</p>
+            </div>
+            <div class="orig-dossier-actions">
+              <button type="button" class="orig-btn-primary" onclick="jumpOriginAncestor('${p.id}','tree')">${esc(p.btnTree)}</button>
+              <button type="button" class="orig-btn-ghost" onclick="jumpOriginAncestor('${p.id}','sheet')">${esc(p.btnCard)}</button>
+            </div>
+          </article>
+        `).join('');
+
+        const tlHtml = c.timeline.map(item => `
+          <div class="orig-tl-item">
+            <span class="orig-tl-dot" aria-hidden="true"></span>
+            <div class="orig-tl-top">
+              <span class="orig-tl-year">${esc(item.year)}</span>
+              <span class="orig-tl-ref">${esc(item.ref)}</span>
+            </div>
+            <p class="orig-tl-text">${esc(item.text)}</p>
+          </div>
+        `).join('');
+
+        root.innerHTML = `
+          <header class="orig-head">
+            <div class="orig-kicker"><span class="orig-kicker-dot"></span><span>${esc(c.kicker)}</span></div>
+            <h1 class="orig-title">${esc(c.title)}</h1>
+            <p class="orig-lead">${esc(c.lead)}</p>
+          </header>
+
+          <section class="orig-route-block" aria-label="${esc(c.title)}">
+            <div class="orig-route-rail">${stopsHtml}</div>
+            <div class="orig-route-brief">
+              <div class="orig-route-brief-top">
+                <span class="orig-route-brief-title">${esc(activeStop.name)}</span>
+                <span class="orig-route-brief-meta">${esc(activeStop.meta)}</span>
+              </div>
+              <p class="orig-route-brief-text">${esc(activeStop.text)}</p>
+            </div>
+          </section>
+
+          <section aria-label="${esc(c.pillarsTitle)}">
+            <div class="orig-sec-head">
+              <h2 class="orig-sec-title">${esc(c.pillarsTitle)}</h2>
+              <span class="orig-sec-note">${esc(c.pillarsNote)}</span>
+            </div>
+            <div class="orig-pillars">${pillarsHtml}</div>
+          </section>
+
+          <section aria-label="${esc(c.timelineTitle)}">
+            <div class="orig-sec-head">
+              <h2 class="orig-sec-title">${esc(c.timelineTitle)}</h2>
+              <span class="orig-sec-note">${esc(c.timelineNote)}</span>
+            </div>
+            <div class="orig-timeline">${tlHtml}</div>
+          </section>
+
+          <footer class="orig-sources">
+            <strong>${esc(c.sourcesLabel)}</strong> ${esc(c.sourcesText)}
+          </footer>
+        `;
+      }
+
+            window.switchTab = function (tab) {
         state.tab = tab;
-        ['tribes', 'atlas', 'shamsa', 'kinship', 'najjar', 'names', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
+        ['tribes', 'atlas', 'shamsa', 'kinship', 'origins', 'najjar', 'names', 'manage'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== tab));
         document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         if (tab === 'tribes') renderTribesTab();
         if (tab === 'atlas') renderAtlasTab();
         if (tab === 'shamsa') renderShamsaSection();
         if (tab === 'kinship') renderKinship();
+        if (tab === 'origins') renderOriginsTab();
         if (tab === 'najjar') renderNajjarTab();
         if (tab === 'names') renderNamesTab();
         if (tab === 'manage') populateFormSelects();
@@ -14172,6 +15045,12 @@ ${summaryList}
         svg.addEventListener('click', e => {
           if (svg.dataset.justPanned) { e.stopPropagation(); e.preventDefault(); }
         }, true);
+        svg.addEventListener('wheel', e => {
+          if (typeof zoomWheel === 'function') {
+            e.preventDefault();
+            zoomWheel(e.deltaY < 0 ? 1.12 : 0.89);
+          }
+        }, { passive: false });
       }
 
       
@@ -15026,7 +15905,7 @@ ${summaryList}
         if (csp) {
           const cur = (csp.textContent || '').trim();
           const allLangs = Object.values(I18N);
-          for (const key of ['cloudOffline', 'cloudOfflineCache', 'cloudOnline', 'cloudLoading', 'cloudSaving']) {
+          for (const key of ['cloudOffline', 'cloudOfflineCache', 'cloudSyncing', 'cloudErrSave', 'cloudSaving']) {
             if (allLangs.some(L => L[key] === cur)) { csp.textContent = T()[key]; break; }
           }
         }
@@ -16064,7 +16943,7 @@ ${summaryList}
           passOk: 'دەرچوو و گونجاو ✓',
           needFix: 'پێویستی بە پێداچوونەوەیە ⚠',
           t1: 'گونجانی دەنگی لەگەڵ نازناو',
-          t2: 'دووبارەبوونەوە لە ٩٤٨ ئەندامی بنەچە',
+          t2: (n) => `دووبارەبوونەوە لە ${toFa(n)} ئەندامی بنەچە`,
           t3: 'بانگی ماڵەوە و نازناوی قوتابخانە',
           t4: 'ڕێنووسی لاتینی و پاسپۆرت',
           t5: 'هاوسەنگی لەگەڵ خوشک و برا',
@@ -16111,7 +16990,7 @@ ${summaryList}
           passOk: 'دەرچێ و گونجیا ✓',
           needFix: 'پێویستش بە ویرکەردەیەن ⚠',
           t1: 'گونجیای دەنگی چەنی نازنامی',
-          t2: 'دووبارەبیەی جە ٩٤٨ ئەندامێ بنەچەی',
+          t2: (n) => `دووبارەبیەی جە ${toFa(n)} ئەندامێ بنەچەی`,
           t3: 'دەنگو یانەی و نازنامو مەدرەسەی',
           t4: 'ڕێنووسی لاتینی و پاسپۆرت',
           t5: 'هامسەنگی چەنی واڵ و برای',
@@ -16158,7 +17037,7 @@ ${summaryList}
           passOk: 'دەرچوو و گونجاو ✓',
           needFix: 'پێویستی بە پێداچوونەوەیە ⚠',
           t1: 'گونجانی دەنگی لەگەڵ فامیلی',
-          t2: 'دووبارەبوونەوە لە ٩٤٨ کەسی بنەچە',
+          t2: (n) => `دووبارەبوونەوە لە ${toFa(n)} کەسی بنەچە`,
           t3: 'دەنگی ماڵەوە و لقب مەدرەسە',
           t4: 'ڕێنووسی لاتینی و پاسپۆرت',
           t5: 'هاوسەنگی لەگەڵ خوشک و برا',
