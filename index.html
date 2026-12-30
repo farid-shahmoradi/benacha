@@ -5945,78 +5945,453 @@ html[dir="ltr"] .wheel-hint { left: auto; right: 14px; }
       background: var(--surface-soft);
     }
 
-    /* Archival Timeline (1582 - 1926) — Pure Museum Spine */
-    .orig-timeline {
-      position: relative;
-      margin: 6px 0 30px;
-      padding-right: 26px;
+    /* Archival Timeline (1582 - 1926) — Interactive Museum Chronology */
+    .orig-tl-shell {
+      margin: 8px 0 32px;
+      overflow-x: clip;
     }
-    html[dir="ltr"] .orig-timeline {
-      padding-right: 0;
-      padding-left: 26px;
-    }
-    .orig-timeline::before {
-      content: '';
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      right: 7px;
-      width: 1px;
-      background: var(--border-strong);
-    }
-    html[dir="ltr"] .orig-timeline::before {
-      right: auto;
-      left: 7px;
-    }
-    .orig-tl-item {
-      position: relative;
-      padding-bottom: 22px;
+    .orig-tl-scrubber {
+      position: sticky;
+      top: 68px;
+      z-index: 18;
+      background: rgba(246, 242, 235, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 162, 106, 0.55);
+      border-radius: 14px;
+      padding: 10px 12px 9px;
       margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(31, 26, 23, 0.05);
     }
-    .orig-tl-item:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: 0;
+    .orig-tl-bar {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 32px;
+      align-items: center;
+      gap: 6px;
     }
-    .orig-tl-dot {
-      position: absolute;
-      top: 6px;
-      right: -23px;
+    .orig-tl-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .orig-tl-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 5px 1px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: clamp(9.5px, 2.3vw, 13px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .orig-tl-node > span:last-child {
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: -0.02em;
+    }
+    .orig-tl-node:hover {
+      background: rgba(255, 253, 249, 0.85);
+      color: var(--ink);
+    }
+    .orig-tl-node-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--bg);
+      background: var(--surface);
+      border: 2px solid var(--gold-ink);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-    html[dir="ltr"] .orig-tl-dot {
-      right: auto;
-      left: -23px;
-    }
-    .orig-tl-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .orig-tl-year {
-      font-size: 14.5px;
-      font-weight: 800;
+    .orig-tl-node.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(123, 30, 43, 0.36);
       color: var(--accent);
     }
-    .orig-tl-ref {
+    .orig-tl-node.is-active .orig-tl-node-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.28);
+      box-shadow: 0 0 0 3px rgba(123, 30, 43, 0.14);
+    }
+    .orig-tl-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(138, 94, 30, 0.45);
+      background: var(--surface);
+      color: var(--gold-ink);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .orig-tl-step-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    html[dir="rtl"] .orig-tl-step-btn {
+      transform: scaleX(-1);
+    }
+    /* True-scale 344-year proportional micro-bar */
+    .orig-tl-scale {
+      position: relative;
+      height: 4px;
+      margin: 8px 36px 7px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(200, 162, 106, 0.42);
+    }
+    .orig-tl-scale-fill {
+      position: absolute;
+      inset-block: -1px;
+      inset-inline-start: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(200, 162, 106, 0.7), var(--accent));
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orig-tl-scale-tick {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: var(--pos);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-ink);
+      border: 1.5px solid var(--surface);
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    html[dir="rtl"] .orig-tl-scale-tick {
+      transform: translate(50%, -50%);
+    }
+    .orig-tl-scale-tick.is-active {
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(1.35);
+    }
+    html[dir="rtl"] .orig-tl-scale-tick.is-active {
+      transform: translate(50%, -50%) scale(1.35);
+    }
+    .orig-tl-scale-range {
+      position: absolute;
+      inset-block: -1px;
+      inset-inline-start: 86.34%;
+      width: 13.66%;
+      border-radius: 99px;
+      background: rgba(123, 30, 43, 0.42);
+    }
+    .orig-tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
+      color: var(--muted);
+    }
+    .orig-tl-span-lbl {
+      font-weight: 700;
+      color: var(--gold-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .orig-tl-focus-btn {
+      padding: 4px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(138, 94, 30, 0.48);
+      background: var(--surface);
+      color: var(--gold-ink);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .orig-tl-focus-btn.is-on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Timeline Editorial Ledger (Mobile-first 2-col -> Desktop 3-col Alternating Spread) */
+    .orig-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .orig-tl-row {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      column-gap: 12px;
+      align-items: stretch;
+      scroll-margin-top: 164px;
+    }
+    .orig-tl-spine {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 16px;
+    }
+    .orig-tl-spine::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(200, 162, 106, 0.85), rgba(123, 30, 43, 0.55), rgba(200, 162, 106, 0.85));
+      transform: translateX(-50%);
+    }
+    html[dir="rtl"] .orig-tl-spine::before {
+      transform: translateX(50%);
+    }
+    .orig-tl-row:first-child .orig-tl-spine::before {
+      top: 24px;
+    }
+    .orig-tl-row:last-child .orig-tl-spine::before {
+      bottom: auto;
+      height: 36px;
+    }
+    .orig-tl-medallion {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid rgba(138, 94, 30, 0.65);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 4px var(--bg), 0 3px 10px rgba(31, 26, 23, 0.08);
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+    }
+    .orig-tl-row.is-active .orig-tl-medallion {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px rgba(123, 30, 43, 0.14);
+    }
+
+    /* Archival Folio Card */
+    .orig-tl-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid rgba(200, 162, 106, 0.48);
+      border-inline-start: 3px solid var(--gold-ink);
+      border-radius: 14px;
+      padding: 15px 16px 14px;
+      box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+    }
+    .orig-tl-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(138, 94, 30, 0.72);
+      box-shadow: 0 8px 22px rgba(31, 26, 23, 0.075);
+    }
+    .orig-tl-row.is-active .orig-tl-card {
+      border-color: rgba(123, 30, 43, 0.55);
+      border-inline-start-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 26px rgba(123, 30, 43, 0.09);
+    }
+    .orig-tl-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(200, 162, 106, 0.26);
+    }
+    .orig-tl-date-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .orig-tl-bigyear {
+      font-size: clamp(20px, 2.4vw, 24px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .orig-tl-year-sub {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--ink-2);
+    }
+    .orig-tl-era {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(200, 162, 106, 0.45);
+      color: var(--gold-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .orig-tl-text {
+      font-size: 13.8px;
+      line-height: 1.88;
+      color: var(--ink);
+      margin: 0 0 11px;
+      max-width: 66ch;
+    }
+    .orig-tl-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(200, 162, 106, 0.22);
+    }
+    .orig-tl-fact {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .orig-tl-ref {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid rgba(200, 162, 106, 0.48);
+      border-radius: 5px;
+      padding: 2px 7px;
       font-family: ui-monospace, SFMono-Regular, Menlo, 'Vazirmatn', monospace;
       direction: ltr;
       unicode-bidi: isolate;
+      overflow-wrap: anywhere;
     }
-    .orig-tl-text {
-      font-size: 14px;
-      line-height: 1.88;
-      color: var(--ink);
-      margin: 0;
+
+    /* Time-Interval Connectors */
+    .orig-tl-gap {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      column-gap: 12px;
+      align-items: center;
+      min-height: 28px;
+      position: relative;
+    }
+    .orig-tl-gap.is-major {
+      min-height: 46px;
+    }
+    .orig-tl-gap.is-tight {
+      min-height: 22px;
+    }
+    .orig-tl-gap-line {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orig-tl-gap-line::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      border-inline-start: 1.5px dashed rgba(138, 94, 30, 0.55);
+      transform: translateX(-50%);
+    }
+    html[dir="rtl"] .orig-tl-gap-line::before {
+      transform: translateX(50%);
+    }
+    .orig-tl-gap-pill {
+      position: relative;
+      z-index: 2;
+      justify-self: start;
+      background: var(--surface);
+      color: var(--gold-ink);
+      border: 1px dashed rgba(200, 162, 106, 0.85);
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+
+    /* Single-focus mode */
+    .orig-timeline.is-single .orig-tl-row:not(.is-active),
+    .orig-timeline.is-single .orig-tl-gap {
+      display: none;
+    }
+
+    /* Desktop Alternating Editorial Spread (>= 860px) */
+    @media (min-width: 860px) {
+      .orig-tl-row {
+        grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+        column-gap: 18px;
+      }
+      .orig-tl-spine {
+        grid-column: 2;
+        grid-row: 1;
+        padding-top: 20px;
+      }
+      .orig-tl-medallion {
+        width: 42px;
+        height: 42px;
+      }
+      .orig-tl-row.is-odd .orig-tl-card {
+        grid-column: 1;
+        grid-row: 1;
+        border-inline-start: 1px solid rgba(200, 162, 106, 0.48);
+        border-inline-end: 3px solid var(--gold-ink);
+      }
+      .orig-tl-row.is-odd.is-active .orig-tl-card {
+        border-inline-start-color: rgba(123, 30, 43, 0.55);
+        border-inline-end-color: var(--accent);
+      }
+      .orig-tl-row.is-even .orig-tl-card {
+        grid-column: 3;
+        grid-row: 1;
+      }
+      .orig-tl-gap {
+        grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+        column-gap: 18px;
+      }
+      .orig-tl-gap-line {
+        grid-column: 2;
+      }
+      .orig-tl-gap-pill {
+        grid-column: 2;
+        justify-self: center;
+        white-space: nowrap;
+        box-shadow: 0 0 0 4px var(--bg);
+      }
+    }
+    @media (max-width: 760px) {
+      .orig-tl-scrubber { top: 58px; padding: 8px 8px 7px; }
+      .orig-tl-scale { margin-inline: 28px; }
+      .orig-tl-card { padding: 13px 13px 12px; }
     }
 
     /* Compact Archival Sources Footer */
@@ -14880,6 +15255,123 @@ ${summaryList}
         }
       };
 
+      let _origTlIdx = 0;
+      let _origTlSingle = false;
+      let _origTlObserver = null;
+
+      const ORIG_TL_ICONS = [
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h10a1.5 1.5 0 0 1 1.5 1.5v4"/><path d="M4 3.5a1.5 1.5 0 0 0-1.5 1.5v9.5a2 2 0 0 0 2 2h4.5"/><path d="M6 7h6M6 10h4"/><circle cx="14" cy="13.5" r="2.8"/><path d="M12.6 15.8l-.4 2.4 1.8-.9 1.8.9-.4-2.4"/></svg>',
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h10M6.5 6h7"/><path d="M7.5 6v9M12.5 6v9"/><path d="M7.5 8.5l5-2M7.5 11.5l5-2M7.5 14.5l5-2"/><path d="M6.5 15h7M5 17.5h10"/></svg>',
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5V13"/><path d="M6.5 13C3.5 12 3 8.5 6.5 4c3.5 4.5 3 8 0 9Z"/><path d="M11 16.5l1.2-3.5L16.5 4l1.2 1.2-4.3 9L11 16.5Z"/><path d="M12.2 13l1.4 1.4"/></svg>',
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v13M6.5 16.5h7M4.5 6.5h11"/><path d="M4.5 6.5L2.5 11.5a2 2 0 0 0 4 0L4.5 6.5Z"/><path d="M15.5 6.5L13.5 11.5a2 2 0 0 0 4 0L15.5 6.5Z"/></svg>',
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17"/><polygon points="12.5,7.5 11.2,11.2 7.5,12.5 8.8,8.8"/></svg>'
+      ];
+
+      const ORIG_TL_POS = [0, 66.86, 69.19, 79.36, 100];
+
+      const ORIG_TL_META = {
+        fa: {
+          span: '۱۵۸۲ تا ۱۹۲۶ · ۳۴۴ سال پیوستگی اسنادی',
+          focusOn: 'نمایش همه ۵ سند',
+          focusOff: 'تمرکز بر سند منتخب',
+          prev: 'سند قبلی',
+          next: 'سند بعدی',
+          years: ['۱۵۸۲', '۱۸۱۲', '۱۸۲۰', '۱۸۵۵', '۱۸۷۹–۱۹۲۶'],
+          eras: ['فرمان و پیوند اداری', 'میراث سنگ‌تراشی اردلان', 'شکوفایی شهر و مدرسه', 'اوج مالی و اداری', 'قحطی، کوچ و حریق'],
+          facts: ['سنجاق قره‌داغ · بوداق بیگ', '۲۴ ستون سنگی طنابی', '~۲۰۰ خانوار · نالی', '۳۹۲٬۵۷۷ قروش · ۱۷۳ روستا', 'قحطی ۱۲۹۶ ق · حریق ۱۹۲۶'],
+          gaps: ['۲۳۰ سال فاصله', '۸ سال بعد', '۳۵ سال بعد', '۲۴ تا ۷۱ سال']
+        },
+        ckb: {
+          span: '١٥٨٢ تا ١٩٢٦ · ٣٤٤ ساڵ بەڵگەنامە',
+          focusOn: 'پیشاندانی هەموو ٥ بەڵگە',
+          focusOff: 'سەرنج لەسەر یەک بەڵگە',
+          prev: 'بەڵگەی پێشوو',
+          next: 'بەڵگەی دواتر',
+          years: ['١٥٨٢', '١٨١٢', '١٨٢٠', '١٨٥٥', '١٨٧٩–١٩٢٦'],
+          eras: ['فەرمان و پەیوەندیی کارگێڕی', 'میراتی بەردتاشیی ئەردەڵان', 'گەشەسەندنی شار و حوجرە', 'لووتکەی دارایی و کارگێڕی', 'قاتوقڕی، کۆچ و سووتان'],
+          facts: ['سنجاقی قەرەداغ · بوداق بەگ', '٢٤ ستوونی بەردینی پێچراو', '~٢٠٠ ماڵ · نالی', '٣٩٢٬٥٧٧ قروش · ١٧٣ گوند', 'قڕیی ١٢٩٦ ک · ئاگرکەوتنەوەی ١٩٢٦'],
+          gaps: ['٢٣٠ ساڵ مەودا', '٨ ساڵ دواتر', '٣٥ ساڵ دواتر', '٢٤ تا ٧١ ساڵ']
+        },
+        hac: {
+          span: '١٥٨٢ تا ١٩٢٦ · ٣٤٤ ساڵێ بەڵگەنامێ',
+          focusOn: 'نیشاندای گردو ٥ بەڵگا',
+          focusOff: 'تەنیا بەڵگەی هۆرچنیا',
+          prev: 'بەڵگەو وەڵینی',
+          next: 'بەڵگەو دماتەری',
+          years: ['١٥٨٢', '١٨١٢', '١٨٢٠', '١٨٥٥', '١٨٧٩–١٩٢٦'],
+          eras: ['فەرمان و پەیوەندیی ئیداری', 'میراتو سەنگ‌تاشیی ئەردەڵانی', 'ئاوەدانیی شار و مەدرەسەی', 'لووتکەی دارایی و ئیداری', 'قاتی، کۆچ و سۆتمان'],
+          facts: ['سنجاقو قەرەداغی · بوداق بەگ', '٢٤ ستوونێ سەنگی پێچیای', '~٢٠٠ یانە · نالی', '٣٩٢٬٥٧٧ قروش · ١٧٣ دەگایێ', 'قاتی ١٢٩٦ ک · سۆتمانو ١٩٢٦'],
+          gaps: ['٢٣٠ ساڵێ مەودا', '٨ ساڵێ دماتەر', '٣٥ ساڵێ دماتەر', '٢٤ تا ٧١ ساڵێ']
+        },
+        jaf: {
+          span: '١٥٨٢ تا ١٩٢٦ · ٣٤٤ ساڵ بەڵگەنامە',
+          focusOn: 'نیشاندانی هەموو ٥ بەڵگە',
+          focusOff: 'تەنیا بەڵگەی هەڵبژێردراو',
+          prev: 'بەڵگەی پێشوو',
+          next: 'بەڵگەی دواتر',
+          years: ['١٥٨٢', '١٨١٢', '١٨٢٠', '١٨٥٥', '١٨٧٩–١٩٢٦'],
+          eras: ['فەرمان و پەیوەندیی ئیداری', 'میراتی بەردتاشیی ئەردەڵان', 'ئاوەدانیی شار و حوجرە', 'لووتکەی دارایی و ئیداری', 'قاتی، کۆچ و سوتمان'],
+          facts: ['سنجاقی قەرەداغ · بوداق بەگ', '٢٤ ستوونی بەردینی پێچراو', '~٢٠٠ ماڵ · نالی', '٣٩٢٬٥٧٧ قروش · ١٧٣ دێ', 'قاتی ١٢٩٦ ک · ئاگرکەوتنەوەی ١٩٢٦'],
+          gaps: ['٢٣٠ ساڵ مەودا', '٨ ساڵ دواتر', '٣٥ ساڵ دواتر', '٢٤ تا ٧١ ساڵ']
+        },
+        en: {
+          span: '1582–1926 · 344-Year Archival Span',
+          focusOn: 'Show All 5 Records',
+          focusOff: 'Focus Selected Record',
+          prev: 'Previous record',
+          next: 'Next record',
+          years: ['1582', '1812', '1820', '1855', '1879–1926'],
+          eras: ['Imperial Grant & Ties', 'Ardalan Stonecraft Era', 'Town & Madrasa Flourishing', 'Fiscal & Administrative Peak', 'Famine, Dispersal & Fire'],
+          facts: ['Qaradagh Sanjak · Budaq Beg', '24 Twisted Stone Columns', '~200 Households · Nali', '392,577 Qorush · 173 Villages', '1296 AH Famine · 1926 Fire'],
+          gaps: ['+230 yrs', '+8 yrs', '+35 yrs', '+24–71 yrs']
+        }
+      };
+
+      function syncOrigTlUI(doScroll) {
+        const shell = document.getElementById('origTlShell');
+        if (!shell) return;
+        const nodes = shell.querySelectorAll('.orig-tl-node');
+        const rows = shell.querySelectorAll('.orig-tl-row');
+        const ticks = shell.querySelectorAll('.orig-tl-scale-tick');
+        const fill = shell.querySelector('.orig-tl-scale-fill');
+        nodes.forEach((n, i) => {
+          n.classList.toggle('is-active', i === _origTlIdx);
+          if (i === _origTlIdx) n.setAttribute('aria-current', 'step');
+          else n.removeAttribute('aria-current');
+        });
+        rows.forEach((r, i) => r.classList.toggle('is-active', i === _origTlIdx));
+        ticks.forEach((t, i) => t.classList.toggle('is-active', i === _origTlIdx));
+        if (fill) fill.style.width = (ORIG_TL_POS[_origTlIdx] || 0) + '%';
+        if (doScroll && rows[_origTlIdx]) {
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          rows[_origTlIdx].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        }
+      }
+
+      window.selectOrigTl = function (idx, doScroll) {
+        const total = ORIG_TL_POS.length;
+        _origTlIdx = ((idx % total) + total) % total;
+        syncOrigTlUI(!!doScroll);
+      };
+
+      window.stepOrigTl = function (delta) {
+        window.selectOrigTl(_origTlIdx + delta, true);
+      };
+
+      window.toggleOrigTlFocus = function () {
+        _origTlSingle = !_origTlSingle;
+        const lang = ORIG_TL_META[state.lang] ? state.lang : 'fa';
+        const m = ORIG_TL_META[lang];
+        const list = document.getElementById('origTlList');
+        const btn = document.getElementById('origTlFocusBtn');
+        if (list) list.classList.toggle('is-single', _origTlSingle);
+        if (btn) {
+          btn.classList.toggle('is-on', _origTlSingle);
+          btn.setAttribute('aria-pressed', _origTlSingle ? 'true' : 'false');
+          btn.textContent = _origTlSingle ? m.focusOn : m.focusOff;
+        }
+      };
+
       window.selectOrigStop = function (idx) {
         _origStopIdx = idx;
         renderOriginsTab();
@@ -14900,7 +15392,10 @@ ${summaryList}
       function renderOriginsTab() {
         const root = document.getElementById('origContainer');
         if (!root) return;
-        const c = ORIGINS_CONTENT[state.lang] || ORIGINS_CONTENT.fa;
+        if (_origTlObserver) { try { _origTlObserver.disconnect(); } catch (_) {} _origTlObserver = null; }
+        const lang = ORIGINS_CONTENT[state.lang] ? state.lang : 'fa';
+        const c = ORIGINS_CONTENT[lang];
+        const m = ORIG_TL_META[lang] || ORIG_TL_META.fa;
         const activeStop = c.stops[_origStopIdx] || c.stops[0];
 
         const stopsHtml = c.stops.map((s, i) => `
@@ -14926,16 +15421,49 @@ ${summaryList}
           </article>
         `).join('');
 
-        const tlHtml = c.timeline.map(item => `
-          <div class="orig-tl-item">
-            <span class="orig-tl-dot" aria-hidden="true"></span>
-            <div class="orig-tl-top">
-              <span class="orig-tl-year">${esc(item.year)}</span>
-              <span class="orig-tl-ref">${esc(item.ref)}</span>
-            </div>
-            <p class="orig-tl-text">${esc(item.text)}</p>
-          </div>
+        const scrubNodesHtml = c.timeline.map((_, i) => `
+          <button type="button" class="orig-tl-node ${i === _origTlIdx ? 'is-active' : ''}" onclick="selectOrigTl(${i}, true)" ${i === _origTlIdx ? 'aria-current="step"' : ''}>
+            <span class="orig-tl-node-dot" aria-hidden="true"></span>
+            <span>${esc(m.years[i] || '')}</span>
+          </button>
         `).join('');
+
+        const scaleTicksHtml = ORIG_TL_POS.map((pos, i) => `
+          <span class="orig-tl-scale-tick ${i === _origTlIdx ? 'is-active' : ''}" style="--pos:${pos}%;"></span>
+        `).join('');
+
+        const tlHtml = c.timeline.map((item, i) => {
+          const parity = i % 2 === 0 ? 'is-odd' : 'is-even';
+          const gapCls = i === 0 ? 'is-major' : (i === 1 ? 'is-tight' : '');
+          const gapHtml = i < c.timeline.length - 1 ? `
+            <li class="orig-tl-gap ${gapCls}" aria-hidden="true">
+              <span class="orig-tl-gap-line"></span>
+              <span class="orig-tl-gap-pill">${esc(m.gaps[i] || '')}</span>
+            </li>
+          ` : '';
+          return `
+            <li class="orig-tl-row ${parity} ${i === _origTlIdx ? 'is-active' : ''}" data-tl-idx="${i}">
+              <div class="orig-tl-spine">
+                <button type="button" class="orig-tl-medallion" onclick="selectOrigTl(${i}, false)" aria-label="${esc(item.year)}">${ORIG_TL_ICONS[i] || ''}</button>
+              </div>
+              <article class="orig-tl-card" onclick="selectOrigTl(${i}, false)">
+                <header class="orig-tl-card-head">
+                  <div class="orig-tl-date-stack">
+                    <span class="orig-tl-bigyear">${esc(m.years[i] || item.year)}</span>
+                    <span class="orig-tl-year-sub">${esc(item.year)}</span>
+                  </div>
+                  <span class="orig-tl-era">${esc(m.eras[i] || '')}</span>
+                </header>
+                <p class="orig-tl-text">${esc(item.text)}</p>
+                <footer class="orig-tl-foot">
+                  <span class="orig-tl-fact">${esc(m.facts[i] || '')}</span>
+                  <code class="orig-tl-ref" dir="ltr">${esc(item.ref)}</code>
+                </footer>
+              </article>
+            </li>
+            ${gapHtml}
+          `;
+        }).join('');
 
         root.innerHTML = `
           <header class="orig-head">
@@ -14968,13 +15496,55 @@ ${summaryList}
               <h2 class="orig-sec-title">${esc(c.timelineTitle)}</h2>
               <span class="orig-sec-note">${esc(c.timelineNote)}</span>
             </div>
-            <div class="orig-timeline">${tlHtml}</div>
+            <div class="orig-tl-shell" id="origTlShell">
+              <nav class="orig-tl-scrubber" aria-label="${esc(c.timelineTitle)}">
+                <div class="orig-tl-bar">
+                  <button type="button" class="orig-tl-step-btn" onclick="stepOrigTl(-1)" aria-label="${esc(m.prev)}">‹</button>
+                  <div class="orig-tl-nodes">${scrubNodesHtml}</div>
+                  <button type="button" class="orig-tl-step-btn" onclick="stepOrigTl(1)" aria-label="${esc(m.next)}">›</button>
+                </div>
+                <div class="orig-tl-scale" aria-hidden="true">
+                  <span class="orig-tl-scale-fill" style="width:${ORIG_TL_POS[_origTlIdx] || 0}%;"></span>
+                  <span class="orig-tl-scale-range"></span>
+                  ${scaleTicksHtml}
+                </div>
+                <div class="orig-tl-meta">
+                  <span class="orig-tl-span-lbl">${esc(m.span)}</span>
+                  <button type="button" id="origTlFocusBtn" class="orig-tl-focus-btn ${_origTlSingle ? 'is-on' : ''}" onclick="toggleOrigTlFocus()" aria-pressed="${_origTlSingle ? 'true' : 'false'}">${esc(_origTlSingle ? m.focusOn : m.focusOff)}</button>
+                </div>
+              </nav>
+              <ol class="orig-timeline ${_origTlSingle ? 'is-single' : ''}" id="origTlList">${tlHtml}</ol>
+            </div>
           </section>
 
           <footer class="orig-sources">
             <strong>${esc(c.sourcesLabel)}</strong> ${esc(c.sourcesText)}
           </footer>
         `;
+
+        const scrub = root.querySelector('.orig-tl-scrubber');
+        if (scrub) {
+          scrub.addEventListener('keydown', e => {
+            const isRtl = document.documentElement.dir === 'rtl';
+            if (e.key === 'ArrowRight') { e.preventDefault(); window.stepOrigTl(isRtl ? -1 : 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); window.stepOrigTl(isRtl ? 1 : -1); }
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          const rows = root.querySelectorAll('.orig-tl-row');
+          _origTlObserver = new IntersectionObserver(entries => {
+            if (_origTlSingle) return;
+            const hit = entries.filter(en => en.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (hit) {
+              const ni = Number(hit.target.dataset.tlIdx);
+              if (!Number.isNaN(ni) && ni !== _origTlIdx) {
+                _origTlIdx = ni;
+                syncOrigTlUI(false);
+              }
+            }
+          }, { rootMargin: '-30% 0px -48% 0px', threshold: [0.2, 0.55] });
+          rows.forEach(r => _origTlObserver.observe(r));
+        }
       }
 
             window.switchTab = function (tab) {
